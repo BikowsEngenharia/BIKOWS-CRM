@@ -544,7 +544,13 @@ const Plano = (() => {
         };
         if (id) { DB.update('plano_acoes', id, dados); Toast.success('Ação atualizada'); }
         else    { DB.create('plano_acoes', { ...dados, ordem: DB.getAll('plano_acoes').length }); Toast.success('Ação criada'); }
-        Modal.close(); render();
+        Modal.close();
+        /* A ação vive na aba Ações, e o botão "+ Nova Ação" fica visível
+           no Resumo. Salvar a partir do Resumo redesenhava o Resumo e a
+           ação nova não aparecia em tela nenhuma: quem salvou ficava sem
+           confirmação visual e concluía que não tinha salvado. */
+        _tab = 'acoes';
+        render();
       },
     });
   }

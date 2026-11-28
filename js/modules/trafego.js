@@ -585,7 +585,12 @@ const Trafego = (() => {
     }
 
     Modal.close();
-    _renderCampanhas();
+    /* A campanha vive na aba Campanhas e o botão de criar aparece já no
+       Dashboard. Sem mover _tab, o corpo trocava para Campanhas com a aba
+       Dashboard acesa, e qualquer render() seguinte apagava a campanha
+       nova da tela. */
+    _tab = 'campanhas';
+    render();
   }
 
   function deleteCampanha(id) {
@@ -1053,7 +1058,8 @@ const Trafego = (() => {
       Toast.success('Meta criada!');
     }
 
-    _renderMetas();
+    _tab = 'metas';
+    render();
   }
 
   function _carregarMeta(mes) {

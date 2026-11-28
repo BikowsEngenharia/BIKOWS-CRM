@@ -460,7 +460,11 @@ const Marketing = (() => {
           Toast.success('Post criado!');
         }
         Modal.close();
-        if (_tab === 'calendario') _renderCalendario();
+        /* O post vive no Calendário. O guarda "só redesenha se já estiver
+           no Calendário" fazia o save não mexer em nada quando a pessoa
+           salvava de outra aba: nenhum sinal de que o post existe. */
+        _tab = 'calendario';
+        render();
       }
     });
   }
@@ -716,7 +720,11 @@ const Marketing = (() => {
         if (id) { DB.update('marketing_campanhas', id, data); Toast.success('Campanha atualizada!'); }
         else    { DB.create('marketing_campanhas', data); Toast.success('Campanha criada!'); }
         Modal.close();
-        _renderCampanhas();
+        /* Desenhar a lista sem mover _tab deixava o corpo mostrando
+           Campanhas com a aba Canais acesa, e o próximo render() voltava
+           para Canais levando a campanha da tela. */
+        _tab = 'campanhas';
+        render();
       }
     });
   }
@@ -899,7 +907,8 @@ const Marketing = (() => {
         if (id) { DB.update('marketing_ideias', id, data); Toast.success('Ideia atualizada!'); }
         else    { DB.create('marketing_ideias', data); Toast.success('Ideia registrada!'); }
         Modal.close();
-        _renderIdeias();
+        _tab = 'ideias';
+        render();
       }
     });
   }

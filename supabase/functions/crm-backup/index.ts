@@ -16,6 +16,12 @@ const TABLES = [
   'despesas_fixas', 'dividas', 'ativos_empresa',
   'pessoal_lancamentos', 'plano_acoes', 'agenda_pessoal', 'pessoal_despesas_fixas',
   'visitas', 'equipamentos',
+  // v10 — quatro tabelas estavam de fora e ninguem percebia, porque o backup
+  // nunca reclamou do que nao conhecia: o catalogo de servicos (a base de
+  // preco), os lancamentos de funcionario (vale, bonus, desconto), os
+  // fechamentos de mes e os anexos. Perder o projeto significava perder essas
+  // quatro sem aviso.
+  'catalogo_servicos', 'func_lancamentos', 'fechamentos', 'anexos',
 ]
 
 const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } })
@@ -183,7 +189,11 @@ Deno.serve(async (req: Request) => {
     const emailSent = await sendEmail(emailTo, emailFrom, subject, html, backupStr, attachName)
 
     // Guarda tambem no Storage (bucket 'backups') — redundancia caso o e-mail falhe
+    // storageOk ficava true mesmo quando o upload falhava e o laco quebrava:
+    // o backup se declarava bem-sucedido sem ter gravado arquivo nenhum.
+    // Agora so e true se TODOS os caminhos subirem.
     let storageOk = false
+    const errosStorage: string[] = []
     try {
       const blob = new Blob([backupStr], { type: 'application/json' })
       const dias = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab']
@@ -193,14 +203,29 @@ Deno.serve(async (req: Request) => {
       ]
       for (const p of paths) {
         const { error } = await supabase.storage.from('backups').upload(p, blob, { upsert: true, contentType: 'application/json' })
-        if (error) { console.warn('[Backup] storage:', p, error.message); break }
+        if (error) { console.error('[Backup] storage:', p, error.message); errosStorage.push(p + ': ' + error.message) }
       }
-      storageOk = true
-    } catch (e) { console.warn('[Backup] storage erro:', e) }
+      storageOk = errosStorage.length === 0
+    } catch (e) {
+      console.error('[Backup] storage erro:', e)
+      errosStorage.push(String(e))
+    }
+
+    // Vigia de si mesmo: tabela que tinha registro ontem e hoje veio vazia
+    // quase sempre e falha de leitura, nao exclusao de verdade. Sem isto o
+    // backup gravaria o vazio por cima e ninguem saberia.
+    const antes: Record<string, number> = (ultimoBackup as any).contagens || {}
+    const sumiram = Object.keys(antes).filter(t => (antes[t] || 0) > 0 && (contagens[t] || 0) === 0)
+    if (sumiram.length) console.error('[Backup] tabelas que esvaziaram desde o ultimo backup:', sumiram.join(', '))
 
     await supabase.from('crm_config').upsert({
       key: 'ultimo_backup',
-      value: { sucesso: emailSent || storageOk, data: now.toISOString(), registros: totalRegistros, tabelas: TABLES.length, storage: storageOk, falhas },
+      value: {
+        sucesso: emailSent || storageOk, data: now.toISOString(),
+        registros: totalRegistros, tabelas: TABLES.length,
+        storage: storageOk, falhas, errosStorage, sumiram,
+        contagens,
+      },
       updated_at: now.toISOString(),
     })
 
@@ -211,6 +236,8 @@ Deno.serve(async (req: Request) => {
       totalTabelas: TABLES.length,
       tabelas: contagens,
       falhas,
+      sumiram,
+      errosStorage,
       emailSent,
       storageOk,
       urgente,

@@ -197,6 +197,9 @@ const Dashboard = (() => {
         </div>
       </div>
 
+      <!-- PRONTIDÃO DO SISTEMA (some sozinho quando tudo estiver preenchido) -->
+      ${_renderProntidao()}
+
       <!-- FAÇA ISSO HOJE -->
       ${_renderFacaIssoHoje(atividades, leads, contasPagar, recebiveis)}
 
@@ -693,6 +696,146 @@ const Dashboard = (() => {
   /* ================================================
      WIDGET: FAÇA ISSO HOJE
      ================================================ */
+
+  /* ====================================================
+     PRONTIDÃO DO SISTEMA
+
+     O CRM calcula certo sobre dado que não existe, e isso é pior do que
+     calcular errado: a tela mostra um lucro que é só o valor contratado,
+     porque ninguém lançou custo. Este painel é o sistema dizendo, em voz
+     alta, o que falta nele para os números valerem alguma coisa.
+
+     Ele some sozinho quando tudo estiver preenchido. Não é um aviso que
+     fica para sempre: é uma lista com fim.
+     ==================================================== */
+
+  const _PRONTIDAO_KEY = 'crm_prontidao_recolhida';
+
+  function _itensProntidao() {
+    const itens = [];
+
+    /* 1. Margem desejada: sem ela o preço/hora não tem como ser calculado. */
+    const par = (typeof CustoHora !== 'undefined') ? CustoHora.params() : null;
+    const margem = par ? Number(par.margemDesejada) || 0 : 0;
+    itens.push({
+      ok: margem > 0,
+      titulo: 'Margem desejada',
+      falta: 'não definida',
+      porque: 'sem ela o preço por hora não calcula e todo orçamento sai de cabeça',
+      acao: "App.navigate('config')", rotulo: 'Definir',
+    });
+
+    /* 2. Catálogo sem preço: cada orçamento continua sendo feito de memória. */
+    const cat = DB.getAll('catalogo_servicos');
+    const comPreco = cat.filter(c => (Number(c.precoBase) || 0) > 0).length;
+    itens.push({
+      ok: cat.length > 0 && comPreco === cat.length,
+      titulo: 'Preço no catálogo',
+      falta: `${comPreco} de ${cat.length} serviços com preço`,
+      porque: 'o orçamento rápido não tem de onde tirar valor',
+      acao: "App.navigate('orcamento')", rotulo: 'Preencher',
+    });
+
+    /* 3. Custo nos serviços: sem custo, margem é o valor contratado inteiro. */
+    let comCusto = 0, totalServ = 0;
+    if (typeof FinNucleo !== 'undefined') {
+      const linhas = FinNucleo.servicos().filter(l => l.projeto && l.projeto.status !== 'cancelado');
+      totalServ = linhas.length;
+      comCusto = linhas.filter(l => l.temCusto).length;
+    }
+    itens.push({
+      ok: totalServ > 0 && comCusto === totalServ,
+      titulo: 'Custo lançado nos serviços',
+      falta: `${comCusto} de ${totalServ} com custo`,
+      porque: 'sem custo o lucro que aparece é o valor contratado inteiro',
+      acao: "App.navigate('financeiro')", rotulo: 'Lançar',
+    });
+
+    /* 4. Horas: sem apontamento, mão de obra custa zero em todo serviço. */
+    const horas = DB.getAll('timesheet').length;
+    itens.push({
+      ok: horas > 0,
+      titulo: 'Horas apontadas',
+      falta: 'nenhuma hora lançada',
+      porque: 'a mão de obra entra como custo zero em todos os serviços',
+      acao: "App.navigate('projetos')", rotulo: 'Apontar',
+    });
+
+    /* 5. Contatos: cliente sem pessoa é cliente sem para quem ligar. */
+    const nCli = DB.getAll('clientes').length;
+    const nCtt = DB.getAll('contatos').length;
+    itens.push({
+      ok: nCli === 0 || nCtt >= nCli,
+      titulo: 'Contatos dos clientes',
+      falta: `${nCtt} contato(s) para ${nCli} cliente(s)`,
+      porque: 'follow-up sem telefone vira tarefa manual de procurar o número',
+      acao: "App.navigate('contatos')", rotulo: 'Cadastrar',
+    });
+
+    return itens;
+  }
+
+  function _renderProntidao() {
+    let itens;
+    try { itens = _itensProntidao(); } catch (e) {
+      console.warn('[Dashboard] prontidão:', e);
+      return '';
+    }
+    const faltam = itens.filter(i => !i.ok);
+    if (!faltam.length) return '';   // completou: o painel some de vez
+
+    const prontos = itens.length - faltam.length;
+    let recolhida = false;
+    try { recolhida = localStorage.getItem(_PRONTIDAO_KEY) === '1'; } catch (e) { /* sem storage */ }
+
+    const cabecalho = `
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <div style="font-weight:700;color:var(--text)">⚙ Prontidão do sistema</div>
+        <span class="badge badge-yellow">${prontos} de ${itens.length} prontos</span>
+        <button class="btn btn-xs btn-ghost" style="margin-left:auto"
+          onclick="Dashboard.toggleProntidao()">${recolhida ? 'Ver o que falta' : 'Recolher'}</button>
+      </div>`;
+
+    if (recolhida) {
+      return `<div class="card mb-4" style="border-left:4px solid #f59e0b">
+        <div class="card-body" style="padding:12px 16px">${cabecalho}</div>
+      </div>`;
+    }
+
+    return `
+      <div class="card mb-4" style="border-left:4px solid #f59e0b">
+        <div class="card-body" style="padding:14px 16px">
+          ${cabecalho}
+          <p class="text-sm text-muted" style="margin:8px 0 12px">
+            O que está abaixo não é erro do sistema: é informação que só você tem e que ainda não foi digitada.
+            Enquanto faltar, os números financeiros desta tela contam uma história melhor do que a real.
+          </p>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            ${faltam.map(i => `
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;background:var(--surface-2);border-radius:var(--radius)">
+                <span style="font-size:14px">○</span>
+                <div style="flex:1;min-width:180px">
+                  <div class="text-sm font-semibold">${Utils.escHtml(i.titulo)}:
+                    <span style="color:var(--danger);font-weight:700">${Utils.escHtml(i.falta)}</span></div>
+                  <div class="text-xs text-muted">${Utils.escHtml(i.porque)}</div>
+                </div>
+                <button class="btn btn-xs btn-primary" onclick="${i.acao}">${Utils.escHtml(i.rotulo)}</button>
+              </div>`).join('')}
+            ${prontos ? `<div class="text-xs text-muted" style="padding-left:10px">
+              ✓ ${itens.filter(i => i.ok).map(i => Utils.escHtml(i.titulo)).join(' · ')}</div>` : ''}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function toggleProntidao() {
+    try {
+      const atual = localStorage.getItem(_PRONTIDAO_KEY) === '1';
+      localStorage.setItem(_PRONTIDAO_KEY, atual ? '0' : '1');
+    } catch (e) { /* sem storage: segue mostrando */ }
+    render();
+  }
+
   function _renderFacaIssoHoje(atividades, leads, contasPagar, recebiveis) {
     const hoje = Utils.todayStr();
     const items = [];
@@ -1141,5 +1284,5 @@ const Dashboard = (() => {
     render();
   }
 
-  return { render, setPeriodo, drillDown, _filtrarAlertasContratos, _dragStart, _dragOver, _drop };
+  return { render, setPeriodo, drillDown, toggleProntidao, _filtrarAlertasContratos, _dragStart, _dragOver, _drop };
 })();

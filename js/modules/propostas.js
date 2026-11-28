@@ -164,7 +164,10 @@ const Propostas = (() => {
             <tbody>
               ${list.map(p => {
                 const dias = Utils.daysUntil(p.validade);
-                const expirado = dias != null && dias < 0 && !['aprovada','recusada'].includes(p.status);
+                /* 'reprovada' faltava na lista: uma proposta recusada com esse
+                   status antigo era mostrada como "expirada", como se ainda
+                   estivesse esperando resposta do cliente. */
+                const expirado = dias != null && dias < 0 && !['aprovada','recusada','reprovada','cancelada'].includes(p.status);
                 const validadeLabel = dias == null ? '—' : dias < 0 ? `Expirada ${Math.abs(dias)}d` : dias === 0 ? 'Expira hoje' : `${dias}d restantes`;
                 return `<tr>
                   <td>

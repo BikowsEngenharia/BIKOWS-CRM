@@ -53,7 +53,21 @@ const Hoje = (() => {
     return DB.getAll('leads')
       .filter(l => !['fechado_ganho', 'executado', 'fechado_perdido'].includes(l.status))
       .filter(l => l.dataProximaAcao && _dentro(l.dataProximaAcao, -365))
-      .sort((a, b) => (a.dataProximaAcao || '').localeCompare(b.dataProximaAcao || ''));
+      /* Ordem por data sozinha empilha 26 follow-ups atrasados sem dizer por
+         onde comecar, e todos parecem igualmente urgentes. Dentro do que ja
+         venceu, o criterio util e o dinheiro: a proposta de 180 mil parada ha
+         dois meses vem antes da de 3 mil parada ha dois dias. O que ainda nao
+         venceu continua em ordem de data, porque ali o prazo e que manda. */
+      .sort((a, b) => {
+        const va = _dias(a.dataProximaAcao), vb = _dias(b.dataProximaAcao);
+        const atrA = va !== null && va < 0, atrB = vb !== null && vb < 0;
+        if (atrA !== atrB) return atrA ? -1 : 1;
+        if (atrA && atrB) {
+          const ma = Number(a.valorEstimado) || 0, mb = Number(b.valorEstimado) || 0;
+          if (ma !== mb) return mb - ma;
+        }
+        return (a.dataProximaAcao || '').localeCompare(b.dataProximaAcao || '');
+      });
   }
 
   function _parcelas() {

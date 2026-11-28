@@ -589,7 +589,7 @@ const Dashboard = (() => {
      ================================================ */
   function _renderTrafegoWidget() {
     try {
-      const mesAtual = new Date().toISOString().slice(0, 7);
+      const mesAtual = Utils.todayStr().slice(0, 7);
 
       // Leads de tráfego pago do mês
       const leadsTrafico = DB.getAll('leads').filter(l => {

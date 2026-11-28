@@ -160,6 +160,11 @@ const Utils = (() => {
     negociacao: { label: 'Em Negociação', badge: 'badge-yellow' },
     aprovada:   { label: 'Aprovada',      badge: 'badge-green'  },
     recusada:   { label: 'Recusada',      badge: 'badge-red'    },
+    /* 'reprovada' e sinonimo antigo de 'recusada'. Ele aparece em filtros de
+       quatro modulos, mas nao tinha rotulo aqui: uma proposta com esse status
+       saia na tela com a etiqueta vazia. Mantido como apelido ate o dado
+       antigo acabar; nada novo grava 'reprovada'. */
+    reprovada:  { label: 'Recusada',      badge: 'badge-red'    },
   };
 
   const ATIV_TIPO = {

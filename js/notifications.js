@@ -3,7 +3,33 @@
    ========================================== */
 const Notifications = (() => {
 
-  const NOTIF_KEY = 'crm_notif_sent'; // sessionStorage key para evitar duplicatas
+  /* Quais pendências já foram avisadas HOJE.
+
+     Estava em sessionStorage, que é por aba: abrir o CRM numa segunda aba, ou
+     simplesmente recarregar a página, zerava a lista e o mesmo alerta era
+     disparado de novo. Em localStorage, com o dia na chave, o aviso sai uma
+     vez por dia por item, em qualquer aba do mesmo navegador, e volta a sair
+     amanhã se a pendência continuar lá. */
+  const NOTIF_KEY = 'crm_notif_sent';
+
+  function _avisadosHoje() {
+    try {
+      const raw = localStorage.getItem(NOTIF_KEY);
+      if (!raw) return [];
+      const o = JSON.parse(raw);
+      if (!o || o.dia !== Utils.todayStr() || !Array.isArray(o.tags)) return [];
+      return o.tags;
+    } catch (e) {
+      console.warn('[Notifications] cache de avisos inválido, ignorando:', e);
+      return [];
+    }
+  }
+
+  function _marcarAvisados(tags) {
+    try {
+      localStorage.setItem(NOTIF_KEY, JSON.stringify({ dia: Utils.todayStr(), tags }));
+    } catch (e) { /* localStorage cheio ou bloqueado: avisar de novo e melhor que quebrar */ }
+  }
 
   /* ---- Preferências padrão ---- */
   function _defaultPrefs() {
@@ -43,8 +69,16 @@ const Notifications = (() => {
     DB.saveConfig({ ...cfg, notificacoes: prefs });
   }
 
-  /* ---- Inicialização ---- */
+  /* ---- Inicialização ----
+     Protegido contra chamada repetida. A causa raiz de notificação duplicada
+     era o app religar a cada renovação de token e chamar init() de novo, o
+     que criava mais um setInterval de verificação por hora de aba aberta.
+     A correção principal está no auth.js; esta guarda é a segunda trava. */
+  let _iniciado = false;
+
   async function init() {
+    if (_iniciado) return;
+    _iniciado = true;
     _registerSW();
     await _requestPermission();
     _startPeriodicCheck();
@@ -105,9 +139,13 @@ const Notifications = (() => {
   }
 
   /* ---- Verificação periódica ---- */
+  let _timerCheck = null;
+
   function _startPeriodicCheck() {
-    // Verifica a cada 30 minutos
-    setInterval(() => _checkAll(), 30 * 60 * 1000);
+    // Verifica a cada 30 minutos. Limpa o anterior: dois timers rodando
+    // significam dois avisos.
+    if (_timerCheck) clearInterval(_timerCheck);
+    _timerCheck = setInterval(() => _checkAll(), 30 * 60 * 1000);
   }
 
   /* ====================================================
@@ -135,16 +173,8 @@ const Notifications = (() => {
 
     if (items.length === 0) return;
 
-    // Evita re-notificar os mesmos itens na mesma sessão.
-    // try/catch: sessionStorage corrompido não pode derrubar as notificações.
-    let sent = [];
-    try {
-      const raw = sessionStorage.getItem(NOTIF_KEY);
-      const parsed = raw ? JSON.parse(raw) : [];
-      if (Array.isArray(parsed)) sent = parsed;
-    } catch (e) {
-      console.warn('[Notifications] cache de sessão inválido, ignorando:', e);
-    }
+    // Evita re-avisar o que já foi avisado hoje, em qualquer aba.
+    const sent = _avisadosHoje();
     const novos = items.filter(i => !sent.includes(i.tag));
 
     if (novos.length === 0) return;
@@ -172,8 +202,8 @@ const Notifications = (() => {
       }, 1500);
     }
 
-    // Marca como enviados na sessão
-    sessionStorage.setItem(NOTIF_KEY, JSON.stringify([...sent, ...novos.map(i => i.tag)]));
+    // Marca como avisados hoje
+    _marcarAvisados([...sent, ...novos.map(i => i.tag)]);
 
     // Email (se configurado)
     if (prefs.email && prefs.emailDest) _sendEmailDigest(novos, prefs);
@@ -401,7 +431,7 @@ const Notifications = (() => {
   /* ---- CPL de Tráfego Pago acima da meta ---- */
   function _checkCPLTrafico(prefs) {
     try {
-      const mesAtual = new Date().toISOString().slice(0, 7);
+      const mesAtual = Utils.todayStr().slice(0, 7);
 
       // Buscar meta do mês
       const metas = DB.getAll('trafego_metas');
@@ -461,10 +491,18 @@ const Notifications = (() => {
     const hoje = new Date();
     if (hoje.getDay() !== 1) return; // 1 = segunda-feira
 
+    /* A chave já trazia a data, ou seja, a intenção sempre foi "uma vez por
+       dia". Em sessionStorage isso valia por aba, então toda segunda-feira o
+       resumo reaparecia a cada recarga. */
     const WEEKLY_KEY = 'crm_weekly_' + Utils.localDateStr(hoje);
-    if (sessionStorage.getItem(WEEKLY_KEY)) return; // já mostrou hoje
-
-    sessionStorage.setItem(WEEKLY_KEY, '1');
+    try {
+      if (localStorage.getItem(WEEKLY_KEY)) return;
+      localStorage.setItem(WEEKLY_KEY, '1');
+      /* Limpa as chaves das segundas anteriores, para não acumular sem fim. */
+      Object.keys(localStorage)
+        .filter(k => k.startsWith('crm_weekly_') && k !== WEEKLY_KEY)
+        .forEach(k => localStorage.removeItem(k));
+    } catch (e) { /* sem localStorage: mostra, e no maximo repete */ }
 
     // Gerar resumo
     setTimeout(() => _showWeeklySummary(), 3000); // aguarda app carregar

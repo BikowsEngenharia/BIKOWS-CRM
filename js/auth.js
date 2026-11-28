@@ -3,8 +3,31 @@
    ========================================== */
 const Auth = (() => {
 
+  /* Qual usuário o app já está rodando. O onAuthStateChange do Supabase não
+     dispara uma vez só: ele dispara em INITIAL_SESSION, em SIGNED_IN, a cada
+     TOKEN_REFRESHED (de hora em hora, enquanto a aba fica aberta) e quando o
+     usuário é atualizado. O código antigo olhava só "tem sessão?" e religava
+     o app inteiro em todos eles.
+
+     Religar empilhava, a cada hora: mais um setInterval de notificação, mais
+     um de status de rede, mais um ouvinte de teclado, mais um clique em cada
+     link do menu e mais um canal de realtime por entidade. O sintoma que
+     aparecia para o usuário era a notificação repetida, mas o mesmo defeito
+     também fazia cada alteração no banco re-renderizar a tela várias vezes e
+     cada tecla de atalho disparar em dobro.
+
+     Guardando o id do usuário, trocar de conta continua religando (o logout
+     limpa isto), e o refresh de token não religa nada. */
+  let _bootedFor = null;
+
   /* ---- Inicialização ---- */
+  let _registrado = false;
+
   function init() {
+    /* Uma assinatura de auth por carregamento. Duas assinaturas significam
+       dois callbacks para cada evento do Supabase. */
+    if (_registrado) return;
+    _registrado = true;
     let _authFired = false;
 
     // Fallback agressivo: se em 8s o onAuthStateChange não disparou, exibe login direto
@@ -35,9 +58,15 @@ const Auth = (() => {
         clearTimeout(loadingTimeout);
         if (session) {
           _currentEmail = session.user?.email?.toLowerCase() || '';
+          const uid = session.user?.id || _currentEmail;
+          /* Já rodando para este usuário: é renovação de token, não login. */
+          if (_bootedFor === uid) return;
+          _bootedFor = uid;
           _bootApp();
         } else {
           _currentEmail = '';
+          _bootedFor = null;
+          if (typeof DB !== 'undefined' && DB.unsubscribeRealtime) DB.unsubscribeRealtime();
           _hideLoading();
           _showLogin();
         }

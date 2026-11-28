@@ -146,7 +146,14 @@ const App = (() => {
     updateNotifBadge();
   }
 
+  /* O App também se protege: mesmo que alguém chame init() duas vezes, os
+     ouvintes de evento e os timers são registrados uma vez só. Reentrar só
+     redesenha a tela atual. */
+  let _iniciado = false;
+
   function init() {
+    if (_iniciado) { navigate(_currentPage || _paginaInicial()); return; }
+    _iniciado = true;
     _applyDark();
     updateBrand();
     updateUserInfo();

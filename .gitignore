@@ -32,3 +32,6 @@ docs/
 
 # Supabase CLI (cache local, nao e codigo)
 supabase/.temp/
+
+# Testes locais: ficam fora do repositorio publico porque a fixture tem dado de cliente
+.tests/

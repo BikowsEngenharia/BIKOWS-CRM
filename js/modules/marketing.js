@@ -56,11 +56,11 @@ const Marketing = (() => {
   const META_DEPENDENCIA = { pct: 60, prazo: 'dez/26' };
   let _filtroCanal = '';
   let _filtroStatus = '';
-  let _filtroMes = new Date().toISOString().slice(0,7);
+  let _filtroMes = Utils.todayStr().slice(0,7);
   let _filtroIdeiaCanal = '';
   let _filtroIdeiaPilar = '';
   let _filtroIdeiaPrior = '';
-  let _kpiMes = new Date().toISOString().slice(0,7);
+  let _kpiMes = Utils.todayStr().slice(0,7);
   let _periodo = 'mes'; // 'mes' | 'trimestre' | 'semestre' | 'ano' | 'tudo'
 
   function _filtrarPorPeriodo(lista, campo) {

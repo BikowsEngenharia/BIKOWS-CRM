@@ -379,9 +379,22 @@ const DB = (() => {
   /* ====================================================
      REALTIME — sincroniza entre dispositivos
      ==================================================== */
+  /* Canais abertos. Assinar de novo sem fechar os anteriores deixava dois
+     canais com o mesmo nome: cada INSERT do banco chegava duas vezes e a
+     página re-renderizava duas vezes. */
+  let _canaisRealtime = [];
+
+  function unsubscribeRealtime() {
+    _canaisRealtime.forEach(c => {
+      try { _supabase.removeChannel(c); } catch (e) { /* canal já morto */ }
+    });
+    _canaisRealtime = [];
+  }
+
   function subscribeRealtime() {
+    unsubscribeRealtime();
     ENTITIES.forEach(entity => {
-      _supabase
+      const canal = _supabase
         .channel('crm_' + entity)
         .on(
           'postgres_changes',
@@ -403,10 +416,11 @@ const DB = (() => {
           }
         )
         .subscribe();
+      _canaisRealtime.push(canal);
     });
 
     // Config
-    _supabase
+    const canalCfg = _supabase
       .channel('crm_config')
       .on(
         'postgres_changes',
@@ -416,6 +430,7 @@ const DB = (() => {
         }
       )
       .subscribe();
+    _canaisRealtime.push(canalCfg);
   }
 
   /* ====================================================
@@ -663,7 +678,7 @@ const DB = (() => {
     pendingSync, flushSync: _flushSyncQueue,
     entities: () => [...ENTITIES],
     getConfig, saveConfig,
-    loadAll, subscribeRealtime, initSampleData,
+    loadAll, subscribeRealtime, unsubscribeRealtime, initSampleData,
     getAuditLog, clearAuditLog,
   };
 })();

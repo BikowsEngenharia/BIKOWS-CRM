@@ -47,7 +47,7 @@ const Trafego = (() => {
 
   /* ---- Estado ---- */
   let _tab = 'dashboard';
-  let _periodoFiltro = new Date().toISOString().slice(0, 7);
+  let _periodoFiltro = Utils.todayStr().slice(0, 7);
   let _periodo = 'mes'; // padrão global: 'mes' | 'trimestre' | 'semestre' | 'ano' | 'tudo'
 
   function _filtrarPorPeriodo(lista, campo) {
@@ -70,7 +70,7 @@ const Trafego = (() => {
   }
   let _filtroStatusContatos = '';
   let _filtroQualificado = '';
-  let _filtroMesContatos = new Date().toISOString().slice(0, 7);
+  let _filtroMesContatos = Utils.todayStr().slice(0, 7);
 
   /* ====================================================
      HELPERS DE DADOS
@@ -934,7 +934,7 @@ const Trafego = (() => {
     const el = document.getElementById('trafegoContent');
     if (!el) return;
 
-    const mesAtual  = new Date().toISOString().slice(0, 7);
+    const mesAtual  = Utils.todayStr().slice(0, 7);
     const todasMetas = DB.getAll('trafego_metas').sort((a, b) => b.mes.localeCompare(a.mes));
     const metaAtual  = todasMetas.find(m => m.mes === mesAtual);
 

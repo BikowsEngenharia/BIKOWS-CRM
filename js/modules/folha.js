@@ -4,7 +4,7 @@
 const Folha = (() => {
 
   let _tab = 'funcionarios';
-  let _mesFolha = new Date().toISOString().slice(0, 7); // YYYY-MM
+  let _mesFolha = Utils.todayStr().slice(0, 7); // YYYY-MM
   let _holeriteFuncId = null;
   let _holeirteRef = null;
 

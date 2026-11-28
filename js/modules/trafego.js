@@ -1083,6 +1083,10 @@ const Trafego = (() => {
   return {
     render,
     _setTab,
+    /* O cabecalho do sistema chama modulo.addNew() quando a pagina declara um
+       botao de "+ Novo". O Trafego declarava "+ Nova Campanha" e nao exportava
+       addNew: o botao existia na tela e nao fazia nada. */
+    addNew: openFormCampanha,
     openFormCampanha,
     saveCampanha,
     deleteCampanha,

@@ -188,6 +188,19 @@ const App = (() => {
     // Aplicar restrições de navegação após carregamento inicial
     setTimeout(() => aplicarPermissoesNavegacao(), 200);
 
+    /* Nuvem vazia com cache cheio: pode ser exclusao feita noutro aparelho
+       (a nuvem esta certa) ou falha de leitura (o cache esta certo). O
+       sistema nao adivinha mais sozinho, entao ele avisa. */
+    setTimeout(() => {
+      try {
+        const div = (typeof DB !== 'undefined' && DB.divergenciasDeCarga) ? DB.divergenciasDeCarga() : [];
+        if (!div.length) return;
+        const quais = div.map(d => `${d.entidade} (${d.locais})`).join(', ');
+        Toast.warning('⚠ Diferença entre este aparelho e a nuvem em: ' + quais
+          + '. A tela mostra o que está salvo aqui. Confira antes de confiar nesses números.', 10000);
+      } catch (e) { /* silencioso */ }
+    }, 2200);
+
     // Restaurar estado collapsed da sidebar (desktop)
     const savedCollapsed = localStorage.getItem('crm_sidebar_collapsed') === '1';
     if (savedCollapsed && window.innerWidth > 900) {

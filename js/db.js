@@ -53,6 +53,13 @@ const DB = (() => {
     } catch (e) { /* silencioso — quota excedida etc */ }
   }
 
+  /* Entidades em que a nuvem veio vazia e o aparelho tinha copia. E um
+     sintoma, nao um diagnostico: pode ser exclusao feita noutro aparelho
+     (a nuvem esta certa) ou falha de leitura (o cache esta certo). Quem
+     decide e o usuario, por isso fica registrado em vez de resolvido. */
+  let _divergencias = [];
+  function divergenciasDeCarga() { return _divergencias.slice(); }
+
   function _loadLocalBackup(table) {
     try {
       const raw = localStorage.getItem('crm_cache_' + table);
@@ -312,14 +319,26 @@ const DB = (() => {
           _cache[entity] = fromSupabase;
           _saveLocalBackup(entity); // mantém backup sincronizado
         } else {
-          // Supabase retornou vazio — restaura do backup local e faz push automático
-          // Isso sincroniza dados criados antes da tabela existir no Supabase
+          /* Supabase devolveu vazio e este aparelho ainda tem copia local.
+
+             Antes, o codigo reenviava a copia para a nuvem automaticamente.
+             Isso resolvia a migracao antiga (tabela criada depois do dado),
+             que ja acabou, e criava um problema pior: apagar todos os
+             registros de uma entidade NOUTRO aparelho fazia este aqui
+             ressuscitar tudo no proximo acesso. A exclusao parecia voltar
+             sozinha, e ninguem entendia por que.
+
+             Agora a copia volta so para a TELA, para quem esta sem sinal nao
+             encarar uma lista vazia, e nada e reenviado por conta propria. O
+             que foi criado offline tem caminho proprio: a fila de
+             sincronizacao, esvaziada no inicio desta funcao. */
           const backup = _loadLocalBackup(entity);
           if (backup) {
             _cache[entity] = backup;
-            console.info('[DB] Supabase vazio, restaurando local e sincronizando:', entity, backup.length, 'registros');
-            // Auto-sync: empurra dados locais para o Supabase (idempotente via upsert)
-            backup.forEach(record => _sbUpsert(entity, record));
+            console.warn('[DB] ' + entity + ': a nuvem esta vazia e este aparelho tem '
+              + backup.length + ' registro(s) em cache. Exibindo o cache SEM reenviar. '
+              + 'Se o certo e a nuvem, limpe o cache; se o certo e o cache, salve de novo.');
+            _divergencias.push({ entidade: entity, locais: backup.length });
           }
         }
       } catch (e) {
@@ -679,6 +698,7 @@ const DB = (() => {
     entities: () => [...ENTITIES],
     getConfig, saveConfig,
     loadAll, subscribeRealtime, unsubscribeRealtime, initSampleData,
+    divergenciasDeCarga,
     getAuditLog, clearAuditLog,
   };
 })();

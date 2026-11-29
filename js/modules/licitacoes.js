@@ -1274,7 +1274,7 @@ const Licitacoes = (() => {
 
   function deleteLic(id) {
     const l = DB.get('licitacoes', id);
-    Utils.confirmDelete(l?.numero || 'esta licitação', () => {
+    Utils.confirmDeleteVinculado('licitacoes', id, l?.numero || 'esta licitação', () => {
       DB.remove('licitacoes', id);
       Toast.success('Licitação removida');
       render();

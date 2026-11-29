@@ -452,7 +452,10 @@ const Clientes = (() => {
 
   function deleteCliente(id) {
     const c = DB.get('clientes', id);
-    Utils.confirmDelete(c?.nome || 'este cliente', () => {
+    /* Cliente com projeto, proposta ou recebivel atrelado: a confirmacao
+       mostra o que depende dele, com o valor em dinheiro, e os registros
+       sao desvinculados em vez de ficarem apontando para um id morto. */
+    Utils.confirmDeleteVinculado('clientes', id, c?.nome || 'este cliente', () => {
       DB.remove('clientes', id);
       Toast.success('Cliente removido');
       render();

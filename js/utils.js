@@ -284,6 +284,122 @@ const Utils = (() => {
     return d.toLocaleDateString('pt-BR', { month: 'short', year: '2-digit' });
   }
 
+  /* ====================================================
+     VINCULOS: o que aponta para um registro
+     ====================================================
+     Excluir um cadastro nao apagava o que dependia dele. O recebivel do
+     cliente excluido continuava somando em "a receber" mostrando "Cliente
+     --": o dinheiro segue na conta e ninguem sabe de quem cobrar. E a caixa
+     de confirmacao nao dizia nada disso, so "Voce podera desfazer por
+     alguns segundos", entao a decisao era tomada sem a informacao.
+     Projetos ja resolvia isso contando, avisando e DESVINCULANDO em vez de
+     apagar. Aqui o mesmo padrao fica num lugar so, para todos os cadastros. */
+  const VINCULOS = {
+    clientes: [
+      ['leads', 'clienteId', 'oportunidade'],
+      ['contatos', 'clienteId', 'contato'],
+      ['projetos', 'clienteId', 'projeto'],
+      ['propostas', 'clienteId', 'proposta'],
+      ['contratos', 'clienteId', 'contrato'],
+      ['atividades', 'clienteId', 'tarefa'],
+      ['visitas', 'clienteId', 'visita'],
+      ['equipamentos', 'clienteId', 'equipamento'],
+      ['recebiveis', 'clienteId', 'recebível'],
+      ['lancamentos', 'clienteId', 'lançamento'],
+    ],
+    propostas: [
+      ['contratos', 'propostaId', 'contrato'],
+      ['projetos', 'propostaId', 'projeto'],
+      ['recebiveis', 'propostaId', 'recebível'],
+      ['leads', 'propostaId', 'oportunidade'],
+    ],
+    contratos: [
+      ['recebiveis', 'contratoId', 'recebível'],
+      ['projetos', 'contratoId', 'projeto'],
+    ],
+    leads: [
+      ['propostas', 'leadId', 'proposta'],
+      ['atividades', 'leadId', 'tarefa'],
+      ['recebiveis', 'leadId', 'recebível'],
+    ],
+    licitacoes: [
+      ['leads', 'licitacaoOrigemId', 'oportunidade'],
+      ['recebiveis', 'licitacaoOrigemId', 'recebível'],
+    ],
+    funcionarios: [
+      ['folha', 'funcionarioId', 'folha de pagamento'],
+    ],
+  };
+
+  /* Entidades que carregam dinheiro: no aviso elas vem primeiro e com valor,
+     porque e a parte que a pessoa precisa ver antes de confirmar. */
+  const COM_DINHEIRO = { recebiveis: 'valorTotal', lancamentos: 'valor', contratos: 'valor', propostas: 'valor' };
+
+  function dependentesDe(entidade, id) {
+    const regras = VINCULOS[entidade];
+    if (!regras || !id) return [];
+    const achados = [];
+    regras.forEach(([ent, campo, rotulo]) => {
+      const filhos = (DB.getAll(ent) || []).filter(f => f && f[campo] && String(f[campo]) === String(id));
+      if (filhos.length) achados.push({ ent, campo, rotulo, filhos });
+    });
+    /* dinheiro primeiro */
+    achados.sort((a, b) => (COM_DINHEIRO[b.ent] ? 1 : 0) - (COM_DINHEIRO[a.ent] ? 1 : 0));
+    return achados;
+  }
+
+  function _plural(n, rotulo) {
+    if (n === 1) return '1 ' + rotulo;
+    if (/l$/.test(rotulo)) return n + ' ' + rotulo.replace(/l$/, 'is');   // recebível -> recebíveis
+    if (/m$/.test(rotulo)) return n + ' ' + rotulo.replace(/m$/, 'ns');
+    return n + ' ' + rotulo + 's';
+  }
+
+  function textoDependentes(deps) {
+    if (!deps.length) return '';
+    const partes = deps.map(d => {
+      const campoValor = COM_DINHEIRO[d.ent];
+      if (!campoValor) return _plural(d.filhos.length, d.rotulo);
+      const total = d.filhos.reduce((acc, f) => acc + (Number(f[campoValor]) || 0), 0);
+      return _plural(d.filhos.length, d.rotulo) + (total > 0 ? ' (' + formatCurrency(total) + ')' : '');
+    });
+    return partes.join(' · ');
+  }
+
+  /* Tira o vinculo sem apagar nada: o registro filho continua existindo e
+     continua na conta, mas deixa de apontar para um id que nao existe mais. */
+  function desvincular(deps) {
+    let n = 0;
+    deps.forEach(d => d.filhos.forEach(f => { DB.update(d.ent, f.id, { [d.campo]: '' }); n++; }));
+    return n;
+  }
+
+  /* confirmDelete que conta o que depende, avisa e desvincula no confirmar. */
+  function confirmDeleteVinculado(entidade, id, nome, cb) {
+    const deps = dependentesDe(entidade, id);
+    if (!deps.length) return confirmDelete(nome, cb);
+    const resumo = textoDependentes(deps);
+    Confirm.show(
+      `Excluir "${nome}"?`,
+      `Depende deste cadastro: ${resumo}. Nada disso será apagado: os registros ficam, ` +
+      `só deixam de apontar para este cadastro. Depois você reatribui onde precisar.`,
+      () => {
+        desvincular(deps);
+        cb();
+        const snapshot = DB.peekLastDeleted();
+        setTimeout(() => {
+          Toast.undo(`"${truncate(nome, 30)}" excluído, ${deps.reduce((a, d) => a + d.filhos.length, 0)} vínculo(s) soltos`, () => {
+            const r = DB.restoreDeleted(snapshot);
+            if (r) {
+              Toast.success('Registro restaurado! Os vínculos precisam ser refeitos à mão.');
+              if (typeof App !== 'undefined') { App.refreshIfNeeded(r.entity); App.updateNotifBadge(); }
+            }
+          });
+        }, 100);
+      }
+    );
+  }
+
   function confirmDelete(name, cb) {
     Confirm.show(`Excluir "${name}"?`, `Você poderá desfazer por alguns segundos.`, () => {
       cb();
@@ -501,6 +617,7 @@ const Utils = (() => {
     LEAD_STATUS, PROJ_STATUS, PROP_STATUS, ATIV_TIPO, ATIV_STATUS, LIC_ENCERRADAS, licEncerrada,
     badge, leadBadge, projBadge, propBadge, activBadge, dateAlert,
     sum, groupBy, currentMonth, monthLabel, confirmDelete, getClientName,
+    dependentesDe, textoDependentes, desvincular, confirmDeleteVinculado,
     parcelaAberta, recebivelAtivo,
     validateCNPJ, autoFormatCNPJ, autoFormatPhone, openWhatsApp, waBtn, labelTables, collapseActions,
     proximoNumero, numeroEmUso, SERIE_PROPOSTA, SERIE_PROJETO, FONTES_CTR, FONTES_PRJ,

@@ -822,15 +822,26 @@ const Folha = (() => {
   function deleteFunc(id) {
     const f = DB.get('funcionarios', id);
     if (!f) return;
+    /* "todos os registros de folha" podia ser 1 mês ou 3 anos de histórico
+       de INSS, FGTS e IRRF. O aviso agora diz quantos e de quando, porque é
+       a informação que decide entre excluir e usar o botão "Desligar", que
+       fica ao lado e mantém tudo. */
+    const folhas = DB.getAll('folha').filter(r => r.funcionarioId === id);
+    const meses = folhas.map(r => r.mes).filter(Boolean).sort();
+    const periodo = meses.length
+      ? (meses.length === 1 ? ` (${meses[0]})` : ` (de ${meses[0]} a ${meses[meses.length - 1]})`)
+      : '';
+    const aviso = folhas.length
+      ? `⚠ Isso apaga também ${folhas.length} registro(s) de folha${periodo}, com INSS, FGTS e IRRF. Não pode ser desfeito. Para manter o histórico, use "Desligar" em vez de excluir.`
+      : `⚠ Esta ação não pode ser desfeita. Este funcionário não tem registro de folha.`;
+
     Confirm.show(
       'Excluir Funcionário Permanentemente',
       `Deseja excluir <strong>${Utils.escHtml(f.nome)}</strong> permanentemente?<br><br>` +
-      `<span style="color:var(--danger);font-size:12px">⚠ Isso também removerá todos os registros de folha deste funcionário. Esta ação não pode ser desfeita.</span>`,
+      `<span style="color:var(--danger);font-size:12px">${Utils.escHtml(aviso)}</span>`,
       () => {
-        // Excluir registros de folha associados
-        DB.getAll('folha')
-          .filter(r => r.funcionarioId === id)
-          .forEach(r => DB.remove('folha', r.id));
+        // Excluir registros de folha associados (a mesma lista que o aviso contou)
+        folhas.forEach(r => DB.remove('folha', r.id));
         // Excluir o funcionário permanentemente
         DB.remove('funcionarios', id);
         Toast.success('Funcionário excluído permanentemente');

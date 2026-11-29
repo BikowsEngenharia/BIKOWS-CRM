@@ -523,7 +523,7 @@ const Propostas = (() => {
 
   function deleteProposta(id) {
     const p = DB.get('propostas', id);
-    Utils.confirmDelete(p?.titulo || 'esta proposta', () => {
+    Utils.confirmDeleteVinculado('propostas', id, p?.titulo || 'esta proposta', () => {
       DB.remove('propostas', id);
       Toast.success('Proposta removida');
       render();

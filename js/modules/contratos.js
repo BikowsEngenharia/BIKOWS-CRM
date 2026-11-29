@@ -627,7 +627,7 @@ const Contratos = (() => {
 
   function deleteContrato(id) {
     const c = DB.get('contratos', id);
-    Utils.confirmDelete(c?.objeto || 'este contrato', () => {
+    Utils.confirmDeleteVinculado('contratos', id, c?.objeto || 'este contrato', () => {
       DB.remove('contratos', id);
       Toast.success('Contrato removido');
       render();

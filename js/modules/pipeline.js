@@ -2129,7 +2129,7 @@ const Pipeline = (() => {
 
   function deleteLead(id) {
     const lead = DB.get('leads', id);
-    Utils.confirmDelete(lead?.titulo || 'este lead', () => {
+    Utils.confirmDeleteVinculado('leads', id, lead?.titulo || 'este lead', () => {
       DB.remove('leads', id);
       Toast.success('Lead removido');
       render();

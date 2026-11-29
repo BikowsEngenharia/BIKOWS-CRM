@@ -1818,8 +1818,9 @@ const Pipeline = (() => {
         const base = Math.floor((valor / nParc) * 100) / 100;
         let acumulado = 0;
         for (let i = 0; i < nParc; i++) {
-          const dt = new Date(venc1 + 'T00:00:00');
-          dt.setMonth(dt.getMonth() + i);
+          /* 1o vencimento em 31/01 com setMonth cru dava 31/01, 03/03 e
+             31/03: duas parcelas em marco e fevereiro vazio. */
+          const dt = Utils.addMonths(venc1, i);
           const v = i === nParc - 1 ? Math.round((valor - acumulado) * 100) / 100 : base;
           acumulado += v;
           parcelas.push({ id: Date.now().toString(36) + i, valor: v, vencimento: Utils.localDateStr(dt), status: 'a_vencer', dataPagamento: null, nfNumero: '' });

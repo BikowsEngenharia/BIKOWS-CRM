@@ -592,8 +592,11 @@ const Contratos = (() => {
         const numParcelas = data.prazoMeses > 0 ? Math.min(data.prazoMeses, 24) : 3;
         const valorParc = Math.round((data.valor / numParcelas) * 100) / 100;
         const parcelas = Array.from({ length: numParcelas }, (_, i) => {
-          const venc = new Date(data.dataInicio || hoje);
-          venc.setMonth(venc.getMonth() + i + 1);
+          /* addMonths gruda no ultimo dia do mes quando o dia nao existe
+             la. Com setMonth cru, contrato iniciado em 31/01 jogava a parcela
+             de fevereiro para 03/03: duas parcelas em marco, nenhuma em
+             fevereiro. */
+          const venc = Utils.addMonths(data.dataInicio || hoje, i + 1);
           const isLast = i === numParcelas - 1;
           const valor = isLast
             ? Math.round((data.valor - valorParc * (numParcelas - 1)) * 100) / 100
@@ -842,8 +845,7 @@ const Contratos = (() => {
           const numParcelas = data.prazoMeses > 0 ? Math.min(data.prazoMeses, 24) : 3;
           const valorParc = Math.round((data.valor / numParcelas) * 100) / 100;
           const parcelas = Array.from({ length: numParcelas }, (_, i) => {
-            const venc = new Date(data.dataInicio || hoje);
-            venc.setMonth(venc.getMonth() + i + 1);
+            const venc = Utils.addMonths(data.dataInicio || hoje, i + 1);
             const isLast = i === numParcelas - 1;
             const valorP = isLast
               ? Math.round((data.valor - valorParc * (numParcelas - 1)) * 100) / 100
@@ -879,9 +881,8 @@ const Contratos = (() => {
     const inicio = document.getElementById('fcInicio')?.value;
     const meses = Number(document.getElementById('fcPrazoMeses')?.value);
     if (!inicio || !meses) return;
-    const d = Utils.parseDate(inicio);
+    const d = Utils.addMonths(inicio, meses);
     if (!d) return;
-    d.setMonth(d.getMonth() + meses);
     const fimEl = document.getElementById('fcFim');
     if (fimEl) fimEl.value = Utils.localDateStr(d);
   }

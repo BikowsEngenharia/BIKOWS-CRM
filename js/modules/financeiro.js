@@ -890,8 +890,8 @@ const Financeiro = (() => {
     Charts.bar({containerId:'chartFluxo',data:lbs.map((l,i)=>{const proj=_projecaoMes(meses[i],hoje);const e=lanc.filter(x=>x.tipo==='receita'&&x.data?.startsWith(meses[i])).reduce((s,x)=>s+x.valor,0)+proj.e;const s=lanc.filter(x=>x.tipo==='despesa'&&x.data?.startsWith(meses[i])).reduce((s,x)=>s+x.valor,0)+proj.s+_despFixaProjMes(meses[i]).total;return{label:l,value:e-s,color:e-s>=0?'#10b981':'#dc2626'};}),height:190,showValues:false});
   }
 
-  function getLast6(){const r=[],d=new Date();for(let i=5;i>=0;i--){const dt=new Date(d.getFullYear(),d.getMonth()-i,1);r.push(dt.toISOString().substring(0,7));}return r;}
-  function getLast3Next3(){const r=[],d=new Date();for(let i=-3;i<=2;i++){const dt=new Date(d.getFullYear(),d.getMonth()+i,1);r.push(dt.toISOString().substring(0,7));}return r;}
+  function getLast6(){const r=[],d=new Date();for(let i=5;i>=0;i--){const dt=new Date(d.getFullYear(),d.getMonth()-i,1);r.push(Utils.localMonthStr(dt));}return r;}
+  function getLast3Next3(){const r=[],d=new Date();for(let i=-3;i<=2;i++){const dt=new Date(d.getFullYear(),d.getMonth()+i,1);r.push(Utils.localMonthStr(dt));}return r;}
 
   /* ---- FILTROS ---- */
   let _buscaTimer = null;
@@ -1079,8 +1079,7 @@ const Financeiro = (() => {
     });
     // Conta recorrente: gera automaticamente a do próximo mês
     if(p.recorrente){
-      const dt=new Date((p.vencimento||Utils.todayStr())+'T00:00:00');
-      dt.setMonth(dt.getMonth()+1);
+      const dt=Utils.addMonths(p.vencimento||Utils.todayStr(),1);
       const proxVenc=Utils.localDateStr(dt);
       const jaExiste=DB.getAll('contaspagar').some(c=>c.id!==id&&c.fornecedor===p.fornecedor&&c.vencimento===proxVenc&&c.status==='pendente');
       if(!jaExiste){
@@ -1536,7 +1535,7 @@ const Financeiro = (() => {
       const pagas=(d.parcelas_pagas||0)+1;
       const rest=Math.max(0,Math.round(((d.valor_restante||0)-vParc)*100)/100);
       let venc=d.vencimento||'';
-      if(venc){const dt=new Date(venc+'T00:00:00');dt.setMonth(dt.getMonth()+1);venc=Utils.localDateStr(dt);}
+      if(venc){venc=Utils.localDateStr(Utils.addMonths(venc,1));}
       DB.update('dividas',id,{parcelas_pagas:pagas,valor_restante:rest,vencimento:rest>0?venc:''});
       DB.create('lancamentos',{
         tipo:'despesa',categoria:'Outros',

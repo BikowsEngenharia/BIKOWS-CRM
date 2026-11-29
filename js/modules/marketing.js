@@ -1017,14 +1017,14 @@ const Marketing = (() => {
   function _kpiMesAnterior() {
     const [ano, mes] = _kpiMes.split('-').map(Number);
     const d = new Date(ano, mes-2, 1);
-    _kpiMes = d.toISOString().slice(0,7);
+    _kpiMes = Utils.localMonthStr(d);
     _renderKpis();
   }
 
   function _kpiMesPosterior() {
     const [ano, mes] = _kpiMes.split('-').map(Number);
     const d = new Date(ano, mes, 1);
-    _kpiMes = d.toISOString().slice(0,7);
+    _kpiMes = Utils.localMonthStr(d);
     _renderKpis();
   }
 

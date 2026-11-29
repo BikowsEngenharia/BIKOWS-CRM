@@ -127,7 +127,7 @@ const Captura = (() => {
     if (!dataLida && (m = consumir(/\bem\s+(\d{1,2})\s*(?:semanas?|sem)\b/i))) dataLida = _addDias(parseInt(m[1], 10) * 7);
     if (!dataLida && consumir(/\b(?:semana que vem|proxima semana)\b/i)) dataLida = _addDias(7);
     if (!dataLida && consumir(/\b(?:mes que vem|proximo mes)\b/i)) {
-      const d = new Date(); d.setMonth(d.getMonth() + 1); dataLida = d;
+      dataLida = Utils.addMonths(new Date(), 1);
     }
 
     /* dd/mm ou dd/mm/aaaa */
@@ -149,8 +149,8 @@ const Captura = (() => {
       const hoje = new Date();
       const d = new Date(hoje.getFullYear(), hoje.getMonth(), dia);
       if (dia >= 1 && dia <= 31 && !isNaN(d)) {
-        if (d < _addDias(-1)) d.setMonth(d.getMonth() + 1);
-        dataLida = d;
+        /* "dia 30" digitado em 31/01 virava 02/03 com setMonth cru. */
+        dataLida = (d < _addDias(-1)) ? Utils.addMonths(d, 1) : d;
       }
     }
 

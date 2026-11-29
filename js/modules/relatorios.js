@@ -478,8 +478,10 @@ const Relatorios = (() => {
     // Por mês (últimos 12 meses)
     const meses = {};
     for (let i = 11; i >= 0; i--) {
-      const d = new Date(); d.setMonth(d.getMonth() - i);
-      meses[d.toISOString().substring(0,7)] = { label: Utils.monthLabel(-i), ganhou: 0, perdeu: 0, valor: 0 };
+      /* setMonth() cru estourava o dia: rodando no dia 31, fevereiro sumia
+         do relatorio e marco entrava duas vezes. */
+      const d = Utils.addMonths(new Date(), -i);
+      meses[Utils.localMonthStr(d)] = { label: Utils.monthLabel(-i), ganhou: 0, perdeu: 0, valor: 0 };
     }
     lics.forEach(l => {
       const m = l.dataAbertura?.substring(0,7);

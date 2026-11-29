@@ -412,8 +412,8 @@ const Dashboard = (() => {
        recebimento que mora dentro do servico. */
     const monthData = [];
     for (let i = 5; i >= 0; i--) {
-      const dt = new Date(); dt.setMonth(dt.getMonth() - i);
-      const mesStr = Utils.localDateStr(dt).substring(0, 7);
+      const dt = Utils.addMonths(new Date(), -i);
+      const mesStr = Utils.localMonthStr(dt);
       const val = (typeof FinNucleo !== 'undefined')
         ? FinNucleo.receitaPeriodo(mesStr + '-01', mesStr + '-31') : 0;
       monthData.push({ value: val, label: Utils.monthLabel(-i), color: '#1a56db' });

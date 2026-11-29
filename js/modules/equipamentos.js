@@ -29,9 +29,8 @@ const Equipamentos = (() => {
   function _proxima(eq) {
     if (eq.proximaInspecao) return eq.proximaInspecao;
     if (!eq.ultimaInspecao || !eq.periodicidadeMeses) return '';
-    const d = Utils.parseDate(eq.ultimaInspecao);
+    const d = Utils.addMonths(eq.ultimaInspecao, Number(eq.periodicidadeMeses));
     if (!d) return '';
-    d.setMonth(d.getMonth() + Number(eq.periodicidadeMeses));
     return Utils.localDateStr(d);
   }
   // situacao: 'vencida' | 'critica' (≤30d) | 'atencao' (≤90d) | 'em_dia' | 'sem_data'

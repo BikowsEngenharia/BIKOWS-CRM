@@ -255,9 +255,32 @@ const Utils = (() => {
     return { year: d.getFullYear(), month: d.getMonth() };
   }
 
+  /* Soma meses sem estourar o dia. setMonth() sozinho mente: 31/01 + 1 mes
+     vira 03/03, porque "31 de fevereiro" nao existe e o JS empurra para
+     marco. Na pratica isso virava parcela de fevereiro caindo em marco (duas
+     no mesmo mes, nenhuma em fevereiro) e relatorio de 12 meses com mes
+     repetido e mes faltando. A convencao aqui e a financeira: se o dia nao
+     existe no mes de destino, gruda no ultimo dia dele. */
+  function addMonths(data, n) {
+    const d = data instanceof Date ? new Date(data) : parseDate(data);
+    if (!d || isNaN(d.getTime())) return null;
+    const dia = d.getDate();
+    d.setDate(1);
+    d.setMonth(d.getMonth() + Number(n || 0));
+    const ultimoDia = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+    d.setDate(Math.min(dia, ultimoDia));
+    return d;
+  }
+
+  /* Mes local YYYY-MM. toISOString().slice(0,7) devolve UTC: no Brasil, no
+     ultimo dia do mes depois das 21h, ele ja diz o mes seguinte, e o painel
+     abre num mes que ainda nao comecou (vazio). */
+  function localMonthStr(d = new Date()) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  }
+
   function monthLabel(offset = 0) {
-    const d = new Date();
-    d.setMonth(d.getMonth() + offset);
+    const d = addMonths(new Date(), offset) || new Date();
     return d.toLocaleDateString('pt-BR', { month: 'short', year: '2-digit' });
   }
 
@@ -473,7 +496,7 @@ const Utils = (() => {
 
   return {
     formatCurrency, formatDate, formatDateTime, formatCNPJ, formatPhone,
-    timeAgo, daysUntil, isOverdue, isToday, todayStr, localDateStr, parseDate, truncate, escHtml, escJs,
+    timeAgo, daysUntil, isOverdue, isToday, todayStr, localDateStr, localMonthStr, addMonths, parseDate, truncate, escHtml, escJs,
     parseMoney, moneyToInput,
     LEAD_STATUS, PROJ_STATUS, PROP_STATUS, ATIV_TIPO, ATIV_STATUS, LIC_ENCERRADAS, licEncerrada,
     badge, leadBadge, projBadge, propBadge, activBadge, dateAlert,

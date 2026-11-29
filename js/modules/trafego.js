@@ -108,7 +108,7 @@ const Trafego = (() => {
     const agora = new Date();
     for (let i = n - 1; i >= 0; i--) {
       const d = new Date(agora.getFullYear(), agora.getMonth() - i, 1);
-      meses.push(d.toISOString().slice(0, 7));
+      meses.push(Utils.localMonthStr(d));
     }
     return meses;
   }
@@ -122,8 +122,11 @@ const Trafego = (() => {
   function _optsSelectPeriodo(atual) {
     const meses = _mesesRecentes(6);
     const agora = new Date();
-    const mesAtual = agora.toISOString().slice(0, 7);
-    const mesAnterior = new Date(agora.getFullYear(), agora.getMonth() - 1, 1).toISOString().slice(0, 7);
+    /* toISOString() devolve UTC: no ultimo dia do mes, depois das 21h, o
+       painel abria no mes SEGUINTE, que esta vazio, e parecia que os dados
+       do mes tinham sumido. */
+    const mesAtual = Utils.localMonthStr(agora);
+    const mesAnterior = Utils.localMonthStr(new Date(agora.getFullYear(), agora.getMonth() - 1, 1));
 
     let opts = `<option value="${mesAtual}"${atual === mesAtual ? ' selected' : ''}>Este Mês (${_formatMesLabel(mesAtual)})</option>`;
     opts += `<option value="${mesAnterior}"${atual === mesAnterior ? ' selected' : ''}>Mês anterior (${_formatMesLabel(mesAnterior)})</option>`;
@@ -878,7 +881,7 @@ const Trafego = (() => {
 
   function _renderProjecao(leads, ganhos, periodo) {
     const hoje = new Date();
-    const mesAtual = hoje.toISOString().slice(0, 7);
+    const mesAtual = Utils.localMonthStr(hoje);
     if (periodo !== mesAtual) return '';
 
     const diasNoMes = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0).getDate();

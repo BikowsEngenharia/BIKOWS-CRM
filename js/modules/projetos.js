@@ -1005,9 +1005,8 @@ const Projetos = (() => {
       nova.ultimaInspecao = data;
       nova.proximaInspecao = '';   // recalculada pela periodicidade
       if (e.periodicidadeMeses) {
-        const d = Utils.parseDate(data);
-        d.setMonth(d.getMonth() + Number(e.periodicidadeMeses));
-        nova.proximaInspecao = Utils.localDateStr(d);
+        const d = Utils.addMonths(data, Number(e.periodicidadeMeses));
+        if (d) nova.proximaInspecao = Utils.localDateStr(d);
       }
       nova.projetoUltimaInspecao = id;
       DB.update('equipamentos', eqId, nova);

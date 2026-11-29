@@ -8,22 +8,69 @@ const Folha = (() => {
   let _holeriteFuncId = null;
   let _holeirteRef = null;
 
-  /* ── tabelas tributárias 2024/2025 ── */
+  /* ─────────────────────────────────────────────────────────────────────
+     TABELAS TRIBUTÁRIAS — ano de referência abaixo.
+
+     Estas tabelas mudam todo ano e não avisam quando ficam velhas: a folha
+     continua fechando, só com o número errado. Por isso o ano fica declarado
+     aqui e a tela de Folha mostra um aviso quando o ano corrente passa dele.
+     Ao atualizar, troque TABELAS_ANO junto com os números.
+
+     Fonte de cada bloco está no comentário. Confirme com a contabilidade
+     antes de fechar a primeira folha de um ano novo.
+     ───────────────────────────────────────────────────────────────────── */
+  const TABELAS_ANO = 2026;
+
+  /* INSS — Portaria Interministerial MPS/MF nº 13, de 09/01/2026 (Anexo II).
+     Teto R$ 8.475,55, piso igual ao salário mínimo de R$ 1.621,00. */
   const INSS_FAIXAS = [
-    { ate: 1412.00,  aliq: 0.075 },
-    { ate: 2666.68,  aliq: 0.09  },
-    { ate: 4000.03,  aliq: 0.12  },
-    { ate: 7786.02,  aliq: 0.14  },
+    { ate: 1621.00,  aliq: 0.075 },
+    { ate: 2902.84,  aliq: 0.09  },
+    { ate: 4354.27,  aliq: 0.12  },
+    { ate: 8475.55,  aliq: 0.14  },
   ];
+
+  /* IRRF mensal — tabela em vigor desde maio/2025, mantida em 2026.
+     Os limites de faixa e as parcelas a deduzir se encaixam: na fronteira de
+     cada faixa as duas contas dão o mesmo imposto. */
   const IRRF_FAIXAS = [
-    { ate: 2259.20,  aliq: 0,      deducao: 0       },
-    { ate: 2826.65,  aliq: 0.075,  deducao: 169.44  },
-    { ate: 3751.05,  aliq: 0.15,   deducao: 381.44  },
-    { ate: 4664.68,  aliq: 0.225,  deducao: 662.77  },
-    { ate: Infinity, aliq: 0.275,  deducao: 896.00  },
+    { ate: 2428.80,  aliq: 0,      deducao: 0       },
+    { ate: 2826.65,  aliq: 0.075,  deducao: 182.16  },
+    { ate: 3751.05,  aliq: 0.15,   deducao: 394.16  },
+    { ate: 4664.68,  aliq: 0.225,  deducao: 675.49  },
+    { ate: Infinity, aliq: 0.275,  deducao: 908.73  },
   ];
   const DEDUCAO_DEP_IRRF = 189.59;
+
+  /* Desconto simplificado mensal: 25% do limite de isenção. Quem tem poucas
+     deduções legais (INSS + dependentes) usa este valor, que é maior, e paga
+     menos. Sem ele a folha retinha IRRF de quem não devia nada. */
+  const DESCONTO_SIMPLIFICADO = 607.20;
+
+  /* Redutor da Lei 15.270/2025, em vigor desde 01/01/2026: zera o IRRF até
+     R$ 5.000 de rendimento e diminui em linha reta até zerar o próprio
+     redutor em R$ 7.350. Os dois coeficientes se fecham: em 7.350 o redutor
+     dá exatamente zero, e em 5.000 ele dá exatamente o imposto devido. */
+  const REDUTOR = { base: 978.62, coef: 0.133145, teto: 7350.00 };
+
   const FGTS_ALIQ = 0.08;
+
+  /* Tabela velha não dá erro: a folha fecha igual, com o número errado.
+     Este aviso é o que faz a defasagem aparecer sozinha, em vez de alguém
+     descobrir na fiscalização. Compara com o ano da competência aberta, não
+     com o ano de hoje, porque fechar janeiro em dezembro é normal. */
+  function _avisoTabela() {
+    const anoCompetencia = Number(String(_mesFolha).slice(0, 4)) || new Date().getFullYear();
+    if (anoCompetencia <= TABELAS_ANO) return '';
+    return `
+      <div style="margin:0 16px 14px;padding:12px 14px;border-radius:8px;background:#fef3c7;border-left:4px solid #d97706">
+        <div style="font-weight:700;font-size:13px;color:#92400e">⚠ Tabelas de ${TABELAS_ANO} sendo usadas para competência de ${anoCompetencia}</div>
+        <div style="font-size:12px;color:#92400e;margin-top:4px">
+          INSS, IRRF e dedução por dependente mudam todo ano. Confirme os valores de ${anoCompetencia}
+          com a contabilidade antes de fechar esta folha: o cálculo roda sem reclamar, mas o desconto sai errado.
+        </div>
+      </div>`;
+  }
 
   function calcINSS(salario) {
     let inss = 0;
@@ -40,15 +87,26 @@ const Folha = (() => {
   }
 
   function calcIRRF(salarioBruto, inss, dependentes = 0) {
-    const baseCalculo = salarioBruto - inss - (dependentes * DEDUCAO_DEP_IRRF);
+    /* A dedução é a MAIOR entre as legais e o desconto simplificado: quem
+       ganha menos tem pouco INSS e seria tributado sem precisar. */
+    const deducoesLegais = inss + (dependentes * DEDUCAO_DEP_IRRF);
+    const deducao = Math.max(deducoesLegais, DESCONTO_SIMPLIFICADO);
+    const baseCalculo = salarioBruto - deducao;
     if (baseCalculo <= 0) return 0;
+
+    let imposto = 0;
     for (const f of IRRF_FAIXAS) {
-      if (baseCalculo <= f.ate) {
-        const irrf = baseCalculo * f.aliq - f.deducao;
-        return Math.max(0, Math.round(irrf * 100) / 100);
-      }
+      if (baseCalculo <= f.ate) { imposto = baseCalculo * f.aliq - f.deducao; break; }
     }
-    return 0;
+    if (imposto <= 0) return 0;
+
+    /* Redutor da Lei 15.270/2025: incide sobre o rendimento tributável
+       (o bruto), não sobre a base após deduções. */
+    const redutor = salarioBruto > REDUTOR.teto
+      ? 0
+      : Math.max(0, REDUTOR.base - REDUTOR.coef * salarioBruto);
+
+    return Math.max(0, Math.round((imposto - redutor) * 100) / 100);
   }
 
   function calcFGTS(salario) {
@@ -383,6 +441,7 @@ const Folha = (() => {
     const mesLabel = new Date(_mesFolha + '-02').toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
 
     return `
+      ${_avisoTabela()}
       <div class="card">
         <div class="card-header" style="align-items:center;gap:16px;flex-wrap:wrap">
           <div class="flex items-center gap-2">
@@ -617,11 +676,15 @@ const Folha = (() => {
     `;
   }
 
+  /* Lê a faixa da própria tabela. Antes os limites estavam escritos à mão
+     aqui, então o holerite anunciava a alíquota de um ano e descontava a de
+     outro quando a tabela era atualizada. */
   function _aliqINSSDisplay(sal) {
-    if (sal <= 1412) return '7,5%';
-    if (sal <= 2666.68) return '9%';
-    if (sal <= 4000.03) return '12%';
-    return 'Progressivo';
+    const f = INSS_FAIXAS.find(x => sal <= x.ate);
+    if (!f) return 'Progressivo';
+    if (f === INSS_FAIXAS[0]) return '7,5%';
+    const pct = (f.aliq * 100).toString().replace('.', ',') + '%';
+    return pct;
   }
 
   /* =========================================================

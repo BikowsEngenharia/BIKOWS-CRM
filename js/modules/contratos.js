@@ -434,6 +434,7 @@ const Contratos = (() => {
       title: id ? 'Editar Contrato' : 'Novo Contrato',
       size: 'modal-lg',
       body: `
+        ${!id && typeof Puxar !== 'undefined' ? Puxar.linha('contrato') : ''}
         <div class="form-group">
           <label class="form-label">Número do Contrato</label>
           <div style="display:flex;gap:8px;align-items:center">

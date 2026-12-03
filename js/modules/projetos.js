@@ -1159,6 +1159,7 @@ const Projetos = (() => {
   }
 
   function openForm(id = null, preset = {}) {
+    if (typeof Puxar !== 'undefined') Puxar.limpar('projeto');
     const cfg = DB.getConfig();
     const clientes = DB.getAll('clientes').filter(c => c.ativo !== false);
     const p = id ? DB.get('projetos', id) : null;
@@ -1177,6 +1178,7 @@ const Projetos = (() => {
       title: id ? 'Editar Projeto' : 'Novo Projeto',
       size: 'modal-lg',
       body: `
+        ${!id && typeof Puxar !== 'undefined' ? Puxar.linha('projeto') : ''}
         <div class="form-row">
           <div class="form-group" style="flex:3">
             <label class="form-label">Título do Projeto / OS *</label>
@@ -1489,6 +1491,10 @@ const Projetos = (() => {
       etapas: collectEtapas(id),
       observacoes: document.getElementById('fpObs').value,
     };
+
+    /* Vínculo escolhido na linha "Puxar de": sem ele o projeto nasce solto
+       e nem o trilho nem a conversão conseguem ligar o serviço à origem. */
+    if (!id && typeof Puxar !== 'undefined') Object.assign(data, Puxar.vinculoPendente('projeto'));
 
     // Alerta: projeto em andamento sem ART
     if (data.status === 'em_andamento' && !data.art.numero) {

@@ -2980,3 +2980,16 @@ html[data-theme="dark"] .ficha-aviso {
   .trl-passo { flex: 0 0 104px; min-width: 104px; }
   .trl-det { max-width: 94px; }
 }
+
+/* ==========================================
+   PUXAR DE — linha no topo dos formularios
+   ========================================== */
+.pxr-linha {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 8px 11px; margin-bottom: 14px;
+}
+.pxr-rot { font-size: 12px; font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
+.pxr-sel { flex: 1 1 240px; min-width: 180px; height: 28px; padding: 2px 8px; font-size: 12px; }
+.pxr-dica { font-size: 11px; color: var(--text-muted); flex-basis: 100%; }
+@media (min-width: 900px) { .pxr-dica { flex-basis: auto; } }

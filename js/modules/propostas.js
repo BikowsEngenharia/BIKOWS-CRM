@@ -379,6 +379,7 @@ const Propostas = (() => {
       title: id ? 'Editar Proposta' : 'Nova Proposta',
       size: 'modal-lg',
       body: `
+        ${!id && typeof Puxar !== 'undefined' ? Puxar.linha('proposta') : ''}
         ${!id && templates.length > 0 ? `
         <div style="background:var(--surface-2,#f8fafc);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px">
           <span style="font-size:13px;font-weight:600;color:var(--text-muted)">📋 Usar template:</span>
@@ -517,6 +518,7 @@ const Propostas = (() => {
       itens: _formItems.map(it => ({ ...it })),
       versoes,
     };
+    if (!id && typeof Puxar !== 'undefined') Object.assign(data, Puxar.vinculoPendente('proposta'));
     if (id) { DB.update('propostas', id, data); Toast.success('Proposta atualizada — nova versão registrada'); }
     else { DB.create('propostas', data); Toast.success('Proposta criada'); }
     Modal.close();

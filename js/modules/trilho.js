@@ -29,6 +29,7 @@ const Trilho = (() => {
     const todas = DB.getAll('propostas') || [];
     return todas.filter(pr =>
       pr.projetoId === proj.id ||
+      proj.propostaId === pr.id ||
       (lead && pr.leadId === lead.id) ||
       (lead && lead.propostaId && pr.id === lead.propostaId));
   }

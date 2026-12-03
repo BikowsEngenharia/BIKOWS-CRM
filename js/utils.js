@@ -630,6 +630,7 @@ const Utils = (() => {
    ========================================== */
 const Modal = (() => {
   let _saveCb = null;
+  let _destravar = null;   // timer da trava anti duplo-clique
 
   function open({ title, body, saveCb, saveLabel = 'Salvar', size = '' }) {
     document.getElementById('modalTitle').textContent = title;
@@ -638,6 +639,14 @@ const Modal = (() => {
     box.className = 'modal-box' + (size ? ' ' + size : '');
     const btn = document.getElementById('btnModalSave');
     btn.textContent = saveLabel;
+    /* Toda janela nasce com o botao livre. Sem isto, abrir uma janela
+       dentro dos 800ms seguintes a um salvamento herdava o botao travado,
+       e o clique em Salvar era engolido pelo guarda logo abaixo sem
+       mensagem nenhuma. Os fluxos encadeados do CRM fazem exatamente
+       isso: salvar a proposta abre a contratacao, fechar o lead abre o
+       contrato. O sintoma era "cliquei em Salvar e nao salvou". */
+    if (_destravar) { clearTimeout(_destravar); _destravar = null; }
+    btn.disabled = false;
     _saveCb = saveCb || null;
     if (!saveCb) { document.getElementById('modalFoot').style.display = 'none'; }
     else { document.getElementById('modalFoot').style.display = ''; }
@@ -645,7 +654,7 @@ const Modal = (() => {
     btn.onclick = () => {
       if (!_saveCb || btn.disabled) return;
       btn.disabled = true;
-      setTimeout(() => { btn.disabled = false; }, 800);
+      _destravar = setTimeout(() => { btn.disabled = false; _destravar = null; }, 800);
       _saveCb();
     };
     document.getElementById('modalBackdrop').classList.add('open');
@@ -659,6 +668,11 @@ const Modal = (() => {
   function close() {
     document.getElementById('modalBackdrop').classList.remove('open');
     document.body.classList.remove('modal-aberto');
+    /* Fechar cancela a trava pendente: ela nao tem mais o que proteger, e
+       deixada viva ia travar a proxima janela. */
+    if (_destravar) { clearTimeout(_destravar); _destravar = null; }
+    const btn = document.getElementById('btnModalSave');
+    if (btn) btn.disabled = false;
     _saveCb = null;
   }
 

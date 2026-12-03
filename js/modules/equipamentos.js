@@ -88,6 +88,7 @@ const Equipamentos = (() => {
         <h2 class="sec-title">Equipamentos & Inspeções</h2>
         <div class="sec-actions">
           <button class="btn btn-secondary" onclick="Equipamentos.gerarOportunidades()" title="Cria no Pipeline uma oportunidade de renovação para cada inspeção vencida ou vencendo em 90 dias que ainda não tenha lead">♻️ Gerar renovações</button>
+          <button class="btn btn-secondary" onclick="Equipamentos.semearDeProjetos()" title="Lê os projetos já entregues e monta a lista de equipamentos para você conferir e criar de uma vez">🌱 Trazer dos projetos</button>
           <button class="btn btn-secondary" onclick="Equipamentos.exportCSV()">📥 CSV</button>
           <button class="btn btn-primary" onclick="Equipamentos.openForm()">+ Novo Equipamento</button>
         </div>
@@ -158,7 +159,10 @@ const Equipamentos = (() => {
               <div class="empty-icon">⚙️</div>
               <div class="empty-title">Nenhum equipamento ${todos.length ? 'neste filtro' : 'cadastrado ainda'}</div>
               <div class="empty-sub">Cadastre caldeiras, vasos de pressão, prensas e linhas de vida dos seus clientes com a data do último laudo. O CRM avisa quando a próxima inspeção estiver chegando e cria a oportunidade de renovação.</div>
-              <button class="btn btn-primary mt-4" onclick="Equipamentos.openForm()">+ Cadastrar Equipamento</button>
+              <div class="mt-4" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+                <button class="btn btn-primary" onclick="Equipamentos.semearDeProjetos()">🌱 Trazer dos projetos</button>
+                <button class="btn btn-secondary" onclick="Equipamentos.openForm()">+ Cadastrar um por um</button>
+              </div>
             </div>` : `
           <table class="tbl">
             <thead><tr>
@@ -469,7 +473,153 @@ const Equipamentos = (() => {
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `equipamentos-inspecoes-${Utils.todayStr()}.csv`; a.click();
   }
 
+  /* ====================================================
+     SEMEAR A PARTIR DOS PROJETOS
+     ====================================================
+     O cadastro de equipamentos nasce vazio, e preencher do zero num
+     formulario de 20 campos e exatamente o motivo pelo qual ele continuou
+     vazio: o trabalho ja foi feito, a maquina existe, mas ninguem digita
+     tudo outra vez. Aqui o CRM da a primeira volta sozinho: le os projetos
+     entregues, deduz tipo e norma pelo titulo, e monta a lista para a
+     pessoa conferir e criar de uma vez.
+     Duas regras: nada e criado sem confirmacao, e projeto que ja gerou
+     equipamento nao aparece de novo (o vinculo mora em projetoOrigemId),
+     entao rodar duas vezes nao duplica. */
+
+  function _palpiteTipo(titulo) {
+    const t = String(titulo || '').toUpperCase();
+    if (/PRENSA/.test(t)) return 'prensa';
+    if (/CALDEIRA/.test(t)) return 'caldeira';
+    if (/VASO|PRESS[AÃ]O|NR\s*-?\s*13/.test(t)) return 'vaso';
+    if (/LINHA DE VIDA|ANCORAGEM|NR\s*-?\s*35/.test(t)) return 'linha_vida';
+    if (/SPDA|PARA-?RAIO/.test(t)) return 'spda';
+    if (/EL[EÉ]TRIC|NR\s*-?\s*10/.test(t)) return 'eletrica';
+    return 'maquina';
+  }
+
+  /* A parte do titulo depois do ultimo " - " costuma ser o equipamento em
+     si: "LAUDO NR 12 - MAQUINA WEG" vira "MAQUINA WEG". */
+  function _palpiteTag(titulo) {
+    let s = String(titulo || '').trim();
+    const partes = s.split(/\s+-\s+/).map(x => x.trim()).filter(Boolean);
+    if (partes.length > 1) s = partes[partes.length - 1];
+    s = s.replace(/^(LAUDO|PROJETO|ADEQUA[CÇ][AÃ]O|APRECIA[CÇ][AÃ]O DE RISCO|PROPOSTA PARA)\s*/i, '').trim();
+    return (s.slice(0, 40).toUpperCase() || 'EQUIPAMENTO');
+  }
+
+  function _projetosSemEquipamento() {
+    const jaFeitos = new Set(DB.getAll('equipamentos').map(e => e.projetoOrigemId).filter(Boolean));
+    return DB.getAll('projetos')
+      .filter(p => !jaFeitos.has(p.id))
+      .sort((a, b) => String(a.dataInicio || '').localeCompare(String(b.dataInicio || '')));
+  }
+
+  function semearDeProjetos() {
+    const projs = _projetosSemEquipamento();
+    if (!projs.length) {
+      Toast.show('Todos os projetos já geraram equipamento. Use "+ Novo Equipamento" para o que faltar.');
+      return;
+    }
+    const clientes = DB.getAll('clientes');
+    const nomeCli = id => clientes.find(c => c.id === id)?.nome || 'sem cliente';
+
+    const linhas = projs.map((p, i) => {
+      const tipo = _palpiteTipo(p.titulo);
+      const t = TIPOS[tipo];
+      return `
+        <tr data-sem-linha="${i}" data-proj="${p.id}">
+          <td style="text-align:center"><input type="checkbox" data-sem-ok checked style="width:16px;height:16px"></td>
+          <td>
+            <div class="text-xs font-bold">${Utils.escHtml(Utils.truncate(p.titulo || 'sem título', 44))}</div>
+            <div class="text-xs text-muted">${Utils.escHtml(nomeCli(p.clienteId))}${p.codigo ? ' &middot; ' + Utils.escHtml(p.codigo) : ''}</div>
+          </td>
+          <td><input class="form-control" data-sem-tag value="${Utils.escHtml(_palpiteTag(p.titulo))}" style="height:28px;padding:2px 8px;font-size:12px;width:100%;min-width:150px"></td>
+          <td>
+            <select class="form-control" data-sem-tipo style="height:28px;padding:2px 8px;font-size:12px;width:100%;min-width:150px">
+              ${Object.keys(TIPOS).map(k => `<option value="${k}" ${k === tipo ? 'selected' : ''}>${TIPOS[k].label}</option>`).join('')}
+            </select>
+          </td>
+          <td><input type="number" min="1" max="30" class="form-control" data-sem-qtd value="1" style="height:28px;padding:2px 6px;font-size:12px;width:56px"></td>
+          <td><input type="date" class="form-control" data-sem-data value="${p.dataInicio || ''}" style="height:28px;padding:2px 6px;font-size:12px;width:100%;min-width:132px"></td>
+          <td><input type="number" min="1" class="form-control" data-sem-per value="${t.meses}" style="height:28px;padding:2px 6px;font-size:12px;width:56px"></td>
+        </tr>`;
+    }).join('');
+
+    Modal.open({
+      title: 'Trazer equipamentos dos projetos',
+      size: 'modal-lg',
+      saveLabel: 'Criar equipamentos',
+      body: `
+        <div class="text-sm text-muted mb-3">
+          ${projs.length} projeto(s) ainda sem equipamento cadastrado. O CRM deduziu tipo e norma pelo título, então
+          <strong>confira cada linha antes de criar</strong>. Quantidade maior que 1 cria a TAG numerada (PRENSA-01, PRENSA-02).
+          A data vem do início do projeto: troque pela data real do laudo, porque é dela que sai o vencimento.
+        </div>
+        <div class="table-wrap" style="max-height:50vh;overflow:auto">
+          <!-- min-width na tabela: em tela estreita ela rola na horizontal em
+               vez de espremer a TAG, que e o campo que precisa ser lido -->
+          <table class="tbl" style="min-width:820px">
+            <thead><tr>
+              <th style="width:34px">&#10003;</th><th style="min-width:180px">Projeto</th><th style="min-width:160px">TAG</th><th style="min-width:160px">Tipo</th><th style="width:60px">Qtd</th><th style="min-width:140px">Data do laudo</th><th style="width:66px">Meses</th>
+            </tr></thead>
+            <tbody>${linhas}</tbody>
+          </table>
+        </div>
+        <div class="text-xs text-muted mt-2">A periodicidade vem da tabela de normas do sistema. Se o seu laudo tem validade diferente, ajuste na linha.</div>
+      `,
+      saveCb: () => _criarSemeados(),
+    });
+  }
+
+  function _criarSemeados() {
+    let criados = 0, semTag = 0;
+    [...document.querySelectorAll('[data-sem-linha]')].forEach(tr => {
+      if (!tr.querySelector('[data-sem-ok]')?.checked) return;
+      const proj = DB.get('projetos', tr.dataset.proj);
+      if (!proj) return;
+      const tagBase = tr.querySelector('[data-sem-tag]').value.trim();
+      if (!tagBase) { semTag++; return; }
+      const tipo = tr.querySelector('[data-sem-tipo]').value;
+      const qtd = Math.min(30, Math.max(1, Number(tr.querySelector('[data-sem-qtd]').value) || 1));
+      const dataLaudo = tr.querySelector('[data-sem-data]').value || '';
+      const per = Number(tr.querySelector('[data-sem-per]').value) || TIPOS[tipo].meses;
+
+      for (let n = 1; n <= qtd; n++) {
+        const reg = {
+          clienteId: proj.clienteId || '',
+          tag: qtd > 1 ? `${tagBase}-${String(n).padStart(2, '0')}` : tagBase,
+          tipo,
+          descricao: ('Do projeto ' + (proj.codigo || '') + ' ' + (proj.titulo || '')).trim(),
+          norma: TIPOS[tipo].norma || '',
+          categoria: '',
+          local: '',
+          ultimaInspecao: dataLaudo,
+          periodicidadeMeses: per,
+          proximaInspecao: '',
+          artNumero: proj.art?.numero || '',
+          valorInspecao: 0,
+          status: 'ativo',
+          laudoUrl: '',
+          observacoes: 'Trazido do projeto pelo CRM. Complete marca, modelo e número de série.',
+          projetoOrigemId: proj.id,
+        };
+        reg.proximaInspecao = _proxima(reg);
+        DB.create('equipamentos', reg);
+        criados++;
+      }
+    });
+
+    if (!criados) {
+      Toast.error('Nada marcado para criar' + (semTag ? ', e ' + semTag + ' linha(s) sem TAG' : ''));
+      return;
+    }
+    Modal.close();
+    Toast.success(criados + ' equipamento(s) criado(s)' + (semTag ? ', ' + semTag + ' sem TAG ficaram de fora' : '') + '. Complete marca, modelo e série em cada um.');
+    render();
+    if (typeof App !== 'undefined') App.updateNotifBadge();
+  }
+
   function addNew() { openForm(); }
 
-  return { render, openForm, save, deleteEq, setFilter, registrarInspecao, gerarOportunidade, gerarOportunidades, autoRenovacoes, agendarVisita, exportCSV, addNew, getVencendo, situacao, proximaInspecao: _proxima, _onTipo, TIPOS, SIT };
+  return { render, openForm, save, deleteEq, setFilter, semearDeProjetos, _criarSemeados, registrarInspecao, gerarOportunidade, gerarOportunidades, autoRenovacoes, agendarVisita, exportCSV, addNew, getVencendo, situacao, proximaInspecao: _proxima, _onTipo, TIPOS, SIT };
 })();

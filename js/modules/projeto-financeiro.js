@@ -1225,6 +1225,14 @@ const ProjetoFinanceiro = (() => {
   /* Abre a calculadora amarrada a este serviço. O que for salvo lá vira o
      previsto daqui. */
   function definirOrcamento(projetoId) {
+    /* A calculadora de orçamento só entra na memória quando é usada.
+       Pede o módulo, espera chegar, e só então abre. */
+    if (typeof Carregador !== 'undefined' && !Carregador.carregado('Orcamento')) {
+      Carregador.garantir('Orcamento')
+        .then(() => Orcamento.abrirCalculadora(null, projetoId))
+        .catch(() => Toast.error('A calculadora de orçamento não carregou. Verifique a conexão.'));
+      return;
+    }
     if (typeof Orcamento === 'undefined') { Toast.error('Módulo de orçamento não carregado.'); return; }
     Orcamento.abrirCalculadora(null, projetoId);
   }

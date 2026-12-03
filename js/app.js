@@ -13,24 +13,34 @@ const App = (() => {
     atividades: { title: 'Atividades',      module: Atividades,  addLabel: '+ Nova Atividade' },
     visitas:    { title: 'Visitas Técnicas', module: Visitas,    addLabel: '+ Nova Visita' },
     equipamentos: { title: 'Equipamentos & Inspeções', module: Equipamentos, addLabel: '+ Novo Equipamento' },
-    orcamento:  { title: 'Orçamento Rápido', module: Orcamento,  addLabel: '+ Novo Serviço' },
+    orcamento:  { title: 'Orçamento Rápido', mod: 'Orcamento',  addLabel: '+ Novo Serviço' },
     propostas:  { title: 'Propostas',       module: Propostas,   addLabel: '+ Nova Proposta' },
     contratos:  { title: 'Contratos',       module: Contratos,   addLabel: '+ Novo Contrato' },
     financeiro: { title: 'Financeiro',      module: Financeiro,  addLabel: '+ Novo Recebível' },
     pessoal:    { title: 'Meu Financeiro',  module: Pessoal,     addLabel: '+ Despesa Pessoal' },
-    agenda:     { title: 'Agenda Pessoal',  module: Agenda,      addLabel: '+ Novo Bloco' },
+    agenda:     { title: 'Agenda Pessoal',  mod: 'Agenda',      addLabel: '+ Novo Bloco' },
     rh:         { title: 'RH / Folha',      module: Folha,       addLabel: '+ Novo Funcionário' },
     calendario:  { title: 'Calendário',      module: Calendario,   addLabel: '+ Nova Atividade' },
     licitacoes:  { title: 'Licitações',      module: Licitacoes,   addLabel: '+ Nova Licitação' },
-    relatorios:  { title: 'Relatórios',      module: Relatorios,   addLabel: null },
-    documentos:  { title: 'Documentos',      module: Documentos,   addLabel: '+ Novo Documento' },
-    metas:      { title: 'Metas da empresa', module: Metas,       addLabel: '+ Nova Meta' },
-    plano:      { title: 'Plano de Negócios', module: Plano,     addLabel: '+ Nova Ação' },
-    marketing:  { title: 'Marketing',       module: Marketing,   addLabel: '+ Novo Conteúdo' },
-    trafego:    { title: 'Tráfego Pago',    module: Trafego,     addLabel: '+ Nova Campanha' },
+    relatorios:  { title: 'Relatórios',      mod: 'Relatorios',   addLabel: null },
+    documentos:  { title: 'Documentos',      mod: 'Documentos',   addLabel: '+ Novo Documento' },
+    metas:      { title: 'Metas da empresa', mod: 'Metas',       addLabel: '+ Nova Meta' },
+    plano:      { title: 'Plano de Negócios', mod: 'Plano',     addLabel: '+ Nova Ação' },
+    marketing:  { title: 'Marketing',       mod: 'Marketing',   addLabel: '+ Novo Conteúdo' },
+    trafego:    { title: 'Tráfego Pago',    mod: 'Trafego',     addLabel: '+ Nova Campanha' },
     config:     { title: 'Configurações',   module: Config,      addLabel: null },
-    prospeccao: { title: 'Prospecção',      module: Prospeccao,  addLabel: null },
+    prospeccao: { title: 'Prospecção',      mod: 'Prospeccao',  addLabel: null },
   };
+
+  /* O módulo da tela: os leves já estão na memória desde o início; os
+     pesados que nenhum outro chama só entram quando a tela abre, e aí
+     vêm pelo Carregador. Quem usa não precisa saber a diferença. */
+  function _moduloDe(cfg) {
+    if (!cfg) return null;
+    if (cfg.module) return cfg.module;
+    if (!cfg.mod) return null;
+    return (typeof Carregador !== 'undefined') ? Carregador.modulo(cfg.mod) : undefined;
+  }
 
   /* ================================================
      GRUPOS DE NAVEGAÇÃO
@@ -189,9 +199,9 @@ const App = (() => {
     // com qualquer mudança, não só com a da "própria" entidade. Sem isto, um
     // negócio fechado em outra aba/dispositivo não refletia no Dashboard.
     if (_currentPage === 'hoje' || _currentPage === 'dashboard' || _currentPage === 'relatorios') {
-      try { PAGES[_currentPage]?.module?.render?.(); } catch (e) { /* silencioso */ }
+      try { _moduloDe(PAGES[_currentPage])?.render?.(); } catch (e) { /* silencioso */ }
     } else if (page && page === _currentPage) {
-      try { PAGES[page]?.module?.render?.(); } catch (e) { /* silencioso */ }
+      try { _moduloDe(PAGES[page])?.render?.(); } catch (e) { /* silencioso */ }
     }
     updateNotifBadge();
   }
@@ -415,7 +425,7 @@ const App = (() => {
     if (cfg.addLabel) {
       btnAdd.style.display = '';
       btnAdd.textContent = cfg.addLabel;
-      btnAdd.onclick = () => cfg.module.addNew?.();
+      btnAdd.onclick = () => _moduloDe(cfg)?.addNew?.();
     } else {
       btnAdd.style.display = 'none';
     }
@@ -425,10 +435,32 @@ const App = (() => {
       document.getElementById('sidebar').classList.remove('mobile-open');
     }
 
-    cfg.module.render();
+    const _desenhar = () => {
+      const m = _moduloDe(cfg);
+      if (!m) { if (typeof Carregador !== 'undefined') Carregador.avisarFalha(cfg.mod); return; }
+      m.render();
+      document.getElementById('pageContent').scrollTop = 0;
+    };
 
-    // Scroll to top
-    document.getElementById('pageContent').scrollTop = 0;
+    /* Tela sob demanda e ainda não baixada: mostra que está abrindo e
+       desenha quando o arquivo chegar. Se a rede falhar, avisa em vez de
+       deixar a área de conteúdo em branco. */
+    if (cfg.mod && typeof Carregador !== 'undefined' && !Carregador.carregado(cfg.mod)) {
+      const area = document.getElementById('pageContent');
+      if (area) area.innerHTML = Carregador.aguardando(cfg.title);
+      Carregador.garantir(cfg.mod).then(_desenhar).catch(() => {
+        Carregador.avisarFalha(cfg.mod);
+        if (area) area.innerHTML = `
+          <div class="empty-state" style="padding:48px 20px">
+            <div class="empty-icon">📡</div>
+            <div class="empty-title">Esta tela não carregou</div>
+            <div class="empty-sub">Verifique a conexão e clique para tentar de novo.</div>
+            <div class="mt-4"><button class="btn btn-primary" onclick="App.navigate('${page}')">Tentar de novo</button></div>
+          </div>`;
+      });
+      return;
+    }
+    _desenhar();
   }
 
   /* ================================================
@@ -458,7 +490,8 @@ const App = (() => {
 
   function addNew() {
     const cfg = PAGES[_currentPage];
-    if (cfg?.module?.addNew) cfg.module.addNew();
+    const _m = _moduloDe(cfg);
+    if (_m?.addNew) _m.addNew();
   }
 
   function toggleSidebar() {

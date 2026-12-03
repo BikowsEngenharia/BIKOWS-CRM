@@ -1002,7 +1002,9 @@ const Dashboard = (() => {
   function _renderMetasKpi() {
     const el = document.getElementById('dashMetasKpi');
     if (!el) return;
-    if (typeof Metas === 'undefined') return;
+    /* Este bloco lê a tabela 'metas' do banco, não o módulo da tela de
+       Metas. A trava antiga exigia o módulo carregado e escondia o painel
+       à toa agora que a tela de Metas só entra quando é aberta. */
 
     const ano = new Date().getFullYear();
     const qi = Math.floor(new Date().getMonth() / 3);

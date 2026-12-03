@@ -26,10 +26,11 @@ const Carregador = (() => {
      também, senão o navegador serve a cópia velha do cache. */
   const SOB_DEMANDA = {
     Agenda:     'js/modules/agenda.js?v=20261203',
+    Capacidade: 'js/modules/capacidade.js?v=20261204b',
     Documentos: 'js/modules/documentos.js?v=20261203',
     Marketing:  'js/modules/marketing.js?v=20261203',
     Metas:      'js/modules/metas.js?v=20261203',
-    Orcamento:  'js/modules/orcamento.js?v=20261203',
+    Orcamento:  'js/modules/orcamento.js?v=20261204',
     Plano:      'js/modules/plano.js?v=20261203',
     Prospeccao: 'js/modules/prospeccao.js?v=20261203',
     Relatorios: 'js/modules/relatorios.js?v=20261203',

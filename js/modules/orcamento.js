@@ -268,6 +268,10 @@ const Orcamento = (() => {
             <div class="form-group">
               <label class="form-label">Título da proposta</label>
               <input class="form-control" id="orcTitulo" value="${Utils.escHtml(_titulo)}" placeholder="${Utils.escHtml(_tituloSugerido())}" oninput="Orcamento.setTitulo(this.value)">
+              <div class="text-xs text-muted mt-1">
+                ${typeof MemoriaPreco !== 'undefined' ? MemoriaPreco.botao('orcTitulo') : ''}
+                Antes de fechar o número, veja o que você já cobrou em serviço parecido.
+              </div>
             </div>
 
             ${_itens.length === 0 ? `

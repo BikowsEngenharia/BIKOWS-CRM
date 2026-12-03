@@ -445,7 +445,10 @@ const Propostas = (() => {
           <div class="form-group">
             <label class="form-label">Valor Total (R$) *</label>
             <input class="form-control" id="fpValor" type="text" inputmode="decimal" value="${Utils.moneyToInput(p?.valor)}" placeholder="Preenchido automaticamente pelos itens">
-            <div class="text-xs text-muted mt-1">Preenchido automaticamente ao adicionar itens, ou informe manualmente</div>
+            <div class="text-xs text-muted mt-1" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <span>Preenchido automaticamente ao adicionar itens, ou informe manualmente</span>
+              ${typeof MemoriaPreco !== 'undefined' ? MemoriaPreco.botao('fpTitulo', 'fpValor') : ''}
+            </div>
           </div>
         </div>
 

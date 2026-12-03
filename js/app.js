@@ -32,6 +32,7 @@ const App = (() => {
     prospeccao: { title: 'Prospecção',      mod: 'Prospeccao',  addLabel: null },
     validades:  { title: 'Validades e renovações', module: Validades, addLabel: null },
     faxina:     { title: 'Faxina do sistema', module: Faxina,    addLabel: null },
+    capacidade: { title: 'Capacidade',        mod: 'Capacidade', addLabel: null },
   };
 
   /* O módulo da tela: os leves já estão na memória desde o início; os
@@ -73,6 +74,7 @@ const App = (() => {
       titulo: 'Projetos',
       itens: [
         { page: 'projetos',     label: '🏗 Projetos' },
+        { page: 'capacidade',   label: '⏱ Capacidade' },
         { page: 'contratos',    label: '📋 Contratos' },
         { page: 'equipamentos', label: '⚙️ Equipamentos' },
         { page: 'validades',    label: '📅 Validades' },

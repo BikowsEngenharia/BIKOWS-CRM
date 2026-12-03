@@ -532,6 +532,8 @@ const ClienteFicha = (() => {
       + '</div>'
       + '<div class="sec-actions ficha-acoes">'
         + '<button class="btn btn-primary btn-sm" onclick="ClienteFicha.novoServico()">+ Novo serviço</button>'
+        + (typeof Dossie !== 'undefined'
+            ? '<button class="btn btn-secondary btn-sm" title="Tudo deste cliente numa folha, pronta para levar na reunião" onclick="Dossie.abrir(\'' + Utils.escJs(_id) + '\')">📄 Dossiê</button>' : '')
         + '<button class="btn btn-secondary btn-sm" onclick="ClienteFicha.editar()">✏ Editar cadastro</button>'
         + '<button class="btn btn-secondary btn-sm" onclick="ClienteFicha.definirAquisicao()">🎯 Aquisição</button>'
         + (typeof Clientes !== 'undefined' && Clientes.gerarLinkPortal

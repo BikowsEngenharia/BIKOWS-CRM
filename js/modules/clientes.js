@@ -195,6 +195,7 @@ const Clientes = (() => {
                   <td>
                     <div class="tbl-actions">
                       <button class="btn btn-xs btn-primary" onclick="Clientes.view('${c.id}')">Abrir ficha</button>
+                      <button class="btn btn-xs btn-secondary" title="Tudo deste cliente numa folha, pronta para a reuniao" onclick="Dossie.abrir('${c.id}')">Dossie</button>
                       <button class="btn btn-xs btn-secondary" onclick="Clientes.openForm('${c.id}')">✏</button>
                       <button class="btn btn-xs btn-secondary" id="btnPortal_${c.id}" onclick="Clientes.gerarLinkPortal('${c.id}')" title="Gerar link do portal do cliente">🔗 Portal</button>
                       <button class="btn btn-xs btn-danger" onclick="Clientes.deleteCliente('${c.id}')">🗑</button>

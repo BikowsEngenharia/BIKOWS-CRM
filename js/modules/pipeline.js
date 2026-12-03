@@ -2648,6 +2648,10 @@ const Pipeline = (() => {
   }
 
   return {
+    /* STAGES sai daqui para o painel de capacidade usar a MESMA
+       probabilidade por etapa. Copiar a tabela para la criaria duas
+       versoes que divergem na primeira vez que uma for ajustada. */
+    STAGES,
     renderConversao, vincularServico,
     fecharPerdido, _recusarPropostasDoLead, _propostasDoLead, MOTIVOS_PERDA,
     render, openForm, saveLead, deleteLead, viewLead, addNew, definirProximaAcao,

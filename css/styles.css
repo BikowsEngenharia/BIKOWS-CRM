@@ -2247,6 +2247,15 @@ body.dark-mode .status-rede.offline { background: #3B2F0B; color: #FCD34D; borde
   padding: 16px; text-align: center; margin-bottom: 14px; transition: var(--t);
 }
 .anx-zona.arrastando { border-color: var(--primary); background: var(--primary-light); }
+
+/* Linha de lista que aceita arquivo arrastado do computador. O realce só
+   aparece durante o arrasto: no resto do tempo a lista fica limpa. */
+.anx-alvo-aceso {
+  outline: 2px dashed var(--primary); outline-offset: -2px;
+  background: var(--primary-light) !important;
+}
+.anx-alvo-enviando { opacity: .6; pointer-events: none; }
+.anx-contador { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
 .anx-item {
   border: 1px solid var(--border); border-radius: var(--radius);
   margin-bottom: 7px; background: var(--surface); transition: var(--t);

@@ -473,9 +473,115 @@ const Anexos = (() => {
     );
   }
 
+
+  /* ====================================================
+     SOLTAR ARQUIVO EM CIMA DA LINHA
+     A zona de anexos acima exige abrir a ficha antes. Aqui qualquer lista
+     vira alvo: a linha ganha data-anexo-alvo="entidade:id" e receber o
+     arquivo passa a ser um gesto só, arrastado do Explorer para a linha.
+     O ouvinte mora no documento, de uma vez, porque as telas redesenham
+     o HTML inteiro a cada render e um ouvinte na linha morreria junto.
+     ==================================================== */
+  let _solturaLigada = false;
+  let _alvoAceso = null;
+
+  function _temArquivo(e) {
+    const tipos = e.dataTransfer?.types;
+    if (!tipos) return false;
+    return [...tipos].includes('Files');
+  }
+
+  function _alvoDe(e) {
+    const el = e.target?.closest?.('[data-anexo-alvo]');
+    if (!el) return null;
+    const [entidade, ...resto] = String(el.dataset.anexoAlvo || '').split(':');
+    const registroId = resto.join(':');
+    if (!entidade || !registroId) return null;
+    return { el, entidade, registroId };
+  }
+
+  function _acender(el) {
+    if (_alvoAceso === el) return;
+    _apagar();
+    _alvoAceso = el;
+    if (el) el.classList.add('anx-alvo-aceso');
+  }
+
+  function _apagar() {
+    if (_alvoAceso) _alvoAceso.classList.remove('anx-alvo-aceso');
+    _alvoAceso = null;
+  }
+
+  function ligarSoltura() {
+    if (_solturaLigada) return;
+    _solturaLigada = true;
+
+    document.addEventListener('dragover', e => {
+      if (!_temArquivo(e)) return;
+      const alvo = _alvoDe(e);
+      // Fora de um alvo o navegador abriria o arquivo e jogaria o CRM fora
+      // da tela. Segurar o evento aqui mantém a pessoa onde ela estava.
+      e.preventDefault();
+      if (alvo) { e.dataTransfer.dropEffect = 'copy'; _acender(alvo.el); }
+      else { e.dataTransfer.dropEffect = 'none'; _apagar(); }
+    });
+
+    document.addEventListener('dragleave', e => {
+      if (!e.relatedTarget) _apagar();
+    });
+
+    document.addEventListener('drop', e => {
+      if (!_temArquivo(e)) return;
+      e.preventDefault();
+      const alvo = _alvoDe(e);
+      _apagar();
+      if (!alvo) return;
+      if (e.target.closest('[data-zona]')) return;   // a zona cuida da sua
+      const arquivos = [...(e.dataTransfer?.files || [])];
+      if (arquivos.length) _soltarNaLinha(arquivos, alvo);
+    });
+  }
+
+  async function _soltarNaLinha(arquivos, { el, entidade, registroId }) {
+    const reg = DB.get(entidade, registroId);
+    const nome = Utils.truncate(reg?.titulo || reg?.nome || reg?.numero || reg?.tag || 'registro', 35);
+    el.classList.add('anx-alvo-enviando');
+    Toast.show(`Enviando ${arquivos.length === 1 ? 'arquivo' : arquivos.length + ' arquivos'} para ${nome}…`, 'default', 2500);
+    let ok = 0, falhas = 0;
+    for (const arq of arquivos) {
+      (await enviar(arq, entidade, registroId)) ? ok++ : falhas++;
+    }
+    el.classList.remove('anx-alvo-enviando');
+    if (ok) {
+      Toast.success(`${ok === 1 ? 'Arquivo anexado' : ok + ' arquivos anexados'} em ${nome}`);
+      _atualizarContador(el, entidade, registroId);
+    }
+    if (falhas) Toast.error(falhas + ' arquivo(s) não foram enviados.');
+  }
+
+  /* Repinta só o contador da linha: redesenhar a tela inteira faria a
+     pessoa perder a rolagem e o filtro no meio do trabalho. */
+  function _atualizarContador(el, entidade, registroId) {
+    const n = contar(entidade, registroId);
+    const marca = el.querySelector('[data-anexo-contador]');
+    if (marca) { marca.textContent = n ? '📎 ' + n : ''; return; }
+    if (typeof App !== 'undefined') App.updateNotifBadge?.();
+  }
+
+  /* Marca para colar no HTML da linha. */
+  function alvo(entidade, registroId) {
+    return `data-anexo-alvo="${entidade}:${Utils.escHtml(registroId)}" title="Arraste um arquivo aqui para anexar"`;
+  }
+
+  function contador(entidade, registroId) {
+    const n = contar(entidade, registroId);
+    return `<span data-anexo-contador class="anx-contador">${n ? '📎 ' + n : ''}</span>`;
+  }
+
   return {
     abrir, renderLista, botao, listar, contar, vencendo, ondeEsta,
     enviar, anexarLink, ver, baixar, editar, salvarEdicao, remover,
     TIPOS, tipoDe, TIPOS_COM_PRAZO,
+    ligarSoltura, alvo, contador,
   };
 })();

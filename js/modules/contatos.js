@@ -18,6 +18,7 @@ const Contatos = (() => {
       <div class="sec-header">
         <h2 class="sec-title">Contatos</h2>
         <div class="sec-actions">
+          <button class="btn btn-secondary" onclick="Contatos.colarLista()" title="Cole uma lista pronta e o sistema separa os campos">📋 Colar lista</button>
           <button class="btn btn-primary" onclick="Contatos.openForm()">+ Novo Contato</button>
         </div>
       </div>
@@ -35,7 +36,12 @@ const Contatos = (() => {
           <span class="text-sm text-muted">${list.length} contato(s)</span>
         </div>
         <div class="table-wrap">
-          ${list.length === 0 ? `<div class="empty-state"><div class="empty-icon">👤</div><div class="empty-title">Nenhum contato encontrado</div><button class="btn btn-primary mt-4" onclick="Contatos.openForm()">+ Cadastrar Contato</button></div>` : `
+          ${list.length === 0 ? `<div class="empty-state"><div class="empty-icon">👤</div><div class="empty-title">Nenhum contato encontrado</div>
+            <div class="empty-sub">Tem a lista pronta num e-mail ou planilha? Cole de uma vez.</div>
+            <div class="mt-4" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+              <button class="btn btn-primary" onclick="Contatos.colarLista()">📋 Colar lista</button>
+              <button class="btn btn-secondary" onclick="Contatos.openForm()">+ Cadastrar um por um</button>
+            </div></div>` : `
           <table class="tbl">
             <thead><tr><th>Nome</th><th>Empresa</th><th>Cargo</th><th>E-mail</th><th>Telefone</th><th>LinkedIn</th><th>Principal</th><th>Ações</th></tr></thead>
             <tbody>
@@ -156,5 +162,284 @@ const Contatos = (() => {
 
   function addNew() { openForm(); }
 
-  return { render, openForm, saveContato, deleteContato, setSearch, addNew };
+
+  /* ====================================================
+     COLAR LISTA DE CONTATOS
+     ====================================================
+     Cadastrar contato a contato são sete campos por pessoa. Quem recebe
+     uma lista de contatos por e-mail, ou copia a equipe de manutenção de
+     um site, perde a tarde. Aqui a pessoa cola o texto cru e o sistema
+     separa nome, cargo, telefone e e-mail; depois mostra tudo para
+     conferir antes de gravar. Nada é criado sem a conferência.
+
+     O parser não tenta ser esperto: ele reconhece o que é inequívoco
+     (e-mail, telefone, LinkedIn), tira isso do texto, e trata o resto
+     como nome e cargo. O que ele errar, a pessoa corrige na tabela. */
+
+  const CARGOS = [
+    'gerente','gerencia','diretor','diretora','coordenador','coordenadora','supervisor','supervisora',
+    'engenheiro','engenheira','técnico','tecnico','técnica','analista','comprador','compradora',
+    'encarregado','encarregada','proprietário','proprietario','sócio','socio','presidente','ceo',
+    'cto','cfo','assistente','auxiliar','consultor','consultora','especialista','chefe','líder','lider',
+    'mantenedor','manutenção','manutencao','segurança','seguranca','sesmt','rh','compras','suprimentos',
+    'operações','operacoes','produção','producao','qualidade','projetos','industrial','planejamento',
+  ];
+
+  function _soDigitos(s) { return String(s || '').replace(/\D/g, ''); }
+
+  /* Telefone brasileiro: 10 ou 11 dígitos, com 55 na frente ou sem. Exige
+     DDD plausível (11 a 99) para não confundir com CNPJ, CEP ou data. */
+  function _acharTelefone(texto) {
+    const padrao = /(?:\+?55[\s.-]?)?\(?([1-9][0-9])\)?[\s.-]?(9?[0-9]{4})[\s.-]?([0-9]{4})(?![0-9])/g;
+    let m;
+    while ((m = padrao.exec(texto)) !== null) {
+      const bruto = m[0];
+      const n = _soDigitos(bruto).replace(/^55/, '');
+      if (n.length === 10 || n.length === 11) return { bruto, valor: Utils.formatPhone(n) };
+    }
+    return null;
+  }
+
+  function _acharEmail(texto) {
+    const m = texto.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
+    return m ? { bruto: m[0], valor: m[0].toLowerCase() } : null;
+  }
+
+  function _acharLinkedin(texto) {
+    const m = texto.match(/(?:https?:\/\/)?(?:[a-z]{2,3}\.)?linkedin\.com\/[^\s,;|]+/i);
+    return m ? { bruto: m[0], valor: m[0] } : null;
+  }
+
+  function _ehCargo(p) {
+    const s = p.toLowerCase();
+    return CARGOS.some(c => s.includes(c));
+  }
+
+  /* Parece nome de pessoa: duas palavras ou mais, sem dígito, sem arroba,
+     e nenhuma palavra de cargo. */
+  function _ehNome(p) {
+    if (!p || /[0-9@]/.test(p)) return false;
+    if (_ehCargo(p)) return false;
+    const palavras = p.trim().split(/\s+/).filter(w => w.length > 1);
+    return palavras.length >= 2 && palavras.length <= 6;
+  }
+
+  /* Nome vindo de assinatura costuma estar em caixa alta. "JOAO DA SILVA"
+     numa lista fica gritando; aqui vira "Joao da Silva", com as ligacoes
+     em minuscula como se escreve em portugues. */
+  const _LIGACOES = ['de', 'da', 'do', 'das', 'dos', 'e', 'di', 'du', 'del', 'van', 'von'];
+  function _capitalizar(s) {
+    const txt = String(s || '').trim();
+    if (!txt) return '';
+    if (txt !== txt.toUpperCase() && txt !== txt.toLowerCase()) return txt;  // ja esta misto: nao mexe
+    return txt.toLowerCase().split(/\s+/).map((w, i) => {
+      if (i > 0 && _LIGACOES.includes(w)) return w;
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    }).join(' ');
+  }
+
+  function _normalizar(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  /* Empresa citada no texto que bate com um cliente já cadastrado. */
+  function _acharCliente(pedacos, clientes) {
+    for (const p of pedacos) {
+      const n = _normalizar(p);
+      if (n.length < 4) continue;
+      const achou = clientes.find(c => {
+        const cn = _normalizar(c.nome);
+        return cn && (cn === n || cn.includes(n) || n.includes(cn));
+      });
+      if (achou) return { cliente: achou, pedaco: p };
+    }
+    return null;
+  }
+
+  const _CABECALHOS = ['nome', 'cargo', 'telefone', 'email', 'e-mail', 'empresa', 'celular', 'contato', 'função', 'funcao'];
+
+  function _ehCabecalho(linha) {
+    const campos = linha.split(/[\t;|,]/).map(s => _normalizar(s)).filter(Boolean);
+    if (campos.length < 2) return false;
+    const batem = campos.filter(c => _CABECALHOS.includes(c)).length;
+    return batem >= 2;
+  }
+
+  /* Uma linha vira um contato quando tem separador ou e-mail/telefone.
+     Blocos separados por linha em branco (assinatura de e-mail colada)
+     viram um contato cada. */
+  function _fatiar(texto) {
+    const linhas = String(texto || '').split(/\r?\n/);
+    const comConteudo = linhas.filter(l => l.trim());
+    const comSinal = comConteudo.filter(l => /[\t;|]/.test(l) || /@/.test(l) || _acharTelefone(l));
+    if (comSinal.length >= Math.max(1, Math.ceil(comConteudo.length * 0.5))) {
+      return comConteudo.filter(l => !_ehCabecalho(l));
+    }
+    // texto corrido: separa por linha em branco
+    return String(texto || '').split(/\r?\n\s*\r?\n/).map(b => b.trim()).filter(Boolean);
+  }
+
+  function _lerRegistro(bruto, clientes) {
+    let resto = ' ' + bruto + ' ';
+    const email = _acharEmail(resto);
+    if (email) resto = resto.replace(email.bruto, ' ');
+    const linkedin = _acharLinkedin(resto);
+    if (linkedin) resto = resto.replace(linkedin.bruto, ' ');
+    const tel = _acharTelefone(resto);
+    if (tel) resto = resto.replace(tel.bruto, ' ');
+
+    const pedacos = resto.split(/[\t;|,\n]|\s[-–—]\s/)
+      .map(s => s.replace(/\s+/g, ' ').trim())
+      .filter(s => s && s.length > 1);
+
+    const achouCliente = _acharCliente(pedacos, clientes);
+    const sobra = pedacos.filter(p => p !== achouCliente?.pedaco);
+
+    let nome = sobra.find(_ehNome) || '';
+    let cargo = sobra.find(p => p !== nome && _ehCargo(p)) || '';
+    if (!nome) nome = sobra.find(p => p !== cargo && !/[0-9@]/.test(p)) || '';
+    if (!nome && email) nome = email.valor.split('@')[0].replace(/[._-]+/g, ' ');
+
+    return {
+      nome: _capitalizar(nome),
+      cargo,
+      email: email?.valor || '',
+      telefone: tel?.valor || '',
+      linkedin: linkedin?.valor || '',
+      clienteId: achouCliente?.cliente.id || '',
+      empresaTexto: achouCliente?.cliente.nome || '',
+    };
+  }
+
+  /* Já existe alguém com este e-mail ou telefone? Colar a mesma lista duas
+     vezes é o jeito mais fácil de duplicar a agenda inteira. */
+  function _jaExiste(reg) {
+    const todos = DB.getAll('contatos') || [];
+    const em = (reg.email || '').toLowerCase();
+    const tel = _soDigitos(reg.telefone);
+    const nome = _normalizar(reg.nome);
+    return todos.find(c =>
+      (em && (c.email || '').toLowerCase() === em) ||
+      (tel && _soDigitos(c.telefone) === tel) ||
+      (nome && _normalizar(c.nome) === nome));
+  }
+
+  function colarLista(prefillCliente = '') {
+    Modal.open({
+      title: 'Colar lista de contatos',
+      size: 'modal-lg',
+      saveLabel: 'Separar os contatos',
+      body: `
+        <div class="text-sm text-muted mb-3">
+          Cole do jeito que veio: planilha, e-mail, assinatura, lista de site.
+          O sistema separa nome, cargo, telefone e e-mail e mostra tudo para
+          você conferir antes de gravar.
+        </div>
+        <textarea class="form-control" id="clColado" rows="10" style="font-family:var(--mono,monospace);font-size:12px"
+          placeholder="João Silva - Gerente de Manutenção - (43) 99999-8888 - joao@empresa.com.br&#10;Maria Souza&#9;Eng. de Segurança&#9;43 98888-7777&#9;maria@empresa.com.br"></textarea>
+        <div class="text-xs text-muted mt-2">Uma pessoa por linha, ou blocos separados por linha em branco.</div>
+      `,
+      saveCb: () => {
+        const texto = document.getElementById('clColado').value;
+        if (!texto.trim()) { Toast.error('Cole a lista antes de continuar'); return; }
+        const clientes = DB.getAll('clientes').filter(c => c.ativo !== false);
+        const regs = _fatiar(texto).map(b => _lerRegistro(b, clientes));
+        const uteis = regs.filter(r => r.nome || r.email || r.telefone);
+        if (!uteis.length) { Toast.error('Não consegui achar contato nenhum nesse texto'); return; }
+        Modal.close();
+        setTimeout(() => _conferirColados(uteis, clientes, prefillCliente), 160);
+      },
+    });
+  }
+
+  function _conferirColados(regs, clientes, prefillCliente) {
+    const opts = (sel) => '<option value="">— sem empresa —</option>' +
+      clientes.map(cl => `<option value="${cl.id}" ${sel === cl.id ? 'selected' : ''}>${Utils.escHtml(cl.nome)}</option>`).join('');
+    const mini = 'class="form-control" style="height:28px;padding:2px 8px;font-size:12px"';
+
+    const linhas = regs.map((r, i) => {
+      const dup = _jaExiste(r);
+      const cli = r.clienteId || prefillCliente || '';
+      return `<tr data-cl-linha data-i="${i}" ${dup ? 'style="background:var(--surface-2)"' : ''}>
+        <td style="text-align:center"><input type="checkbox" data-cl-ok ${dup ? '' : 'checked'} style="width:16px;height:16px"></td>
+        <td><input ${mini} data-cl-nome value="${Utils.escHtml(r.nome)}" style="min-width:150px"></td>
+        <td><input ${mini} data-cl-cargo value="${Utils.escHtml(r.cargo)}" style="min-width:130px"></td>
+        <td><input ${mini} data-cl-email value="${Utils.escHtml(r.email)}" style="min-width:160px"></td>
+        <td><input ${mini} data-cl-tel value="${Utils.escHtml(r.telefone)}" style="min-width:120px"></td>
+        <td><select ${mini} data-cl-cliente style="min-width:140px">${opts(cli)}</select></td>
+        <td class="text-xs" style="white-space:nowrap">${dup ? `<span class="badge badge-orange" title="${Utils.escHtml(dup.nome || '')}">já existe</span>` : ''}</td>
+      </tr>`;
+    }).join('');
+
+    const nDup = regs.filter(r => _jaExiste(r)).length;
+
+    Modal.open({
+      title: `Conferir ${regs.length} contato(s)`,
+      size: 'modal-xl',
+      saveLabel: 'Criar contatos',
+      body: `
+        <div class="text-sm text-muted mb-3">
+          Corrija o que o sistema separou errado antes de gravar.
+          ${nDup ? `<strong>${nDup}</strong> já parecem estar cadastrados e vêm desmarcados.` : ''}
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;padding:9px 11px;background:var(--surface-2);border-radius:6px">
+          <span class="text-sm">Lista inteira é da mesma empresa?</span>
+          <select class="form-control" id="clEmpresaTodos" style="height:28px;padding:2px 8px;font-size:12px;max-width:260px">
+            ${opts(prefillCliente || '')}
+          </select>
+          <button class="btn btn-xs btn-secondary" onclick="Contatos._aplicarEmpresaTodos()">Aplicar a todos</button>
+        </div>
+        <div class="table-wrap" style="max-height:52vh;overflow:auto">
+          <table class="tbl" style="min-width:900px">
+            <thead><tr>
+              <th style="width:34px"></th><th>Nome</th><th>Cargo</th><th>E-mail</th><th>Telefone</th><th>Empresa</th><th></th>
+            </tr></thead>
+            <tbody>${linhas}</tbody>
+          </table>
+        </div>
+      `,
+      saveCb: () => _criarColados(),
+    });
+  }
+
+  /* Lista colada quase sempre e a equipe de uma empresa so. Escolher uma
+     vez e aplicar vale por uma escolha em cada linha. */
+  function _aplicarEmpresaTodos() {
+    const v = document.getElementById('clEmpresaTodos')?.value || '';
+    const linhas = [...document.querySelectorAll('[data-cl-linha]')];
+    linhas.forEach(tr => { tr.querySelector('[data-cl-cliente]').value = v; });
+    const nome = v ? (DB.get('clientes', v)?.nome || 'empresa') : 'sem empresa';
+    Toast.success(linhas.length + ' contato(s) ligados a ' + Utils.truncate(nome, 30));
+  }
+
+  function _criarColados() {
+    const linhas = [...document.querySelectorAll('[data-cl-linha]')];
+    let criados = 0, pulados = 0;
+    linhas.forEach(tr => {
+      if (!tr.querySelector('[data-cl-ok]').checked) { pulados++; return; }
+      const nome = tr.querySelector('[data-cl-nome]').value.trim();
+      if (!nome) { pulados++; return; }
+      DB.create('contatos', {
+        nome,
+        cargo: tr.querySelector('[data-cl-cargo]').value.trim(),
+        clienteId: tr.querySelector('[data-cl-cliente]').value,
+        email: tr.querySelector('[data-cl-email]').value.trim(),
+        telefone: tr.querySelector('[data-cl-tel]').value.trim(),
+        linkedin: '',
+        observacoes: 'Colado em lista no CRM.',
+        principal: false,
+      });
+      criados++;
+    });
+    Modal.close();
+    if (criados) Toast.success(criados === 1 ? 'Contato cadastrado' : criados + ' contatos cadastrados');
+    else Toast.warning('Nenhum contato foi criado');
+    if (pulados) Toast.show(pulados + ' linha(s) ficaram de fora', 'default', 4000);
+    render();
+  }
+
+  return { render, openForm, saveContato, deleteContato, setSearch, addNew,
+           colarLista, _fatiar, _lerRegistro, _criarColados, _jaExiste, _acharTelefone,
+           _aplicarEmpresaTodos };
 })();

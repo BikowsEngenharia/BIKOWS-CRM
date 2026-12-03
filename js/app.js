@@ -221,6 +221,11 @@ const App = (() => {
     navigate(_paginaInicial());
     updateNotifBadge();
 
+    // Arrastar arquivo do computador direto para a linha da lista.
+    // Fica ligado uma vez no documento: as telas redesenham o HTML a
+    // cada render e um ouvinte preso na linha morreria junto.
+    if (typeof Anexos !== 'undefined' && Anexos.ligarSoltura) Anexos.ligarSoltura();
+
     // Estado da rede: checa na abertura, nas mudanças do navegador e a cada
     // 10s (a fila esvazia em segundo plano, sem evento próprio)
     atualizarStatusRede();

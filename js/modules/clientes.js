@@ -180,9 +180,9 @@ const Clientes = (() => {
                   : !m.temCusto
                     ? `<span class="text-xs text-muted" title="Nenhum custo lançado nos serviços deste cliente">sem custo</span>`
                     : `<span class="font-bold text-sm" style="color:${ClienteFicha.corDaMargem(m.margemPct)}" title="Comparada com a margem média da carteira">${m.margemPct}%</span>`;
-                return `<tr>
+                return `<tr ${Anexos.alvo('clientes', c.id)}>
                   <td><div class="font-bold" style="display:flex;align-items:center;min-width:190px">${avatarHtml}<span>${Utils.escHtml(c.nome||'—')}</span></div>
-                      <div class="text-xs text-muted">${Utils.escHtml(c.codigoCliente||'')} ${npsStars}</div></td>
+                      <div class="text-xs text-muted">${Utils.escHtml(c.codigoCliente||'')} ${npsStars} ${Anexos.contador('clientes', c.id)}</div></td>
                   <td>${c.segmento ? `<span class="badge badge-blue">${Utils.escHtml(c.segmento)}</span>` : '—'}</td>
                   <td class="text-sm">${Utils.escHtml([c.cidade, c.estado].filter(Boolean).join('/'))||'—'}</td>
                   <td><span class="badge ${nServ ? 'badge-blue' : 'badge-gray'}">${nServ}</span></td>

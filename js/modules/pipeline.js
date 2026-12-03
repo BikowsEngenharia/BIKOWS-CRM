@@ -1043,7 +1043,7 @@ const Pipeline = (() => {
       : dias <= 7 ? `<span style="color:#d97706;font-weight:600">em ${dias}d</span>`
       : `<span style="color:var(--text-muted)">${Utils.formatDate(lead.dataProximaAcao)}</span>`;
 
-    return `<div class="kanban-card compacto${frio ? ' lead-frio' : ''}" data-id="${lead.id}"
+    return `<div class="kanban-card compacto${frio ? ' lead-frio' : ''}" data-id="${lead.id}" ${Anexos.alvo('leads', lead.id)}
       style="--card-color:${color}${sla.borderColor ? `;border-left:3px solid ${sla.borderColor}` : ''}"
       ${_podeArrastar() ? `draggable="true" ondragstart="Pipeline.dragStart(event,'${lead.id}')" ondragend="Pipeline.dragEnd(event)"` : ''}>
       <div class="kc-compacto-titulo">${frio ? '🧊 ' : ''}${Utils.escHtml(lead.titulo || lead.empresa || '')}</div>
@@ -1092,7 +1092,7 @@ const Pipeline = (() => {
     const scoreEl = _scoreBadge(lead);
     const valColor = (lead.valorEstimado||0) >= 20000 ? '#10b981' : (lead.valorEstimado||0) >= 5000 ? '#3b82f6' : '#94a3b8';
     const borderStyle = sla.borderColor ? `border-left:3px solid ${sla.borderColor}` : '';
-    return `<div class="kanban-card ${frio ? 'lead-frio' : ''}" data-id="${lead.id}"
+    return `<div class="kanban-card ${frio ? 'lead-frio' : ''}" data-id="${lead.id}" ${Anexos.alvo('leads', lead.id)}
       style="--card-color:${color};${borderStyle}"
       ${_podeArrastar() ? `draggable="true" ondragstart="Pipeline.dragStart(event,'${lead.id}')" ondragend="Pipeline.dragEnd(event)"` : ''}>
       <div class="kc-name" style="display:flex;align-items:flex-start;justify-content:space-between;gap:4px">

@@ -145,10 +145,10 @@ const Projetos = (() => {
                 const checkPct = p.checklist?.length
                   ? Math.round(p.checklist.filter(c=>c.concluido).length / p.checklist.length * 100)
                   : null;
-                return `<tr>
+                return `<tr ${Anexos.alvo('projetos', p.id)}>
                   <td class="text-xs font-bold" style="color:var(--primary)">${Utils.escHtml(p.ordemServico||'—')}</td>
                   <td class="text-xs text-muted">${Utils.escHtml(p.codigo||'—')}</td>
-                  <td><div class="font-bold" style="max-width:150px">${Utils.escHtml(p.titulo)}</div>
+                  <td><div class="font-bold" style="max-width:150px">${Utils.escHtml(p.titulo)} ${Anexos.contador('projetos', p.id)}</div>
                     ${checkPct !== null ? `<div style="display:flex;align-items:center;gap:4px;margin-top:2px"><div style="flex:1;height:3px;background:var(--border);border-radius:99px"><div style="width:${checkPct}%;height:100%;background:${checkPct===100?'#10b981':'#3b82f6'};border-radius:99px"></div></div><span class="text-xs" style="color:var(--text-muted)">${checkPct}%</span></div>` : ''}
                   </td>
                   <td class="text-sm">${Utils.escHtml(Utils.getClientName(p.clienteId))}</td>

@@ -455,29 +455,12 @@ const Equipamentos = (() => {
      manual (leadRenovacaoId), então rodar duas vezes não cria dois leads.
      É a automação que ataca o canal 5 do plano, recorrência, hoje com zero
      contratos e apontado como o maior ponto cego da empresa. */
-  const DIAS_RENOVACAO = 60;
-  let _autoRenovouSessao = false;
 
-  function autoRenovacoes() {
-    if (_autoRenovouSessao) return;
-    _autoRenovouSessao = true;
-    const alvo = DB.getAll('equipamentos').filter(eq => {
-      if (eq.status === 'inativo') return false;
-      const prox = _proxima(eq);
-      if (!prox) return false;
-      const d = Utils.daysUntil(prox);
-      if (d === null || d > DIAS_RENOVACAO) return false;
-      const l = eq.leadRenovacaoId ? DB.get('leads', eq.leadRenovacaoId) : null;
-      return !(l && !['fechado_ganho', 'executado', 'fechado_perdido'].includes(l.status));
-    });
-    if (!alvo.length) return;
-    setTimeout(() => {
-      alvo.forEach(_criarLead);
-      Toast.show(`🔄 ${alvo.length} renovação(ões) de inspeção viraram oportunidade no funil `
-        + `(inspeção vencendo em até ${DIAS_RENOVACAO} dias).`, 7000);
-      if (typeof App !== 'undefined') { App.updateNotifBadge(); App.refreshIfNeeded('leads'); }
-    }, 600);
-  }
+  /* O gatilho automático de renovação saiu daqui e virou o motor único de
+     Validades, que enxerga inspeção, contrato e laudo com a mesma régua.
+     Ele também deixou de CRIAR negócio sozinho no boot: agora avisa
+     quantas renovações estão esperando, e quem decide é você. Esta tela
+     continua com o botão "Gerar renovações" logo abaixo. */
 
   function gerarOportunidades() {
     const alvo = DB.getAll('equipamentos').filter(eq => ['vencida', 'critica', 'atencao'].includes(situacao(eq))).filter(eq => {
@@ -655,5 +638,5 @@ const Equipamentos = (() => {
 
   function addNew() { openForm(); }
 
-  return { render, openForm, save, deleteEq, setFilter, setBusca, semearDeProjetos, _criarSemeados, registrarInspecao, gerarOportunidade, gerarOportunidades, autoRenovacoes, agendarVisita, exportCSV, addNew, getVencendo, situacao, proximaInspecao: _proxima, _onTipo, TIPOS, SIT };
+  return { render, openForm, save, deleteEq, setFilter, setBusca, semearDeProjetos, _criarSemeados, registrarInspecao, gerarOportunidade, gerarOportunidades, agendarVisita, exportCSV, addNew, getVencendo, situacao, proximaInspecao: _proxima, _onTipo, TIPOS, SIT };
 })();

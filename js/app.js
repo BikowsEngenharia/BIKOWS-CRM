@@ -30,6 +30,7 @@ const App = (() => {
     trafego:    { title: 'Tráfego Pago',    mod: 'Trafego',     addLabel: '+ Nova Campanha' },
     config:     { title: 'Configurações',   module: Config,      addLabel: null },
     prospeccao: { title: 'Prospecção',      mod: 'Prospeccao',  addLabel: null },
+    validades:  { title: 'Validades e renovações', module: Validades, addLabel: null },
   };
 
   /* O módulo da tela: os leves já estão na memória desde o início; os
@@ -73,6 +74,7 @@ const App = (() => {
         { page: 'projetos',     label: '🏗 Projetos' },
         { page: 'contratos',    label: '📋 Contratos' },
         { page: 'equipamentos', label: '⚙️ Equipamentos' },
+        { page: 'validades',    label: '📅 Validades' },
         { page: 'visitas',      label: '🚐 Visitas' },
         { page: 'documentos',   label: '📁 Documentos' },
       ],
@@ -247,7 +249,7 @@ const App = (() => {
     // alguém abrir a aba Licitações)
     if (typeof Licitacoes !== 'undefined' && Licitacoes.autoExpirar) setTimeout(() => { try { Licitacoes.autoExpirar(); } catch (e) { /* silencioso */ } }, 400);
     // Inspeção vencendo vira oportunidade de renovação sozinha (canal 5 do plano)
-    if (typeof Equipamentos !== 'undefined' && Equipamentos.autoRenovacoes) setTimeout(() => { try { Equipamentos.autoRenovacoes(); } catch (e) { /* silencioso */ } }, 900);
+    if (typeof Validades !== 'undefined' && Validades.avisarPendentes) setTimeout(() => { try { Validades.avisarPendentes(); } catch (e) { /* silencioso */ } }, 900);
     // Meu espaço: despesas fixas do mês e salário já pago entram sozinhos
     if (typeof Pessoal !== 'undefined' && Pessoal.autoSincronizar) setTimeout(() => { try { Pessoal.autoSincronizar(); } catch (e) { /* silencioso */ } }, 1400);
     // Aplicar restrições de navegação após carregamento inicial

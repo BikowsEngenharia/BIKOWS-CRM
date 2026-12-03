@@ -387,6 +387,7 @@ const Dashboard = (() => {
       ${renderFollowupAlerts(ativos)}
 
       <div id="dashMetasKpi"></div>
+      <div id="dashCarteira12"></div>
     `;
 
     // Renderizar gráficos
@@ -439,7 +440,54 @@ const Dashboard = (() => {
     }
 
     _renderMetasKpi();
+    _renderCarteira12();
     _initDragListeners();
+  }
+
+  /* ================================================
+     WIDGET: CARTEIRA DE RENOVAÇÃO DOS PRÓXIMOS 12 MESES
+
+     Em engenharia de segurança a receita recorrente não vem de
+     assinatura: vem de laudo, inspeção e contrato que vencem em data
+     conhecida. Esse dinheiro já está combinado com o cliente, só
+     precisa ser lembrado a tempo. O gráfico mostra, mês a mês, quanto
+     vence e quantos itens são.
+     ================================================ */
+  function _renderCarteira12() {
+    const el = document.getElementById('dashCarteira12');
+    if (!el) return;
+    if (typeof Validades === 'undefined') { el.innerHTML = ''; return; }
+
+    const c = Validades.carteira12();
+    if (!c.qtd) { el.innerHTML = ''; return; }
+
+    const pico = Math.max(...c.meses.map(m => m.valor), 1);
+    const proximos3 = c.meses.slice(0, 3).reduce((s, m) => s + m.valor, 0);
+
+    el.innerHTML = `
+      <div class="card mt-4">
+        <div class="card-header">
+          <div>
+            <div class="font-bold text-sm">📅 Carteira de renovação — próximos 12 meses</div>
+            <div class="text-xs text-muted">${c.qtd} vencimento(s) com data marcada · ${Utils.formatCurrency(c.total)} no total · ${Utils.formatCurrency(proximos3)} nos próximos 3 meses</div>
+          </div>
+          <button class="btn btn-sm btn-secondary" onclick="App.navigate('validades')">Ver validades</button>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;align-items:flex-end;gap:6px;height:120px">
+            ${c.meses.map(m => {
+              const alt = m.valor ? Math.max(Math.round((m.valor / pico) * 96), 6) : 2;
+              const cor = m.valor ? 'var(--primary)' : 'var(--border)';
+              return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"
+                        title="${Utils.escHtml(m.rotulo)}: ${m.qtd} item(ns), ${Utils.formatCurrency(m.valor)}">
+                        <div class="text-xs text-muted" style="font-size:10px">${m.qtd || ''}</div>
+                        <div style="width:100%;height:${alt}px;background:${cor};border-radius:3px 3px 0 0"></div>
+                        <div class="text-xs text-muted" style="font-size:10px">${Utils.escHtml(m.rotulo)}</div>
+                      </div>`;
+            }).join('')}
+          </div>
+        </div>
+      </div>`;
   }
 
   /* ================================================

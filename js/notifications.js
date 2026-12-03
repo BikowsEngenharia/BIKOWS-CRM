@@ -56,6 +56,9 @@ const Notifications = (() => {
         marketing:   1,
         contasPagar: 3,
       },
+      /* Faixas dos dois alertas que não são de data e sim de ritmo. */
+      orcamentoAlertaPct: 80,
+      leadFrioDias: 21,
     };
   }
 
@@ -165,6 +168,8 @@ const Notifications = (() => {
     items.push(..._checkAnexosVencendo(prefs));
     items.push(..._checkMarketing(prefs));
     items.push(..._checkCPLTrafico(prefs));
+    items.push(..._checkOrcamentoEstourando(prefs));
+    items.push(..._checkLeadsEsfriando(prefs));
 
     // Remove itens que o usuário já marcou como lida/excluída no sino de notificações
     // (persistido em config — evita repetir o mesmo alerta a cada nova sessão/aba)
@@ -408,6 +413,90 @@ const Notifications = (() => {
     });
   }
 
+  /* ---- Serviço passando do orçado ----
+
+     Estouro de orçamento só aparece no fim, quando não dá mais para
+     renegociar. O aviso chega quando o custo cruza a faixa escolhida
+     (80% por padrão) ou quando o ritmo de gasto corre na frente da
+     entrega, que é o sinal que chega cedo o bastante para agir. */
+  function _checkOrcamentoEstourando(prefs) {
+    if (typeof FinNucleo === 'undefined' || !FinNucleo.comparativo) return [];
+    const limite = prefs.orcamentoAlertaPct ?? 80;
+    const vivos = ['em_andamento', 'planejamento', 'aguardando_cliente'];
+    return DB.getAll('projetos')
+      .filter(p => vivos.includes(p.status))
+      .map(p => {
+        let c = null;
+        try { c = FinNucleo.comparativo(p); } catch (e) { return null; }
+        if (!c || !c.temOrcamento || c.consumidoPct == null) return null;
+        const estourou = c.alerta === 'estouro';
+        const acelerado = c.alerta === 'atencao';
+        if (!estourou && !acelerado && c.consumidoPct < limite) return null;
+        const titulo = estourou
+          ? '🔴 Orçamento estourado — ' + c.consumidoPct + '% do previsto'
+          : '🟠 Orçamento em ' + c.consumidoPct + '% do previsto';
+        return {
+          tag: 'orc_' + p.id + '_' + Math.floor(c.consumidoPct / 10),
+          title: titulo,
+          body: Utils.truncate(p.titulo || 'Serviço', 46) + ' · ' + (c.motivo || ''),
+        };
+      })
+      .filter(Boolean);
+  }
+
+  /* ---- Negócio esfriando no funil ----
+
+     Um negócio não se perde num dia: ele para. Sem data de próxima ação
+     ele não entra no aviso de follow-up e some da vista. Aqui o critério
+     é tempo parado desde o último sinal de vida: atividade registrada,
+     proposta enviada ou a própria entrada no funil. */
+  function _checkLeadsEsfriando(prefs) {
+    const limite = prefs.leadFrioDias ?? 21;
+    const fechados = ['fechado_ganho', 'executado', 'fechado_perdido'];
+    const hoje = Utils.todayStr();
+    const atividades = DB.getAll('atividades') || [];
+    const propostas = DB.getAll('propostas') || [];
+
+    return DB.getAll('leads')
+      .filter(l => !fechados.includes(l.status))
+      .map(l => {
+        const datas = [l.dataEntrada, l.updatedAt ? String(l.updatedAt).slice(0, 10) : null];
+        atividades.forEach(a => {
+          if (a.leadId === l.id || (l.clienteId && a.clienteId === l.clienteId)) {
+            if (a.status === 'concluida' && a.data) datas.push(a.data);
+          }
+        });
+        propostas.forEach(pr => {
+          if (pr.leadId === l.id || (l.propostaId && pr.id === l.propostaId)) {
+            if (pr.updatedAt) datas.push(String(pr.updatedAt).slice(0, 10));
+          }
+        });
+        const ultima = datas.filter(Boolean).sort().pop();
+        if (!ultima) return null;
+        const parado = _diasEntre(ultima, hoje);
+        if (parado == null || parado < limite) return null;
+        /* Quem já tem próxima ação marcada no futuro não está esquecido:
+           o aviso de follow-up cuida dele na data certa. */
+        if (l.dataProximaAcao && _daysUntil(l.dataProximaAcao) > 0) return null;
+        return {
+          tag: 'frio_' + l.id + '_' + Math.floor(parado / 7),
+          title: '🧊 Negócio parado há ' + parado + ' dias',
+          body: Utils.truncate(l.titulo || 'sem título', 46)
+            + (l.clienteId ? ' · ' + Utils.truncate(Utils.getClientName(l.clienteId), 30) : ''),
+        };
+      })
+      .filter(Boolean);
+  }
+
+  /* Dias entre duas datas YYYY-MM-DD, sem passar por fuso. */
+  function _diasEntre(de, ate) {
+    if (!de || !ate) return null;
+    const a = new Date(de + 'T12:00:00');
+    const b = new Date(ate + 'T12:00:00');
+    if (isNaN(a) || isNaN(b)) return null;
+    return Math.round((b - a) / 86400000);
+  }
+
   /* ---- Marketing (posts agendados) ---- */
   function _checkMarketing(prefs) {
     const ant = prefs.antecedencia?.marketing ?? 1;
@@ -621,6 +710,9 @@ const Notifications = (() => {
     getPrefs,
     savePrefs,
     checkAll: _checkAll,
+    /* Abertos para teste: são os dois alertas que não dependem de data
+       e sim de ritmo, e por isso precisam de conferência própria. */
+    _checkOrcamentoEstourando, _checkLeadsEsfriando, _diasEntre,
     sendTestEmail,
     limparDispensasAntigas,
   };

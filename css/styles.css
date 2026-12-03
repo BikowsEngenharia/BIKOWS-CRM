@@ -2913,3 +2913,70 @@ html[data-theme="dark"] .ficha-aviso {
 .form-mais > summary:hover { color: var(--primary); }
 .form-mais[open] > summary { border-bottom: 1px solid var(--border); }
 .form-mais-corpo { padding: 13px 13px 2px; background: var(--surface); border-radius: 0 0 var(--radius) var(--radius); }
+
+/* ==========================================
+   TRILHO DO SERVICO
+   Sete etapas numa faixa. Verde e o que existe, vermelho e o que falta.
+   Rola na horizontal no celular em vez de quebrar em sete linhas.
+   ========================================== */
+.trl-faixa {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface-2); padding: 11px 13px; margin-bottom: 14px;
+}
+.trl-cabeca { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.trl-titulo { font-size: 13px; font-weight: 700; color: var(--text); }
+.trl-resumo { font-size: 12px; font-weight: 600; }
+.trl-resumo-ok { color: var(--ok-txt, #15803d); }
+.trl-resumo-falta { color: var(--danger, #C42B2B); }
+.trl-passos {
+  display: flex; gap: 0; overflow-x: auto; padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+.trl-passo {
+  position: relative; flex: 1 0 100px; min-width: 100px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 0 6px; text-align: center;
+}
+.trl-linha {
+  position: absolute; top: 13px; left: 50%; width: 100%; height: 2px;
+  background: var(--border); z-index: 0;
+}
+.trl-bolha {
+  position: relative; z-index: 1;
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800; color: #fff; background: var(--text-muted);
+  border: 2px solid var(--surface-2);
+}
+.trl-passo.trl-feito .trl-bolha { background: #15803d; }
+.trl-passo.trl-falta .trl-bolha { background: #C42B2B; }
+.trl-passo.trl-andamento .trl-bolha { background: #d97706; }
+.trl-passo.trl-opcional .trl-bolha { background: var(--border); color: var(--text-muted); }
+.trl-rot { font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.2; }
+.trl-det {
+  font-size: 10.5px; color: var(--text-muted); line-height: 1.25;
+  max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.trl-passo.trl-falta .trl-det { color: #C42B2B; font-weight: 600; }
+.trl-btn {
+  margin-top: 2px; font-size: 10.5px; padding: 2px 8px; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 99px;
+  background: var(--surface); color: var(--text-secondary); transition: var(--t);
+}
+.trl-btn:hover { border-color: var(--primary); color: var(--primary); }
+.trl-passo.trl-falta .trl-btn { border-color: #C42B2B55; color: #C42B2B; font-weight: 700; }
+.trl-nota { font-size: 11px; color: var(--text-muted); margin-top: 9px; line-height: 1.4; }
+
+/* versao de uma linha, para listas */
+.trl-mini { display: inline-flex; align-items: center; gap: 2px; vertical-align: middle; }
+.trl-ponto { width: 7px; height: 7px; border-radius: 50%; background: var(--border); display: inline-block; }
+.trl-ponto.trl-feito { background: #15803d; }
+.trl-ponto.trl-falta { background: #C42B2B; }
+.trl-ponto.trl-andamento { background: #d97706; }
+.trl-ponto.trl-opcional { background: var(--border); }
+.trl-mini-n { font-size: 10px; font-weight: 800; color: #C42B2B; margin-left: 3px; }
+
+@media (max-width: 640px) {
+  .trl-passo { flex: 0 0 104px; min-width: 104px; }
+  .trl-det { max-width: 94px; }
+}

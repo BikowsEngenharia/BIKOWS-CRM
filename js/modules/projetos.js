@@ -149,6 +149,7 @@ const Projetos = (() => {
                   <td class="text-xs font-bold" style="color:var(--primary)">${Utils.escHtml(p.ordemServico||'—')}</td>
                   <td class="text-xs text-muted">${Utils.escHtml(p.codigo||'—')}</td>
                   <td><div class="font-bold" style="max-width:150px">${Utils.escHtml(p.titulo)} ${Anexos.contador('projetos', p.id)}</div>
+                    ${typeof Trilho !== 'undefined' ? `<div style="margin-top:3px" onclick="Projetos.view('${p.id}')" title="Trilho do serviço">${Trilho.minifaixa(p.id)}</div>` : ''}
                     ${checkPct !== null ? `<div style="display:flex;align-items:center;gap:4px;margin-top:2px"><div style="flex:1;height:3px;background:var(--border);border-radius:99px"><div style="width:${checkPct}%;height:100%;background:${checkPct===100?'#10b981':'#3b82f6'};border-radius:99px"></div></div><span class="text-xs" style="color:var(--text-muted)">${checkPct}%</span></div>` : ''}
                   </td>
                   <td class="text-sm">${Utils.escHtml(Utils.getClientName(p.clienteId))}</td>
@@ -697,7 +698,8 @@ const Projetos = (() => {
           ${p.nfEmitida ? '<span class="badge badge-green text-xs">NF Emitida</span>' : '<span class="badge badge-gray text-xs">Sem NF</span>'}
           ${p.npsCliente ? `<span title="NPS do Cliente" style="font-size:13px">${npsStars}</span>` : ''}
           ${artsEntity.length === 0 && !artInline.numero && p.status === 'em_andamento' ? '<span style="background:#fef2f2;color:#ef4444;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid #ef444440">⚠ SEM ART</span>' : ''}
-        </div>
+        </div>
+        ${typeof Trilho !== 'undefined' ? Trilho.faixa(p.id) : ''}
 
         <!-- TABS -->
         <div style="display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:16px">

@@ -819,6 +819,17 @@ const Contratos = (() => {
         if (!objeto) { Toast.error('Objeto obrigatório'); return; }
         const valor = Utils.parseMoney(document.getElementById('fcValor').value);
         if (!valor) { Toast.error('Valor obrigatório'); return; }
+        /* Mesma trava de numero repetido do formulario normal: este caminho
+           criava direto, sem conferir, e numero de contrato repetido vira
+           cobranca duplicada ou cobranca perdida. */
+        const _num = document.getElementById('fContratoNumero').value.trim();
+        const _uso = Utils.numeroEmUso(_num, Utils.FONTES_CTR, null, propostaId);
+        if (_uso) {
+          const _onde = _uso.entidade === 'propostas' ? 'por uma proposta' : 'por outro contrato';
+          const _alvo = Utils.truncate(_uso.registro.objeto || _uso.registro.titulo || '', 40);
+          Toast.error(`O número ${_num} já está em uso ${_onde}: "${_alvo}". Troque o número para salvar.`);
+          return;
+        }
         const data = {
           numero:             document.getElementById('fContratoNumero').value.trim(),
           objeto,

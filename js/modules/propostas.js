@@ -887,6 +887,31 @@ const Propostas = (() => {
     const prop = DB.get('propostas', propostaId);
     if (!prop) return;
 
+    /* O fluxo de contratacao pode ser reaberto na mesma proposta: pelo
+       botao da ficha, pelo lead marcado como ganho e pelo kanban. Sem
+       guarda, rodar duas vezes criava TUDO de novo: um segundo projeto,
+       um segundo contrato com o MESMO numero, os recebiveis repetidos e a
+       agenda em dobro. Foi assim que nasceu o contrato duplicado de 2026.
+       Dinheiro contado duas vezes nao da erro em tela nenhuma, so aparece
+       no fechamento, meses depois. */
+    const projetoAnterior  = prop.projetoId ? DB.get('projetos', prop.projetoId) : null;
+    const contratoAnterior = (DB.getAll('contratos') || []).find(c => c.propostaId === propostaId);
+    if (projetoAnterior || contratoAnterior) {
+      const jaTem = [
+        projetoAnterior  ? `o projeto "${Utils.truncate(projetoAnterior.titulo || 'sem título', 40)}"` : null,
+        contratoAnterior ? `o contrato ${contratoAnterior.numero || 'sem número'}` : null,
+      ].filter(Boolean).join(' e ');
+      Modal.close();
+      setTimeout(() => Confirm.show(
+        'Esta proposta já foi contratada',
+        `Já existe ${jaTem}. Fechar de novo criaria tudo em dobro: outro projeto, ` +
+        `outro contrato com o mesmo número e os recebíveis repetidos, o que faz o ` +
+        `caixa contar o mesmo dinheiro duas vezes. Quer abrir o que já existe?`,
+        () => { if (typeof App !== 'undefined') App.navigate(projetoAnterior ? 'projetos' : 'contratos'); }
+      ), 150);
+      return;
+    }
+
     // Coletar dados financeiros
     const valorFechado = Utils.parseMoney(document.getElementById('cValorFechado').value);
     if (!valorFechado) { Toast.error('Informe o valor fechado'); _ctab('fin'); return; }

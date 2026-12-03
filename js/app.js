@@ -40,6 +40,13 @@ const App = (() => {
      desenhando em #pageContent como sempre, e o submenu vive fora dele.
      ================================================ */
   const GRUPOS = {
+    relacionamento: {
+      titulo: 'Clientes',
+      itens: [
+        { page: 'clientes', label: '🏢 Clientes' },
+        { page: 'contatos', label: '📇 Contatos' },
+      ],
+    },
     vendas: {
       titulo: 'Vendas',
       itens: [
@@ -53,8 +60,11 @@ const App = (() => {
     execucao: {
       titulo: 'Projetos',
       itens: [
-        { page: 'projetos',  label: '🏗 Projetos' },
-        { page: 'contratos', label: '📋 Contratos' },
+        { page: 'projetos',     label: '🏗 Projetos' },
+        { page: 'contratos',    label: '📋 Contratos' },
+        { page: 'equipamentos', label: '⚙️ Equipamentos' },
+        { page: 'visitas',      label: '🚐 Visitas' },
+        { page: 'documentos',   label: '📁 Documentos' },
       ],
     },
     compromissos: {
@@ -100,15 +110,55 @@ const App = (() => {
     return Object.keys(GRUPOS).find(g => GRUPOS[g].itens.some(i => i.page === page)) || null;
   }
 
+  /* ================================================
+     TELA VAZIA NAO OCUPA MENU
+     ================================================
+     Equipamentos, Visitas, Contatos e Documentos existem prontos e nunca
+     foram usados. Deixa-los sempre visiveis com zero registro ensina a
+     pessoa a ignorar o submenu inteiro; esconde-los para sempre faz com
+     que ninguem descubra que existem. O meio termo: ficam escondidos
+     enquanto estao vazios, aparecem sozinhos no primeiro registro, e o
+     botao ao lado revela os escondidos sem configuracao nenhuma. A tela
+     aberta nunca some, mesmo vazia. */
+  const _PAGINA_ENTIDADE = {
+    equipamentos: 'equipamentos',
+    visitas:      'visitas',
+    documentos:   'documentos',
+    contatos:     'contatos',
+  };
+
+  let _mostrarVazias = localStorage.getItem('crm_subnav_vazias') === '1';
+
+  function _telaVazia(page) {
+    const ent = _PAGINA_ENTIDADE[page];
+    if (!ent) return false;
+    try { return (DB.getAll(ent) || []).length === 0; } catch (e) { return false; }
+  }
+
+  function toggleTelasVazias() {
+    _mostrarVazias = !_mostrarVazias;
+    localStorage.setItem('crm_subnav_vazias', _mostrarVazias ? '1' : '0');
+    _renderSubnav(_grupoDe(_currentPage), _currentPage);
+  }
+
   function _renderSubnav(grupo, page) {
     const el = document.getElementById('subNav');
     if (!el) return;
     if (!grupo) { el.style.display = 'none'; el.innerHTML = ''; return; }
     el.style.display = '';
-    el.innerHTML = GRUPOS[grupo].itens.map(i => `
+    const itens = GRUPOS[grupo].itens;
+    const vazias = itens.filter(i => i.page !== page && _telaVazia(i.page));
+    const visiveis = _mostrarVazias ? itens : itens.filter(i => !vazias.includes(i));
+    const botoes = visiveis.map(i => `
       <button class="subnav-btn${i.page === page ? ' ativo' : ''}" onclick="App.navigate('${i.page}')">
         ${i.label}
       </button>`).join('');
+    const alternar = vazias.length
+      ? `<button class="subnav-btn" style="opacity:.62" onclick="App.toggleTelasVazias()"
+           title="${_mostrarVazias ? 'Esconder as telas que ainda não têm nenhum registro' : 'Mostrar também as telas que ainda não têm registro'}"
+           >${_mostrarVazias ? '− esconder vazias' : '+ ' + vazias.length + ' sem registro'}</button>`
+      : '';
+    el.innerHTML = botoes + alternar;
   }
 
   let _currentPage = 'dashboard';
@@ -1307,7 +1357,7 @@ const App = (() => {
     }
   }
 
-  return { init, navigate, addNew, setPaginaInicial, _paginaInicial, atualizarStatusRede, _grupoDe, GRUPOS, toggleSidebar, updateBrand, updateUserInfo, updateNotifBadge, showPendencias, dismissNotif, dismissAllNotifs, adiarNotif, adiarTodasNotifs, search, closeSearch, toggleMobileSearch, toggleDark, toggleDarkMode, toggleTheme, refreshIfNeeded, quickCapture, _renderQcForm, _saveQuickCapture, aplicarPermissoesNavegacao };
+  return { init, navigate, addNew, toggleTelasVazias, setPaginaInicial, _paginaInicial, atualizarStatusRede, _grupoDe, GRUPOS, toggleSidebar, updateBrand, updateUserInfo, updateNotifBadge, showPendencias, dismissNotif, dismissAllNotifs, adiarNotif, adiarTodasNotifs, search, closeSearch, toggleMobileSearch, toggleDark, toggleDarkMode, toggleTheme, refreshIfNeeded, quickCapture, _renderQcForm, _saveQuickCapture, aplicarPermissoesNavegacao };
 })();
 
 // Inicialização — Auth verifica sessão e chama App.init() após loadAll()

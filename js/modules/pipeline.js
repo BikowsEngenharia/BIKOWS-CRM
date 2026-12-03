@@ -1210,7 +1210,93 @@ const Pipeline = (() => {
 
   /* Lógica compartilhada de mudança de etapa (drag & drop E botões mobile)
      — garante que os gatilhos automáticos disparam nos dois caminhos */
+  /* ====================================================
+     PERDER E DECISAO, NAO AVANCO
+     ====================================================
+     Vinte negocios sairam do funil em 2026 e o sistema nao sabe dizer se
+     foi preco, prazo ou concorrencia: o motivo era opcional e ninguem
+     preenchia. Pior, a proposta vinculada continuava "aprovada", entao as
+     14 propostas do ano estavam todas aprovadas enquanto 20 negocios
+     tinham sido perdidos. A taxa de conversao do sistema dava 100%, e
+     qualquer meta ou projecao em cima dela era ficcao.
+     Agora fechar como perdido passa por uma caixa que pede o motivo e
+     acerta a proposta junto. */
+  const MOTIVOS_PERDA = ['Preço','Concorrência','Sem orçamento','Sem urgência','Sem resposta','Outro'];
+
+  /* Propostas vivas presas a este negocio, pelos dois lados do vinculo. */
+  function _propostasDoLead(leadId) {
+    const lead = DB.get('leads', leadId);
+    if (!lead) return [];
+    return DB.getAll('propostas').filter(pr =>
+      (pr.leadId === leadId || (lead.propostaId && pr.id === lead.propostaId)) &&
+      !['recusada', 'reprovada', 'cancelada'].includes(pr.status));
+  }
+
+  function _recusarPropostasDoLead(leadId, motivo) {
+    const alvo = _propostasDoLead(leadId);
+    alvo.forEach(pr => DB.update('propostas', pr.id, {
+      status: 'recusada',
+      motivoPerda: motivo || pr.motivoPerda || '',
+    }));
+    return alvo.length;
+  }
+
+  function fecharPerdido(leadId) {
+    const lead = DB.get('leads', leadId); if (!lead) return;
+    const props = _propostasDoLead(leadId);
+    Modal.open({
+      title: 'Fechar como perdido',
+      saveLabel: 'Confirmar perda',
+      body: `
+        <div class="text-sm text-muted mb-3">
+          "${Utils.escHtml(Utils.truncate(lead.titulo || 'este negócio', 60))}" sai do funil.
+          O motivo não é burocracia: é o que mostra, no fim do ano, o que te fez perder.
+        </div>
+        <div class="form-group">
+          <label class="form-label">Motivo da perda *</label>
+          <select class="form-control" id="fpMotivo">
+            <option value="">— escolha —</option>
+            ${MOTIVOS_PERDA.map(m => `<option value="${m}">${m}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Detalhe (opcional)</label>
+          <input class="form-control" id="fpDetalhe" placeholder="Ex: ficou acima do concorrente no prazo de entrega">
+        </div>
+        ${props.length ? `
+        <label style="display:flex;gap:9px;align-items:flex-start;padding:10px;background:var(--surface-2);border-radius:6px;cursor:pointer">
+          <input type="checkbox" id="fpProposta" checked style="margin-top:3px;width:16px;height:16px">
+          <span class="text-sm">Marcar ${props.length === 1 ? 'a proposta vinculada' : 'as ' + props.length + ' propostas vinculadas'} como recusada${props.length > 1 ? 's' : ''}
+            <div class="text-xs text-muted mt-1">Sem isso a proposta continua aprovada e a taxa de conversão do sistema vira ficção.</div></span>
+        </label>` : ''}
+      `,
+      saveCb: () => {
+        const motivo = document.getElementById('fpMotivo').value;
+        if (!motivo) {
+          Toast.error('Escolha o motivo da perda');
+          const sel = document.getElementById('fpMotivo');
+          if (sel) { sel.style.borderColor = 'var(--danger)'; sel.focus(); }
+          return;
+        }
+        const detalhe = document.getElementById('fpDetalhe').value.trim();
+        const marcar = document.getElementById('fpProposta')?.checked;
+        DB.update('leads', leadId, {
+          status: 'fechado_perdido',
+          motivoPerda: motivo,
+          detalhePerda: detalhe,
+          dataMudancaStatus: Utils.todayStr(),
+        });
+        const n = marcar ? _recusarPropostasDoLead(leadId, detalhe ? motivo + ': ' + detalhe : motivo) : 0;
+        Modal.close();
+        Toast.success('Negócio fechado como perdido' + (n ? ', ' + n + ' proposta(s) recusada(s)' : ''));
+        render();
+        App.updateNotifBadge();
+      },
+    });
+  }
+
   function _aplicarMudancaEtapa(leadId, newStatus) {
+    if (newStatus === 'fechado_perdido') { fecharPerdido(leadId); return; }
     const lead = DB.get('leads', leadId);
     const statusAnterior = lead?.status;
     const mudanca = { status: newStatus, dataMudancaStatus: Utils.todayStr() };
@@ -1856,7 +1942,7 @@ const Pipeline = (() => {
       'Prospecção Ativa','Site / SEO','LinkedIn','Evento / Feira',
       'Parceria','Outro'
     ];
-    const motivos = ['Preço','Concorrência','Sem orçamento','Sem urgência','Sem resposta','Outro'];
+    const motivos = MOTIVOS_PERDA;
 
     Modal.open({
       title: id ? 'Editar Lead' : 'Novo Lead',
@@ -2078,6 +2164,14 @@ const Pipeline = (() => {
       observacoes: document.getElementById('fObs').value,
     };
 
+    /* Mesma regra da caixa de perda, para quem fecha pelo formulario. */
+    if (data.status === 'fechado_perdido' && !data.motivoPerda) {
+      Toast.error('Escolha o motivo da perda antes de fechar o negócio');
+      const sel = document.getElementById('fMotivo');
+      if (sel) { sel.style.borderColor = 'var(--danger)'; sel.focus(); }
+      return;
+    }
+
     if (id) {
       const wasNotGanho = existingLead?.status !== 'fechado_ganho';
       const statusAnteriorSave = existingLead?.status;
@@ -2090,6 +2184,12 @@ const Pipeline = (() => {
       Toast.success('Lead atualizado');
       if (data.status !== statusAnteriorSave) {
         _autoAtividade(id, data.status, data.titulo);
+      }
+      /* A proposta acompanha o negocio: perdido com proposta aprovada em
+         aberto era a origem do funil que mostrava 100% de conversao. */
+      if (data.status === 'fechado_perdido' && statusAnteriorSave !== 'fechado_perdido') {
+        const nRec = _recusarPropostasDoLead(id, data.motivoPerda);
+        if (nRec) Toast.warning(nRec + ' proposta(s) marcada(s) como recusada(s)', 5000);
       }
       // Ao mudar para Fechado/Ganho via formulário → disparar fluxo de contratação
       if (data.status === 'fechado_ganho' && wasNotGanho) {
@@ -2548,6 +2648,7 @@ const Pipeline = (() => {
 
   return {
     renderConversao, vincularServico,
+    fecharPerdido, _recusarPropostasDoLead, _propostasDoLead, MOTIVOS_PERDA,
     render, openForm, saveLead, deleteLead, viewLead, addNew, definirProximaAcao,
     dragStart, dragEnd, dragOver, dragLeave, drop, moverEtapa,
     criarProjeto, criarRecebivel, criarFollowupAutomatico, listaLeadsFrios,

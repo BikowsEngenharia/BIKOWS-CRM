@@ -691,7 +691,9 @@ const Folha = (() => {
      TAB 4 — HISTÓRICO
   ========================================================= */
   function buildHistorico() {
-    const folha = DB.getAll('folha').sort((a, b) => b.mes.localeCompare(a.mes));
+    /* Copia antes de ordenar: DB.getAll devolve o array do cache, e
+       ordenar ali reordena o cache para o sistema inteiro. */
+    const folha = [...DB.getAll('folha')].sort((a, b) => String(b.mes || '').localeCompare(String(a.mes || '')));
     const porMes = {};
     folha.forEach(r => {
       if (!porMes[r.mes]) porMes[r.mes] = [];

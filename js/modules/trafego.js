@@ -430,7 +430,8 @@ const Trafego = (() => {
     const el = document.getElementById('trafegoContent');
     if (!el) return;
 
-    const campanhas = DB.getAll('trafego_campanhas').sort((a, b) => (b.dataInicio || '').localeCompare(a.dataInicio || ''));
+    /* Copia antes de ordenar: getAll devolve o array do cache. */
+    const campanhas = [...DB.getAll('trafego_campanhas')].sort((a, b) => String(b.dataInicio || '').localeCompare(String(a.dataInicio || '')));
 
     const STATUS_CAMP = {
       ativa:      { label: 'Ativa',      badge: 'badge-green'  },
@@ -943,7 +944,7 @@ const Trafego = (() => {
     if (!el) return;
 
     const mesAtual  = Utils.todayStr().slice(0, 7);
-    const todasMetas = DB.getAll('trafego_metas').sort((a, b) => b.mes.localeCompare(a.mes));
+    const todasMetas = [...DB.getAll('trafego_metas')].sort((a, b) => String(b.mes || '').localeCompare(String(a.mes || '')));
     const metaAtual  = todasMetas.find(m => m.mes === mesAtual);
 
     el.innerHTML = `

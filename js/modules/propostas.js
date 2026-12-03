@@ -519,10 +519,16 @@ const Propostas = (() => {
       versoes,
     };
     if (!id && typeof Puxar !== 'undefined') Object.assign(data, Puxar.vinculoPendente('proposta'));
+    /* Guardado ANTES de gravar: é a comparação que diz se a etapa mudou.
+       Trocar o status aqui dentro do formulário disparava nada; agora
+       passa pelo mesmo gatilho dos botões de status. */
+    const _statusAntes = id ? (DB.get('propostas', id) || {}).status : null;
+    let _idSalvo = id;
     if (id) { DB.update('propostas', id, data); Toast.success('Proposta atualizada — nova versão registrada'); }
-    else { DB.create('propostas', data); Toast.success('Proposta criada'); }
+    else { const _novo = DB.create('propostas', data); _idSalvo = _novo && _novo.id; Toast.success('Proposta criada'); }
     Modal.close();
     render();
+    if (typeof Gatilhos !== 'undefined' && _idSalvo) Gatilhos.aoMudarStatus('propostas', _idSalvo, _statusAntes, data.status);
   }
 
   function deleteProposta(id) {

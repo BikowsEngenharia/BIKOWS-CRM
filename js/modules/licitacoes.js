@@ -1277,10 +1277,13 @@ const Licitacoes = (() => {
       observacoes:     document.getElementById('flObs').value,
     };
 
+    const _statusAntes = id ? (DB.get('licitacoes', id) || {}).status : null;
+    let _idSalvo = id;
     if (id) { DB.update('licitacoes', id, data); Toast.success('Licitação atualizada'); }
-    else { DB.create('licitacoes', data); Toast.success('Licitação cadastrada'); }
+    else { const _novo = DB.create('licitacoes', data); _idSalvo = _novo && _novo.id; Toast.success('Licitação cadastrada'); }
     Modal.close();
     render();
+    if (typeof Gatilhos !== 'undefined' && _idSalvo) Gatilhos.aoMudarStatus('licitacoes', _idSalvo, _statusAntes, data.status);
     App.updateNotifBadge();
   }
 

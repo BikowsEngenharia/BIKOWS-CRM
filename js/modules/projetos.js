@@ -1500,9 +1500,10 @@ const Projetos = (() => {
     if (data.status === 'em_andamento' && !data.art.numero) {
       Toast.warning('⚠ Projeto em andamento sem ART registrada! Lembre-se de registrar a ART.', 6000);
     }
+    let _idSalvo = id;
+    const statusAnterior = id ? (DB.get('projetos', id) || {}).status : null;
     if (id) {
       const anterior = DB.get('projetos', id);
-      const statusAnterior = anterior?.status;
       const etapasAntes = anterior?.etapas || [];
       DB.update('projetos', id, data);
       Toast.success('Projeto atualizado');
@@ -1539,6 +1540,7 @@ const Projetos = (() => {
 
     } else {
       const novoProjeto = DB.create('projetos', data);
+      _idSalvo = novoProjeto && novoProjeto.id;
       Toast.success('Projeto criado');
 
       // Criar recebível automático quando o projeto tem valor definido
@@ -1549,6 +1551,9 @@ const Projetos = (() => {
     }
     Modal.close();
     Utils.voltarAposSalvar(render);
+    /* O trilho sabe o que falta para o serviço estar realmente entregue.
+       Concluir sem ART ou sem recebimento é o furo mais caro do processo. */
+    if (typeof Gatilhos !== 'undefined' && _idSalvo) Gatilhos.aoMudarStatus('projetos', _idSalvo, statusAnterior, data.status);
   }
 
   /* Excluir projeto deixava para trás atividades e contratos apontando para um

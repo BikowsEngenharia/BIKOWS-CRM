@@ -373,6 +373,7 @@ const Visitas = (() => {
     };
     const criarAtv = document.getElementById('vtCriarAtividade')?.checked;
 
+    const _statusAntes = id ? (DB.get('visitas', id) || {}).status : null;
     let rec;
     if (id) { rec = DB.update('visitas', id, registro); Toast.success('Visita atualizada'); }
     else { rec = DB.create('visitas', registro); Toast.success(`Visita ${registro.numero} registrada`); }
@@ -390,6 +391,7 @@ const Visitas = (() => {
     Modal.close();
     render();
     if (typeof App !== 'undefined') App.updateNotifBadge();
+    if (typeof Gatilhos !== 'undefined' && rec) Gatilhos.aoMudarStatus('visitas', rec.id, _statusAntes, registro.status);
   }
 
   /* ── ações rápidas ───────────────────────────────────────────────────── */

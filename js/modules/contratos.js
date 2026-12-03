@@ -579,11 +579,14 @@ const Contratos = (() => {
     data.validadeLaudo = document.getElementById('fcValidadeLaudo')?.value || null;
     data.tipoLaudo = document.getElementById('fcTipoLaudo')?.value.trim() || null;
 
+    const _statusAntes = id ? (DB.get('contratos', id) || {}).status : null;
+    let _idSalvo = id;
     if (id) {
       DB.update('contratos', id, data);
       Toast.success('Contrato atualizado');
     } else {
       const novoContrato = DB.create('contratos', data);
+      _idSalvo = novoContrato && novoContrato.id;
       Toast.success('Contrato criado');
 
       // Criar recebível automático quando o contrato tem valor definido
@@ -624,6 +627,7 @@ const Contratos = (() => {
     }
     Modal.close();
     render();
+    if (typeof Gatilhos !== 'undefined' && _idSalvo) Gatilhos.aoMudarStatus('contratos', _idSalvo, _statusAntes, data.status);
   }
 
   function deleteContrato(id) {

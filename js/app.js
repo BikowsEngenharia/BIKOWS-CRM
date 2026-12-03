@@ -24,7 +24,7 @@ const App = (() => {
     licitacoes:  { title: 'Licitações',      module: Licitacoes,   addLabel: '+ Nova Licitação' },
     relatorios:  { title: 'Relatórios',      module: Relatorios,   addLabel: null },
     documentos:  { title: 'Documentos',      module: Documentos,   addLabel: '+ Novo Documento' },
-    metas:      { title: 'Metas & KPIs',    module: Metas,       addLabel: '+ Nova Meta' },
+    metas:      { title: 'Metas da empresa', module: Metas,       addLabel: '+ Nova Meta' },
     plano:      { title: 'Plano de Negócios', module: Plano,     addLabel: '+ Nova Ação' },
     marketing:  { title: 'Marketing',       module: Marketing,   addLabel: '+ Novo Conteúdo' },
     trafego:    { title: 'Tráfego Pago',    module: Trafego,     addLabel: '+ Nova Campanha' },
@@ -92,7 +92,7 @@ const App = (() => {
       titulo: 'Planejamento',
       itens: [
         { page: 'relatorios', label: '📊 Relatórios' },
-        { page: 'metas',      label: '🎯 Metas' },
+        { page: 'metas',      label: '📈 Metas da empresa' },
         { page: 'plano',      label: '📘 Plano de negócios' },
       ],
     },
@@ -1025,13 +1025,16 @@ const App = (() => {
 
     // Equipamentos (max 3)
     const equipamentos = DB.getAll('equipamentos').filter(e =>
-      e.tag?.toLowerCase().includes(t) || e.descricao?.toLowerCase().includes(t) || Utils.getClientName(e.clienteId)?.toLowerCase().includes(t)
+      e.tag?.toLowerCase().includes(t) || e.descricao?.toLowerCase().includes(t) ||
+      e.numeroSerie?.toLowerCase().includes(t) || e.modelo?.toLowerCase().includes(t) ||
+      e.fabricante?.toLowerCase().includes(t) ||
+      Utils.getClientName(e.clienteId)?.toLowerCase().includes(t)
     ).slice(0, 3);
     if (equipamentos.length) {
       groups.push({
         icon: '⚙️', category: 'Equipamentos', items: equipamentos.map(e => ({
           title: (e.tag || '') + (e.descricao ? ' · ' + e.descricao : ''),
-          sub: Utils.getClientName(e.clienteId) + (e.proximaInspecao ? ' · próx. ' + Utils.formatDate(e.proximaInspecao) : ''),
+          sub: Utils.getClientName(e.clienteId) + (e.numeroSerie ? ' · s/n ' + e.numeroSerie : '') + (e.proximaInspecao ? ' · próx. ' + Utils.formatDate(e.proximaInspecao) : ''),
           action: () => { App.navigate('equipamentos'); setTimeout(() => Equipamentos.openForm(e.id), 300); }
         }))
       });
@@ -1046,6 +1049,24 @@ const App = (() => {
           title: (v.numero ? v.numero + ' · ' : '') + (v.objetivo || ''),
           sub: Utils.getClientName(v.clienteId) + (v.data ? ' · ' + Utils.formatDate(v.data) : ''),
           action: () => { App.navigate('visitas'); setTimeout(() => Visitas.view(v.id), 300); }
+        }))
+      });
+    }
+
+    // Arquivos anexados (max 3) — acha o laudo pelo nome do arquivo
+    const anexos = (typeof Anexos !== 'undefined' ? DB.getAll('anexos') : []).filter(a =>
+      !a.removido && (
+        a.nome?.toLowerCase().includes(t) ||
+        a.descricao?.toLowerCase().includes(t) ||
+        (Anexos.TIPOS[a.tipo]?.label || '').toLowerCase().includes(t)
+      )
+    ).slice(0, 3);
+    if (anexos.length) {
+      groups.push({
+        icon: '📎', category: 'Arquivos', items: anexos.map(a => ({
+          title: a.nome || '(sem nome)',
+          sub: Anexos.ondeEsta(a) + (a.validade ? ' · validade ' + Utils.formatDate(a.validade) : ''),
+          action: () => { try { Anexos.abrir(a.entidade, a.registroId, ''); } catch (e) { App.navigate('documentos'); } }
         }))
       });
     }

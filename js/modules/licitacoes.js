@@ -113,7 +113,7 @@ const Licitacoes = (() => {
   let _filter = { status: '', modalidade: '' };
   let _mostrarEncerradas = false; // lista/kanban escondem expiradas/perdidas por padrão
   let _autoExpirouSessao = false;  // roda 1x por sessão
-  let _tab = 'lista'; // 'lista' | 'kanban' | 'pncp'
+  let _tab = 'lista'; // 'lista' | 'historico' | 'kanban' | 'pncp'
   let _pncpData = [];   // cache dos dados PNCP
   // Filtros da aba PNCP. Sem isso, a coluna "Novas" chegou a 454 cards de uma
   // vez (o monitor acrescenta ~16/dia) e a aba ficava impossível de usar.
@@ -151,8 +151,18 @@ const Licitacoes = (() => {
     }).length;
 
     let list = [...lics].sort((a, b) => (a.dataAbertura || '').localeCompare(b.dataAbertura || ''));
-    if (_filter.status) list = list.filter(l => l.status === _filter.status);
-    else if (!_mostrarEncerradas) list = list.filter(l => !Utils.licEncerrada(l.status));
+    /* 42 das 43 licitações da base estão encerradas. Misturadas, elas afogam a
+       única que ainda está de pé; escondidas sem lugar próprio, viram dado que
+       ninguém encontra. A aba Histórico é o lugar delas. */
+    if (_tab === 'historico') {
+      list = list.filter(l => Utils.licEncerrada(l.status))
+                 .sort((a, b) => (b.dataAbertura || '').localeCompare(a.dataAbertura || ''));
+      if (_filter.status) list = list.filter(l => l.status === _filter.status);
+    } else if (_filter.status) {
+      list = list.filter(l => l.status === _filter.status);
+    } else if (!_mostrarEncerradas) {
+      list = list.filter(l => !Utils.licEncerrada(l.status));
+    }
     if (_filter.modalidade) list = list.filter(l => l.modalidade === _filter.modalidade);
 
     document.getElementById('pageContent').innerHTML = `
@@ -162,7 +172,8 @@ const Licitacoes = (() => {
           <div style="display:flex;gap:4px;background:var(--surface-2);border-radius:var(--radius);padding:3px;border:1px solid var(--border)">
             ${['mes','trimestre','semestre','ano','tudo'].map(p => `<button onclick="Licitacoes.setPeriodo('${p}')" style="padding:4px 12px;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:var(--t);${_periodo===p?'background:var(--primary);color:#fff;':'background:transparent;color:var(--text-muted);'}">${periodoLabels[p]}</button>`).join('')}
           </div>
-          <button class="btn btn-secondary" onclick="Licitacoes.setTab('lista')" id="btnTabLista">📋 Lista</button>
+          <button class="btn btn-secondary" onclick="Licitacoes.setTab('lista')" id="btnTabLista">📋 Em disputa</button>
+          <button class="btn btn-secondary" onclick="Licitacoes.setTab('historico')" id="btnTabHist">🗂 Histórico <span style="font-size:11px;opacity:.85">(${lics.filter(l => Utils.licEncerrada(l.status)).length})</span></button>
           <button class="btn btn-secondary" onclick="Licitacoes.setTab('kanban')" id="btnTabKanban">🏛 Kanban</button>
           <button class="btn btn-secondary" onclick="Licitacoes.setTab('pncp')" id="btnTabPncp" style="position:relative">🔍 PNCP Monitor<span id="pncpBadge" style="display:none;position:absolute;top:-5px;right:-5px;background:#ef4444;color:#fff;border-radius:99px;font-size:10px;font-weight:700;padding:1px 5px;min-width:16px;text-align:center"></span></button>
           <label class="btn btn-secondary" style="cursor:pointer" title="Importar licitações via CSV">
@@ -216,6 +227,8 @@ const Licitacoes = (() => {
     setTimeout(() => {
       document.getElementById('btnTabLista')?.classList.toggle('btn-primary', _tab === 'lista');
       document.getElementById('btnTabLista')?.classList.toggle('btn-secondary', _tab !== 'lista');
+      document.getElementById('btnTabHist')?.classList.toggle('btn-primary', _tab === 'historico');
+      document.getElementById('btnTabHist')?.classList.toggle('btn-secondary', _tab !== 'historico');
       document.getElementById('btnTabKanban')?.classList.toggle('btn-primary', _tab === 'kanban');
       document.getElementById('btnTabKanban')?.classList.toggle('btn-secondary', _tab !== 'kanban');
       document.getElementById('btnTabPncp')?.classList.toggle('btn-primary', _tab === 'pncp');
@@ -718,9 +731,10 @@ const Licitacoes = (() => {
             </select>
           </div>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-            <label class="text-xs text-muted" style="display:flex;align-items:center;gap:5px;cursor:pointer" title="Expiradas, perdidas, desertas e canceladas ficam ocultas por padrão">
-              <input type="checkbox" ${_mostrarEncerradas ? 'checked' : ''} onchange="Licitacoes.toggleEncerradas(this.checked)"> Mostrar encerradas (${allLics.filter(l => Utils.licEncerrada(l.status)).length})
-            </label>
+            ${_tab === 'historico' ? `<span class="text-xs text-muted">Encerradas: expiradas, perdidas, ganhas, desertas, canceladas e descartadas.</span>` : `
+            <label class="text-xs text-muted" style="display:flex;align-items:center;gap:5px;cursor:pointer" title="Expiradas, perdidas, desertas e canceladas têm aba própria">
+              <input type="checkbox" ${_mostrarEncerradas ? 'checked' : ''} onchange="Licitacoes.toggleEncerradas(this.checked)"> Mostrar encerradas aqui também (${allLics.filter(l => Utils.licEncerrada(l.status)).length})
+            </label>`}
             <span class="text-sm text-muted">${list.length} licitação(ões)</span>
           </div>
         </div>

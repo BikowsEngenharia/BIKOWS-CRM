@@ -4,74 +4,303 @@
 const Contatos = (() => {
 
   let _search = '';
+  let _filtro = { clienteId: '', frieza: '' };   // frieza: '' | 'frios' | 'nunca'
+  let _vista = localStorage.getItem('crm_contatos_vista') || 'cartoes';  // 'cartoes' | 'tabela'
 
-  function render() {
-    const contatos = DB.getAll('contatos');
-    const clientes = DB.getAll('clientes');
-    let list = contatos;
+  const DIAS_FRIO = 90;
+
+  /* ====================================================
+     ULTIMO CONTATO
+     ====================================================
+     A pergunta que a tela de contatos tem de responder nao e "quem existe",
+     e sim "com quem eu nao falo ha tempo demais". Nao existe campo gravado
+     para isso, e inventar um significaria alguem ter de mante-lo em dia.
+     Entao ele e deduzido do que o sistema ja registra: a atividade concluida
+     ligada aquela pessoa, e, na falta dela, a ultima atividade concluida com
+     a empresa dela. Deduzido e aproximado, mas e verdade: nenhuma data aqui
+     foi digitada duas vezes. */
+  function ultimoContato(c) {
+    if (!c) return null;
+    const ativ = DB.getAll('atividades') || [];
+    const concluidas = ativ.filter(a => a.status === 'concluida' && a.data);
+    const dela = concluidas.filter(a => a.contatoId === c.id);
+    const fonte = dela.length ? dela
+      : (c.clienteId ? concluidas.filter(a => a.clienteId === c.clienteId) : []);
+    if (!fonte.length) return null;
+    const ultima = fonte.reduce((m, a) => (a.data > (m.data || '') ? a : m), fonte[0]);
+    return {
+      data: ultima.data,
+      dias: -(Utils.daysUntil(ultima.data) ?? 0),
+      titulo: ultima.titulo || '',
+      direto: dela.length > 0,
+    };
+  }
+
+  function _corDoTempo(u) {
+    if (!u) return { cor: 'var(--text-muted)', texto: 'nunca registrado' };
+    if (u.dias <= 30) return { cor: 'var(--ok-txt, #15803d)', texto: 'há ' + u.dias + ' dia(s)' };
+    if (u.dias <= DIAS_FRIO) return { cor: '#d97706', texto: 'há ' + u.dias + ' dia(s)' };
+    return { cor: '#C42B2B', texto: 'há ' + u.dias + ' dia(s)' };
+  }
+
+  function _lista() {
+    let list = DB.getAll('contatos') || [];
     if (_search) {
       const s = _search.toLowerCase();
-      list = list.filter(c => c.nome?.toLowerCase().includes(s) || c.email?.toLowerCase().includes(s) || c.cargo?.toLowerCase().includes(s));
+      list = list.filter(c =>
+        (c.nome || '').toLowerCase().includes(s) ||
+        (c.email || '').toLowerCase().includes(s) ||
+        (c.cargo || '').toLowerCase().includes(s) ||
+        (c.telefone || '').replace(/\D/g, '').includes(s.replace(/\D/g, '') || '\u0000') ||
+        Utils.getClientName(c.clienteId).toLowerCase().includes(s));
     }
+    if (_filtro.clienteId) list = list.filter(c => c.clienteId === _filtro.clienteId);
+    if (_filtro.frieza === 'nunca') list = list.filter(c => !ultimoContato(c));
+    if (_filtro.frieza === 'frios') list = list.filter(c => {
+      const u = ultimoContato(c);
+      return !u || u.dias > DIAS_FRIO;
+    });
+    return list.sort((a, b) => {
+      const ua = ultimoContato(a), ub = ultimoContato(b);
+      const da = ua ? ua.dias : 99999, db = ub ? ub.dias : 99999;
+      if (da !== db) return db - da;             // mais frio primeiro
+      return (a.nome || '').localeCompare(b.nome || '');
+    });
+  }
+
+  function render() {
+    const contatos = DB.getAll('contatos') || [];
+    const clientes = DB.getAll('clientes') || [];
+    const list = _lista();
+
+    const frios = contatos.filter(c => { const u = ultimoContato(c); return !u || u.dias > DIAS_FRIO; }).length;
+    const nunca = contatos.filter(c => !ultimoContato(c)).length;
+    const empresas = new Set(contatos.map(c => c.clienteId).filter(Boolean)).size;
+
+    const kpi = (val, rot, acao, cor) => `
+      <div class="stat-box" ${acao ? `style="cursor:pointer${cor ? ';--kc:' + cor : ''}" onclick="${acao}"` : ''}>
+        <div class="stat-val" ${cor ? `style="color:${cor}"` : ''}>${val}</div>
+        <div class="stat-lbl">${rot}</div>
+      </div>`;
 
     document.getElementById('pageContent').innerHTML = `
       <div class="sec-header">
         <h2 class="sec-title">Contatos</h2>
         <div class="sec-actions">
-          <button class="btn btn-secondary" onclick="Contatos.colarLista()" title="Cole uma lista pronta e o sistema separa os campos">📋 Colar lista</button>
+          <button class="btn btn-secondary" onclick="Contatos.setVista('${_vista === 'cartoes' ? 'tabela' : 'cartoes'}')">
+            ${_vista === 'cartoes' ? '\u2630 Tabela' : '\u25A6 Cart\u00f5es'}
+          </button>
+          <button class="btn btn-secondary" onclick="Contatos.colarLista()" title="Cole uma lista pronta e o sistema separa os campos">\u{1F4CB} Colar lista</button>
           <button class="btn btn-primary" onclick="Contatos.openForm()">+ Novo Contato</button>
         </div>
       </div>
 
       <div class="stats-row mb-4">
-        <div class="stat-box"><div class="stat-val">${contatos.length}</div><div class="stat-lbl">Total de Contatos</div></div>
-        <div class="stat-box"><div class="stat-val">${contatos.filter(c=>c.principal).length}</div><div class="stat-lbl">Contatos Principais</div></div>
-        <div class="stat-box"><div class="stat-val">${[...new Set(contatos.map(c=>c.clienteId))].length}</div><div class="stat-lbl">Empresas</div></div>
+        ${kpi(contatos.length, 'Pessoas cadastradas', "Contatos.setFiltro('frieza','')")}
+        ${kpi(empresas, 'Empresas com contato')}
+        ${kpi(frios, 'Sem falar há mais de ' + DIAS_FRIO + ' dias', "Contatos.setFiltro('frieza','frios')", frios ? '#C42B2B' : null)}
+        ${kpi(nunca, 'Sem nenhum registro', "Contatos.setFiltro('frieza','nunca')", nunca ? '#d97706' : null)}
       </div>
 
       <div class="card">
         <div class="card-header">
-          <input class="form-control" style="max-width:260px" placeholder="Buscar contato..." value="${Utils.escHtml(_search)}"
+          <input class="form-control" style="max-width:240px" placeholder="Nome, empresa, cargo ou telefone..." value="${Utils.escHtml(_search)}"
             oninput="Contatos.setSearch(this.value)">
-          <span class="text-sm text-muted">${list.length} contato(s)</span>
+          <select class="filter-select" onchange="Contatos.setFiltro('clienteId',this.value)">
+            <option value="">Todas as empresas</option>
+            ${clientes.map(cl => `<option value="${cl.id}" ${_filtro.clienteId === cl.id ? 'selected' : ''}>${Utils.escHtml(cl.nome)}</option>`).join('')}
+          </select>
+          <select class="filter-select" onchange="Contatos.setFiltro('frieza',this.value)">
+            <option value="" ${_filtro.frieza === '' ? 'selected' : ''}>Todos</option>
+            <option value="frios" ${_filtro.frieza === 'frios' ? 'selected' : ''}>Frios (${DIAS_FRIO}+ dias)</option>
+            <option value="nunca" ${_filtro.frieza === 'nunca' ? 'selected' : ''}>Sem registro</option>
+          </select>
+          <span class="text-sm text-muted">${list.length} de ${contatos.length}</span>
         </div>
-        <div class="table-wrap">
-          ${list.length === 0 ? `<div class="empty-state"><div class="empty-icon">👤</div><div class="empty-title">Nenhum contato encontrado</div>
-            <div class="empty-sub">Tem a lista pronta num e-mail ou planilha? Cole de uma vez.</div>
-            <div class="mt-4" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-              <button class="btn btn-primary" onclick="Contatos.colarLista()">📋 Colar lista</button>
-              <button class="btn btn-secondary" onclick="Contatos.openForm()">+ Cadastrar um por um</button>
-            </div></div>` : `
-          <table class="tbl">
-            <thead><tr><th>Nome</th><th>Empresa</th><th>Cargo</th><th>E-mail</th><th>Telefone</th><th>LinkedIn</th><th>Principal</th><th>Ações</th></tr></thead>
-            <tbody>
-              ${list.map(c => {
-                const empresa = clientes.find(cl => cl.id === c.clienteId);
-                return `<tr>
-                  <td><div class="font-bold">${Utils.escHtml(c.nome)}</div></td>
-                  <td class="text-sm">${Utils.escHtml(empresa?.nome || '—')}</td>
-                  <td class="text-sm text-muted">${Utils.escHtml(c.cargo || '—')}</td>
-                  <td class="text-sm">${c.email ? `<a href="mailto:${Utils.escHtml(c.email)}" style="color:var(--primary)">${Utils.escHtml(c.email)}</a>` : '—'}</td>
-                  <td class="text-sm">
-                    ${c.telefone ? `<span style="display:flex;align-items:center;gap:4px">${Utils.escHtml(c.telefone)} ${Utils.waBtn(c.telefone)}</span>` : '—'}
-                  </td>
-                  <td class="text-sm">${c.linkedin ? `<a href="${Utils.escHtml(c.linkedin)}" target="_blank" style="color:var(--primary)">LinkedIn</a>` : '—'}</td>
-                  <td>${c.principal ? '<span class="badge badge-green">Principal</span>' : ''}</td>
-                  <td>
-                    <div class="tbl-actions">
-                      ${Utils.waBtn(c.telefone, 'me-1')}
-                      <button class="btn btn-xs btn-secondary" onclick="Contatos.openForm('${c.id}')">✏</button>
-                      <button class="btn btn-xs btn-danger" onclick="Contatos.deleteContato('${c.id}')">🗑</button>
-                    </div>
-                  </td>
-                </tr>`;
-              }).join('')}
-            </tbody>
-          </table>`}
-        </div>
+        ${list.length === 0 ? _vazio(contatos.length) : (_vista === 'cartoes' ? _cartoes(list) : _tabela(list))}
       </div>
     `;
   }
+
+  function _vazio(total) {
+    if (total === 0) {
+      return `<div class="empty-state"><div class="empty-icon">\u{1F464}</div>
+        <div class="empty-title">Nenhum contato cadastrado</div>
+        <div class="empty-sub">Tem a lista pronta num e-mail ou planilha? Cole de uma vez.</div>
+        <div class="mt-4" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="Contatos.colarLista()">\u{1F4CB} Colar lista</button>
+          <button class="btn btn-secondary" onclick="Contatos.openForm()">+ Cadastrar um por um</button>
+        </div></div>`;
+    }
+    return `<div class="empty-state"><div class="empty-icon">\u{1F50D}</div>
+      <div class="empty-title">Nenhum contato com esse filtro</div>
+      <button class="btn btn-secondary mt-4" onclick="Contatos.limparFiltros()">Limpar filtros</button></div>`;
+  }
+
+  function _cartoes(list) {
+    return `<div class="ctt-grade">${list.map(c => {
+      const u = ultimoContato(c);
+      const tempo = _corDoTempo(u);
+      const empresa = Utils.getClientName(c.clienteId);
+      const tel = (c.telefone || '').trim();
+      const inicial = Utils.escHtml((c.nome || '?').trim().charAt(0).toUpperCase());
+      return `<div class="ctt-card">
+        <div class="ctt-topo">
+          <div class="ctt-ini">${inicial}</div>
+          <div class="ctt-id">
+            <div class="ctt-nome">${Utils.escHtml(c.nome || '—')}${c.principal ? ' <span class="badge badge-green" style="font-size:9px;vertical-align:middle">principal</span>' : ''}</div>
+            <div class="ctt-cargo">${Utils.escHtml(c.cargo || 'cargo não informado')}</div>
+            <div class="ctt-emp">${empresa && empresa !== '—' ? '\u{1F3E2} ' + Utils.escHtml(empresa) : '<span class="text-muted">sem empresa</span>'}</div>
+          </div>
+        </div>
+        <div class="ctt-tempo" style="color:${tempo.cor}">
+          \u{1F550} Último contato: <b>${tempo.texto}</b>${u && !u.direto ? ' <span class="text-xs text-muted">(pela empresa)</span>' : ''}
+          ${u && u.titulo ? `<div class="ctt-ult" title="${Utils.escHtml(u.titulo)}">${Utils.escHtml(Utils.truncate(u.titulo, 42))}</div>` : ''}
+        </div>
+        <div class="ctt-acoes">
+          ${tel ? `<button class="btn btn-xs" style="background:#25D366;border-color:#25D366;color:#fff" onclick="Contatos.zap('${Utils.escJs(c.id)}')" title="${Utils.escHtml(tel)}">\u{1F4AC} WhatsApp</button>` : ''}
+          ${c.email ? `<a class="btn btn-xs btn-secondary" href="mailto:${Utils.escHtml(c.email)}" title="${Utils.escHtml(c.email)}">\u2709 E-mail</a>` : ''}
+          <button class="btn btn-xs btn-secondary" onclick="Contatos.registrarContato('${Utils.escJs(c.id)}')">\u{1F4DD} Registrar</button>
+          <button class="btn btn-xs btn-ghost" onclick="Contatos.openForm('${Utils.escJs(c.id)}')">\u270F</button>
+        </div>
+      </div>`;
+    }).join('')}</div>`;
+  }
+
+  function _tabela(list) {
+    return `<div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>Nome</th><th>Empresa</th><th>Cargo</th><th>Último contato</th><th>E-mail</th><th>Telefone</th><th>Ações</th></tr></thead>
+        <tbody>
+          ${list.map(c => {
+            const u = ultimoContato(c);
+            const tempo = _corDoTempo(u);
+            return `<tr>
+              <td><div class="font-bold">${Utils.escHtml(c.nome || '—')}</div>${c.principal ? '<span class="badge badge-green text-xs">principal</span>' : ''}</td>
+              <td class="text-sm">${Utils.escHtml(Utils.getClientName(c.clienteId))}</td>
+              <td class="text-sm text-muted">${Utils.escHtml(c.cargo || '—')}</td>
+              <td class="text-sm" style="color:${tempo.cor};font-weight:600">${tempo.texto}</td>
+              <td class="text-sm">${c.email ? `<a href="mailto:${Utils.escHtml(c.email)}" style="color:var(--primary)">${Utils.escHtml(Utils.truncate(c.email, 26))}</a>` : '—'}</td>
+              <td class="text-sm">${c.telefone ? Utils.escHtml(c.telefone) : '—'}</td>
+              <td><div class="tbl-actions">
+                ${c.telefone ? `<button class="btn btn-xs" style="background:#25D366;border-color:#25D366;color:#fff" onclick="Contatos.zap('${Utils.escJs(c.id)}')">\u{1F4AC}</button>` : ''}
+                <button class="btn btn-xs btn-secondary" onclick="Contatos.registrarContato('${Utils.escJs(c.id)}')" title="Registrar conversa">\u{1F4DD}</button>
+                <button class="btn btn-xs btn-secondary" onclick="Contatos.openForm('${Utils.escJs(c.id)}')">\u270F</button>
+                <button class="btn btn-xs btn-danger" onclick="Contatos.deleteContato('${Utils.escJs(c.id)}')">\u{1F5D1}</button>
+              </div></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>`;
+  }
+
+  /* ---------- ações ---------- */
+
+  function zap(id) {
+    const c = DB.get('contatos', id);
+    if (!c || !c.telefone) { Toast.error('Esse contato não tem telefone'); return; }
+    Utils.openWhatsApp(c.telefone);
+  }
+
+  /* Registrar a conversa é o que alimenta "último contato". Sem um caminho
+     de um clique, a data nunca entra e a coluna vira enfeite. */
+  function registrarContato(id) {
+    const c = DB.get('contatos', id);
+    if (!c) return;
+    const tipos = ['ligacao', 'reuniao', 'email', 'nota'];
+    Modal.open({
+      title: 'Registrar contato com ' + Utils.truncate(c.nome || '', 32),
+      saveLabel: 'Registrar',
+      body: `
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Como foi</label>
+            <select class="form-control" id="rcTipo">
+              ${tipos.map(k => `<option value="${k}">${Utils.ATIV_TIPO[k].icon} ${Utils.ATIV_TIPO[k].label}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Quando</label>
+            <input class="form-control" id="rcData" type="date" value="${Utils.todayStr()}">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">O que foi conversado *</label>
+          <input class="form-control" id="rcResumo" placeholder="Ex: pediu orçamento da adequação da prensa" autofocus>
+        </div>
+        <div class="form-group">
+          <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer">
+            <input type="checkbox" id="rcProximo" style="margin-top:3px;width:16px;height:16px">
+            <span class="text-sm">Marcar um próximo passo
+              <div class="text-xs text-muted">Cria uma tarefa pendente para não depender da memória.</div></span>
+          </label>
+        </div>
+        <div class="form-row" id="rcProximoBloco" style="display:none">
+          <div class="form-group" style="flex:2">
+            <label class="form-label">O que fazer</label>
+            <input class="form-control" id="rcProxTitulo" placeholder="Ex: enviar a proposta revisada">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Quando</label>
+            <input class="form-control" id="rcProxData" type="date" value="${Utils.todayStr()}">
+          </div>
+        </div>
+      `,
+      saveCb: () => _salvarContato(id),
+    });
+    setTimeout(() => {
+      const chk = document.getElementById('rcProximo');
+      chk?.addEventListener('change', () => {
+        document.getElementById('rcProximoBloco').style.display = chk.checked ? '' : 'none';
+      });
+    }, 30);
+  }
+
+  function _salvarContato(id) {
+    const c = DB.get('contatos', id);
+    const resumo = document.getElementById('rcResumo').value.trim();
+    if (!resumo) { Utils.focarCampo('rcResumo'); Toast.error('Escreva o que foi conversado'); return; }
+    const tipo = document.getElementById('rcTipo').value;
+    const data = document.getElementById('rcData').value || Utils.todayStr();
+
+    DB.create('atividades', {
+      titulo: Utils.ATIV_TIPO[tipo].label + ' com ' + (c.nome || 'contato'),
+      tipo, prioridade: 'media', status: 'concluida',
+      data, hora: '', horaFim: '', diaInteiro: true, dataFim: '',
+      responsavel: '', clienteId: c.clienteId || '', leadId: '', projetoId: '',
+      contatoId: id,
+      descricao: resumo,
+    });
+
+    let criouProximo = false;
+    if (document.getElementById('rcProximo')?.checked) {
+      const tit = document.getElementById('rcProxTitulo').value.trim();
+      if (tit) {
+        DB.create('atividades', {
+          titulo: tit, tipo: 'followup', prioridade: 'alta', status: 'pendente',
+          data: document.getElementById('rcProxData').value || Utils.todayStr(),
+          hora: '', horaFim: '', diaInteiro: true, dataFim: '',
+          responsavel: '', clienteId: c.clienteId || '', leadId: '', projetoId: '',
+          contatoId: id, descricao: 'Próximo passo com ' + (c.nome || ''),
+        });
+        criouProximo = true;
+      }
+    }
+
+    Modal.close();
+    Toast.success('Contato registrado' + (criouProximo ? ' e próximo passo agendado' : ''));
+    render();
+    if (typeof App !== 'undefined') App.updateNotifBadge?.();
+  }
+
+  function setVista(v) {
+    _vista = v;
+    localStorage.setItem('crm_contatos_vista', v);
+    render();
+  }
+  function setFiltro(k, v) { _filtro[k] = v; render(); }
+  function limparFiltros() { _filtro = { clienteId: '', frieza: '' }; _search = ''; render(); }
 
   function setSearch(v) { _search = v; render(); }
 
@@ -440,6 +669,7 @@ const Contatos = (() => {
   }
 
   return { render, openForm, saveContato, deleteContato, setSearch, addNew,
+           ultimoContato, zap, registrarContato, setVista, setFiltro, limparFiltros, DIAS_FRIO,
            colarLista, _fatiar, _lerRegistro, _criarColados, _jaExiste, _acharTelefone,
            _aplicarEmpresaTodos };
 })();

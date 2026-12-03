@@ -24,6 +24,7 @@ const Equipamentos = (() => {
   const CATEGORIAS_NR13 = ['', 'A', 'B', 'C', 'D', 'E', 'I', 'II', 'III', 'IV', 'V'];
 
   let _filter = { clienteId: '', norma: '', situacao: '' };
+  let _busca = '';
 
   /* ── helpers ─────────────────────────────────────────────────────────── */
   function _proxima(eq) {
@@ -78,6 +79,11 @@ const Equipamentos = (() => {
       const pa = _proxima(a) || '9999', pb = _proxima(b) || '9999';
       return pa.localeCompare(pb);
     });
+    if (_busca) {
+      const t = _busca.toLowerCase();
+      list = list.filter(e => [e.tag, e.descricao, e.local, e.numeroSerie, e.modelo, e.fabricante, e.artNumero, Utils.getClientName(e.clienteId)]
+        .some(v => (v || '').toLowerCase().includes(t)));
+    }
     if (_filter.clienteId) list = list.filter(e => e.clienteId === _filter.clienteId);
     if (_filter.norma) list = list.filter(e => (e.norma || TIPOS[e.tipo]?.norma) === _filter.norma);
     if (_filter.situacao) list = list.filter(e => situacao(e) === _filter.situacao);
@@ -138,6 +144,7 @@ const Equipamentos = (() => {
       <div class="card">
         <div class="card-header">
           <div class="filters">
+            <input class="form-control" id="eqBusca" value="${Utils.escHtml(_busca)}" placeholder="TAG, nº de série, modelo, local..." style="height:32px;max-width:230px;font-size:13px" oninput="Equipamentos.setBusca(this.value)">
             <select class="filter-select" onchange="Equipamentos.setFilter('situacao',this.value)">
               <option value="">Ativos (todas as situações)</option>
               ${Object.entries(SIT).map(([k, s]) => `<option value="${k}" ${_filter.situacao === k ? 'selected' : ''}>${s.label}</option>`).join('')}
@@ -176,7 +183,7 @@ const Equipamentos = (() => {
                 const lead = eq.leadRenovacaoId ? DB.get('leads', eq.leadRenovacaoId) : null;
                 const leadAberto = lead && !['fechado_ganho', 'executado', 'fechado_perdido'].includes(lead.status);
                 return `<tr>
-                  <td><div class="font-bold">${t.icon} ${Utils.escHtml(eq.tag || eq.descricao || '—')}</div><div class="text-xs text-muted">${Utils.escHtml(t.label)}${eq.categoria ? ' · Cat. ' + Utils.escHtml(eq.categoria) : ''}${eq.local ? ' · ' + Utils.escHtml(Utils.truncate(eq.local, 30)) : ''}</div></td>
+                  <td><div class="font-bold">${t.icon} ${Utils.escHtml(eq.tag || eq.descricao || '—')}</div><div class="text-xs text-muted">${Utils.escHtml(t.label)}${eq.categoria ? ' · Cat. ' + Utils.escHtml(eq.categoria) : ''}${eq.local ? ' · ' + Utils.escHtml(Utils.truncate(eq.local, 30)) : ''}</div>${eq.numeroSerie ? `<div class="text-xs text-muted">s/n ${Utils.escHtml(eq.numeroSerie)}${eq.modelo ? ' · ' + Utils.escHtml(eq.modelo) : ''}</div>` : ''}</td>
                   <td class="text-sm">${Utils.escHtml(Utils.getClientName(eq.clienteId))}</td>
                   <td class="text-sm"><span class="badge badge-blue">${Utils.escHtml(eq.norma || t.norma || '—')}</span></td>
                   <td class="text-sm">${eq.ultimaInspecao ? Utils.formatDate(eq.ultimaInspecao) : '—'}${eq.artNumero ? `<div class="text-xs text-muted">ART ${Utils.escHtml(eq.artNumero)}</div>` : ''}</td>
@@ -202,6 +209,16 @@ const Equipamentos = (() => {
   }
 
   function setFilter(k, v) { _filter[k] = v; render(); }
+  let _tBusca = null;
+  function setBusca(v) {
+    _busca = v;
+    clearTimeout(_tBusca);
+    _tBusca = setTimeout(() => {
+      render();
+      const el = document.getElementById('eqBusca');
+      if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+    }, 220);
+  }
 
   /* ── formulário ──────────────────────────────────────────────────────── */
   /* prefillCliente: chamado de dentro da ficha do cliente. O equipamento é
@@ -238,6 +255,20 @@ const Equipamentos = (() => {
           <div class="form-group" style="flex:2">
             <label class="form-label">Descrição</label>
             <input class="form-control" id="eqDescricao" value="${Utils.escHtml(eq?.descricao || '')}" placeholder="Ex.: Caldeira flamotubular 2 t/h — fabricante, ano">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Fabricante</label>
+            <input class="form-control" id="eqFabricante" value="${Utils.escHtml(eq?.fabricante || '')}" placeholder="Ex.: Atlas Copco">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Modelo</label>
+            <input class="form-control" id="eqModelo" value="${Utils.escHtml(eq?.modelo || '')}" placeholder="Ex.: GA 30 VSD">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nº de série</label>
+            <input class="form-control" id="eqSerie" value="${Utils.escHtml(eq?.numeroSerie || '')}" placeholder="Como está na plaqueta" title="A busca do topo encontra o equipamento por este número">
           </div>
         </div>
         <div class="form-row">
@@ -304,6 +335,9 @@ const Equipamentos = (() => {
       norma: document.getElementById('eqNorma').value,
       categoria: document.getElementById('eqCategoria').value,
       local: document.getElementById('eqLocal').value.trim(),
+      fabricante: document.getElementById('eqFabricante')?.value.trim() || '',
+      modelo: document.getElementById('eqModelo')?.value.trim() || '',
+      numeroSerie: document.getElementById('eqSerie')?.value.trim() || '',
       ultimaInspecao: document.getElementById('eqUltima').value || '',
       periodicidadeMeses,
       proximaInspecao: document.getElementById('eqProxima').value || '',
@@ -621,5 +655,5 @@ const Equipamentos = (() => {
 
   function addNew() { openForm(); }
 
-  return { render, openForm, save, deleteEq, setFilter, semearDeProjetos, _criarSemeados, registrarInspecao, gerarOportunidade, gerarOportunidades, autoRenovacoes, agendarVisita, exportCSV, addNew, getVencendo, situacao, proximaInspecao: _proxima, _onTipo, TIPOS, SIT };
+  return { render, openForm, save, deleteEq, setFilter, setBusca, semearDeProjetos, _criarSemeados, registrarInspecao, gerarOportunidade, gerarOportunidades, autoRenovacoes, agendarVisita, exportCSV, addNew, getVencendo, situacao, proximaInspecao: _proxima, _onTipo, TIPOS, SIT };
 })();

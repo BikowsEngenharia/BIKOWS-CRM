@@ -448,6 +448,7 @@ const Propostas = (() => {
           </div>
         </div>
 
+        ${Utils.maisDetalhes(`
         <div class="form-group">
           <label class="form-label">Descrição do Escopo</label>
           <textarea class="form-control" id="fpDesc" rows="3">${Utils.escHtml(p?.descricao||'')}</textarea>
@@ -460,6 +461,7 @@ const Propostas = (() => {
           <label class="form-label">Motivo da revisão (se alterar o valor)</label>
           <input class="form-control" id="fpMotivoRevisao" placeholder="Ex: Ajuste de escopo, negociação de desconto...">
         </div>` : ''}
+        `, 'Mais detalhes: escopo, condições de pagamento e motivo da revisão')}
       `,
       saveCb: () => saveProposta(id),
     });

@@ -2011,6 +2011,7 @@ const Pipeline = (() => {
           <label class="form-label">Telefone / WhatsApp do Contato 💬</label>
           <input class="form-control" id="fContato" value="${Utils.escHtml(lead?.contato||'')}" placeholder="(XX) XXXXX-XXXX" oninput="Utils.autoFormatPhone(this)">
         </div>
+        ${Utils.maisDetalhes(`
         <div class="form-row">
           <div class="form-group">
             <label class="form-label">Proposta Vinculada</label>
@@ -2046,6 +2047,7 @@ const Pipeline = (() => {
           <label class="form-label">Observações</label>
           <textarea class="form-control" id="fObs" rows="3">${Utils.escHtml(lead?.observacoes||'')}</textarea>
         </div>
+        `, 'Mais detalhes: proposta vinculada, motivo de perda, serviços, comissão e observações')}
 
         <!-- SEÇÃO CAMPANHA GOOGLE ADS (exibida só quando origem = Tráfego Pago) -->
         <div id="campanhaTrafegoSection" style="display:${lead?.origemLead==='Tráfego Pago'?'block':'none'};background:var(--teal-light);border:1px solid #99f6e4;border-radius:var(--radius);padding:14px;margin-top:8px">
@@ -2167,8 +2169,7 @@ const Pipeline = (() => {
     /* Mesma regra da caixa de perda, para quem fecha pelo formulario. */
     if (data.status === 'fechado_perdido' && !data.motivoPerda) {
       Toast.error('Escolha o motivo da perda antes de fechar o negócio');
-      const sel = document.getElementById('fMotivo');
-      if (sel) { sel.style.borderColor = 'var(--danger)'; sel.focus(); }
+      Utils.focarCampo('fMotivo');
       return;
     }
 

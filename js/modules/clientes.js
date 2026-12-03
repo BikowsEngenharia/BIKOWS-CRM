@@ -305,20 +305,6 @@ const Clientes = (() => {
       title: id ? 'Editar Cliente' : 'Novo Cliente',
       size: 'modal-lg',
       body: `
-        <!-- AVATAR UPLOAD -->
-        <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">
-          <div id="avatarPreview" style="width:64px;height:64px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
-            ${c?.avatar ? `<img src="${c.avatar}" style="width:100%;height:100%;object-fit:cover">` : `<span style="color:#fff;font-size:24px;font-weight:800">${Utils.escHtml((c?.nome||'?')[0].toUpperCase())}</span>`}
-          </div>
-          <div>
-            <label class="btn btn-xs btn-secondary" style="cursor:pointer">
-              📷 Foto/Logo
-              <input type="file" id="fAvatar" accept="image/*" style="display:none" onchange="Clientes._previewAvatar(event)">
-            </label>
-            ${c?.avatar ? `<button type="button" class="btn btn-xs btn-danger ml-2" onclick="document.getElementById('avatarPreview').innerHTML='<span style=\\'color:#fff;font-size:24px;font-weight:800\\'>${Utils.escHtml((c?.nome||'?')[0].toUpperCase())}</span>';document.getElementById('fAvatarData').value='__remove__'">Remover</button>` : ''}
-          </div>
-          <input type="hidden" id="fAvatarData" value="">
-        </div>
         <div class="form-row">
           <div class="form-group" style="flex:3">
             <label class="form-label">Razão Social / Nome *</label>
@@ -337,27 +323,6 @@ const Clientes = (() => {
               </div>
               <button type="button" class="btn btn-secondary btn-sm" id="btnBuscarCnpj" onclick="Clientes.buscarCNPJ()" style="white-space:nowrap;flex-shrink:0">🔍 Buscar CNPJ</button>
             </div>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label">Segmento</label>
-            <select class="form-control" id="fSegmento">
-              ${config.segmentos.map(s => `<option value="${Utils.escHtml(s)}" ${c?.segmento===s?'selected':''}>${Utils.escHtml(s)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Porte</label>
-            <select class="form-control" id="fPorte">
-              ${['Pequeno','Médio','Grande'].map(p => `<option value="${p}" ${c?.porte===p?'selected':''}>${p}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Status</label>
-            <select class="form-control" id="fAtivo">
-              <option value="true" ${c?.ativo!==false?'selected':''}>Ativo</option>
-              <option value="false" ${c?.ativo===false?'selected':''}>Inativo</option>
-            </select>
           </div>
         </div>
         <div class="form-row">
@@ -387,6 +352,42 @@ const Clientes = (() => {
             <input class="form-control" id="fSite" value="${Utils.escHtml(c?.site||'')}" placeholder="www.empresa.com.br">
           </div>
         </div>
+        ${Utils.maisDetalhes(`
+        <!-- AVATAR UPLOAD -->
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">
+          <div id="avatarPreview" style="width:64px;height:64px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
+            ${c?.avatar ? `<img src="${c.avatar}" style="width:100%;height:100%;object-fit:cover">` : `<span style="color:#fff;font-size:24px;font-weight:800">${Utils.escHtml((c?.nome||'?')[0].toUpperCase())}</span>`}
+          </div>
+          <div>
+            <label class="btn btn-xs btn-secondary" style="cursor:pointer">
+              📷 Foto/Logo
+              <input type="file" id="fAvatar" accept="image/*" style="display:none" onchange="Clientes._previewAvatar(event)">
+            </label>
+            ${c?.avatar ? `<button type="button" class="btn btn-xs btn-danger ml-2" onclick="document.getElementById('avatarPreview').innerHTML='<span style=\\'color:#fff;font-size:24px;font-weight:800\\'>${Utils.escHtml((c?.nome||'?')[0].toUpperCase())}</span>';document.getElementById('fAvatarData').value='__remove__'">Remover</button>` : ''}
+          </div>
+          <input type="hidden" id="fAvatarData" value="">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Segmento</label>
+            <select class="form-control" id="fSegmento">
+              ${config.segmentos.map(s => `<option value="${Utils.escHtml(s)}" ${c?.segmento===s?'selected':''}>${Utils.escHtml(s)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Porte</label>
+            <select class="form-control" id="fPorte">
+              ${['Pequeno','Médio','Grande'].map(p => `<option value="${p}" ${c?.porte===p?'selected':''}>${p}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select class="form-control" id="fAtivo">
+              <option value="true" ${c?.ativo!==false?'selected':''}>Ativo</option>
+              <option value="false" ${c?.ativo===false?'selected':''}>Inativo</option>
+            </select>
+          </div>
+        </div>
         <div class="form-row">
           <div class="form-group">
             <label class="form-label">Engenheiro de Conta / Responsável</label>
@@ -404,6 +405,7 @@ const Clientes = (() => {
           <label class="form-label">Observações</label>
           <textarea class="form-control" id="fObs" rows="3">${Utils.escHtml(c?.observacoes||'')}</textarea>
         </div>
+        `, 'Mais detalhes: foto, código, segmento, porte, responsável, NPS e observações')}
       `,
       saveCb: () => saveCliente(id),
     });

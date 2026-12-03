@@ -610,6 +610,42 @@ const Utils = (() => {
     if (typeof renderDaLista === 'function') renderDaLista();
   }
 
+  /* ====================================================
+     FORMULARIO EM DUAS CAMADAS
+     ====================================================
+     Cadastrar um projeto pedia 43 campos de uma vez. Quem tem 14 projetos
+     para lancar desiste no terceiro. A frente do formulario fica com o
+     que e obrigatorio para o registro existir; o resto entra aqui, aberto
+     so por quem precisa.
+     Os campos continuam no DOM quando a gaveta esta fechada, entao todo
+     saveCb que le por getElementById segue funcionando sem mudar nada. */
+  function maisDetalhes(html, rotulo = 'Mais detalhes', aberto = false) {
+    return `<details class="form-mais"${aberto ? ' open' : ''}>
+      <summary>${escHtml(rotulo)}</summary>
+      <div class="form-mais-corpo">${html}</div>
+    </details>`;
+  }
+
+  /* Erro num campo que esta dentro da gaveta fechada deixava a pessoa
+     olhando para um formulario que recusa salvar sem dizer onde. Abre a
+     gaveta antes de acusar. */
+  function focarCampo(id, marcar = true) {
+    const el = typeof id === 'string' ? document.getElementById(id) : id;
+    if (!el) return null;
+    let p = el.parentElement;
+    while (p) {
+      if (p.tagName === 'DETAILS') p.open = true;
+      p = p.parentElement;
+    }
+    if (marcar) {
+      el.style.borderColor = 'var(--danger)';
+      el.addEventListener('input', () => { el.style.borderColor = ''; }, { once: true });
+    }
+    try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { /* jsdom */ }
+    el.focus();
+    return el;
+  }
+
   return {
     formatCurrency, formatDate, formatDateTime, formatCNPJ, formatPhone,
     timeAgo, daysUntil, isOverdue, isToday, todayStr, localDateStr, localMonthStr, addMonths, parseDate, truncate, escHtml, escJs,
@@ -622,6 +658,7 @@ const Utils = (() => {
     validateCNPJ, autoFormatCNPJ, autoFormatPhone, openWhatsApp, waBtn, labelTables, collapseActions,
     proximoNumero, numeroEmUso, SERIE_PROPOSTA, SERIE_PROJETO, FONTES_CTR, FONTES_PRJ,
     voltarAposSalvar,
+    maisDetalhes, focarCampo,
   };
 })();
 

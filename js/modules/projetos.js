@@ -1219,6 +1219,7 @@ const Projetos = (() => {
           </div>
         </div>
 
+        ${Utils.maisDetalhes(`
         <!-- CUSTOS PARA RENTABILIDADE -->
         <div style="background:var(--bg);border-radius:var(--radius);padding:12px;margin-bottom:16px">
           <div class="font-bold text-sm mb-2">📊 Custos para Rentabilidade</div>
@@ -1329,6 +1330,7 @@ const Projetos = (() => {
           <label class="form-label">Observações</label>
           <textarea class="form-control" id="fpObs" rows="2">${Utils.escHtml(p?.observacoes||'')}</textarea>
         </div>
+        `, 'Mais detalhes: custos, ART, checklist de entrega, etapas e observações')}
       `,
       saveCb: () => saveProjeto(id),
     });

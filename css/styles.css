@@ -2892,3 +2892,24 @@ html[data-theme="dark"] .ficha-aviso {
   gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border);
 }
 .fech-pend-item:last-child { border-bottom: none; }
+
+/* ==========================================
+   FORMULÁRIO EM DUAS CAMADAS
+   A gaveta "Mais detalhes" guarda o que não é obrigatório. Os campos
+   continuam no DOM quando ela está fechada: só a altura da tela muda.
+   ========================================== */
+.form-mais {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  margin: 4px 0 14px; background: var(--surface-2);
+}
+.form-mais > summary {
+  cursor: pointer; padding: 9px 13px; font-size: 13px; font-weight: 600;
+  color: var(--text-secondary); list-style: none; user-select: none;
+  display: flex; align-items: center; gap: 7px;
+}
+.form-mais > summary::-webkit-details-marker { display: none; }
+.form-mais > summary::before { content: '▸'; font-size: 11px; transition: transform .15s; }
+.form-mais[open] > summary::before { transform: rotate(90deg); }
+.form-mais > summary:hover { color: var(--primary); }
+.form-mais[open] > summary { border-bottom: 1px solid var(--border); }
+.form-mais-corpo { padding: 13px 13px 2px; background: var(--surface); border-radius: 0 0 var(--radius) var(--radius); }

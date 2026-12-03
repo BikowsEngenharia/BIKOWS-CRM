@@ -31,6 +31,7 @@ const App = (() => {
     config:     { title: 'Configurações',   module: Config,      addLabel: null },
     prospeccao: { title: 'Prospecção',      mod: 'Prospeccao',  addLabel: null },
     validades:  { title: 'Validades e renovações', module: Validades, addLabel: null },
+    faxina:     { title: 'Faxina do sistema', module: Faxina,    addLabel: null },
   };
 
   /* O módulo da tela: os leves já estão na memória desde o início; os
@@ -250,6 +251,7 @@ const App = (() => {
     if (typeof Licitacoes !== 'undefined' && Licitacoes.autoExpirar) setTimeout(() => { try { Licitacoes.autoExpirar(); } catch (e) { /* silencioso */ } }, 400);
     // Inspeção vencendo vira oportunidade de renovação sozinha (canal 5 do plano)
     if (typeof Validades !== 'undefined' && Validades.avisarPendentes) setTimeout(() => { try { Validades.avisarPendentes(); } catch (e) { /* silencioso */ } }, 900);
+    if (typeof Faxina !== 'undefined' && Faxina.avisarSeHoraDeLimpar) setTimeout(() => { try { Faxina.avisarSeHoraDeLimpar(); } catch (e) { /* silencioso */ } }, 1400);
     // Meu espaço: despesas fixas do mês e salário já pago entram sozinhos
     if (typeof Pessoal !== 'undefined' && Pessoal.autoSincronizar) setTimeout(() => { try { Pessoal.autoSincronizar(); } catch (e) { /* silencioso */ } }, 1400);
     // Aplicar restrições de navegação após carregamento inicial

@@ -203,6 +203,15 @@ const Config = (() => {
           </div>
         </div>
 
+        <!-- Faxina do sistema -->
+        <div class="card">
+          <div class="card-header"><div class="card-title">🧹 Faxina do sistema</div></div>
+          <div class="card-body">
+            <p class="text-sm text-muted mb-3">Varredura em nove pontos que sujam o número do mês: negócio ganho que nunca virou serviço, proposta vencida ainda contando como aberta, equipamento que nunca vai avisar vencimento, vínculo apontando para registro apagado. <strong>Ela nunca apaga nada</strong>: desvincula, acerta campo que o próprio sistema calcula, e aponta o que depende da sua decisão.</p>
+            <button class="btn btn-primary" onclick="App.navigate('faxina')">🧹 Abrir a faxina</button>
+          </div>
+        </div>
+
         <!-- Backup e Restauração (consolidado) -->
         <div class="card">
           <div class="card-header"><div class="card-title">💾 Backup e Restauração</div></div>

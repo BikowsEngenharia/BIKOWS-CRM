@@ -265,6 +265,7 @@ const Hoje = (() => {
             <button onclick="Hoje.setHorizonte(0)" style="padding:7px 14px;border:none;font-size:12.5px;font-weight:600;cursor:pointer;${_horizonte === 0 ? 'background:var(--primary);color:#fff' : 'background:var(--surface);color:var(--text-muted)'}">Hoje</button>
             <button onclick="Hoje.setHorizonte(7)" style="padding:7px 14px;border:none;border-left:1px solid var(--border);font-size:12.5px;font-weight:600;cursor:pointer;${_horizonte === 7 ? 'background:var(--primary);color:#fff' : 'background:var(--surface);color:var(--text-muted)'}">7 dias</button>
           </div>
+          <button class="btn btn-sm btn-secondary" onclick="ResumoSemana.abrir()" title="A semana em cinco linhas, pronta para mandar no WhatsApp">📆 Resumo da semana</button>
           <button class="btn btn-sm btn-secondary" onclick="App.quickCapture()" title="Captura rápida (Q)">⚡ Anotar</button>
         </div>
       </div>

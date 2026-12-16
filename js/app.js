@@ -120,6 +120,39 @@ const App = (() => {
     },
   };
 
+  /* ===== Permissão de acesso =====
+     Uma função só, consultada pelo roteador, pelo menu lateral e pelo
+     submenu. Antes a regra existia em dois lugares e o submenu não
+     consultava nenhum, então ele oferecia tela que o roteador barrava. */
+  function _paginasPermitidas() {
+    try {
+      const emailLogado = typeof Auth !== 'undefined' ? (Auth.getCurrentEmail?.() || '') : '';
+      const perfil = (DB.getConfig().usuariosPerfis || [])
+        .find(u => u.email?.toLowerCase() === emailLogado);
+      const role = perfil?.role || 'admin'; // sem perfil configurado: acesso total
+      const rolePages = typeof Config !== 'undefined' ? Config.getRolePages?.() : null;
+      return rolePages ? (rolePages[role] ?? null) : null; // null = tudo
+    } catch (e) {
+      console.warn('[App] _paginasPermitidas:', e);
+      return null; // na dúvida não tranca o usuário para fora do sistema
+    }
+  }
+
+  function _podeVer(page) {
+    const permitidas = _paginasPermitidas();
+    return !permitidas || permitidas.includes(page);
+  }
+
+  /* A primeira tela do grupo que este perfil alcança, ou null se nenhuma.
+     É o que o link do menu passa a abrir: sem isso, esconder a primeira tela
+     do grupo derrubava o grupo inteiro junto, levando telas permitidas. */
+  function _primeiraDoGrupo(grupo) {
+    const g = GRUPOS[grupo];
+    if (!g) return null;
+    const achou = g.itens.find(i => _podeVer(i.page));
+    return achou ? achou.page : null;
+  }
+
   /* A qual grupo esta página pertence (ou null, se é tela solta). */
   function _grupoDe(page) {
     return Object.keys(GRUPOS).find(g => GRUPOS[g].itens.some(i => i.page === page)) || null;
@@ -161,7 +194,10 @@ const App = (() => {
     if (!el) return;
     if (!grupo) { el.style.display = 'none'; el.innerHTML = ''; return; }
     el.style.display = '';
-    const itens = GRUPOS[grupo].itens;
+    /* O submenu só oferece tela que este perfil alcança: antes ele listava
+       todas e o clique caía no bloqueio do roteador. */
+    const itens = GRUPOS[grupo].itens.filter(i => _podeVer(i.page));
+    if (!itens.length) { el.style.display = 'none'; el.innerHTML = ''; return; }
     const vazias = itens.filter(i => i.page !== page && _telaVazia(i.page));
     const visiveis = _mostrarVazias ? itens : itens.filter(i => !vazias.includes(i));
     const botoes = visiveis.map(i => `
@@ -392,18 +428,10 @@ const App = (() => {
   function navigate(page) {
     if (!PAGES[page]) page = 'dashboard';
     // Verificar permissão para a página
-    try {
-      const emailLogado = typeof Auth !== 'undefined' ? (Auth.getCurrentEmail?.() || '') : '';
-      const cfg = DB.getConfig();
-      const perfil = (cfg.usuariosPerfis || []).find(u => u.email?.toLowerCase() === emailLogado);
-      const role = perfil?.role || 'admin';
-      const rolePages = typeof Config !== 'undefined' ? Config.getRolePages?.() : null;
-      const paginasPermitidas = rolePages?.[role];
-      if (paginasPermitidas && !paginasPermitidas.includes(page)) {
-        Toast.error('Você não tem permissão para acessar esta seção.');
-        page = 'dashboard';
-      }
-    } catch(e) { /* silencioso */ }
+    if (!_podeVer(page)) {
+      Toast.error('Você não tem permissão para acessar esta seção.');
+      page = 'dashboard';
+    }
     _currentPage = page;
 
     /* A ficha do cliente ocupa a área de conteúdo. Trocar de tela pelo menu
@@ -1398,16 +1426,38 @@ const App = (() => {
       const rolePages = typeof Config !== 'undefined' ? Config.getRolePages?.() : null;
       if (!rolePages) return; // Config não carregado ainda
 
-      const paginasPermitidas = rolePages[role]; // null = tudo
+      /* Visibilidade dos links do menu lateral.
 
-      // Aplicar visibilidade nos links do sidebar
-      document.querySelectorAll('.nav-link[data-page]').forEach(link => {
-        const page = link.dataset.page;
-        if (!paginasPermitidas || paginasPermitidas.includes(page)) {
+         O link de um grupo abre a primeira tela do grupo, então olhar só o
+         data-page dele escondia o grupo inteiro quando essa primeira tela era
+         restrita, levando junto telas que o perfil podia ver. Um grupo some
+         apenas quando NENHUMA das telas dele é permitida; caso contrário o
+         link passa a abrir a primeira tela permitida. */
+      document.querySelectorAll('.nav-link[data-page], .bottom-nav-item[data-page]').forEach(link => {
+        const grupo = link.dataset.grupo;
+        const destino = grupo
+          ? _primeiraDoGrupo(grupo)
+          : (_podeVer(link.dataset.page) ? link.dataset.page : null);
+        if (destino) {
           link.style.display = '';
+          link.dataset.page = destino;
         } else {
           link.style.display = 'none';
         }
+      });
+
+      /* Título de seção sem nenhum link visível embaixo é só ruído: para o
+         perfil Comercial sobravam "FINANCEIRO" e "PESSOAL" encabeçando nada.
+         A seção vai até o próximo título. */
+      const rotulos = [...document.querySelectorAll('.nav-section-label')];
+      rotulos.forEach(rotulo => {
+        let temLink = false;
+        let el = rotulo.nextElementSibling;
+        while (el && !el.classList.contains('nav-section-label')) {
+          if (el.matches?.('.nav-link[data-page]') && el.style.display !== 'none') { temLink = true; break; }
+          el = el.nextElementSibling;
+        }
+        rotulo.style.display = temLink ? '' : 'none';
       });
 
       // Atualizar role visível no sidebar

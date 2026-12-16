@@ -735,12 +735,31 @@ const Config = (() => {
     viewer:     { label: 'Visualizador', cor: '#94a3b8', desc: 'Somente Dashboard e Relatórios' },
   };
 
-  // Páginas permitidas por perfil
+  /* Páginas que nunca entram num perfil comum, com o motivo de cada uma.
+     Quem precisar de uma delas recebe o perfil Admin, e não um remendo nesta
+     lista: são telas com dado pessoal, salário ou poder de alterar registro
+     em massa. */
+  const SO_ADMIN = {
+    pessoal: 'Meu Financeiro: são as contas pessoais do dono, não as da empresa.',
+    rh:      'RH / Folha: mostra o salário de cada funcionário.',
+    agenda:  'Agenda Pessoal: blocos de tempo particulares.',
+    plano:   'Plano de Negócios: metas, estratégia e números da direção.',
+    faxina:  'Faxina do sistema: altera registro em massa, mesmo sem apagar nada.',
+  };
+
+  /* Páginas permitidas por perfil. null = tudo.
+
+     REGRA: toda página registrada em App.PAGES precisa aparecer aqui ou em
+     SO_ADMIN. Ao criar uma tela nova, inclua-a numa das duas. Esquecer disso
+     não gera erro nenhum: a tela simplesmente some para quem não é Admin e
+     ninguém percebe. Foi o que aconteceu com Validades, Capacidade,
+     Prospecção, Marketing e Tráfego até 15/12/2026. O teste
+     .tests/test_perfis.js existe para nao deixar repetir. */
   const ROLE_PAGES = {
-    admin:      null, // null = tudo
-    comercial:  ['hoje','dashboard','pipeline','clientes','contatos','propostas','orcamento','atividades','calendario','relatorios','metas','config','equipamentos','visitas'],
-    tecnico:    ['hoje','dashboard','projetos','atividades','clientes','contatos','calendario','relatorios','licitacoes','config','visitas','equipamentos','documentos'],
-    financeiro: ['hoje','dashboard','financeiro','relatorios','clientes','contatos','contratos','config'],
+    admin:      null,
+    comercial:  ['hoje','dashboard','pipeline','clientes','contatos','propostas','orcamento','atividades','calendario','relatorios','metas','config','equipamentos','visitas','prospeccao','marketing','trafego','validades','documentos'],
+    tecnico:    ['hoje','dashboard','projetos','atividades','clientes','contatos','calendario','relatorios','licitacoes','config','visitas','equipamentos','documentos','validades','capacidade'],
+    financeiro: ['hoje','dashboard','financeiro','relatorios','clientes','contatos','contratos','config','validades'],
     viewer:     ['hoje','dashboard','relatorios'],
   };
 
@@ -901,6 +920,7 @@ const Config = (() => {
   // Expor ROLE_PAGES para o App.js
   function getRolePages() { return ROLE_PAGES; }
   function getRoles() { return ROLES; }
+  function getSoAdmin() { return SO_ADMIN; }
 
   return { savePrecificacao,
     render, saveEmpresa, saveUsuario, saveFinanceiro,
@@ -908,7 +928,7 @@ const Config = (() => {
     resetData, saveNotificacoes, toggleEmailDest, exportBackup, importBackup,
     filterAudit, clearAudit, toggleGcal,
     addUsuarioPerfil, editUsuarioPerfil, removeUsuarioPerfil,
-    getRolePages, getRoles,
+    getRolePages, getRoles, getSoAdmin,
     addTemplateProposta, editTemplateProposta, removeTemplateProposta,
   };
 })();

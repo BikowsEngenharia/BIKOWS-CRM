@@ -8,8 +8,9 @@ const Financeiro = (() => {
   let _dremes = Utils.todayStr().substring(0, 7);
   let _regime = 'caixa';          // 'caixa' | 'competencia'
   let _filtServ = { status:'', busca:'', semCusto:false, orcamento:'' };
-  const _consAberto = {};         // quais achados da consistencia estao expandidos
+  const _consAberto = {};
   const _dreAberto = { serv:false, custo:false, pessoal:false };
+  let _filtRet = { beneficiario:'', tipo:'', mes:Utils.todayStr().substring(0,7) };
 
   const CATS_R = ['Serviços de Engenharia','NR-12 / Segurança','Projetos Estruturais','Treinamentos','Consultorias','Atlas / Produtos','Outros'];
   const CATS_D = ['Folha de Pagamento','Encargos/FGTS','Materiais','Aluguel/Estrutura','Combustível','Marketing','TI/Softwares','Contabilidade','Subcontratados','Outros'];
@@ -25,7 +26,7 @@ const Financeiro = (() => {
         </div>
       </div>
       <div class="tabs mb-4">
-        ${[['visao_geral','Visão Geral'],['servicos','Serviços'],['lancamentos','Lançamentos'],['receber','Contas a Receber'],['pagar','Contas a Pagar'],['dre','DRE'],['fluxo','Fluxo de Caixa'],['despesas_fixas','Despesas Fixas'],['dividas','Dívidas'],['ativos','Ativos'],['consistencia','Consistência'],['fechamento','Fechamento']].map(([id,lb])=>`<button class="tab-btn ${_tab===id?'active':''}" onclick="Financeiro.setTab('${id}')">${lb}</button>`).join('')}
+        ${[['visao_geral','Visão Geral'],['entrada_rapida','Entrada Rápida'],['servicos','Serviços'],['lancamentos','Lançamentos'],['receber','Contas a Receber'],['pagar','Contas a Pagar'],['retiradas','Retiradas'],['lucros','Distribuição de Lucro'],['dre','DRE'],['fluxo','Fluxo de Caixa'],['despesas_fixas','Despesas Fixas'],['dividas','Dívidas'],['ativos','Ativos'],['consistencia','Consistência'],['fechamento','Fechamento']].map(([id,lb])=>`<button class="tab-btn ${_tab===id?'active':''}" onclick="Financeiro.setTab('${id}')">${lb}</button>`).join('')}
       </div>
       <div id="finContent"></div>`;
     renderTab();
@@ -48,6 +49,9 @@ const Financeiro = (() => {
       case 'despesas_fixas': el.innerHTML=buildDespesasFixas(); break;
       case 'dividas':        el.innerHTML=buildDividas(); break;
       case 'ativos':         el.innerHTML=buildAtivos(); break;
+      case 'retiradas':      el.innerHTML=buildRetiradas(); break;
+      case 'lucros':         el.innerHTML=buildLucros(); break;
+      case 'entrada_rapida': el.innerHTML=buildEntradaRapida(); break;
     }
   }
 
@@ -216,9 +220,9 @@ const Financeiro = (() => {
               <td class="font-bold ${iR?'text-success':'text-danger'}">${Utils.formatCurrency(l.valor)}</td>
               <td><span class="badge ${stCls}">${stLb}</span></td>
               <td><div class="tbl-actions">
-                <button class="btn btn-xs btn-secondary" onclick="Financeiro.editLanc('${l.id}')"></button>
+                <button class="btn btn-xs btn-secondary" onclick="Financeiro.editLanc('${l.id}')">Editar</button>
                 <button class="btn btn-xs btn-success" onclick="Financeiro.marcarPago('${l.id}')" title="Marcar como pago/recebido">Pago</button>
-                <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteLanc('${l.id}')"></button>
+                <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteLanc('${l.id}')">Excluir</button>
               </div></td>
             </tr>`;
           }).join('')}</tbody></table>`}
@@ -273,7 +277,7 @@ const Financeiro = (() => {
         }).join('')}
         <div class="flex gap-2 mt-2">
           <button class="btn btn-xs btn-secondary" onclick="Financeiro.editRecebivel('${r.id}')">Editar</button>
-          <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteRecebivel('${r.id}')"></button>
+          <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteRecebivel('${r.id}')">Excluir</button>
         </div>
       </div>
     </div>`;
@@ -322,8 +326,8 @@ const Financeiro = (() => {
               <td><span class="badge ${sc}">${sl}</span></td>
               <td><div class="tbl-actions">
                 ${p.status==='pendente'?`<button class="btn btn-xs btn-success" onclick="Financeiro.pagarConta('${p.id}')">Pagar</button>`:''}
-                <button class="btn btn-xs btn-secondary" onclick="Financeiro.editContaPagar('${p.id}')"></button>
-                <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteContaPagar('${p.id}')"></button>
+                <button class="btn btn-xs btn-secondary" onclick="Financeiro.editContaPagar('${p.id}')">Editar</button>
+                <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteContaPagar('${p.id}')">Excluir</button>
               </div></td>
             </tr>`;
           }).join('')}</tbody></table>`}
@@ -1167,7 +1171,7 @@ const Financeiro = (() => {
     <div class="form-group" style="flex:1;margin:0"><input class="form-control parc-val" type="text" inputmode="decimal" placeholder="Valor (0,00)" value="${Utils.moneyToInput(p.valor)}"></div>
     <div class="form-group" style="flex:1;margin:0"><input class="form-control parc-venc" type="date" value="${p.vencimento||''}"></div>
     <select class="form-control parc-status" style="min-width:110px"><option value="a_vencer" ${(p.status||'a_vencer')==='a_vencer'?'selected':''}>A Vencer</option><option value="recebido" ${p.status==='recebido'?'selected':''}>Recebido</option></select>
-    <button class="btn btn-xs btn-danger" type="button" onclick="this.closest('.parc-form-row').remove()"></button>
+    <button class="btn btn-xs btn-danger" type="button" onclick="this.closest('.parc-form-row').remove()">Remover</button>
   </div>`;}
   function _addPF(){const c=document.getElementById('frParcelas');if(!c)return;const d=document.createElement('div');d.innerHTML=pfRow({},c.querySelectorAll('.parc-form-row').length);c.appendChild(d.firstElementChild);}
   function saveRecebivel(id){
@@ -1390,9 +1394,9 @@ const Financeiro = (() => {
           <td class="text-sm">${d.vencimento_dia||'—'}</td>
           <td><span class="badge ${d.ativo!==false?'badge-green':'badge-gray'}">${d.ativo!==false?'Ativa':'Inativa'}</span></td>
           <td><div class="tbl-actions">
-            <button class="btn btn-xs btn-secondary" onclick="Financeiro.openFormDespFixa('${d.id}')"></button>
+            <button class="btn btn-xs btn-secondary" onclick="Financeiro.openFormDespFixa('${d.id}')">Editar</button>
             <button class="btn btn-xs ${d.ativo!==false?'btn-ghost':'btn-success'}" onclick="Financeiro.toggleDespFixa('${d.id}')">${d.ativo!==false?'Desativar':'Ativar'}</button>
-            <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteDespFixa('${d.id}')"></button>
+            <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteDespFixa('${d.id}')">Excluir</button>
           </div></td>
         </tr>`).join('')}</tbody></table></div>`}
       </div>`;
@@ -1484,8 +1488,8 @@ const Financeiro = (() => {
             <td style="min-width:100px"><div style="display:flex;align-items:center;gap:4px"><div style="flex:1;height:6px;background:var(--border);border-radius:4px"><div style="width:${pct}%;height:100%;background:${pct===100?'#10b981':'#2563eb'};border-radius:4px"></div></div><span class="text-xs">${pagas}/${total}</span></div></td>
             <td><div class="tbl-actions">
               ${(d.valor_restante||0)>0?`<button class="btn btn-xs btn-success" onclick="Financeiro.pagarParcelaDivida('${d.id}')" title="Registrar pagamento de 1 parcela">Pagar</button>`:''}
-              <button class="btn btn-xs btn-secondary" onclick="Financeiro.openFormDivida('${d.id}')"></button>
-              <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteDivida('${d.id}')"></button>
+              <button class="btn btn-xs btn-secondary" onclick="Financeiro.openFormDivida('${d.id}')">Editar</button>
+              <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteDivida('${d.id}')">Excluir</button>
             </div></td>
           </tr>`;
         }).join('')}</tbody></table></div>`}
@@ -1575,8 +1579,8 @@ const Financeiro = (() => {
           <td class="text-sm text-muted">${Utils.formatDate(a.data_aquisicao)}</td>
           <td class="text-sm">${a.depreciacao_anual?a.depreciacao_anual+'%':'—'}</td>
           <td><div class="tbl-actions">
-            <button class="btn btn-xs btn-secondary" onclick="Financeiro.openFormAtivo('${a.id}')"></button>
-            <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteAtivo('${a.id}')"></button>
+            <button class="btn btn-xs btn-secondary" onclick="Financeiro.openFormAtivo('${a.id}')">Editar</button>
+            <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteAtivo('${a.id}')">Excluir</button>
           </div></td>
         </tr>`).join('')}</tbody></table></div>`}
       </div>`;
@@ -1611,5 +1615,340 @@ const Financeiro = (() => {
   }
   function deleteAtivo(id){Utils.confirmDelete('este ativo',()=>{DB.remove('ativos_empresa',id);Toast.success('Removido');renderTab();});}
 
-  return {render,setTab,setFiltLanc,setRegime,setFiltServ,limparFiltServ,toggleDre,toggleCons,detalheServico,limparFiltros,setFiltPagar,setDreMes,novoLancamento,novaDespesa,editLanc,marcarPago,deleteLanc,novoRecebivel,editRecebivel,marcarRecebido,addParcela,deleteRecebivel,novaContaPagar,editContaPagar,pagarConta,deleteContaPagar,_trocarTipo,_addPF,addNew,drillDown,openFormDespFixa,toggleDespFixa,deleteDespFixa,gerarContasDoMes,openFormDivida,deleteDivida,pagarParcelaDivida,openFormAtivo,deleteAtivo,openQuitarAteModal,_atualizarPreviaQuitar,openSaldoInicial};
+  /* ---- RETIRADAS E PRÓ-LABORE ---- */
+  const TIPOS_RET = {pro_labore:'Pró-labore',distribuicao:'Distribuição',adiantamento:'Adiantamento',reembolso:'Reembolso'};
+  const COR_RET = {pro_labore:'badge-blue',distribuicao:'badge-green',adiantamento:'badge-yellow',reembolso:'badge-gray'};
+
+  function setFiltRet(k,v){_filtRet[k]=v;renderTab();}
+  function limparFiltRet(){_filtRet={beneficiario:'',tipo:'',mes:Utils.todayStr().substring(0,7)};renderTab();}
+
+  function buildRetiradas(){
+    const mes=_filtRet.mes||Utils.todayStr().substring(0,7);
+    const ano=mes.substring(0,4);
+    let list=DB.getAll('retiradas');
+    const benefs=[...new Set(list.map(r=>r.beneficiario).filter(Boolean))].sort();
+    if(_filtRet.beneficiario) list=list.filter(r=>r.beneficiario===_filtRet.beneficiario);
+    if(_filtRet.tipo) list=list.filter(r=>r.tipo===_filtRet.tipo);
+    const doMes=list.filter(r=>(r.mes_referencia||r.data||'').startsWith(mes));
+    const doAno=list.filter(r=>(r.mes_referencia||r.data||'').startsWith(ano));
+    const totalMes=doMes.reduce((s,r)=>s+(Number(r.valor)||0),0);
+    const totalPL=doMes.filter(r=>r.tipo==='pro_labore').reduce((s,r)=>s+(Number(r.valor)||0),0);
+    const totalDist=doMes.filter(r=>r.tipo==='distribuicao').reduce((s,r)=>s+(Number(r.valor)||0),0);
+    const totalAno=doAno.reduce((s,r)=>s+(Number(r.valor)||0),0);
+    list.sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+
+    const porBenef={};
+    doMes.forEach(r=>{const b=r.beneficiario||'Sem nome';porBenef[b]=(porBenef[b]||0)+(Number(r.valor)||0);});
+
+    return `
+      <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+        <div class="kpi-card" style="--kpi-color:#1D4F8C"><div class="kpi-label">Total do Mês</div><div class="kpi-value" style="font-size:19px">${Utils.formatCurrency(totalMes)}</div><div class="kpi-sub">${doMes.length} retirada(s)</div></div>
+        <div class="kpi-card" style="--kpi-color:#2563eb"><div class="kpi-label">Pró-labore</div><div class="kpi-value" style="font-size:19px">${Utils.formatCurrency(totalPL)}</div><div class="kpi-sub">no mês</div></div>
+        <div class="kpi-card" style="--kpi-color:#10b981"><div class="kpi-label">Distribuições</div><div class="kpi-value" style="font-size:19px">${Utils.formatCurrency(totalDist)}</div><div class="kpi-sub">no mês</div></div>
+        <div class="kpi-card" style="--kpi-color:#7c3aed"><div class="kpi-label">Total no Ano</div><div class="kpi-value" style="font-size:19px">${Utils.formatCurrency(totalAno)}</div><div class="kpi-sub">${doAno.length} retirada(s) em ${ano}</div></div>
+      </div>
+
+      ${Object.keys(porBenef).length>0?`<div class="card mb-4"><div class="card-header"><div class="card-title">Resumo por Beneficiário — ${mes}</div></div>
+        <div class="card-body" style="padding:0"><table class="tbl"><thead><tr><th>Beneficiário</th><th>Total no Mês</th><th>% do Total</th></tr></thead>
+        <tbody>${Object.entries(porBenef).sort((a,b)=>b[1]-a[1]).map(([nome,val])=>`<tr>
+          <td class="font-semibold">${Utils.escHtml(nome)}</td>
+          <td class="font-bold">${Utils.formatCurrency(val)}</td>
+          <td class="text-sm text-muted">${totalMes>0?Math.round(val/totalMes*100):0}%</td>
+        </tr>`).join('')}</tbody></table></div></div>`:''}
+
+      <div class="card">
+        <div class="card-header" style="flex-wrap:wrap;gap:8px">
+          <div class="filters">
+            <input type="month" class="form-control" style="max-width:150px;padding:5px 8px;font-size:12px" value="${_filtRet.mes}" onchange="Financeiro.setFiltRet('mes',this.value)">
+            <select class="filter-select" onchange="Financeiro.setFiltRet('beneficiario',this.value)"><option value="">Todos beneficiários</option>${benefs.map(b=>`<option value="${Utils.escHtml(b)}" ${_filtRet.beneficiario===b?'selected':''}>${Utils.escHtml(b)}</option>`).join('')}</select>
+            <select class="filter-select" onchange="Financeiro.setFiltRet('tipo',this.value)"><option value="">Todos tipos</option>${Object.entries(TIPOS_RET).map(([k,v])=>`<option value="${k}" ${_filtRet.tipo===k?'selected':''}>${v}</option>`).join('')}</select>
+            ${(_filtRet.beneficiario||_filtRet.tipo)?`<button class="btn btn-xs btn-ghost" onclick="Financeiro.limparFiltRet()">Limpar</button>`:''}
+          </div>
+          <button class="btn btn-sm btn-primary" onclick="Financeiro.openFormRetirada(null)">+ Nova Retirada</button>
+        </div>
+        <div class="table-wrap">
+          ${list.length===0?'<div class="empty-state"><div class="empty-title">Nenhuma retirada registrada</div></div>':`
+          <table class="tbl"><thead><tr><th>Data</th><th>Beneficiário</th><th>Tipo</th><th>Referência</th><th>Valor</th><th>Ações</th></tr></thead>
+          <tbody>${list.map(r=>`<tr>
+            <td class="text-sm">${Utils.formatDate(r.data)}</td>
+            <td class="font-semibold">${Utils.escHtml(r.beneficiario||'—')}</td>
+            <td><span class="badge ${COR_RET[r.tipo]||'badge-gray'}">${TIPOS_RET[r.tipo]||r.tipo}</span></td>
+            <td class="text-sm text-muted">${r.mes_referencia||'—'}</td>
+            <td class="font-bold text-danger">${Utils.formatCurrency(r.valor)}</td>
+            <td><div class="tbl-actions">
+              <button class="btn btn-xs btn-secondary" onclick="Financeiro.openFormRetirada('${r.id}')">Editar</button>
+              <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteRetirada('${r.id}')">Excluir</button>
+            </div></td>
+          </tr>`).join('')}</tbody></table>`}
+        </div>
+      </div>`;
+  }
+
+  function openFormRetirada(id){
+    const r=id?DB.get('retiradas',id):null;
+    const benefs=[...new Set(DB.getAll('retiradas').map(x=>x.beneficiario).filter(Boolean))].sort();
+    Modal.open({title:id?'Editar Retirada':'+ Nova Retirada',body:`
+      <div class="form-row">
+        <div class="form-group" style="flex:2"><label class="form-label">Beneficiário *</label>
+          <input class="form-control" id="rtBenef" value="${Utils.escHtml(r?.beneficiario||'')}" list="rtBenefList" placeholder="Nome do sócio / beneficiário">
+          <datalist id="rtBenefList">${benefs.map(b=>`<option value="${Utils.escHtml(b)}">`).join('')}</datalist>
+        </div>
+        <div class="form-group"><label class="form-label">Tipo</label><select class="form-control" id="rtTipo">${Object.entries(TIPOS_RET).map(([k,v])=>`<option value="${k}" ${r?.tipo===k?'selected':''}>${v}</option>`).join('')}</select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Valor (R$) *</label><input class="form-control" id="rtValor" type="text" inputmode="decimal" value="${Utils.moneyToInput(r?.valor)}" placeholder="0,00"></div>
+        <div class="form-group"><label class="form-label">Data</label><input class="form-control" id="rtData" type="date" value="${r?.data||Utils.todayStr()}"></div>
+        <div class="form-group"><label class="form-label">Mês Referência</label><input class="form-control" id="rtMes" type="month" value="${r?.mes_referencia||Utils.todayStr().substring(0,7)}"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Observações</label><textarea class="form-control" id="rtObs" rows="2">${Utils.escHtml(r?.observacoes||'')}</textarea></div>`,
+      saveCb:()=>{
+        const beneficiario=document.getElementById('rtBenef').value.trim();if(!beneficiario){Toast.error('Beneficiário obrigatório');return;}
+        const valor=Utils.parseMoney(document.getElementById('rtValor').value);if(!valor){Toast.error('Valor inválido');return;}
+        const data={beneficiario,tipo:document.getElementById('rtTipo').value,valor,data:document.getElementById('rtData').value,mes_referencia:document.getElementById('rtMes').value,observacoes:document.getElementById('rtObs').value};
+        if(id){
+          DB.update('retiradas',id,data);
+          const lancExist=DB.getAll('lancamentos').find(l=>l.retiradaId===id);
+          if(lancExist)DB.update('lancamentos',lancExist.id,{descricao:`${TIPOS_RET[data.tipo]||data.tipo} — ${data.beneficiario}`,valor:data.valor,data:data.data,categoria:'Retiradas/Pró-labore'});
+          Toast.success('Atualizado');
+        }else{
+          const retId=DB.create('retiradas',data);
+          DB.create('lancamentos',{tipo:'despesa',categoria:'Retiradas/Pró-labore',descricao:`${TIPOS_RET[data.tipo]||data.tipo} — ${data.beneficiario}`,valor:data.valor,data:data.data,status:'pago',retiradaId:retId,observacoes:'Gerado automaticamente da retirada.'});
+          Toast.success('Retirada registrada');
+        }
+        Modal.close();renderTab();
+      }
+    });
+  }
+  function deleteRetirada(id){
+    Utils.confirmDelete('esta retirada',()=>{
+      const lancExist=DB.getAll('lancamentos').find(l=>l.retiradaId===id);
+      if(lancExist)DB.remove('lancamentos',lancExist.id);
+      DB.remove('retiradas',id);Toast.success('Removida');renderTab();
+    });
+  }
+
+  /* ---- DISTRIBUIÇÃO DE LUCRO ---- */
+  function buildLucros(){
+    const list=DB.getAll('distribuicoes_lucro').sort((a,b)=>(b.data_distribuicao||'').localeCompare(a.data_distribuicao||''));
+    const mesAtual=Utils.todayStr().substring(0,7);
+    let resultadoAtual=null;
+    if(typeof FinNucleo!=='undefined'){
+      const c=FinNucleo.consolidado({de:mesAtual+'-01',ate:mesAtual+'-31',regime:'caixa'});
+      resultadoAtual=c.resultado;
+    }
+    const STATUS_LB={pendente:'Pendente',aprovado:'Aprovado',pago:'Pago'};
+    const STATUS_COR={pendente:'badge-yellow',aprovado:'badge-blue',pago:'badge-green'};
+    return `
+      <div class="card mb-4" style="border-left:3px solid var(--primary,#1D4F8C)">
+        <div class="card-body" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <div>
+            <div class="text-xs text-muted">Resultado operacional do mês atual (${mesAtual})</div>
+            <div class="font-extrabold" style="font-size:18px;color:${resultadoAtual!=null&&resultadoAtual>=0?'var(--ok-txt)':'var(--ruim-txt)'}">${resultadoAtual!=null?Utils.formatCurrency(resultadoAtual):'Núcleo não carregado'}</div>
+          </div>
+          <button class="btn btn-sm btn-primary" onclick="Financeiro.openFormLucro(null)">+ Nova Distribuição</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">Histórico de Distribuições</div></div>
+        <div class="table-wrap">
+          ${list.length===0?'<div class="empty-state"><div class="empty-title">Nenhuma distribuição de lucro registrada</div></div>':`
+          <table class="tbl"><thead><tr><th>Período</th><th>Lucro Apurado</th><th>Sócios</th><th>Data</th><th>Status</th><th>Ações</th></tr></thead>
+          <tbody>${list.map(d=>{
+            const socios=(d.socios||[]).map(s=>`${Utils.escHtml(s.nome)} (${s.percentual}%)`).join(', ');
+            return `<tr>
+              <td class="font-semibold text-sm">${d.periodo_de||'—'} a ${d.periodo_ate||'—'}</td>
+              <td class="font-bold">${Utils.formatCurrency(d.lucro_apurado)}</td>
+              <td class="text-xs text-muted" style="max-width:200px">${socios||'—'}</td>
+              <td class="text-sm">${Utils.formatDate(d.data_distribuicao)}</td>
+              <td><span class="badge ${STATUS_COR[d.status]||'badge-gray'}">${STATUS_LB[d.status]||d.status}</span></td>
+              <td><div class="tbl-actions">
+                ${d.status==='pendente'?`<button class="btn btn-xs btn-success" onclick="Financeiro.aprovarLucro('${d.id}')">Aprovar</button>`:''}
+                ${d.status==='aprovado'?`<button class="btn btn-xs btn-success" onclick="Financeiro.pagarLucro('${d.id}')">Pagar</button>`:''}
+                <button class="btn btn-xs btn-secondary" onclick="Financeiro.openFormLucro('${d.id}')">Editar</button>
+                <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteLucro('${d.id}')">Excluir</button>
+              </div></td>
+            </tr>`;
+          }).join('')}</tbody></table>`}
+        </div>
+      </div>`;
+  }
+
+  function openFormLucro(id){
+    const d=id?DB.get('distribuicoes_lucro',id):null;
+    const mesAtual=Utils.todayStr().substring(0,7);
+    const sociosExist=d?.socios||[];
+    const sociosHtml=sociosExist.length>0
+      ? sociosExist.map((s,i)=>`<div class="form-row socio-row" data-idx="${i}">
+          <div class="form-group" style="flex:2"><input class="form-control socio-nome" value="${Utils.escHtml(s.nome)}" placeholder="Nome do sócio"></div>
+          <div class="form-group"><input class="form-control socio-pct" type="number" step="0.1" value="${s.percentual}" placeholder="% "></div>
+          <div class="form-group"><button class="btn btn-xs btn-danger" type="button" onclick="this.closest('.socio-row').remove()">Remover</button></div>
+        </div>`).join('')
+      : `<div class="form-row socio-row" data-idx="0">
+          <div class="form-group" style="flex:2"><input class="form-control socio-nome" value="" placeholder="Nome do sócio"></div>
+          <div class="form-group"><input class="form-control socio-pct" type="number" step="0.1" value="50" placeholder="% "></div>
+          <div class="form-group"><button class="btn btn-xs btn-danger" type="button" onclick="this.closest('.socio-row').remove()">Remover</button></div>
+        </div>
+        <div class="form-row socio-row" data-idx="1">
+          <div class="form-group" style="flex:2"><input class="form-control socio-nome" value="" placeholder="Nome do sócio"></div>
+          <div class="form-group"><input class="form-control socio-pct" type="number" step="0.1" value="50" placeholder="% "></div>
+          <div class="form-group"><button class="btn btn-xs btn-danger" type="button" onclick="this.closest('.socio-row').remove()">Remover</button></div>
+        </div>`;
+
+    Modal.open({title:id?'Editar Distribuição':'+ Nova Distribuição de Lucro',body:`
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Período De</label><input class="form-control" id="dlDe" type="month" value="${d?.periodo_de||mesAtual}"></div>
+        <div class="form-group"><label class="form-label">Período Até</label><input class="form-control" id="dlAte" type="month" value="${d?.periodo_ate||mesAtual}"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Lucro Apurado (R$) *</label><input class="form-control" id="dlLucro" type="text" inputmode="decimal" value="${Utils.moneyToInput(d?.lucro_apurado)}" placeholder="0,00">
+          <button class="btn btn-xs btn-ghost mt-1" type="button" onclick="Financeiro._calcLucroApurado()">Calcular do DRE</button>
+        </div>
+        <div class="form-group"><label class="form-label">Data de Distribuição</label><input class="form-control" id="dlData" type="date" value="${d?.data_distribuicao||Utils.todayStr()}"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Sócios e Participação</label>
+        <div id="dlSocios">${sociosHtml}</div>
+        <button class="btn btn-xs btn-secondary mt-2" type="button" onclick="Financeiro._addSocioRow()">+ Adicionar Sócio</button>
+      </div>
+      <div class="form-group"><label class="form-label">Observações</label><textarea class="form-control" id="dlObs" rows="2">${Utils.escHtml(d?.observacoes||'')}</textarea></div>`,
+      saveCb:()=>{
+        const lucro=Utils.parseMoney(document.getElementById('dlLucro').value);if(!lucro){Toast.error('Lucro apurado inválido');return;}
+        const socios=[];
+        document.querySelectorAll('#dlSocios .socio-row').forEach(row=>{
+          const nome=row.querySelector('.socio-nome').value.trim();
+          const pct=Number(row.querySelector('.socio-pct').value)||0;
+          if(nome&&pct>0)socios.push({nome,percentual:pct,valor:Math.round(lucro*pct/100*100)/100});
+        });
+        if(socios.length===0){Toast.error('Adicione ao menos um sócio');return;}
+        const totalPct=socios.reduce((s,x)=>s+x.percentual,0);
+        if(Math.abs(totalPct-100)>0.5){Toast.warning(`A soma dos percentuais é ${totalPct}%, não 100%. Verifique.`);return;}
+        const data={periodo_de:document.getElementById('dlDe').value,periodo_ate:document.getElementById('dlAte').value,lucro_apurado:lucro,socios,data_distribuicao:document.getElementById('dlData').value,status:d?.status||'pendente',observacoes:document.getElementById('dlObs').value};
+        if(id){DB.update('distribuicoes_lucro',id,data);Toast.success('Atualizado');}else{DB.create('distribuicoes_lucro',data);Toast.success('Distribuição criada');}
+        Modal.close();renderTab();
+      }
+    });
+  }
+
+  function _addSocioRow(){
+    const container=document.getElementById('dlSocios');if(!container)return;
+    const idx=container.querySelectorAll('.socio-row').length;
+    const row=document.createElement('div');row.className='form-row socio-row';row.dataset.idx=idx;
+    row.innerHTML=`<div class="form-group" style="flex:2"><input class="form-control socio-nome" value="" placeholder="Nome do sócio"></div>
+      <div class="form-group"><input class="form-control socio-pct" type="number" step="0.1" value="" placeholder="% "></div>
+      <div class="form-group"><button class="btn btn-xs btn-danger" type="button" onclick="this.closest('.socio-row').remove()">Remover</button></div>`;
+    container.appendChild(row);
+  }
+
+  function _calcLucroApurado(){
+    if(typeof FinNucleo==='undefined'){Toast.error('Núcleo financeiro não carregado');return;}
+    const de=document.getElementById('dlDe').value;
+    const ate=document.getElementById('dlAte').value;
+    if(!de||!ate){Toast.error('Selecione o período');return;}
+    const c=FinNucleo.consolidado({de:de+'-01',ate:ate+'-31',regime:'caixa'});
+    const campo=document.getElementById('dlLucro');
+    if(campo)campo.value=Utils.moneyToInput(Math.max(0,c.resultado));
+    Toast.success(`Resultado do período: ${Utils.formatCurrency(c.resultado)}`);
+  }
+
+  function aprovarLucro(id){
+    const d=DB.get('distribuicoes_lucro',id);if(!d)return;
+    DB.update('distribuicoes_lucro',id,{status:'aprovado'});
+    Toast.success('Distribuição aprovada');renderTab();
+  }
+
+  function pagarLucro(id){
+    const d=DB.get('distribuicoes_lucro',id);if(!d)return;
+    Confirm.show('Pagar distribuição?',`Serão criadas ${(d.socios||[]).length} retirada(s) de distribuição de lucro.`,()=>{
+      (d.socios||[]).forEach(s=>{
+        const retId=DB.create('retiradas',{beneficiario:s.nome,tipo:'distribuicao',valor:s.valor,data:d.data_distribuicao||Utils.todayStr(),mes_referencia:(d.periodo_ate||Utils.todayStr().substring(0,7)),observacoes:`Distribuição de lucro — ${d.periodo_de} a ${d.periodo_ate}`});
+        DB.create('lancamentos',{tipo:'despesa',categoria:'Retiradas/Pró-labore',descricao:`Distribuição de lucro — ${s.nome}`,valor:s.valor,data:d.data_distribuicao||Utils.todayStr(),status:'pago',retiradaId:retId,observacoes:'Gerado automaticamente da distribuição de lucro.'});
+      });
+      DB.update('distribuicoes_lucro',id,{status:'pago'});
+      Toast.success('Distribuição paga e retiradas criadas');renderTab();
+    });
+  }
+
+  function deleteLucro(id){Utils.confirmDelete('esta distribuição',()=>{DB.remove('distribuicoes_lucro',id);Toast.success('Removida');renderTab();});}
+
+  /* ---- ENTRADA RÁPIDA ---- */
+  function buildEntradaRapida(){
+    const hoje=Utils.todayStr();
+    const ultimos=DB.getAll('lancamentos').filter(l=>l.data===hoje).sort((a,b)=>(b.created_at||b.id||'').localeCompare(a.created_at||a.id||'')).slice(0,10);
+    return `
+      <div class="grid-3" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+        <div class="card">
+          <div class="card-header" style="background:var(--success-bg,#ecfdf5)"><div class="card-title" style="color:var(--ok-txt,#059669)">Receita</div></div>
+          <div class="card-body">
+            <div class="form-group"><label class="form-label">Descrição *</label><input class="form-control" id="erRecDesc" placeholder="Ex: Pagamento parcela 2"></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Valor (R$) *</label><input class="form-control" id="erRecValor" type="text" inputmode="decimal" placeholder="0,00"></div>
+              <div class="form-group"><label class="form-label">Data</label><input class="form-control" id="erRecData" type="date" value="${hoje}"></div>
+            </div>
+            <div class="form-group"><label class="form-label">Categoria</label><select class="form-control" id="erRecCat">${CATS_R.map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>
+            <button class="btn btn-success btn-sm" style="width:100%" onclick="Financeiro.salvarER('receita')">Salvar Receita</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header" style="background:var(--danger-bg,#fef2f2)"><div class="card-title" style="color:var(--ruim-txt,#dc2626)">Despesa</div></div>
+          <div class="card-body">
+            <div class="form-group"><label class="form-label">Descrição *</label><input class="form-control" id="erDespDesc" placeholder="Ex: Combustível semana 3"></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Valor (R$) *</label><input class="form-control" id="erDespValor" type="text" inputmode="decimal" placeholder="0,00"></div>
+              <div class="form-group"><label class="form-label">Data</label><input class="form-control" id="erDespData" type="date" value="${hoje}"></div>
+            </div>
+            <div class="form-group"><label class="form-label">Categoria</label><select class="form-control" id="erDespCat">${CATS_D.map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>
+            <button class="btn btn-danger btn-sm" style="width:100%" onclick="Financeiro.salvarER('despesa')">Salvar Despesa</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header" style="background:var(--warning-bg,#fffbeb)"><div class="card-title" style="color:var(--warning-txt,#d97706)">Conta a Pagar</div></div>
+          <div class="card-body">
+            <div class="form-group"><label class="form-label">Fornecedor *</label><input class="form-control" id="erCPForn" placeholder="Ex: Contabilidade XYZ"></div>
+            <div class="form-group"><label class="form-label">Descrição</label><input class="form-control" id="erCPDesc" placeholder="Ex: Honorários dez/2026"></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Valor (R$) *</label><input class="form-control" id="erCPValor" type="text" inputmode="decimal" placeholder="0,00"></div>
+              <div class="form-group"><label class="form-label">Vencimento</label><input class="form-control" id="erCPVenc" type="date" value=""></div>
+            </div>
+            <div class="form-group"><label class="form-label">Categoria</label><select class="form-control" id="erCPCat">${CATS_D.map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>
+            <button class="btn btn-secondary btn-sm" style="width:100%" onclick="Financeiro.salvarER('conta')">Salvar Conta a Pagar</button>
+          </div>
+        </div>
+      </div>
+
+      ${ultimos.length>0?`<div class="card mt-4"><div class="card-header"><div class="card-title">Lançamentos de hoje</div><span class="text-xs text-muted">${ultimos.length} item(ns)</span></div>
+        <div class="table-wrap"><table class="tbl"><thead><tr><th>Tipo</th><th>Descrição</th><th>Categoria</th><th>Valor</th></tr></thead>
+        <tbody>${ultimos.map(l=>`<tr>
+          <td><span class="badge ${l.tipo==='receita'?'badge-green':'badge-red'}">${l.tipo==='receita'?'Receita':'Despesa'}</span></td>
+          <td class="text-sm">${Utils.escHtml(Utils.truncate(l.descricao,40))}</td>
+          <td class="text-xs text-muted">${Utils.escHtml(l.categoria||'—')}</td>
+          <td class="font-bold ${l.tipo==='receita'?'text-success':'text-danger'}">${Utils.formatCurrency(l.valor)}</td>
+        </tr>`).join('')}</tbody></table></div></div>`:''}`;
+  }
+
+  function salvarER(tipo){
+    if(tipo==='receita'){
+      const desc=document.getElementById('erRecDesc').value.trim();if(!desc){Toast.error('Descrição obrigatória');return;}
+      const valor=Utils.parseMoney(document.getElementById('erRecValor').value);if(!valor){Toast.error('Valor inválido');return;}
+      DB.create('lancamentos',{tipo:'receita',descricao:desc,valor,data:document.getElementById('erRecData').value||Utils.todayStr(),categoria:document.getElementById('erRecCat').value,status:'recebido',observacoes:''});
+      Toast.success('Receita lançada');
+      document.getElementById('erRecDesc').value='';document.getElementById('erRecValor').value='';
+    }else if(tipo==='despesa'){
+      const desc=document.getElementById('erDespDesc').value.trim();if(!desc){Toast.error('Descrição obrigatória');return;}
+      const valor=Utils.parseMoney(document.getElementById('erDespValor').value);if(!valor){Toast.error('Valor inválido');return;}
+      DB.create('lancamentos',{tipo:'despesa',descricao:desc,valor,data:document.getElementById('erDespData').value||Utils.todayStr(),categoria:document.getElementById('erDespCat').value,status:'pago',observacoes:''});
+      Toast.success('Despesa lançada');
+      document.getElementById('erDespDesc').value='';document.getElementById('erDespValor').value='';
+    }else if(tipo==='conta'){
+      const forn=document.getElementById('erCPForn').value.trim();if(!forn){Toast.error('Fornecedor obrigatório');return;}
+      const valor=Utils.parseMoney(document.getElementById('erCPValor').value);if(!valor){Toast.error('Valor inválido');return;}
+      DB.create('contaspagar',{fornecedor:forn,descricao:document.getElementById('erCPDesc').value,valor,vencimento:document.getElementById('erCPVenc').value,categoria:document.getElementById('erCPCat').value,status:'pendente',observacoes:''});
+      Toast.success('Conta a pagar criada');
+      document.getElementById('erCPForn').value='';document.getElementById('erCPDesc').value='';document.getElementById('erCPValor').value='';document.getElementById('erCPVenc').value='';
+    }
+    renderTab();
+  }
+
+  return {render,setTab,setFiltLanc,setRegime,setFiltServ,limparFiltServ,toggleDre,toggleCons,detalheServico,limparFiltros,setFiltPagar,setDreMes,novoLancamento,novaDespesa,editLanc,marcarPago,deleteLanc,novoRecebivel,editRecebivel,marcarRecebido,addParcela,deleteRecebivel,novaContaPagar,editContaPagar,pagarConta,deleteContaPagar,_trocarTipo,_addPF,addNew,drillDown,openFormDespFixa,toggleDespFixa,deleteDespFixa,gerarContasDoMes,openFormDivida,deleteDivida,pagarParcelaDivida,openFormAtivo,deleteAtivo,openQuitarAteModal,_atualizarPreviaQuitar,openSaldoInicial,setFiltRet,limparFiltRet,openFormRetirada,deleteRetirada,openFormLucro,_addSocioRow,_calcLucroApurado,aprovarLucro,pagarLucro,deleteLucro,salvarER};
 })();

@@ -76,8 +76,8 @@ const Pessoal = (() => {
               <td class="text-sm">${Utils.formatDate(l.data)}</td>
               <td class="font-bold ${iR?'text-success':'text-danger'}">${Utils.formatCurrency(l.valor)}</td>
               <td><div class="tbl-actions">
-                ${l.origem === 'manual' || !l.origem ? `<button class="btn btn-xs btn-secondary" onclick="Pessoal.editar('${l.id}')"></button>` : ''}
-                <button class="btn btn-xs btn-danger" onclick="Pessoal.excluir('${l.id}')"></button>
+                ${l.origem === 'manual' || !l.origem ? `<button class="btn btn-xs btn-secondary" onclick="Pessoal.editar('${l.id}')">Editar</button>` : ''}
+                <button class="btn btn-xs btn-danger" onclick="Pessoal.excluir('${l.id}')">Excluir</button>
               </div></td>
             </tr>`;
           }).join('')}</tbody></table>`}
@@ -213,9 +213,9 @@ const Pessoal = (() => {
           <td class="text-sm">${d.diaVencimento || '—'}</td>
           <td><span class="badge ${d.ativo !== false ? 'badge-green' : 'badge-gray'}">${d.ativo !== false ? 'Ativa' : 'Inativa'}</span></td>
           <td><div class="tbl-actions">
-            <button class="btn btn-xs btn-secondary" onclick="Pessoal.openFormDespFixa('${d.id}')"></button>
+            <button class="btn btn-xs btn-secondary" onclick="Pessoal.openFormDespFixa('${d.id}')">Editar</button>
             <button class="btn btn-xs ${d.ativo !== false ? 'btn-ghost' : 'btn-success'}" onclick="Pessoal.toggleDespFixa('${d.id}')">${d.ativo !== false ? 'Desativar' : 'Ativar'}</button>
-            <button class="btn btn-xs btn-danger" onclick="Pessoal.deleteDespFixa('${d.id}')"></button>
+            <button class="btn btn-xs btn-danger" onclick="Pessoal.deleteDespFixa('${d.id}')">Excluir</button>
           </div></td>
         </tr>`).join('')}</tbody></table></div>`}
       </div>`;

@@ -65,7 +65,7 @@ const Config = (() => {
               ${(cfg.responsaveis||[]).map((r,i) => `
                 <div class="parcela-row" data-idx="${i}">
                   <span class="flex-1 font-bold text-sm">${Utils.escHtml(r)}</span>
-                  <button class="btn btn-xs btn-danger" onclick="Config.removeResponsavel(${i})"></button>
+                  <button class="btn btn-xs btn-danger" onclick="Config.removeResponsavel(${i})">Remover</button>
                 </div>
               `).join('')}
             </div>
@@ -84,7 +84,7 @@ const Config = (() => {
               ${(cfg.segmentos||[]).map((s,i) => `
                 <div class="parcela-row" data-idx="${i}">
                   <span class="flex-1 font-bold text-sm">${Utils.escHtml(s)}</span>
-                  <button class="btn btn-xs btn-danger" onclick="Config.removeSegmento(${i})"></button>
+                  <button class="btn btn-xs btn-danger" onclick="Config.removeSegmento(${i})">Remover</button>
                 </div>
               `).join('')}
             </div>
@@ -102,7 +102,7 @@ const Config = (() => {
               ${(cfg.servicos||[]).map((s,i) => `
                 <div style="display:flex;align-items:center;gap:6px;background:var(--bg);padding:6px 10px;border-radius:100px;border:1px solid var(--border)">
                   <span class="text-sm font-bold">${Utils.escHtml(s)}</span>
-                  <button class="btn btn-xs btn-danger" style="padding:1px 5px;border-radius:100px" onclick="Config.removeServico(${i})"></button>
+                  <button class="btn btn-xs btn-danger" style="padding:1px 5px;border-radius:100px" onclick="Config.removeServico(${i})">x</button>
                 </div>
               `).join('')}
             </div>
@@ -135,6 +135,31 @@ const Config = (() => {
           </div>
           <div class="card-body" id="listaTemplatesPropostas">
             ${_renderTemplatesPropostas(cfg)}
+          </div>
+        </div>
+
+        <!-- Defaults do Gerador de Proposta -->
+        <div class="card col-span-2">
+          <div class="card-header">
+            <div class="card-title">Dados padrão do Gerador de Proposta</div>
+            <button class="btn btn-sm btn-secondary" onclick="Config.savePropostaDefaults()">Salvar</button>
+          </div>
+          <div class="card-body">
+            <p class="text-sm text-muted mb-3">Estes dados preenchem automaticamente toda proposta nova. Altere aqui para nao precisar editar em cada proposta.</p>
+            <div class="form-row">
+              <div class="form-group" style="flex:2"><label class="form-label">Nome do Engenheiro</label><input class="form-control" id="cfgPropEngNome" value="${Utils.escHtml(cfg.propostaEng?.nome||'')}"></div>
+              <div class="form-group"><label class="form-label">CREA</label><input class="form-control" id="cfgPropEngCrea" value="${Utils.escHtml(cfg.propostaEng?.crea||'')}"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Titulo 1</label><input class="form-control" id="cfgPropEngT1" value="${Utils.escHtml(cfg.propostaEng?.titulo1||'')}"></div>
+              <div class="form-group"><label class="form-label">Titulo 2</label><input class="form-control" id="cfgPropEngT2" value="${Utils.escHtml(cfg.propostaEng?.titulo2||'')}"></div>
+              <div class="form-group"><label class="form-label">Titulo 3</label><input class="form-control" id="cfgPropEngT3" value="${Utils.escHtml(cfg.propostaEng?.titulo3||'')}"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Itens inclusos no valor (um por linha)</label>
+              <textarea class="form-control" id="cfgPropInclui" rows="4" placeholder="Despesas com deslocamento e outros">${Utils.escHtml((cfg.propostaInclui||[]).join('\\n'))}</textarea>
+            </div>
+            <div class="text-xs text-muted">Escopo e cronograma padrão sao editaveis diretamente no gerador de proposta.</div>
           </div>
         </div>
 
@@ -405,6 +430,27 @@ const Config = (() => {
     });
     Toast.success('Dados da empresa salvos');
     App.updateBrand();
+  }
+
+  function savePropostaDefaults() {
+    const eng = {};
+    const nome = document.getElementById('cfgPropEngNome')?.value?.trim();
+    if (nome) eng.nome = nome;
+    const crea = document.getElementById('cfgPropEngCrea')?.value?.trim();
+    if (crea) eng.crea = crea;
+    const t1 = document.getElementById('cfgPropEngT1')?.value?.trim();
+    if (t1) eng.titulo1 = t1;
+    const t2 = document.getElementById('cfgPropEngT2')?.value?.trim();
+    if (t2) eng.titulo2 = t2;
+    const t3 = document.getElementById('cfgPropEngT3')?.value?.trim();
+    if (t3) eng.titulo3 = t3;
+    const incluiTxt = document.getElementById('cfgPropInclui')?.value || '';
+    const inclui = incluiTxt.split('\n').map(s => s.trim()).filter(Boolean);
+    const upd = {};
+    if (Object.keys(eng).length) upd.propostaEng = eng;
+    if (inclui.length) upd.propostaInclui = inclui;
+    DB.saveConfig(upd);
+    Toast.success('Defaults de proposta salvos');
   }
 
   function saveFinanceiro() {
@@ -778,8 +824,8 @@ const Config = (() => {
             <div class="text-xs text-muted">${Utils.escHtml(u.email||'—')}</div>
           </div>
           <span style="font-size:11px;font-weight:700;padding:2px 10px;border-radius:99px;background:${role.cor}20;color:${role.cor};border:1px solid ${role.cor}44">${role.label}</span>
-          <button class="btn btn-xs btn-secondary" onclick="Config.editUsuarioPerfil(${i})"></button>
-          <button class="btn btn-xs btn-danger" onclick="Config.removeUsuarioPerfil(${i})"></button>
+          <button class="btn btn-xs btn-secondary" onclick="Config.editUsuarioPerfil(${i})">Editar</button>
+          <button class="btn btn-xs btn-danger" onclick="Config.removeUsuarioPerfil(${i})">Remover</button>
         </div>`;
     }).join('');
   }
@@ -930,5 +976,6 @@ const Config = (() => {
     addUsuarioPerfil, editUsuarioPerfil, removeUsuarioPerfil,
     getRolePages, getRoles, getSoAdmin,
     addTemplateProposta, editTemplateProposta, removeTemplateProposta,
+    savePropostaDefaults,
   };
 })();

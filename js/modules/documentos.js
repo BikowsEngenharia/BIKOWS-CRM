@@ -256,8 +256,8 @@ const Documentos = (() => {
                     <td>
                       <div class="tbl-actions">
                         ${d.url ? `<a href="${Utils.escHtml(d.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-primary">Abrir</a>` : ''}
-                        <button class="btn btn-xs btn-secondary" onclick="Documentos.abrirFormGlobal('${d.id}')"></button>
-                        <button class="btn btn-xs btn-danger" onclick="Documentos.removerGlobal('${d.id}')"></button>
+                        <button class="btn btn-xs btn-secondary" onclick="Documentos.abrirFormGlobal('${d.id}')">Editar</button>
+                        <button class="btn btn-xs btn-danger" onclick="Documentos.removerGlobal('${d.id}')">Excluir</button>
                       </div>
                     </td>
                   </tr>`;

@@ -303,7 +303,7 @@ const ProjetoFinanceiro = (() => {
                     ${!r.lancadoFinanceiro ? `
                       <button class="btn btn-xs btn-secondary" onclick="ProjetoFinanceiro.lancarFinanceiro('${p.id}','${r.id}')">Lançar</button>
                     ` : ''}
-                    <button class="btn btn-xs btn-danger" onclick="ProjetoFinanceiro.removeRecebimento('${p.id}','${r.id}')"></button>
+                    <button class="btn btn-xs btn-danger" onclick="ProjetoFinanceiro.removeRecebimento('${p.id}','${r.id}')">Excluir</button>
                   </div>
                 </td>
               </tr>`;
@@ -360,7 +360,7 @@ const ProjetoFinanceiro = (() => {
                   ${!c.lancadoFinanceiro ? `
                     <button class="btn btn-xs btn-secondary" onclick="ProjetoFinanceiro.lancarCustoFinanceiro('${p.id}','${c.id}')">Lançar</button>
                   ` : ''}
-                  <button class="btn btn-xs btn-danger" onclick="ProjetoFinanceiro.removeCusto('${p.id}','${c.id}')"></button>
+                  <button class="btn btn-xs btn-danger" onclick="ProjetoFinanceiro.removeCusto('${p.id}','${c.id}')">Excluir</button>
                 </div>
               </td>
             </tr>`).join('')}
@@ -440,7 +440,7 @@ const ProjetoFinanceiro = (() => {
                     ${!par.lancadoFinanceiro ? `
                       <button class="btn btn-xs btn-secondary" onclick="ProjetoFinanceiro.lancarParceiroFinanceiro('${p.id}','${par.id}')">Lançar</button>
                     ` : ''}
-                    <button class="btn btn-xs btn-danger" onclick="ProjetoFinanceiro.removeParceiro('${p.id}','${par.id}')"></button>
+                    <button class="btn btn-xs btn-danger" onclick="ProjetoFinanceiro.removeParceiro('${p.id}','${par.id}')">Excluir</button>
                   </div>
                 </td>
               </tr>`;

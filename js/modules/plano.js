@@ -1,7 +1,7 @@
 /* ==========================================
    PLANO DE NEGÓCIOS — execução do plano estratégico
    Resumo, ações do Plano 90 Dias, OKRs e saúde de caixa.
-   Fonte: Plano de Negócios Bikows 2026–2029 v3.0 (agosto/2026)
+   Fonte: Plano de Negócios Bikows 2026–2029 v4.0 (dezembro/2026)
    ========================================== */
 const Plano = (() => {
 
@@ -320,7 +320,7 @@ const Plano = (() => {
                   <div class="tbl-actions" style="flex-shrink:0">
                     <button class="btn btn-xs btn-secondary" onclick="Plano.editarAcao('${a.id}')" title="Editar">Editar</button>
                     <button class="btn btn-xs btn-secondary" onclick="Plano.viraAtividade('${a.id}')" title="Criar atividade no CRM">Atividade</button>
-                    <button class="btn btn-xs btn-danger" onclick="Plano.excluirAcao('${a.id}')"></button>
+                    <button class="btn btn-xs btn-danger" onclick="Plano.excluirAcao('${a.id}')">Excluir</button>
                   </div>
                 </div>`;
             }).join('')}

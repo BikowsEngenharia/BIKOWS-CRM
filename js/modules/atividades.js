@@ -137,9 +137,9 @@ const Atividades = (() => {
                   <td>${Utils.activBadge(a.status)}</td>
                   <td>
                     <div class="tbl-actions">
-                      ${a.status === 'pendente' ? `<button class="btn btn-xs btn-success" onclick="Atividades.concluir('${a.id}')"></button>` : ''}
-                      <button class="btn btn-xs btn-secondary" onclick="Atividades.openForm('${a.id}')"></button>
-                      <button class="btn btn-xs btn-danger" onclick="Atividades.deleteAtividade('${a.id}')"></button>
+                      ${a.status === 'pendente' ? `<button class="btn btn-xs btn-success" onclick="Atividades.concluir('${a.id}')">Concluir</button>` : ''}
+                      <button class="btn btn-xs btn-secondary" onclick="Atividades.openForm('${a.id}')">Editar</button>
+                      <button class="btn btn-xs btn-danger" onclick="Atividades.deleteAtividade('${a.id}')">Excluir</button>
                     </div>
                   </td>
                 </tr>`;
@@ -259,6 +259,18 @@ const Atividades = (() => {
             <select class="form-control" id="faProjeto"><option value="">—</option>${projOpts}</select>
           </div>
         </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Recorrência</label>
+            <select class="form-control" id="faRecorrencia">
+              <option value="" ${!a?.recorrencia?'selected':''}>Nenhuma</option>
+              <option value="diaria" ${a?.recorrencia==='diaria'?'selected':''}>Diária</option>
+              <option value="semanal" ${a?.recorrencia==='semanal'?'selected':''}>Semanal</option>
+              <option value="quinzenal" ${a?.recorrencia==='quinzenal'?'selected':''}>Quinzenal</option>
+              <option value="mensal" ${a?.recorrencia==='mensal'?'selected':''}>Mensal</option>
+            </select>
+          </div>
+        </div>
         <div class="form-group">
           <label class="form-label">Descrição / Detalhes</label>
           <textarea class="form-control" id="faDescricao" rows="3">${Utils.escHtml(a?.descricao||'')}</textarea>
@@ -353,6 +365,7 @@ const Atividades = (() => {
       leadId:      document.getElementById('faLead').value,
       projetoId:   document.getElementById('faProjeto')?.value || '',
       descricao:   document.getElementById('faDescricao').value,
+      recorrencia: document.getElementById('faRecorrencia')?.value || '',
     };
     if (id) { DB.update('atividades', id, data); Toast.success('Atividade atualizada'); }
     else { DB.create('atividades', data); Toast.success('Atividade criada'); }

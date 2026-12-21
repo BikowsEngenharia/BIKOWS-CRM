@@ -376,7 +376,7 @@ const Projetos = (() => {
       <div class="checklist-item" style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--border)">
         <input type="checkbox" style="flex-shrink:0">
         <input class="form-control" style="flex:1;padding:4px 8px;height:auto" value="${Utils.escHtml(texto)}" placeholder="Item do checklist">
-        <button type="button" class="btn btn-xs btn-danger" onclick="this.closest('.checklist-item').remove()"></button>
+        <button type="button" class="btn btn-xs btn-danger" onclick="this.closest('.checklist-item').remove()">Remover</button>
       </div>`).join('');
     Toast.success(`Template "${tipo}" aplicado — ${itens.length} itens carregados.`);
   }
@@ -1295,7 +1295,7 @@ const Projetos = (() => {
               <div class="checklist-item" style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--border)">
                 <input type="checkbox" ${item.concluido?'checked':''} onchange="Projetos.toggleChecklistItem(${i},this.checked)" style="flex-shrink:0">
                 <input class="form-control" style="flex:1;padding:4px 8px;height:auto" value="${Utils.escHtml(item.texto)}" placeholder="Ex: Laudo técnico, Relatório fotográfico...">
-                <button type="button" class="btn btn-xs btn-danger" onclick="this.closest('.checklist-item').remove()"></button>
+                <button type="button" class="btn btn-xs btn-danger" onclick="this.closest('.checklist-item').remove()">Remover</button>
               </div>`).join('')}
             ${(p?.checklist||[]).length===0 ? `<div class="text-xs text-muted">Selecione um template acima ou adicione itens manualmente.</div>` : ''}
           </div>
@@ -1362,7 +1362,7 @@ const Projetos = (() => {
         <label class="form-label">Status</label>
         <select class="form-control etapa-status">${statOpts}</select>
       </div>
-      <button type="button" class="btn btn-xs btn-danger" onclick="this.closest('.etapa-row').remove()" style="margin-bottom:1px"></button>
+      <button type="button" class="btn btn-xs btn-danger" onclick="this.closest('.etapa-row').remove()" style="margin-bottom:1px">Remover</button>
     </div>`;
   }
 
@@ -1730,7 +1730,7 @@ const Projetos = (() => {
     div.innerHTML = `
       <input type="checkbox" style="flex-shrink:0">
       <input class="form-control" style="flex:1;padding:4px 8px;height:auto" placeholder="Ex: Laudo técnico, Relatório...">
-      <button type="button" class="btn btn-xs btn-danger" onclick="this.closest('.checklist-item').remove()"></button>`;
+      <button type="button" class="btn btn-xs btn-danger" onclick="this.closest('.checklist-item').remove()">Remover</button>`;
     container.appendChild(div);
   }
 
@@ -1868,7 +1868,7 @@ const Projetos = (() => {
   }
 
   function _etapaRowHtml(e, i) {
-    return '<div class="etapa-row" data-i="'+i+'" style="display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:8px;background:var(--surface-2,#f8fafc);border-radius:6px"><input type="checkbox" class="etapa-concluida" '+(e.concluida?'checked':'')+' style="width:16px;height:16px;accent-color:var(--success)"><input class="form-control etapa-nome" value="'+Utils.escHtml(e.nome||'')+'" placeholder="Nome da etapa" style="flex:2;margin:0"><input class="form-control etapa-prazo" type="date" value="'+(e.prazo||'')+'" style="flex:1;margin:0"><button type="button" class="btn btn-xs btn-danger" onclick="this.closest(\'.etapa-row\').remove()"></button></div>';
+    return '<div class="etapa-row" data-i="'+i+'" style="display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:8px;background:var(--surface-2,#f8fafc);border-radius:6px"><input type="checkbox" class="etapa-concluida" '+(e.concluida?'checked':'')+' style="width:16px;height:16px;accent-color:var(--success)"><input class="form-control etapa-nome" value="'+Utils.escHtml(e.nome||'')+'" placeholder="Nome da etapa" style="flex:2;margin:0"><input class="form-control etapa-prazo" type="date" value="'+(e.prazo||'')+'" style="flex:1;margin:0"><button type="button" class="btn btn-xs btn-danger" onclick="this.closest(\'.etapa-row\').remove()">Remover</button></div>';
   }
 
   function _addEtapaRow() {

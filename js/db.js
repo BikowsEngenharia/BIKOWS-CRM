@@ -16,7 +16,7 @@ const DB = (() => {
     'pessoal_lancamentos','plano_acoes','agenda_pessoal','pessoal_despesas_fixas',
     'visitas','equipamentos','catalogo_servicos',
     'func_lancamentos','fechamentos',
-    'anexos',
+    'anexos','retiradas','distribuicoes_lucro',
   ];
 
   // Cache em memória — populado por loadAll()

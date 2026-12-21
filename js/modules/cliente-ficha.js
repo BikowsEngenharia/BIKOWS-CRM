@@ -709,7 +709,7 @@ const ClienteFicha = (() => {
         + '<td><div class="tbl-actions">'
           + '<button class="btn btn-xs btn-secondary" onclick="Projetos.view(\'' + Utils.escJs(p.id) + '\')">Abrir</button>'
           + '<button class="btn btn-xs btn-secondary" title="Financeiro e pagamentos deste serviço" '
-          + 'onclick="Projetos.view(\'' + Utils.escJs(p.id) + '\',\'financeiro\')"></button>'
+          + 'onclick="Projetos.view(\'' + Utils.escJs(p.id) + '\',\'financeiro\')">Financeiro</button>'
         + '</div></td>'
         + '</tr>';
     }).join('');
@@ -830,8 +830,8 @@ const ClienteFicha = (() => {
             + '<td class="text-sm">' + (prox ? Utils.formatDate(prox) : VAZIO) + '</td>'
             + '<td><span class="badge ' + info.badge + '">' + Utils.escHtml(info.label) + '</span></td>'
             + '<td><div class="tbl-actions">'
-              + (temEq ? '<button class="btn btn-xs btn-secondary" onclick="Equipamentos.openForm(\'' + Utils.escJs(e.id) + '\')"></button>' : '')
-              + (temEq ? '<button class="btn btn-xs btn-secondary" title="Gerar oportunidade de renovação no funil" onclick="Equipamentos.gerarOportunidade(\'' + Utils.escJs(e.id) + '\')"></button>' : '')
+              + (temEq ? '<button class="btn btn-xs btn-secondary" onclick="Equipamentos.openForm(\'' + Utils.escJs(e.id) + '\')">Editar</button>' : '')
+              + (temEq ? '<button class="btn btn-xs btn-secondary" title="Gerar oportunidade de renovação no funil" onclick="Equipamentos.gerarOportunidade(\'' + Utils.escJs(e.id) + '\')">Renovar</button>' : '')
             + '</div></td>'
             + '</tr>';
         }).join('')
@@ -947,7 +947,7 @@ const ClienteFicha = (() => {
             + '<td class="text-sm">' + Utils.escHtml(ct.telefone || VAZIO) + '</td>'
             + '<td class="text-sm">' + Utils.escHtml(ct.email || VAZIO) + '</td>'
             + '<td>' + (ct.decisor ? '<span class="badge badge-blue">decisor</span>' : '') + '</td>'
-            + '<td>' + (temContatos ? '<button class="btn btn-xs btn-secondary" onclick="Contatos.openForm(\'' + Utils.escJs(ct.id) + '\')"></button>' : '') + '</td>'
+            + '<td>' + (temContatos ? '<button class="btn btn-xs btn-secondary" onclick="Contatos.openForm(\'' + Utils.escJs(ct.id) + '\')">Editar</button>' : '') + '</td>'
             + '</tr>').join('')
           + '</tbody></table></div>')
       + '</div>';

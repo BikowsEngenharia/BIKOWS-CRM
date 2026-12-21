@@ -196,9 +196,9 @@ const Clientes = (() => {
                     <div class="tbl-actions">
                       <button class="btn btn-xs btn-primary" onclick="Clientes.view('${c.id}')">Abrir ficha</button>
                       <button class="btn btn-xs btn-secondary" title="Tudo deste cliente numa folha, pronta para a reuniao" onclick="Dossie.abrir('${c.id}')">Dossie</button>
-                      <button class="btn btn-xs btn-secondary" onclick="Clientes.openForm('${c.id}')"></button>
+                      <button class="btn btn-xs btn-secondary" onclick="Clientes.openForm('${c.id}')">Editar</button>
                       <button class="btn btn-xs btn-secondary" id="btnPortal_${c.id}" onclick="Clientes.gerarLinkPortal('${c.id}')" title="Gerar link do portal do cliente">Portal</button>
-                      <button class="btn btn-xs btn-danger" onclick="Clientes.deleteCliente('${c.id}')"></button>
+                      <button class="btn btn-xs btn-danger" onclick="Clientes.deleteCliente('${c.id}')">Excluir</button>
                     </div>
                   </td>
                 </tr>`;
@@ -702,7 +702,7 @@ const Clientes = (() => {
                 <td class="text-xs">${t.expira_em ? Utils.formatDate(t.expira_em.split('T')[0]) : '∞'}</td>
                 <td>${t.ativo ? '<span class="badge badge-green">Ativo</span>' : '<span class="badge badge-gray">Inativo</span>'}</td>
                 <td>
-                  <button class="btn btn-xs btn-secondary" onclick="navigator.clipboard.writeText('https://portal.bikows.com.br/?token=${t.token}').then(()=>Toast.success('Copiado!'))"></button>
+                  <button class="btn btn-xs btn-secondary" onclick="navigator.clipboard.writeText('https://portal.bikows.com.br/?token=${t.token}').then(()=>Toast.success('Copiado!'))">Copiar</button>
                   ${t.ativo ? `<button class="btn btn-xs btn-danger" onclick="Clientes.revogarToken('${t.id}')">Revogar</button>` : ''}
                 </td>
               </tr>`).join('')}

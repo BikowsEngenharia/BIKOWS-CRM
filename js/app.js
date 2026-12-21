@@ -23,7 +23,6 @@ const App = (() => {
     calendario:  { title: 'Calendário',      module: Calendario,   addLabel: '+ Nova Atividade' },
     licitacoes:  { title: 'Licitações',      module: Licitacoes,   addLabel: '+ Nova Licitação' },
     relatorios:  { title: 'Relatórios',      mod: 'Relatorios',   addLabel: null },
-    documentos:  { title: 'Documentos',      mod: 'Documentos',   addLabel: '+ Novo Documento' },
     metas:      { title: 'Metas da empresa', mod: 'Metas',       addLabel: '+ Nova Meta' },
     plano:      { title: 'Plano de Negócios', mod: 'Plano',     addLabel: '+ Nova Ação' },
     marketing:  { title: 'Marketing',       mod: 'Marketing',   addLabel: '+ Novo Conteúdo' },
@@ -79,7 +78,6 @@ const App = (() => {
         { page: 'equipamentos', label: 'Equipamentos' },
         { page: 'validades',    label: 'Validades' },
         { page: 'visitas',      label: 'Visitas' },
-        { page: 'documentos',   label: 'Documentos' },
       ],
     },
     compromissos: {
@@ -171,7 +169,6 @@ const App = (() => {
   const _PAGINA_ENTIDADE = {
     equipamentos: 'equipamentos',
     visitas:      'visitas',
-    documentos:   'documentos',
     contatos:     'contatos',
   };
 
@@ -229,7 +226,6 @@ const App = (() => {
     marketing_posts: 'marketing', marketing_campanhas: 'marketing',
     marketing_ideias: 'marketing', marketing_kpis: 'marketing',
     trafego_campanhas: 'trafego', trafego_metas: 'trafego',
-    documentos: 'documentos',
     visitas: 'visitas', equipamentos: 'equipamentos', catalogo_servicos: 'orcamento',
     // anexos nao tem pagina propria: aparece dentro da ficha de cada registro
   };
@@ -1133,7 +1129,7 @@ const App = (() => {
         icon: '', category: 'Arquivos', items: anexos.map(a => ({
           title: a.nome || '(sem nome)',
           sub: Anexos.ondeEsta(a) + (a.validade ? ' · validade ' + Utils.formatDate(a.validade) : ''),
-          action: () => { try { Anexos.abrir(a.entidade, a.registroId, ''); } catch (e) { App.navigate('documentos'); } }
+          action: () => { try { Anexos.abrir(a.entidade, a.registroId, ''); } catch (e) { /* fallback silencioso */ } }
         }))
       });
     }

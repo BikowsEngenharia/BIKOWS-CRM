@@ -71,7 +71,7 @@ const Propostas = (() => {
         <td><input class="form-control" style="width:110px;text-align:right" type="number" min="0" step="0.01" value="${it.unit}" oninput="Propostas._setItemField(${i},'unit',+this.value)"></td>
         <td><input class="form-control" style="width:60px;text-align:center" type="number" min="0" max="100" step="0.5" value="${it.disc}" oninput="Propostas._setItemField(${i},'disc',+this.value)"></td>
         <td class="font-bold text-primary text-sm" style="text-align:right;white-space:nowrap">${Utils.formatCurrency(it.total)}</td>
-        <td><button class="btn btn-xs btn-danger" onclick="Propostas.removeItemRow(${i})"></button></td>
+        <td><button class="btn btn-xs btn-danger" onclick="Propostas.removeItemRow(${i})">Remover</button></td>
       </tr>`).join('');
     _updateItemsTotal();
   }
@@ -834,7 +834,7 @@ const Propostas = (() => {
       <div style="background:var(--bg);border-radius:var(--radius);padding:12px;margin-bottom:10px;border-left:3px solid var(--primary)">
         <div class="flex items-center justify-between mb-2">
           <span class="font-bold text-sm" style="color:var(--primary)">Etapa ${i+1}</span>
-          <button class="btn btn-xs btn-danger" type="button" onclick="Propostas._removeEtapaContrato(${i})"></button>
+          <button class="btn btn-xs btn-danger" type="button" onclick="Propostas._removeEtapaContrato(${i})">Remover</button>
         </div>
         <div class="form-row" style="margin:0 0 8px 0">
           <div class="form-group" style="flex:3;margin-bottom:0">

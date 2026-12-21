@@ -4,17 +4,15 @@
    ========================================== */
 const PropostaGenerator = (() => {
 
-  // ---- Dados padrão do engenheiro ----
-  const ENG_DEFAULT = {
+  // ---- Defaults internos (fallback quando Config nao tem) ----
+  const _ENG_FALLBACK = {
     nome: 'MARCOS DA SILVA ISRAEL',
     titulo1: 'ENGENHEIRO MECÂNICO',
     titulo2: 'ENG. SEGURANÇA DO TRABALHO',
     titulo3: 'ENG. AUTOMAÇÃO INDUSTRIAL',
     crea: 'CREA PR-206397/D',
   };
-
-  // ---- Itens padrão incluídos no valor ----
-  const INCLUI_DEFAULT = [
+  const _INCLUI_FALLBACK = [
     'Despesas com deslocamento e outros',
     'Matéria prima',
     'Garantia de 12 meses',
@@ -22,59 +20,26 @@ const PropostaGenerator = (() => {
     'Emissão da ART perante ao CREA-PR',
     'Nota fiscal — Alíq. Serviços de Engenharia',
   ];
-
-  // ---- Escopo padrão: seções e subitens ----
-  const ESCOPO_DEFAULT = [
-    {
-      titulo: '1) LEVANTAMENTO E CONFERÊNCIA',
-      itens: [
-        'Conferência dimensional dos pontos críticos no local para compatibilidade entre projeto e fabricação.',
-        'Registro técnico das medidas e ajustes necessários para fabricação.',
-      ],
-    },
-    {
-      titulo: '2) FABRICAÇÃO DAS ESTRUTURAS',
-      itens: [
-        'Fabricação completa conforme projeto aprovado.',
-        'Execução de corte, furação, montagem, soldagem e acabamento.',
-      ],
-    },
-    {
-      titulo: '3) CONTROLE DE QUALIDADE',
-      itens: [
-        'Conferência dimensional dos subconjuntos.',
-        'Revisão de soldas e pontos críticos.',
-      ],
-    },
-    {
-      titulo: '4) PREPARAÇÃO DE SUPERFÍCIE E PINTURA',
-      itens: [
-        'Preparação de superfície conforme processo definido.',
-        'Aplicação de primer + demãos de acabamento conforme NBR 7195.',
-      ],
-    },
-    {
-      titulo: '5) MONTAGEM E INSTALAÇÃO',
-      itens: [
-        'Posicionamento, montagem e fixação conforme projeto.',
-        'Alinhamento, prumo e nivelamento durante a instalação.',
-      ],
-    },
-    {
-      titulo: '6) VERIFICAÇÃO FINAL E ENTREGA TÉCNICA',
-      itens: [
-        'Inspeção final do conjunto instalado.',
-        'Registro fotográfico e liberação técnica para uso.',
-      ],
-    },
+  const _ESCOPO_FALLBACK = [
+    { titulo: '1) LEVANTAMENTO E CONFERÊNCIA', itens: ['Conferência dimensional dos pontos críticos no local para compatibilidade entre projeto e fabricação.','Registro técnico das medidas e ajustes necessários para fabricação.'] },
+    { titulo: '2) FABRICAÇÃO DAS ESTRUTURAS', itens: ['Fabricação completa conforme projeto aprovado.','Execução de corte, furação, montagem, soldagem e acabamento.'] },
+    { titulo: '3) CONTROLE DE QUALIDADE', itens: ['Conferência dimensional dos subconjuntos.','Revisão de soldas e pontos críticos.'] },
+    { titulo: '4) PREPARAÇÃO DE SUPERFÍCIE E PINTURA', itens: ['Preparação de superfície conforme processo definido.','Aplicação de primer + demãos de acabamento conforme NBR 7195.'] },
+    { titulo: '5) MONTAGEM E INSTALAÇÃO', itens: ['Posicionamento, montagem e fixação conforme projeto.','Alinhamento, prumo e nivelamento durante a instalação.'] },
+    { titulo: '6) VERIFICAÇÃO FINAL E ENTREGA TÉCNICA', itens: ['Inspeção final do conjunto instalado.','Registro fotográfico e liberação técnica para uso.'] },
   ];
-
-  const CRONOGRAMA_DEFAULT = [
+  const _CRONO_FALLBACK = [
     { num: '1', nome: 'Levantamento técnico em campo', descricao: 'Validar interfaces críticas e liberar fabricação.', prazo: '3 dias' },
     { num: '2', nome: 'Fabricação e pintura industrial', descricao: 'Corte, furação, soldagem, acabamento e pintura dos conjuntos.', prazo: '30 dias' },
     { num: '3', nome: 'Logística e mobilização', descricao: 'Embalagem, transporte e preparo de campo.', prazo: '3 dias' },
     { num: '4', nome: 'Montagem e instalação em campo', descricao: 'Içamento, instalação, verificação final e liberação técnica.', prazo: '15 dias' },
   ];
+
+  function _cfg() { return DB.getConfig(); }
+  function ENG_DEFAULT()      { return _cfg().propostaEng      || _ENG_FALLBACK; }
+  function INCLUI_DEFAULT()   { return _cfg().propostaInclui   || _INCLUI_FALLBACK; }
+  function ESCOPO_DEFAULT()   { return _cfg().propostaEscopo   || _ESCOPO_FALLBACK; }
+  function CRONOGRAMA_DEFAULT(){ return _cfg().propostaCrono   || _CRONO_FALLBACK; }
 
   // ---- Abrir formulário completo ----
   function open(propostaId = null) {
@@ -174,17 +139,17 @@ const PropostaGenerator = (() => {
         <div class="form-row">
           <div class="form-group" style="flex:2">
             <label class="form-label">Nome</label>
-            <input class="form-control" id="gpEngNome" value="${Utils.escHtml(ENG_DEFAULT.nome)}">
+            <input class="form-control" id="gpEngNome" value="${Utils.escHtml(ENG_DEFAULT().nome)}">
           </div>
           <div class="form-group">
             <label class="form-label">CREA</label>
-            <input class="form-control" id="gpEngCrea" value="${Utils.escHtml(ENG_DEFAULT.crea)}">
+            <input class="form-control" id="gpEngCrea" value="${Utils.escHtml(ENG_DEFAULT().crea)}">
           </div>
         </div>
         <div class="form-row">
-          <div class="form-group"><label class="form-label">Título 1</label><input class="form-control" id="gpEngT1" value="${Utils.escHtml(ENG_DEFAULT.titulo1)}"></div>
-          <div class="form-group"><label class="form-label">Título 2</label><input class="form-control" id="gpEngT2" value="${Utils.escHtml(ENG_DEFAULT.titulo2)}"></div>
-          <div class="form-group"><label class="form-label">Título 3</label><input class="form-control" id="gpEngT3" value="${Utils.escHtml(ENG_DEFAULT.titulo3)}"></div>
+          <div class="form-group"><label class="form-label">Título 1</label><input class="form-control" id="gpEngT1" value="${Utils.escHtml(ENG_DEFAULT().titulo1)}"></div>
+          <div class="form-group"><label class="form-label">Título 2</label><input class="form-control" id="gpEngT2" value="${Utils.escHtml(ENG_DEFAULT().titulo2)}"></div>
+          <div class="form-group"><label class="form-label">Título 3</label><input class="form-control" id="gpEngT3" value="${Utils.escHtml(ENG_DEFAULT().titulo3)}"></div>
         </div>
       </div>
     </div>
@@ -306,7 +271,7 @@ Restante faturado em 30 / 60 DDL.</textarea>
           <button class="btn btn-xs btn-secondary" onclick="PropostaGenerator.addIncluiItem()">+ Item</button>
         </div>
         <div id="incluiContainer">
-          ${INCLUI_DEFAULT.map((it,i) => renderIncluiRow(it, i)).join('')}
+          ${INCLUI_DEFAULT().map((it,i) => renderIncluiRow(it, i)).join('')}
         </div>
       </div>
     </div>
@@ -343,7 +308,7 @@ Restante faturado em 30 / 60 DDL.</textarea>
   function renderIncluiRow(text, idx) {
     return `<div class="form-row incl-row" data-idx="${idx}" style="margin-bottom:6px;align-items:center">
       <input class="form-control incl-input" value="${Utils.escHtml(text)}" placeholder="Item incluído no valor">
-      <button class="btn btn-xs btn-danger" type="button" onclick="this.closest('.incl-row').remove()" style="flex-shrink:0"></button>
+      <button class="btn btn-xs btn-danger" type="button" onclick="this.closest('.incl-row').remove()" style="flex-shrink:0">Remover</button>
     </div>`;
   }
 
@@ -365,7 +330,7 @@ Restante faturado em 30 / 60 DDL.</textarea>
     return `<div class="form-row esc-item" style="align-items:center">
       <span style="color:var(--primary);font-weight:700;margin-right:4px">•</span>
       <input class="form-control esc-item-input" value="${Utils.escHtml(text||'')}" placeholder="Item do escopo">
-      <button class="btn btn-xs btn-danger" type="button" onclick="this.closest('.esc-item').remove()"></button>
+      <button class="btn btn-xs btn-danger" type="button" onclick="this.closest('.esc-item').remove()">Remover</button>
     </div>`;
   }
 
@@ -387,7 +352,7 @@ Restante faturado em 30 / 60 DDL.</textarea>
         <label class="form-label">Prazo</label>
         <input class="form-control cron-prazo" value="${Utils.escHtml(etapa.prazo||'')}">
       </div>
-      <button class="btn btn-xs btn-danger" type="button" style="margin-bottom:1px" onclick="this.closest('.cron-row').remove()"></button>
+      <button class="btn btn-xs btn-danger" type="button" style="margin-bottom:1px" onclick="this.closest('.cron-row').remove()">Remover</button>
     </div>`;
   }
 
@@ -422,13 +387,13 @@ Restante faturado em 30 / 60 DDL.</textarea>
   function populateEscopoDefault() {
     const container = document.getElementById('escopoContainer');
     if (!container) return;
-    container.innerHTML = ESCOPO_DEFAULT.map((s,i) => renderEscopoSection(s,i)).join('');
+    container.innerHTML = ESCOPO_DEFAULT().map((s,i) => renderEscopoSection(s,i)).join('');
   }
 
   function populateCronogramaDefault() {
     const container = document.getElementById('cronogramaContainer');
     if (!container) return;
-    container.innerHTML = CRONOGRAMA_DEFAULT.map((e,i) => renderCronogramaRow(e,i)).join('');
+    container.innerHTML = CRONOGRAMA_DEFAULT().map((e,i) => renderCronogramaRow(e,i)).join('');
   }
 
   function restoreEscopo(sections) {
@@ -537,11 +502,11 @@ Restante faturado em 30 / 60 DDL.</textarea>
       formaPagamento: document.getElementById('gpPagamento')?.value || '',
       incluiNoValor,
       engenheiro: {
-        nome:   document.getElementById('gpEngNome')?.value || ENG_DEFAULT.nome,
-        titulo1: document.getElementById('gpEngT1')?.value || ENG_DEFAULT.titulo1,
-        titulo2: document.getElementById('gpEngT2')?.value || ENG_DEFAULT.titulo2,
-        titulo3: document.getElementById('gpEngT3')?.value || ENG_DEFAULT.titulo3,
-        crea:   document.getElementById('gpEngCrea')?.value || ENG_DEFAULT.crea,
+        nome:   document.getElementById('gpEngNome')?.value || ENG_DEFAULT().nome,
+        titulo1: document.getElementById('gpEngT1')?.value || ENG_DEFAULT().titulo1,
+        titulo2: document.getElementById('gpEngT2')?.value || ENG_DEFAULT().titulo2,
+        titulo3: document.getElementById('gpEngT3')?.value || ENG_DEFAULT().titulo3,
+        crea:   document.getElementById('gpEngCrea')?.value || ENG_DEFAULT().crea,
       },
       incluirDiferenciais: document.getElementById('gpInclDif')?.checked !== false,
       incluirClientesPage: document.getElementById('gpInclClientes')?.checked !== false,

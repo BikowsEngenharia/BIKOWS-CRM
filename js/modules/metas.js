@@ -303,7 +303,7 @@ const Metas = (() => {
                   oninput="Metas.setCustom(${i},'valor',this.value)">
                 <input class="form-control" style="flex:1" placeholder="Unidade" value="${Utils.escHtml(c.unidade || '')}"
                   oninput="Metas.setCustom(${i},'unidade',this.value)">
-                <button class="btn btn-xs btn-danger" onclick="Metas.removeCustom(${i})"></button>
+                <button class="btn btn-xs btn-danger" onclick="Metas.removeCustom(${i})">Remover</button>
               </div>`).join('')}
         </div>
       </div>
@@ -908,7 +908,7 @@ const Metas = (() => {
       <input class="form-control mc-valor" style="flex:1" type="text" inputmode="decimal" placeholder="Meta" value="${c.valor||''}">
       <input class="form-control mc-unidade" style="flex:1" placeholder="Unidade" value="${Utils.escHtml(c.unidade||'')}">
       <input type="hidden" class="mc-realizado" value="${c.realizado||0}">
-      <button type="button" class="btn btn-xs btn-danger" onclick="this.closest('.mc-edit-row').remove()"></button>
+      <button type="button" class="btn btn-xs btn-danger" onclick="this.closest('.mc-edit-row').remove()">Remover</button>
     </div>`;
   }
   function _addCustomEdit() {

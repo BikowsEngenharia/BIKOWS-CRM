@@ -764,7 +764,7 @@ const Toast = (() => {
     _undoCb = cb;
     const el = document.createElement('div');
     el.className = 'toast toast-default';
-    el.innerHTML = `<span class="toast-icon">↩️</span><span class="toast-msg">${Utils.escHtml(msg)}</span>` +
+    el.innerHTML = `<span class="toast-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13a4 4 0 010 8H7"/><path d="M3 10l5-5M3 10l5 5"/></svg></span><span class="toast-msg">${Utils.escHtml(msg)}</span>` +
       `<button class="btn btn-xs btn-primary" style="margin-left:8px;flex-shrink:0" onclick="Toast._runUndo(this)">Desfazer</button>` +
       `<button class="toast-x" onclick="this.parentElement.remove()"></button>`;
     document.getElementById('toastStack').appendChild(el);

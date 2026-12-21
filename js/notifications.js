@@ -170,6 +170,7 @@ const Notifications = (() => {
     items.push(..._checkCPLTrafico(prefs));
     items.push(..._checkOrcamentoEstourando(prefs));
     items.push(..._checkLeadsEsfriando(prefs));
+    items.push(..._checkMetasEmRisco(prefs));
 
     // Remove itens que o usuário já marcou como lida/excluída no sino de notificações
     // (persistido em config — evita repetir o mesmo alerta a cada nova sessão/aba)
@@ -189,7 +190,7 @@ const Notifications = (() => {
         // Uma notificação só, resumindo por categoria
         const porTipo = {};
         novos.forEach(i => { const k = (i.tag || '').split('_')[0]; porTipo[k] = (porTipo[k] || 0) + 1; });
-        const NOMES = { atv: 'atividade(s)', lead: 'follow-up(s)', parc: 'parcela(s)', lic: 'licitação(ões)', cp: 'conta(s) a pagar', eqp: 'inspeção(ões)', art: 'projeto(s) sem ART', mkt: 'post(s) agendado(s)', cpl: 'alerta(s) de tráfego' };
+        const NOMES = { atv: 'atividade(s)', lead: 'follow-up(s)', parc: 'parcela(s)', lic: 'licitação(ões)', cp: 'conta(s) a pagar', eqp: 'inspeção(ões)', art: 'projeto(s) sem ART', mkt: 'post(s) agendado(s)', cpl: 'alerta(s) de tráfego', meta: 'meta(s) em risco' };
         const resumo = Object.entries(porTipo).map(([k, n]) => `${n} ${NOMES[k] || 'pendência(s)'}`).join(' · ');
         _notifyBrowser({ tag: 'resumo_' + Utils.todayStr(), title: `${novos.length} pendências no CRM`, body: resumo });
       } else {
@@ -555,6 +556,37 @@ const Notifications = (() => {
         title: 'CPL acima da meta — Google Ads',
         body: `CPL atual: ${Utils.formatCurrency(cplAtual)} · Meta: ${Utils.formatCurrency(metaCPL)} · ${pct}% acima`,
       }];
+    } catch (e) { return []; }
+  }
+
+  /* ---- Metas em risco ---- */
+  function _checkMetasEmRisco(prefs) {
+    try {
+      const metas = DB.getAll('metas');
+      if (!metas.length) return [];
+      const hoje = new Date();
+      const items = [];
+      metas.forEach(m => {
+        if (m.status === 'concluida' || m.status === 'cancelada') return;
+        const atual = Number(m.valorAtual || 0);
+        const alvo = Number(m.valorAlvo || 0);
+        if (!alvo) return;
+        const pct = Math.round((atual / alvo) * 100);
+        const prazo = m.prazo || m.dataFim;
+        if (!prazo) return;
+        const fim = new Date(prazo + 'T23:59:59');
+        const diasRestantes = Math.ceil((fim - hoje) / 86400000);
+        if (diasRestantes < 0 || diasRestantes > 30) return;
+        const ritmoEsperado = Math.round((1 - diasRestantes / 30) * 100);
+        if (pct < ritmoEsperado - 15) {
+          items.push({
+            tag: 'meta_risco_' + m.id,
+            title: 'Meta em risco: ' + (m.titulo || m.nome || 'Sem título'),
+            body: `${pct}% concluído, prazo em ${diasRestantes} dia(s). Ritmo abaixo do esperado.`,
+          });
+        }
+      });
+      return items;
     } catch (e) { return []; }
   }
 

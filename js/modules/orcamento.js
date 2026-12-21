@@ -192,9 +192,9 @@ const Orcamento = (() => {
       <div class="sec-header">
         <h2 class="sec-title">Orçamento Rápido</h2>
         <div class="sec-actions">
-          <button class="btn ${_tab === 'novo' ? 'btn-primary' : 'btn-secondary'}" onclick="Orcamento.setTab('novo')">⚡ Novo Orçamento</button>
-          <button class="btn ${_tab === 'catalogo' ? 'btn-primary' : 'btn-secondary'}" onclick="Orcamento.setTab('catalogo')">📚 Catálogo (${servicos.length})</button>
-          <button class="btn ${_tab === 'documento' ? 'btn-primary' : 'btn-secondary'}" onclick="Orcamento.setTab('documento')" title="Textos fixos, capa e modelo do documento da proposta">📐 Modelo do documento</button>
+          <button class="btn ${_tab === 'novo' ? 'btn-primary' : 'btn-secondary'}" onclick="Orcamento.setTab('novo')">Novo Orçamento</button>
+          <button class="btn ${_tab === 'catalogo' ? 'btn-primary' : 'btn-secondary'}" onclick="Orcamento.setTab('catalogo')">Catálogo (${servicos.length})</button>
+          <button class="btn ${_tab === 'documento' ? 'btn-primary' : 'btn-secondary'}" onclick="Orcamento.setTab('documento')" title="Textos fixos, capa e modelo do documento da proposta">Modelo do documento</button>
         </div>
       </div>
       <div id="orcConteudo">${_tab === 'catalogo' ? _renderCatalogo() : _tab === 'documento' ? _renderDocumento() : _renderNovo(servicos)}</div>
@@ -207,10 +207,10 @@ const Orcamento = (() => {
   function _renderNovo(servicos) {
     if (!servicos.length) {
       return `<div class="empty-state">
-        <div class="empty-icon">📚</div>
+        <div class="empty-icon"></div>
         <div class="empty-title">O catálogo está vazio</div>
         <div class="empty-sub">O orçamento rápido monta a proposta a partir dos serviços do catálogo — com escopo, cronograma, prazo e forma de pagamento já prontos. Comece pelos modelos Bikows (NR-12, NR-13, laudo, apreciação de risco, projeto, automação) e ajuste os preços.</div>
-        <button class="btn btn-primary mt-4" onclick="Orcamento.popularModelos()">✨ Criar os ${Object.keys(_todosModelos()).length} modelos Bikows</button>
+        <button class="btn btn-primary mt-4" onclick="Orcamento.popularModelos()">Criar os ${Object.keys(_todosModelos()).length} modelos Bikows</button>
       </div>`;
     }
 
@@ -287,7 +287,7 @@ const Orcamento = (() => {
                       <td><input class="form-control" style="padding:5px 8px" type="number" min="1" step="1" value="${i.qtd}" onchange="Orcamento.setQtd(${idx}, this.value)"></td>
                       <td><input class="form-control" style="padding:5px 8px" type="text" inputmode="decimal" value="${Utils.moneyToInput(i.valorUnit)}" onchange="Orcamento.setValor(${idx}, this.value)"></td>
                       <td class="font-bold">${Utils.formatCurrency((Number(i.qtd) || 0) * (Number(i.valorUnit) || 0))}</td>
-                      <td><button class="btn btn-xs btn-ghost" onclick="Orcamento.remover(${idx})" title="Remover">✕</button></td>
+                      <td><button class="btn btn-xs btn-ghost" onclick="Orcamento.remover(${idx})" title="Remover">Remover</button></td>
                     </tr>`).join('')}
                   </tbody>
                 </table>
@@ -317,9 +317,9 @@ const Orcamento = (() => {
               </div>
 
               <div class="flex gap-2" style="flex-wrap:wrap">
-                <button class="btn btn-primary" onclick="Orcamento.gerar('documento')">📄 Gerar e abrir o documento</button>
-                <button class="btn btn-secondary" onclick="Orcamento.gerar('formulario')" title="Abre o formulário completo para ajustar objetivo, escopo e cronograma antes de imprimir">✏️ Gerar e ajustar antes</button>
-                <button class="btn btn-secondary" onclick="Orcamento.gerar(false)">💾 Só salvar a proposta</button>
+                <button class="btn btn-primary" onclick="Orcamento.gerar('documento')">Gerar e abrir o documento</button>
+                <button class="btn btn-secondary" onclick="Orcamento.gerar('formulario')" title="Abre o formulário completo para ajustar objetivo, escopo e cronograma antes de imprimir">Gerar e ajustar antes</button>
+                <button class="btn btn-secondary" onclick="Orcamento.gerar(false)">Só salvar a proposta</button>
               </div>`}
           </div>
         </div>
@@ -341,13 +341,13 @@ const Orcamento = (() => {
         <div class="card-header">
           <div class="card-title">Catálogo de serviços</div>
           <div class="flex gap-2" style="flex-wrap:wrap">
-            ${servicos.length === 0 ? `<button class="btn btn-sm btn-secondary" onclick="Orcamento.popularModelos()">✨ Criar os ${Object.keys(_todosModelos()).length} modelos Bikows</button>` : ''}
-            <button class="btn btn-sm btn-secondary" onclick="Orcamento.abrirCalculadora()" title="Monta o preço a partir de quem executa, por quantas horas e com que complexidade">🧮 Calculadora de preço</button>
+            ${servicos.length === 0 ? `<button class="btn btn-sm btn-secondary" onclick="Orcamento.popularModelos()">Criar os ${Object.keys(_todosModelos()).length} modelos Bikows</button>` : ''}
+            <button class="btn btn-sm btn-secondary" onclick="Orcamento.abrirCalculadora()" title="Monta o preço a partir de quem executa, por quantas horas e com que complexidade">Calculadora de preço</button>
             <button class="btn btn-sm btn-primary" onclick="Orcamento.openFormServico()">+ Novo Serviço</button>
           </div>
         </div>
         <div class="table-wrap">
-          ${servicos.length === 0 ? `<div class="empty-state"><div class="empty-icon">📚</div><div class="empty-title">Nenhum serviço no catálogo</div><div class="empty-sub">Cada serviço guarda preço, prazo, forma de pagamento, escopo e cronograma. É o que faz o orçamento sair pronto em vez de ser digitado do zero.</div><button class="btn btn-primary mt-4" onclick="Orcamento.popularModelos()">✨ Criar os ${Object.keys(_todosModelos()).length} modelos Bikows</button></div>` : `
+          ${servicos.length === 0 ? `<div class="empty-state"><div class="empty-icon"></div><div class="empty-title">Nenhum serviço no catálogo</div><div class="empty-sub">Cada serviço guarda preço, prazo, forma de pagamento, escopo e cronograma. É o que faz o orçamento sair pronto em vez de ser digitado do zero.</div><button class="btn btn-primary mt-4" onclick="Orcamento.popularModelos()">Criar os ${Object.keys(_todosModelos()).length} modelos Bikows</button></div>` : `
           <table class="tbl">
             <thead><tr><th>Serviço</th><th>Categoria</th><th>Unidade</th><th>Preço base</th><th>Prazo</th><th>Escopo</th><th>Status</th><th>Ações</th></tr></thead>
             <tbody>
@@ -360,10 +360,10 @@ const Orcamento = (() => {
                 <td class="text-sm">${(s.escopo || []).length} seção(ões) · ${(s.cronograma || []).length} etapa(s)</td>
                 <td>${s.ativo === false ? Utils.badge('Inativo', 'badge-gray') : Utils.badge('Ativo', 'badge-green')}</td>
                 <td><div class="tbl-actions">
-                  <button class="btn btn-xs btn-secondary" onclick="Orcamento.openFormServico('${s.id}')" title="Editar">✏</button>
-                  <button class="btn btn-xs btn-secondary" onclick="Orcamento.abrirCalculadora('${s.id}')" title="Calcular o preço deste serviço pelo custo da equipe">🧮</button>
+                  <button class="btn btn-xs btn-secondary" onclick="Orcamento.openFormServico('${s.id}')" title="Editar">Editar</button>
+                  <button class="btn btn-xs btn-secondary" onclick="Orcamento.abrirCalculadora('${s.id}')" title="Calcular o preço deste serviço pelo custo da equipe">Calculadora</button>
                   <button class="btn btn-xs btn-secondary" onclick="Orcamento.duplicarServico('${s.id}')" title="Duplicar">⧉</button>
-                  <button class="btn btn-xs btn-danger" onclick="Orcamento.deleteServico('${s.id}')" title="Excluir">🗑</button>
+                  <button class="btn btn-xs btn-danger" onclick="Orcamento.deleteServico('${s.id}')" title="Excluir">Excluir</button>
                 </div></td>
               </tr>`).join('')}
             </tbody>
@@ -416,8 +416,8 @@ const Orcamento = (() => {
 
     Modal.open({
       title: proj
-        ? '🎯 Orçamento previsto — ' + Utils.escHtml(Utils.truncate(proj.titulo, 38))
-        : '🧮 Calculadora de preço' + (s ? ' — ' + Utils.escHtml(s.nome) : ''),
+        ? 'Orçamento previsto — ' + Utils.escHtml(Utils.truncate(proj.titulo, 38))
+        : 'Calculadora de preço' + (s ? ' — ' + Utils.escHtml(s.nome) : ''),
       size: 'modal-lg',
       saveLabel: proj ? 'Salvar orçamento do serviço' : null,
       cancelLabel: 'Fechar',
@@ -1061,7 +1061,7 @@ const Orcamento = (() => {
       <div class="grid-2" style="align-items:start">
 
         <div class="card">
-          <div class="card-header"><div class="card-title">📄 Documento gerado</div></div>
+          <div class="card-header"><div class="card-title">Documento gerado</div></div>
           <div class="card-body">
             <div class="form-row">
               <div class="form-group">
@@ -1089,14 +1089,14 @@ const Orcamento = (() => {
               <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="docBlAceite" ${bl.aceite !== false ? 'checked' : ''}> Campo de aceite assinado pelo cliente</label>
             </div>
             <div class="flex gap-2" style="flex-wrap:wrap">
-              <button class="btn btn-primary" onclick="Orcamento.salvarDocumento()">💾 Salvar modelo</button>
-              <button class="btn btn-secondary" onclick="Orcamento.verModelo()">👁 Pré-visualizar modelo</button>
+              <button class="btn btn-primary" onclick="Orcamento.salvarDocumento()">Salvar modelo</button>
+              <button class="btn btn-secondary" onclick="Orcamento.verModelo()">Pré-visualizar modelo</button>
             </div>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-header"><div class="card-title">🏢 Dados que aparecem no documento</div></div>
+          <div class="card-header"><div class="card-title">Dados que aparecem no documento</div></div>
           <div class="card-body">
             <div class="form-row">
               <div class="form-group" style="flex:2">
@@ -1133,7 +1133,7 @@ const Orcamento = (() => {
         </div>
 
         <div class="card">
-          <div class="card-header"><div class="card-title">✍️ Responsável técnico</div></div>
+          <div class="card-header"><div class="card-title">Responsável técnico</div></div>
           <div class="card-body">
             <div class="form-group"><label class="form-label">Nome</label><input class="form-control" id="docEngNome" value="${Utils.escHtml(eng.nome || '')}" placeholder="MARCOS DA SILVA ISRAEL"></div>
             <div class="form-row">
@@ -1152,7 +1152,7 @@ const Orcamento = (() => {
         </div>
 
         <div class="card">
-          <div class="card-header"><div class="card-title">📝 Textos fixos da proposta</div></div>
+          <div class="card-header"><div class="card-title">Textos fixos da proposta</div></div>
           <div class="card-body">
             <div class="form-group">
               <label class="form-label">Quem executa (página institucional)</label>

@@ -439,7 +439,7 @@ body {
 
 <div class="toolbar no-print">
   <h3 id="toolbarTitle">Proposta Comercial — Bikows</h3>
-  <button class="btn-print" onclick="window.print()">🖨 Imprimir / Salvar PDF</button>
+  <button class="btn-print" onclick="window.print()">Imprimir / Salvar PDF</button>
   <button class="btn-close" onclick="window.close()">✕ Fechar</button>
 </div>
 <div class="toolbar-space"></div>
@@ -489,9 +489,9 @@ const BW_SVG_DARK = `<svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.o
 function contactHtml(dark=false) {
   const c = dark ? 'rgba(255,255,255,.6)' : '#555';
   return `<div class="pg-contact" style="color:${c}">
-    <span>🌐 www.bikows.com.br</span>
-    <span>📞 (43) 9 84262950</span>
-    <span>✉ engenharia@bikows.com.br</span>
+    <span>www.bikows.com.br</span>
+    <span>(43) 9 84262950</span>
+    <span>engenharia@bikows.com.br</span>
   </div>`;
 }
 
@@ -545,7 +545,7 @@ function renderCapa() {
   const collageHtml = Array.from({length: 6}).map((_, i) => {
     const url = collagePhotos[i];
     return `<div class="cover-collage-photo${url ? '' : ' placeholder'}">
-      ${url ? `<img src="${esc(url)}" alt="">` : ['🏭','⚙','🔧','📐','🏗','🔩'][i]}
+      ${url ? `<img src="${esc(url)}" alt="">` : ''}
     </div>`;
   }).join('');
 

@@ -142,16 +142,16 @@ const ResumoSemana = (() => {
     const t = texto();
     const d = dados();
     Modal.open({
-      title: '📆 Resumo da semana',
+      title: 'Resumo da semana',
       size: 'modal-lg',
       body: `
         <div class="text-xs text-muted mb-2">Cinco linhas que cabem numa mensagem. Dê uma lida, ajuste se quiser, e mande para quem precisa saber.</div>
         <textarea class="form-control" id="rsTexto" rows="12"
           style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12.5px;line-height:1.6">${Utils.escHtml(t)}</textarea>
         <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
-          <button class="btn btn-primary" onclick="ResumoSemana.copiar()">📋 Copiar</button>
-          <button class="btn btn-secondary" onclick="ResumoSemana.abrirWhatsApp()">💬 Abrir no WhatsApp</button>
-          <button class="btn btn-ghost" onclick="ResumoSemana.recarregar()">🔄 Gerar de novo</button>
+          <button class="btn btn-primary" onclick="ResumoSemana.copiar()">Copiar</button>
+          <button class="btn btn-secondary" onclick="ResumoSemana.abrirWhatsApp()">Abrir no WhatsApp</button>
+          <button class="btn btn-ghost" onclick="ResumoSemana.recarregar()">Gerar de novo</button>
         </div>
         <div class="text-xs text-muted" style="margin-top:10px">
           O WhatsApp abre com o texto já escrito. Quem aperta enviar é você.

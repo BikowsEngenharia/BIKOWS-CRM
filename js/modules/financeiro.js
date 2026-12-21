@@ -25,7 +25,7 @@ const Financeiro = (() => {
         </div>
       </div>
       <div class="tabs mb-4">
-        ${[['visao_geral','📊 Visão Geral'],['servicos','🔧 Serviços'],['lancamentos','📋 Lançamentos'],['receber','💰 Contas a Receber'],['pagar','📤 Contas a Pagar'],['dre','📈 DRE'],['fluxo','🔄 Fluxo de Caixa'],['despesas_fixas','📌 Despesas Fixas'],['dividas','💳 Dívidas'],['ativos','🏭 Ativos'],['consistencia','🧭 Consistência'],['fechamento','🔒 Fechamento']].map(([id,lb])=>`<button class="tab-btn ${_tab===id?'active':''}" onclick="Financeiro.setTab('${id}')">${lb}</button>`).join('')}
+        ${[['visao_geral','Visão Geral'],['servicos','Serviços'],['lancamentos','Lançamentos'],['receber','Contas a Receber'],['pagar','Contas a Pagar'],['dre','DRE'],['fluxo','Fluxo de Caixa'],['despesas_fixas','Despesas Fixas'],['dividas','Dívidas'],['ativos','Ativos'],['consistencia','Consistência'],['fechamento','Fechamento']].map(([id,lb])=>`<button class="tab-btn ${_tab===id?'active':''}" onclick="Financeiro.setTab('${id}')">${lb}</button>`).join('')}
       </div>
       <div id="finContent"></div>`;
     renderTab();
@@ -38,7 +38,7 @@ const Financeiro = (() => {
     switch (_tab) {
       case 'visao_geral': el.innerHTML=buildVisaoGeral(); setTimeout(renderCharts,50); break;
       case 'servicos':    el.innerHTML=buildServicos(); break;
-      case 'consistencia':el.innerHTML=buildConsistencia(); break;
+      case 'consistencia':el.innerHTML=buildConsistencia(); break;
       case 'fechamento': el.innerHTML=(typeof Fechamento!=='undefined')?Fechamento.build():'<div class="card"><div class="card-body text-muted">Módulo de fechamento não carregado.</div></div>'; break;
       case 'lancamentos': el.innerHTML=buildLancamentos(); break;
       case 'receber':     el.innerHTML=buildReceber(); break;
@@ -96,7 +96,7 @@ const Financeiro = (() => {
       <div class="grid-2 mt-4">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">🔧 Resultado por serviço</div>
+            <div class="card-title">Resultado por serviço</div>
             <button class="btn btn-xs btn-ghost" onclick="Financeiro.setTab('servicos')">ver todos</button>
           </div>
           <div class="card-body" style="padding:0">
@@ -112,7 +112,7 @@ const Financeiro = (() => {
           </div>
         </div>
         <div class="card">
-          <div class="card-header"><div class="card-title">🍩 Para onde foi o dinheiro no mês</div></div>
+          <div class="card-header"><div class="card-title">Para onde foi o dinheiro no mês</div></div>
           <div class="card-body">
             ${Object.keys(c.porCategoria).length === 0
               ? '<div class="text-sm text-muted p-2">Nenhuma saída registrada neste mês.</div>'
@@ -130,9 +130,9 @@ const Financeiro = (() => {
       </div>
 
       <div class="grid-2 mt-4">
-        <div class="card"><div class="card-header"><div class="card-title">📊 Receitas — 6 meses</div></div><div class="card-body"><div id="chartRecDesp" style="height:190px"></div></div></div>
+        <div class="card"><div class="card-header"><div class="card-title">Receitas — 6 meses</div></div><div class="card-body"><div id="chartRecDesp" style="height:190px"></div></div></div>
         <div class="card">
-          <div class="card-header"><div class="card-title">👥 Custo de pessoal do mês</div><button class="btn btn-xs btn-ghost" onclick="App.navigate('rh')">RH</button></div>
+          <div class="card-header"><div class="card-title">Custo de pessoal do mês</div><button class="btn btn-xs btn-ghost" onclick="App.navigate('rh')">RH</button></div>
           <div class="card-body" style="padding:0">
             ${c.pessoal.estimado ? `<div class="ficha-aviso" style="margin:10px">A folha de ${c.mes} ainda não foi gerada. Os valores abaixo são a estimativa do cadastro.</div>` : ''}
             <table class="tbl"><thead><tr><th>Pessoa</th><th>Folha</th><th>Lançamentos</th><th>Total</th></tr></thead>
@@ -190,12 +190,12 @@ const Financeiro = (() => {
             <input type="month" class="form-control" style="max-width:140px;padding:5px 8px;font-size:12px" title="De:" value="${_filtLanc.mesInicio}" onchange="Financeiro.setFiltLanc('mesInicio',this.value)">
             <input type="month" class="form-control" style="max-width:140px;padding:5px 8px;font-size:12px" title="Até:" value="${_filtLanc.mesFim}" onchange="Financeiro.setFiltLanc('mesFim',this.value)">
             <input class="form-control" id="flBuscaInput" style="max-width:140px;padding:5px 10px;font-size:12px" placeholder="Buscar..." value="${Utils.escHtml(_filtLanc.busca)}" oninput="Financeiro.setFiltLanc('busca',this.value)">
-            ${(_filtLanc.tipo||_filtLanc.status||_filtLanc.categoria||_filtLanc.mesInicio||_filtLanc.mesFim||_filtLanc.busca||_filtLanc.origem)?`<button class="btn btn-xs btn-ghost" onclick="Financeiro.limparFiltros()">✕ Limpar</button>`:''}
+            ${(_filtLanc.tipo||_filtLanc.status||_filtLanc.categoria||_filtLanc.mesInicio||_filtLanc.mesFim||_filtLanc.busca||_filtLanc.origem)?`<button class="btn btn-xs btn-ghost" onclick="Financeiro.limparFiltros()">Limpar</button>`:''}
           </div>
           <span class="text-sm text-muted">${list.length} lançamento(s)</span>
         </div>
         <div class="table-wrap">
-          ${list.length===0?'<div class="empty-state"><div class="empty-icon">📋</div><div class="empty-title">Nenhum lançamento</div></div>':`
+          ${list.length===0?'<div class="empty-state"><div class="empty-icon"></div><div class="empty-title">Nenhum lançamento</div></div>':`
           <table class="tbl"><thead><tr><th>Tipo</th><th>Descrição</th><th>Categoria</th><th>Origem</th><th>Data</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead>
           <tbody>${list.map(l=>{
             const iR=l.tipo==='receita';
@@ -216,9 +216,9 @@ const Financeiro = (() => {
               <td class="font-bold ${iR?'text-success':'text-danger'}">${Utils.formatCurrency(l.valor)}</td>
               <td><span class="badge ${stCls}">${stLb}</span></td>
               <td><div class="tbl-actions">
-                <button class="btn btn-xs btn-secondary" onclick="Financeiro.editLanc('${l.id}')">✏</button>
-                <button class="btn btn-xs btn-success" onclick="Financeiro.marcarPago('${l.id}')" title="Marcar como pago/recebido">✓</button>
-                <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteLanc('${l.id}')">🗑</button>
+                <button class="btn btn-xs btn-secondary" onclick="Financeiro.editLanc('${l.id}')"></button>
+                <button class="btn btn-xs btn-success" onclick="Financeiro.marcarPago('${l.id}')" title="Marcar como pago/recebido">Pago</button>
+                <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteLanc('${l.id}')"></button>
               </div></td>
             </tr>`;
           }).join('')}</tbody></table>`}
@@ -244,7 +244,7 @@ const Financeiro = (() => {
         <div class="fin-kpi-cell"><div class="fin-kpi-label">Em Aberto</div><div class="fin-kpi-val text-warning">${Utils.formatCurrency(tP)}</div><div class="fk-sub"><span class="text-danger font-bold">${Utils.formatCurrency(tV)}</span> vencido</div></div>
       </div>
       <div style="display:flex;flex-direction:column;gap:12px">
-        ${recs.length===0?`<div class="card"><div class="empty-state"><div class="empty-icon">💰</div><div class="empty-title">Nenhum recebível</div></div></div>`:''}
+        ${recs.length===0?`<div class="card"><div class="empty-state"><div class="empty-icon"></div><div class="empty-title">Nenhum recebível</div></div></div>`:''}
         ${recs.map(r=>renderRecebivel(r)).join('')}
         <button class="btn btn-secondary" onclick="Financeiro.novoRecebivel()">+ Novo Recebível</button>
       </div>`;
@@ -268,12 +268,12 @@ const Financeiro = (() => {
             <div style="flex:1"><div class="text-sm font-semibold">Parcela ${i+1}</div>
             <div class="text-xs text-muted">${Utils.formatDate(p.vencimento)}${ov?' · <span style="color:var(--danger);font-weight:700">VENCIDA</span>':''}</div></div>
             <div class="font-bold">${Utils.formatCurrency(p.valor)}</div>
-            ${p.status==='recebido'?`<span class="badge badge-green">✓ Recebido</span>`:`<button class="btn btn-xs btn-success" onclick="Financeiro.marcarRecebido('${r.id}','${p.id}')">✓ Receber</button>`}
+            ${p.status==='recebido'?`<span class="badge badge-green">Recebido</span>`:`<button class="btn btn-xs btn-success" onclick="Financeiro.marcarRecebido('${r.id}','${p.id}')">Receber</button>`}
           </div>`;
         }).join('')}
         <div class="flex gap-2 mt-2">
-          <button class="btn btn-xs btn-secondary" onclick="Financeiro.editRecebivel('${r.id}')">✏ Editar</button>
-          <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteRecebivel('${r.id}')">🗑</button>
+          <button class="btn btn-xs btn-secondary" onclick="Financeiro.editRecebivel('${r.id}')">Editar</button>
+          <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteRecebivel('${r.id}')"></button>
         </div>
       </div>
     </div>`;
@@ -302,17 +302,17 @@ const Financeiro = (() => {
             <select class="filter-select" onchange="Financeiro.setFiltPagar('categoria',this.value)"><option value="">Todas categorias</option>${cats.map(c=>`<option value="${Utils.escHtml(c)}" ${_filtPagar.categoria===c?'selected':''}>${Utils.escHtml(c)}</option>`).join('')}</select>
           </div>
           <div style="display:flex;gap:8px">
-            <button class="btn btn-sm btn-ghost" onclick="Financeiro.openQuitarAteModal()" title="Marca em massa como pagas as contas pendentes até um mês de corte">🧹 Quitar até...</button>
+            <button class="btn btn-sm btn-ghost" onclick="Financeiro.openQuitarAteModal()" title="Marca em massa como pagas as contas pendentes até um mês de corte">Quitar até...</button>
             <button class="btn btn-sm btn-secondary" onclick="Financeiro.novaContaPagar()">+ Conta a Pagar</button>
           </div>
         </div>
         <div class="table-wrap">
-          ${list.length===0?'<div class="empty-state"><div class="empty-icon">📤</div><div class="empty-title">Nenhuma conta</div></div>':`
+          ${list.length===0?'<div class="empty-state"><div class="empty-icon"></div><div class="empty-title">Nenhuma conta</div></div>':`
           <table class="tbl"><thead><tr><th>Fornecedor</th><th>Descrição</th><th>Categoria</th><th>Vencimento</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead>
           <tbody>${list.map(p=>{
             const ov=p.status==='pendente'&&Utils.isOverdue(p.vencimento);
             const sc=p.status==='pago'?'badge-green':ov?'badge-red':'badge-yellow';
-            const sl=p.status==='pago'?'✓ Pago':ov?'Vencida':'Pendente';
+            const sl=p.status==='pago'?'Pago':ov?'Vencida':'Pendente';
             return `<tr>
               <td class="font-semibold text-sm">${Utils.escHtml(p.fornecedor||'—')}</td>
               <td class="text-xs text-muted">${Utils.escHtml(Utils.truncate(p.descricao,35))}</td>
@@ -321,9 +321,9 @@ const Financeiro = (() => {
               <td class="font-bold">${Utils.formatCurrency(p.valor)}</td>
               <td><span class="badge ${sc}">${sl}</span></td>
               <td><div class="tbl-actions">
-                ${p.status==='pendente'?`<button class="btn btn-xs btn-success" onclick="Financeiro.pagarConta('${p.id}')">✓ Pagar</button>`:''}
-                <button class="btn btn-xs btn-secondary" onclick="Financeiro.editContaPagar('${p.id}')">✏</button>
-                <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteContaPagar('${p.id}')">🗑</button>
+                ${p.status==='pendente'?`<button class="btn btn-xs btn-success" onclick="Financeiro.pagarConta('${p.id}')">Pagar</button>`:''}
+                <button class="btn btn-xs btn-secondary" onclick="Financeiro.editContaPagar('${p.id}')"></button>
+                <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteContaPagar('${p.id}')"></button>
               </div></td>
             </tr>`;
           }).join('')}</tbody></table>`}
@@ -339,7 +339,7 @@ const Financeiro = (() => {
     return (d.valor||0) * (mult[d.periodicidade] || 1);
   }
   /* Projeção de despesas fixas de UM mês específico, sem contar em dobro:
-     uma fixa Mensal que já foi gerada (⚡ Gerar Contas do Mês) pra esse mês
+     uma fixa Mensal que já foi gerada (Gerar Contas do Mês) pra esse mês
      já aparece como lançamento/conta real — não soma a estimativa de novo.
      Periodicidades não-mensais (Bimestral, Trimestral...) não têm rastreio
      de geração automática, então mantém a estimativa proporcional sempre. */
@@ -389,7 +389,7 @@ const Financeiro = (() => {
     return `
       <div class="card mb-4">
         <div class="card-header" style="flex-wrap:wrap;gap:8px">
-          <div class="card-title">📈 DRE — ${_regime === 'caixa' ? 'regime de caixa' : 'competência'}</div>
+          <div class="card-title">DRE — ${_regime === 'caixa' ? 'regime de caixa' : 'competência'}</div>
           <div class="filters">
             <div class="dre-toggle">
               <button class="btn btn-xs ${_regime === 'caixa' ? 'btn-primary' : 'btn-ghost'}" onclick="Financeiro.setRegime('caixa')" title="O que entrou e saiu de fato no mês">Caixa</button>
@@ -460,7 +460,7 @@ const Financeiro = (() => {
 
       <div class="grid-2">
         <div class="card">
-          <div class="card-header"><div class="card-title">⚖ Ponto de equilíbrio</div></div>
+          <div class="card-header"><div class="card-title">Ponto de equilíbrio</div></div>
           <div class="card-body">
             ${pe.faturamentoNecessario != null ? `
               <div class="pe-val">${Utils.formatCurrency(pe.faturamentoNecessario)}</div>
@@ -488,7 +488,7 @@ const Financeiro = (() => {
               </tbody></table>`}
           </div>
         </div>
-        <div class="card"><div class="card-header"><div class="card-title">📊 Resultado mensal — 6 meses</div></div><div class="card-body"><div id="chartDRE" style="height:190px"></div></div></div>
+        <div class="card"><div class="card-header"><div class="card-title">Resultado mensal — 6 meses</div></div><div class="card-body"><div id="chartDRE" style="height:190px"></div></div></div>
       </div>`;
   }
 
@@ -516,7 +516,7 @@ const Financeiro = (() => {
   function openSaldoInicial(){
     const si=_getSaldoInicial();
     Modal.open({
-      title: '💼 Saldo Inicial de Caixa (Capital de Giro)',
+      title: 'Saldo Inicial de Caixa (Capital de Giro)',
       body: `
         <p class="text-sm text-muted mb-3">Define o saldo com que a empresa inicia o mês de referência. A partir daí, o Fluxo de Caixa passa a mostrar <b>só esse mês em diante</b> — os meses anteriores saem da tela, evitando contar o resultado antigo e o saldo inicial ao mesmo tempo. Use para começar um novo ciclo (ex.: Agosto/2026) com o valor que sobrou depois de quitar as pendências antigas.</p>
         <div class="form-row">
@@ -563,12 +563,12 @@ const Financeiro = (() => {
     return `
       <div class="card mb-3" style="border-left:3px solid var(--primary,#1D4F8C)"><div class="card-body" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
         ${saldoInicial.mesReferencia ? `
-          <div><div class="text-xs text-muted">💼 Saldo Inicial (Capital de Giro) — ponto de partida em ${_mesLabel(saldoInicial.mesReferencia)}, meses anteriores não entram mais nesta tela</div><div class="font-extrabold" style="font-size:18px">${Utils.formatCurrency(saldoInicial.valor)}</div></div>
+          <div><div class="text-xs text-muted">Saldo Inicial (Capital de Giro) — ponto de partida em ${_mesLabel(saldoInicial.mesReferencia)}, meses anteriores não entram mais nesta tela</div><div class="font-extrabold" style="font-size:18px">${Utils.formatCurrency(saldoInicial.valor)}</div></div>
         ` : `<div class="text-sm text-muted">Nenhum saldo inicial configurado — o Saldo Acumulado abaixo considera só os lançamentos já registrados.</div>`}
-        <button class="btn btn-xs btn-secondary" onclick="Financeiro.openSaldoInicial()">${saldoInicial.mesReferencia?'✏ Ajustar':'+ Definir Saldo Inicial'}</button>
+        <button class="btn btn-xs btn-secondary" onclick="Financeiro.openSaldoInicial()">${saldoInicial.mesReferencia?'Ajustar':'+ Definir Saldo Inicial'}</button>
       </div></div>
-      <div class="card mb-4"><div class="card-header"><div class="card-title">🔄 Fluxo de Caixa — 6 Meses</div><span class="text-xs text-muted">Meses futuros incluem parcelas a receber e contas a pagar em aberto</span></div><div class="card-body"><div id="chartFluxo" style="height:190px"></div></div></div>
-      <div class="card"><div class="card-header"><div class="card-title">📋 Detalhamento Mensal</div></div>
+      <div class="card mb-4"><div class="card-header"><div class="card-title">Fluxo de Caixa — 6 Meses</div><span class="text-xs text-muted">Meses futuros incluem parcelas a receber e contas a pagar em aberto</span></div><div class="card-body"><div id="chartFluxo" style="height:190px"></div></div></div>
+      <div class="card"><div class="card-header"><div class="card-title">Detalhamento Mensal</div></div>
         <div class="table-wrap"><table class="tbl"><thead><tr><th>Mês</th><th>Entradas</th><th>Saídas</th><th>Resultado</th><th>Saldo Acumulado</th></tr></thead>
         <tbody>${rows.map(r=>{
           saldo+=r.r;const fut=r.m>hoje;return `<tr style="${fut?'opacity:.65;font-style:italic':''}">
@@ -662,12 +662,12 @@ const Financeiro = (() => {
               <input type="checkbox" ${_filtServ.semCusto ? 'checked' : ''} onchange="Financeiro.setFiltServ('semCusto',this.checked)">
               só sem custo
             </label>
-            ${(_filtServ.status || _filtServ.busca || _filtServ.semCusto || _filtServ.orcamento) ? `<button class="btn btn-xs btn-ghost" onclick="Financeiro.limparFiltServ()">✕ Limpar</button>` : ''}
+            ${(_filtServ.status || _filtServ.busca || _filtServ.semCusto || _filtServ.orcamento) ? `<button class="btn btn-xs btn-ghost" onclick="Financeiro.limparFiltServ()">Limpar</button>` : ''}
           </div>
           <span class="text-sm text-muted">${media != null ? 'margem média da carteira: ' + media + '%' : 'sem margem de referência'}</span>
         </div>
         <div class="table-wrap">
-          ${linhas.length === 0 ? '<div class="empty-state"><div class="empty-icon">🔧</div><div class="empty-title">Nenhum serviço no filtro</div></div>' : `
+          ${linhas.length === 0 ? '<div class="empty-state"><div class="empty-icon"></div><div class="empty-title">Nenhum serviço no filtro</div></div>' : `
           <table class="tbl">
             <thead><tr>
               <th>Serviço</th><th>Cliente</th><th>Receita</th><th>Custo</th><th>Comissão</th>
@@ -694,8 +694,8 @@ const Financeiro = (() => {
                 <td class="${l.vencido ? 'text-danger font-bold' : 'text-muted'}">${l.vencido ? Utils.formatCurrency(l.vencido) : '—'}</td>
                 <td><span class="badge ${l.status === 'concluido' ? 'badge-green' : l.status === 'em_andamento' ? 'badge-blue' : 'badge-gray'}">${Utils.escHtml((l.status || '').replace('_', ' '))}</span></td>
                 <td><div class="tbl-actions">
-                  <button class="btn btn-xs btn-secondary" onclick="Financeiro.detalheServico('${l.id}')" title="Ver o detalhado deste total">🔍</button>
-                  <button class="btn btn-xs btn-primary" onclick="Projetos.view('${l.id}','financeiro')" title="Abrir o financeiro do serviço">💰</button>
+                  <button class="btn btn-xs btn-secondary" onclick="Financeiro.detalheServico('${l.id}')" title="Ver o detalhado deste total">Detalhe</button>
+                  <button class="btn btn-xs btn-primary" onclick="Projetos.view('${l.id}','financeiro')" title="Abrir o financeiro do serviço">Financeiro</button>
                 </div></td>
               </tr>`;
             }).join('')}</tbody>
@@ -742,7 +742,7 @@ const Financeiro = (() => {
     const itens = l.custo.itens;
     const grupos = { direto: 'Custos diretos', horas: 'Mão de obra', comissao: 'Comissões e parcerias' };
     Modal.open({
-      title: '🔍 Detalhado — ' + Utils.escHtml(Utils.truncate(p.titulo, 40)),
+      title: 'Detalhado — ' + Utils.escHtml(Utils.truncate(p.titulo, 40)),
       size: 'modal-lg',
       saveLabel: null,
       cancelLabel: 'Fechar',
@@ -753,7 +753,7 @@ const Financeiro = (() => {
           <div class="detail-field"><div class="detail-label">Lucro</div><div class="detail-value font-bold">${l.temCusto ? Utils.formatCurrency(l.lucro) : '—'}</div></div>
           <div class="detail-field"><div class="detail-label">Margem</div><div class="detail-value font-bold" style="color:${FinNucleo.corDaMargem(l.margemPct)}">${l.temCusto ? l.margemPct + '%' : 'sem custo'}</div></div>
         </div>
-        ${itens.length === 0 ? `<div class="empty-state"><div class="empty-icon">📭</div><div class="empty-title">Nenhum custo lançado</div>
+        ${itens.length === 0 ? `<div class="empty-state"><div class="empty-icon"></div><div class="empty-title">Nenhum custo lançado</div>
           <div class="empty-sub">Enquanto não houver custo, este serviço aparece com 100% de margem — o que não é verdade.</div></div>` : `
         <table class="tbl">
           <thead><tr><th>Grupo</th><th>Descrição</th><th>Categoria</th><th>Fornecedor</th><th>Data</th><th>Valor</th><th>Pagamento</th></tr></thead>
@@ -796,7 +796,7 @@ const Financeiro = (() => {
     if (!achados.length) {
       return `<div class="card"><div class="card-body">
         <div class="empty-state">
-          <div class="empty-icon">✅</div>
+          <div class="empty-icon"></div>
           <div class="empty-title">Nada fora de lugar</div>
           <div class="empty-sub">Não encontrei receita em duplicidade, serviço sem custo, conta de serviço vencida
             nem valor com cara de erro de digitação.</div>
@@ -1095,7 +1095,7 @@ const Financeiro = (() => {
   function pagarConta(id){
     const p=DB.get('contaspagar',id);
     if(!p||p.status==='pago')return;
-    _pedirData('💸 Pagar: '+Utils.truncate(p.fornecedor||p.descricao||'conta',35), (dt)=>{
+    _pedirData('Pagar: '+Utils.truncate(p.fornecedor||p.descricao||'conta',35), (dt)=>{
       _confirmarSeDuplicata('despesa', Number(p.valor)||0, dt, ()=>{
         if(!_quitarContaCore(id,'',dt))return;
         Toast.success('Conta paga e lançamento registrado em '+Utils.formatDate(dt));
@@ -1112,7 +1112,7 @@ const Financeiro = (() => {
   function openQuitarAteModal(){
     const mesDefault=Utils.todayStr().substring(0,7);
     Modal.open({
-      title: '🧹 Quitar Pendências Até um Mês de Corte',
+      title: 'Quitar Pendências Até um Mês de Corte',
       body: `
         <p class="text-sm text-muted mb-3">Marca como <b>pago</b> todas as contas a pagar pendentes com vencimento até o mês selecionado (gera o lançamento de despesa correspondente para cada uma) — use para fechar de uma vez as pendências antigas ao iniciar um novo ciclo financeiro.</p>
         <div class="form-group"><label class="form-label">Quitar tudo até (mês/ano)</label><input type="month" class="form-control" id="qtMes" value="${mesDefault}" onchange="Financeiro._atualizarPreviaQuitar()"></div>
@@ -1131,7 +1131,7 @@ const Financeiro = (() => {
         const dtAcerto=document.getElementById('qtData')?.value||Utils.todayStr();
         let count=0;
         pend.forEach(c=>{ if(_quitarContaCore(c.id,'Quitado no acerto de saldo até '+mes, dtAcerto)) count++; });
-        Toast.success(`✅ ${count} conta(s) marcada(s) como paga(s) e lançada(s)`);
+        Toast.success(`${count} conta(s) marcada(s) como paga(s) e lançada(s)`);
         Modal.close(); renderTab(); if(typeof App!=='undefined')App.updateNotifBadge();
       }
     });
@@ -1167,7 +1167,7 @@ const Financeiro = (() => {
     <div class="form-group" style="flex:1;margin:0"><input class="form-control parc-val" type="text" inputmode="decimal" placeholder="Valor (0,00)" value="${Utils.moneyToInput(p.valor)}"></div>
     <div class="form-group" style="flex:1;margin:0"><input class="form-control parc-venc" type="date" value="${p.vencimento||''}"></div>
     <select class="form-control parc-status" style="min-width:110px"><option value="a_vencer" ${(p.status||'a_vencer')==='a_vencer'?'selected':''}>A Vencer</option><option value="recebido" ${p.status==='recebido'?'selected':''}>Recebido</option></select>
-    <button class="btn btn-xs btn-danger" type="button" onclick="this.closest('.parc-form-row').remove()">✕</button>
+    <button class="btn btn-xs btn-danger" type="button" onclick="this.closest('.parc-form-row').remove()"></button>
   </div>`;}
   function _addPF(){const c=document.getElementById('frParcelas');if(!c)return;const d=document.createElement('div');d.innerHTML=pfRow({},c.querySelectorAll('.parc-form-row').length);c.appendChild(d.firstElementChild);}
   function saveRecebivel(id){
@@ -1216,7 +1216,7 @@ const Financeiro = (() => {
       return;
     }
 
-    _pedirData('💰 Receber: '+Utils.truncate(r.descricao||'parcela',35), (dt)=>{
+    _pedirData('Receber: '+Utils.truncate(r.descricao||'parcela',35), (dt)=>{
       if(typeof Fechamento!=='undefined' && !Fechamento.permite(dt,'Este recebimento')) return;
       _confirmarSeDuplicata('receita', valorParcela, dt, ()=>{
         DB.update('recebiveis',rId,{parcelas:(r.parcelas||[]).map(p=>p.id===pId?{...p,status:'recebido',dataPagamento:dt}:p)});
@@ -1374,13 +1374,13 @@ const Financeiro = (() => {
       </div>
       <div class="card">
         <div class="card-header" style="flex-wrap:wrap;gap:8px">
-          <div class="card-title">📌 Despesas Fixas Recorrentes</div>
+          <div class="card-title">Despesas Fixas Recorrentes</div>
           <div style="display:flex;gap:8px">
-            <button class="btn btn-sm btn-success" onclick="Financeiro.gerarContasDoMes()" title="Cria as contas a pagar deste mês a partir das despesas fixas mensais ativas">⚡ Gerar Contas do Mês</button>
+            <button class="btn btn-sm btn-success" onclick="Financeiro.gerarContasDoMes()" title="Cria as contas a pagar deste mês a partir das despesas fixas mensais ativas">Gerar Contas do Mês</button>
             <button class="btn btn-sm btn-primary" onclick="Financeiro.openFormDespFixa(null)">+ Despesa Fixa</button>
           </div>
         </div>
-        ${list.length===0?'<div class="card-body"><div class="empty-state"><div class="empty-icon">📌</div><div class="empty-title">Nenhuma despesa fixa cadastrada</div></div></div>':`
+        ${list.length===0?'<div class="card-body"><div class="empty-state"><div class="empty-icon"></div><div class="empty-title">Nenhuma despesa fixa cadastrada</div></div></div>':`
         <div class="table-wrap"><table class="tbl"><thead><tr><th>Nome</th><th>Categoria</th><th>Valor</th><th>Periodicidade</th><th>Dia Venc.</th><th>Status</th><th>Ações</th></tr></thead>
         <tbody>${list.map(d=>`<tr>
           <td class="font-semibold text-sm">${Utils.escHtml(d.nome||'—')}</td>
@@ -1390,9 +1390,9 @@ const Financeiro = (() => {
           <td class="text-sm">${d.vencimento_dia||'—'}</td>
           <td><span class="badge ${d.ativo!==false?'badge-green':'badge-gray'}">${d.ativo!==false?'Ativa':'Inativa'}</span></td>
           <td><div class="tbl-actions">
-            <button class="btn btn-xs btn-secondary" onclick="Financeiro.openFormDespFixa('${d.id}')">✏</button>
+            <button class="btn btn-xs btn-secondary" onclick="Financeiro.openFormDespFixa('${d.id}')"></button>
             <button class="btn btn-xs ${d.ativo!==false?'btn-ghost':'btn-success'}" onclick="Financeiro.toggleDespFixa('${d.id}')">${d.ativo!==false?'Desativar':'Ativar'}</button>
-            <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteDespFixa('${d.id}')">🗑</button>
+            <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteDespFixa('${d.id}')"></button>
           </div></td>
         </tr>`).join('')}</tbody></table></div>`}
       </div>`;
@@ -1443,7 +1443,7 @@ const Financeiro = (() => {
       });
       criadas++;
     });
-    if(criadas>0)Toast.success(`⚡ ${criadas} conta(s) do mês gerada(s) em Contas a Pagar`);
+    if(criadas>0)Toast.success(`${criadas} conta(s) do mês gerada(s) em Contas a Pagar`);
     else Toast.warning('Todas as despesas fixas deste mês já foram geradas.');
     renderTab();
   }
@@ -1466,10 +1466,10 @@ const Financeiro = (() => {
       </div>
       <div class="card">
         <div class="card-header">
-          <div class="card-title">💳 Dívidas e Financiamentos</div>
+          <div class="card-title">Dívidas e Financiamentos</div>
           <button class="btn btn-sm btn-primary" onclick="Financeiro.openFormDivida(null)">+ Dívida</button>
         </div>
-        ${list.length===0?'<div class="card-body"><div class="empty-state"><div class="empty-icon">💳</div><div class="empty-title">Nenhuma dívida cadastrada</div></div></div>':`
+        ${list.length===0?'<div class="card-body"><div class="empty-state"><div class="empty-icon"></div><div class="empty-title">Nenhuma dívida cadastrada</div></div></div>':`
         <div class="table-wrap"><table class="tbl"><thead><tr><th>Credor</th><th>Tipo</th><th>Valor Restante</th><th>Próx. Parcela</th><th>Juros %</th><th>Progresso</th><th>Ações</th></tr></thead>
         <tbody>${list.map(d=>{
           const total = d.parcelas_total||1;
@@ -1483,9 +1483,9 @@ const Financeiro = (() => {
             <td class="text-sm">${d.taxa_juros?d.taxa_juros+'%':'—'}</td>
             <td style="min-width:100px"><div style="display:flex;align-items:center;gap:4px"><div style="flex:1;height:6px;background:var(--border);border-radius:4px"><div style="width:${pct}%;height:100%;background:${pct===100?'#10b981':'#2563eb'};border-radius:4px"></div></div><span class="text-xs">${pagas}/${total}</span></div></td>
             <td><div class="tbl-actions">
-              ${(d.valor_restante||0)>0?`<button class="btn btn-xs btn-success" onclick="Financeiro.pagarParcelaDivida('${d.id}')" title="Registrar pagamento de 1 parcela">✓ Pagar</button>`:''}
-              <button class="btn btn-xs btn-secondary" onclick="Financeiro.openFormDivida('${d.id}')">✏</button>
-              <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteDivida('${d.id}')">🗑</button>
+              ${(d.valor_restante||0)>0?`<button class="btn btn-xs btn-success" onclick="Financeiro.pagarParcelaDivida('${d.id}')" title="Registrar pagamento de 1 parcela">Pagar</button>`:''}
+              <button class="btn btn-xs btn-secondary" onclick="Financeiro.openFormDivida('${d.id}')"></button>
+              <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteDivida('${d.id}')"></button>
             </div></td>
           </tr>`;
         }).join('')}</tbody></table></div>`}
@@ -1543,7 +1543,7 @@ const Financeiro = (() => {
         valor:vParc,data:Utils.todayStr(),status:'pago',
         clienteId:'',dividaId:id,observacoes:'Criado automaticamente ao pagar parcela de dívida.',
       });
-      Toast.success(rest>0?`Parcela paga — restam ${Utils.formatCurrency(rest)}`:'🎉 Dívida quitada!');
+      Toast.success(rest>0?`Parcela paga — restam ${Utils.formatCurrency(rest)}`:'Dívida quitada!');
       renderTab();
     });
   }
@@ -1562,10 +1562,10 @@ const Financeiro = (() => {
       </div>
       <div class="card">
         <div class="card-header">
-          <div class="card-title">🏭 Ativos da Empresa</div>
+          <div class="card-title">Ativos da Empresa</div>
           <button class="btn btn-sm btn-primary" onclick="Financeiro.openFormAtivo(null)">+ Ativo</button>
         </div>
-        ${list.length===0?'<div class="card-body"><div class="empty-state"><div class="empty-icon">🏭</div><div class="empty-title">Nenhum ativo cadastrado</div></div></div>':`
+        ${list.length===0?'<div class="card-body"><div class="empty-state"><div class="empty-icon"></div><div class="empty-title">Nenhum ativo cadastrado</div></div></div>':`
         <div class="table-wrap"><table class="tbl"><thead><tr><th>Nome</th><th>Tipo</th><th>Valor Aquisição</th><th>Valor Atual</th><th>Data Aquisição</th><th>Depr. Anual</th><th>Ações</th></tr></thead>
         <tbody>${list.map(a=>`<tr>
           <td class="font-semibold text-sm">${Utils.escHtml(a.nome||'—')}</td>
@@ -1575,8 +1575,8 @@ const Financeiro = (() => {
           <td class="text-sm text-muted">${Utils.formatDate(a.data_aquisicao)}</td>
           <td class="text-sm">${a.depreciacao_anual?a.depreciacao_anual+'%':'—'}</td>
           <td><div class="tbl-actions">
-            <button class="btn btn-xs btn-secondary" onclick="Financeiro.openFormAtivo('${a.id}')">✏</button>
-            <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteAtivo('${a.id}')">🗑</button>
+            <button class="btn btn-xs btn-secondary" onclick="Financeiro.openFormAtivo('${a.id}')"></button>
+            <button class="btn btn-xs btn-danger" onclick="Financeiro.deleteAtivo('${a.id}')"></button>
           </div></td>
         </tr>`).join('')}</tbody></table></div>`}
       </div>`;

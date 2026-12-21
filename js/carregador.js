@@ -104,7 +104,7 @@ const Carregador = (() => {
   function aguardando(titulo) {
     return `
       <div class="empty-state" style="padding:48px 20px">
-        <div class="empty-icon">⏳</div>
+        <div class="empty-icon"></div>
         <div class="empty-title">Abrindo ${typeof Utils !== 'undefined' ? Utils.escHtml(titulo || 'a tela') : (titulo || 'a tela')}</div>
         <div class="empty-sub">Esta parte do sistema é carregada só quando você entra nela, para o CRM abrir rápido no celular.</div>
       </div>`;

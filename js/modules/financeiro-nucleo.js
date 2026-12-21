@@ -525,13 +525,13 @@ const FinNucleo = (() => {
      então entra no fluxo e desconta do líquido. Um EPI é custo de verdade e
      não desconta de ninguém. */
   const TIPOS_FUNC = {
-    vale:         { label: 'Vale / Adiantamento',  sinalCusto: 0,  descontaLiq: true,  pagaNaFolha: false, icone: '💵' },
-    bonus:        { label: 'Bônus / Prêmio',       sinalCusto: 1,  descontaLiq: false, pagaNaFolha: true,  icone: '🎯' },
-    comissao:     { label: 'Comissão',             sinalCusto: 1,  descontaLiq: false, pagaNaFolha: true,  icone: '📈' },
-    reembolso:    { label: 'Reembolso',            sinalCusto: 1,  descontaLiq: false, pagaNaFolha: true,  icone: '🧾' },
-    custo:        { label: 'Custo (EPI, curso…)',  sinalCusto: 1,  descontaLiq: false, pagaNaFolha: false, icone: '🦺' },
-    desconto:     { label: 'Desconto',             sinalCusto: 0,  descontaLiq: true,  pagaNaFolha: false, icone: '➖' },
-    hora_extra:   { label: 'Hora extra',           sinalCusto: 1,  descontaLiq: false, pagaNaFolha: true,  icone: '⏱' },
+    vale:         { label: 'Vale / Adiantamento',  sinalCusto: 0,  descontaLiq: true,  pagaNaFolha: false, icone: '' },
+    bonus:        { label: 'Bônus / Prêmio',       sinalCusto: 1,  descontaLiq: false, pagaNaFolha: true,  icone: '' },
+    comissao:     { label: 'Comissão',             sinalCusto: 1,  descontaLiq: false, pagaNaFolha: true,  icone: '' },
+    reembolso:    { label: 'Reembolso',            sinalCusto: 1,  descontaLiq: false, pagaNaFolha: true,  icone: '' },
+    custo:        { label: 'Custo (EPI, curso…)',  sinalCusto: 1,  descontaLiq: false, pagaNaFolha: false, icone: '' },
+    desconto:     { label: 'Desconto',             sinalCusto: 0,  descontaLiq: true,  pagaNaFolha: false, icone: '' },
+    hora_extra:   { label: 'Hora extra',           sinalCusto: 1,  descontaLiq: false, pagaNaFolha: true,  icone: '' },
   };
 
   /* A folha de QUAL mes acerta este lancamento.

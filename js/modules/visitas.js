@@ -8,13 +8,13 @@
 const Visitas = (() => {
 
   const TIPOS = {
-    visita:        { label: 'Visita técnica',            icon: '🏭' },
-    levantamento:  { label: 'Levantamento de campo',     icon: '📐' },
-    inspecao:      { label: 'Inspeção / Vistoria',       icon: '🔍' },
-    treinamento:   { label: 'Treinamento',               icon: '🎓' },
-    comissionamento:{ label: 'Instalação / Comissionamento', icon: '🔧' },
-    reuniao:       { label: 'Reunião presencial',        icon: '🤝' },
-    entrega:       { label: 'Entrega de documentação',   icon: '📦' },
+    visita:        { label: 'Visita técnica',            icon: '' },
+    levantamento:  { label: 'Levantamento de campo',     icon: '' },
+    inspecao:      { label: 'Inspeção / Vistoria',       icon: '' },
+    treinamento:   { label: 'Treinamento',               icon: '' },
+    comissionamento:{ label: 'Instalação / Comissionamento', icon: '' },
+    reuniao:       { label: 'Reunião presencial',        icon: '' },
+    entrega:       { label: 'Entrega de documentação',   icon: '' },
   };
   const STATUS = {
     agendada:  { label: 'Agendada',  badge: 'badge-blue' },
@@ -93,7 +93,7 @@ const Visitas = (() => {
           <div style="display:flex;gap:4px;background:var(--surface-2);border-radius:var(--radius);padding:3px;border:1px solid var(--border)">
             ${Object.entries(periodoLabels).map(([p, l]) => `<button onclick="Visitas.setPeriodo('${p}')" style="padding:4px 12px;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:var(--t);${_periodo === p ? 'background:var(--primary);color:#fff;' : 'background:transparent;color:var(--text-muted);'}">${l}</button>`).join('')}
           </div>
-          <button class="btn btn-secondary" onclick="Visitas.exportCSV()">📥 CSV</button>
+          <button class="btn btn-secondary" onclick="Visitas.exportCSV()">CSV</button>
           <button class="btn btn-primary" onclick="Visitas.openForm()">+ Nova Visita</button>
         </div>
       </div>
@@ -103,25 +103,25 @@ const Visitas = (() => {
           <div class="kpi-label">Visitas realizadas <span style="font-size:10px;opacity:.7">(${periodoLabels[_periodo]})</span></div>
           <div class="kpi-value">${realizadas.length}</div>
           <div class="kpi-sub">${doPeriodo.length} no período · ${todas.length} no total</div>
-          <div class="kpi-icon">🏭</div>
+          <div class="kpi-icon"></div>
         </div>
         <div class="kpi-card" style="--kpi-color:#0891b2">
           <div class="kpi-label">Horas em campo</div>
           <div class="kpi-value">${horas.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}h</div>
           <div class="kpi-sub">${km.toLocaleString('pt-BR')} km rodados</div>
-          <div class="kpi-icon">⏱</div>
+          <div class="kpi-icon"></div>
         </div>
         <div class="kpi-card" style="--kpi-color:#f97316;cursor:pointer" onclick="Visitas.setFilter('status','agendada')" title="Ver agendadas">
           <div class="kpi-label">Próximas agendadas</div>
           <div class="kpi-value">${proximas.length}</div>
           <div class="kpi-sub">${proximas[0] ? 'Próxima: ' + Utils.formatDate(proximas[0].data) + ' · ' + Utils.escHtml(Utils.truncate(Utils.getClientName(proximas[0].clienteId), 24)) : 'Nenhuma agendada'}</div>
-          <div class="kpi-icon">📅</div>
+          <div class="kpi-icon"></div>
         </div>
         <div class="kpi-card" style="--kpi-color:${comPendencia.length ? '#C42B2B' : '#059669'}">
           <div class="kpi-label">Pendências em aberto</div>
           <div class="kpi-value">${comPendencia.length}</div>
           <div class="kpi-sub">${comPendencia.length ? 'visitas com pendência não resolvida' : 'Tudo resolvido'}</div>
-          <div class="kpi-icon">${comPendencia.length ? '⚠️' : '✅'}</div>
+          <div class="kpi-icon">${comPendencia.length ? '' : ''}</div>
         </div>
       </div>
 
@@ -146,7 +146,7 @@ const Visitas = (() => {
         <div class="table-wrap">
           ${list.length === 0 ? `
             <div class="empty-state">
-              <div class="empty-icon">🏭</div>
+              <div class="empty-icon"></div>
               <div class="empty-title">Nenhuma visita ${todas.length ? 'neste filtro' : 'registrada ainda'}</div>
               <div class="empty-sub">Registre cada ida ao cliente: horas, deslocamento, checklist, ocorrências e pendências. No fim, gere o Relatório de Visita Técnica (RVT) em um clique.</div>
               <button class="btn btn-primary mt-4" onclick="Visitas.openForm()">+ Registrar Visita</button>
@@ -157,7 +157,7 @@ const Visitas = (() => {
             </tr></thead>
             <tbody>
               ${list.map(v => {
-                const tipo = TIPOS[v.tipo] || { label: v.tipo || '—', icon: '📌' };
+                const tipo = TIPOS[v.tipo] || { label: v.tipo || '—', icon: '' };
                 const st = STATUS[v.status] || STATUS.agendada;
                 const dias = Utils.daysUntil(v.data);
                 const alerta = v.status === 'agendada' && dias != null ? (dias < 0 ? '<span class="badge badge-red">Atrasada</span>' : dias === 0 ? '<span class="badge badge-yellow">Hoje</span>' : dias <= 3 ? `<span class="badge badge-orange">Em ${dias}d</span>` : '') : '';
@@ -169,14 +169,14 @@ const Visitas = (() => {
                   <td class="text-sm">${v.horaInicio ? Utils.escHtml(v.horaInicio) + (v.horaFim ? '–' + Utils.escHtml(v.horaFim) : '') : '—'}${_horas(v) ? `<div class="text-xs text-muted">${_horas(v)}h</div>` : ''}</td>
                   <td class="text-sm">${Utils.escHtml(v.tecnico || '—')}</td>
                   <td class="text-sm">${v.km ? Number(v.km).toLocaleString('pt-BR') : '—'}</td>
-                  <td>${Utils.badge(st.label, st.badge)}${v.pendencias && !v.pendenciasResolvidas && v.status === 'realizada' ? ' <span class="badge badge-red" title="Pendência em aberto">⚠</span>' : ''}</td>
+                  <td>${Utils.badge(st.label, st.badge)}${v.pendencias && !v.pendenciasResolvidas && v.status === 'realizada' ? ' <span class="badge badge-red" title="Pendência em aberto"></span>' : ''}</td>
                   <td>
                     <div class="tbl-actions">
                       <button class="btn btn-xs btn-secondary" onclick="Visitas.view('${v.id}')" title="Ver detalhes">Ver</button>
-                      ${v.status === 'agendada' ? `<button class="btn btn-xs btn-success" onclick="Visitas.concluir('${v.id}')" title="Marcar como realizada">✓</button>` : ''}
-                      <button class="btn btn-xs btn-secondary" onclick="Visitas.imprimirRVT('${v.id}')" title="Relatório de Visita Técnica">🖨</button>
-                      <button class="btn btn-xs btn-secondary" onclick="Visitas.openForm('${v.id}')" title="Editar">✏</button>
-                      <button class="btn btn-xs btn-danger" onclick="Visitas.deleteVisita('${v.id}')" title="Excluir">🗑</button>
+                      ${v.status === 'agendada' ? `<button class="btn btn-xs btn-success" onclick="Visitas.concluir('${v.id}')" title="Marcar como realizada">Concluir</button>` : ''}
+                      <button class="btn btn-xs btn-secondary" onclick="Visitas.imprimirRVT('${v.id}')" title="Relatório de Visita Técnica">RVT</button>
+                      <button class="btn btn-xs btn-secondary" onclick="Visitas.openForm('${v.id}')" title="Editar">Editar</button>
+                      <button class="btn btn-xs btn-danger" onclick="Visitas.deleteVisita('${v.id}')" title="Excluir">Excluir</button>
                     </div>
                   </td>
                 </tr>`;
@@ -314,7 +314,7 @@ const Visitas = (() => {
     return `<div class="parcela-row" style="gap:8px;padding:6px 10px" data-idx="${i}">
       <input type="checkbox" class="vt-chk-ok" ${it.ok ? 'checked' : ''} title="Conforme / feito">
       <input class="form-control vt-chk-txt" style="flex:1;padding:6px 10px" value="${Utils.escHtml(it.texto || '')}" placeholder="Item do checklist">
-      <button type="button" class="btn btn-xs btn-ghost" onclick="this.parentElement.remove()" title="Remover">✕</button>
+      <button type="button" class="btn btn-xs btn-ghost" onclick="this.parentElement.remove()" title="Remover">Remover</button>
     </div>`;
   }
   function _addChecklistRow() {
@@ -417,7 +417,7 @@ const Visitas = (() => {
   function view(id) {
     const v = DB.get('visitas', id);
     if (!v) return;
-    const tipo = TIPOS[v.tipo] || { label: v.tipo || '—', icon: '📌' };
+    const tipo = TIPOS[v.tipo] || { label: v.tipo || '—', icon: '' };
     const st = STATUS[v.status] || STATUS.agendada;
     const proj = v.projetoId ? DB.get('projetos', v.projetoId) : null;
     const chk = v.checklist || [];
@@ -429,11 +429,11 @@ const Visitas = (() => {
         <div class="flex items-center gap-2 mb-3" style="flex-wrap:wrap">
           ${Utils.badge(st.label, st.badge)}
           <span class="badge badge-gray">${tipo.icon} ${Utils.escHtml(tipo.label)}</span>
-          ${v.pendencias && !v.pendenciasResolvidas && v.status === 'realizada' ? '<span class="badge badge-red">⚠ Pendência em aberto</span>' : ''}
+          ${v.pendencias && !v.pendenciasResolvidas && v.status === 'realizada' ? '<span class="badge badge-red">Pendência em aberto</span>' : ''}
           <span style="flex:1"></span>
           ${typeof Anexos !== 'undefined' ? Anexos.botao('visitas', v.id, v.numero || 'Visita') : ''}
-          <button class="btn btn-sm btn-secondary" onclick="Visitas.imprimirRVT('${v.id}')">🖨 Relatório (RVT)</button>
-          <button class="btn btn-sm btn-secondary" onclick="Modal.close();Visitas.openForm('${v.id}')">✏ Editar</button>
+          <button class="btn btn-sm btn-secondary" onclick="Visitas.imprimirRVT('${v.id}')">Relatório (RVT)</button>
+          <button class="btn btn-sm btn-secondary" onclick="Modal.close();Visitas.openForm('${v.id}')">Editar</button>
         </div>
         <div class="detail-grid">
           <div class="detail-field"><div class="detail-label">Data / Horário</div><div class="detail-value">${Utils.formatDate(v.data)} ${v.horaInicio ? Utils.escHtml(v.horaInicio) + (v.horaFim ? ' – ' + Utils.escHtml(v.horaFim) : '') : ''} ${_horas(v) ? `<span class="text-muted">(${_horas(v)}h)</span>` : ''}</div></div>
@@ -447,16 +447,16 @@ const Visitas = (() => {
         <div class="detail-label mb-1">Objetivo</div>
         <div class="text-sm mb-3">${Utils.escHtml(v.objetivo || '—')}</div>
         ${chk.length ? `<div class="detail-label mb-1">Checklist (${feitos}/${chk.length})</div>
-          <div class="mb-3">${chk.map(c => `<div class="text-sm" style="padding:3px 0">${c.ok ? '✅' : '⬜'} ${Utils.escHtml(c.texto)}</div>`).join('')}</div>` : ''}
+          <div class="mb-3">${chk.map(c => `<div class="text-sm" style="padding:3px 0">${c.ok ? '' : '⬜'} ${Utils.escHtml(c.texto)}</div>`).join('')}</div>` : ''}
         ${v.ocorrencias ? `<div class="detail-label mb-1">Ocorrências</div><div class="text-sm mb-3" style="white-space:pre-wrap">${Utils.escHtml(v.ocorrencias)}</div>` : ''}
         ${v.pendencias ? `<div class="detail-label mb-1">Pendências ${v.pendenciasResolvidas ? '<span class="badge badge-green">resolvidas</span>' : ''}</div><div class="text-sm mb-3" style="white-space:pre-wrap">${Utils.escHtml(v.pendencias)}</div>` : ''}
         ${(v.fotos || []).length ? `<div class="detail-label mb-1">Evidências</div><div class="mb-3">${v.fotos.map(f => `<div class="text-sm"><a href="${Utils.escHtml(f)}" target="_blank" rel="noopener" style="color:var(--primary)">${Utils.escHtml(Utils.truncate(f, 70))}</a></div>`).join('')}</div>` : ''}
         ${v.aceiteNome ? `<div class="text-xs text-muted">Aceite do cliente: <strong>${Utils.escHtml(v.aceiteNome)}</strong></div>` : ''}
         <div class="divider"></div>
         <div class="flex gap-2" style="flex-wrap:wrap">
-          ${v.status === 'agendada' ? `<button class="btn btn-sm btn-success" onclick="Modal.close();Visitas.concluir('${v.id}')">✓ Marcar realizada</button>` : ''}
-          <button class="btn btn-sm btn-secondary" onclick="Modal.close();Visitas.criarFollowup('${v.id}')">📋 Criar atividade de follow-up</button>
-          ${v.pendencias && !v.pendenciasResolvidas ? `<button class="btn btn-sm btn-secondary" onclick="Visitas.resolverPendencias('${v.id}')">✅ Pendências resolvidas</button>` : ''}
+          ${v.status === 'agendada' ? `<button class="btn btn-sm btn-success" onclick="Modal.close();Visitas.concluir('${v.id}')">Marcar realizada</button>` : ''}
+          <button class="btn btn-sm btn-secondary" onclick="Modal.close();Visitas.criarFollowup('${v.id}')">Criar atividade de follow-up</button>
+          ${v.pendencias && !v.pendenciasResolvidas ? `<button class="btn btn-sm btn-secondary" onclick="Visitas.resolverPendencias('${v.id}')">Pendências resolvidas</button>` : ''}
         </div>
       `,
     });
@@ -492,7 +492,7 @@ const Visitas = (() => {
     const E = Utils.escHtml;
     const w = window.open('', '_blank');
     if (!w) { Toast.error('Bloqueador de pop-up impediu abrir o relatório'); return; }
-    const chk = (v.checklist || []).map(c => `<tr><td style="width:28px;text-align:center">${c.ok ? '☑' : '☐'}</td><td>${E(c.texto)}</td></tr>`).join('');
+    const chk = (v.checklist || []).map(c => `<tr><td style="width:28px;text-align:center">${c.ok ? '' : ''}</td><td>${E(c.texto)}</td></tr>`).join('');
     w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>RVT ${E(v.numero || '')}</title>
       <style>
         body{font-family:Arial,Helvetica,sans-serif;color:#0B1B33;margin:0;padding:28px;font-size:13px;line-height:1.5}
@@ -525,7 +525,7 @@ const Visitas = (() => {
       <h3>Objetivo</h3><div class="box">${E(v.objetivo || '—')}</div>
       ${chk ? `<h3>Checklist de campo</h3><table>${chk}</table>` : ''}
       <h3>Ocorrências / Constatações</h3><div class="box">${E(v.ocorrencias || 'Sem ocorrências registradas.')}</div>
-      <h3>Pendências e próximos passos</h3><div class="box">${E(v.pendencias || 'Nenhuma pendência.')}${v.pendenciasResolvidas ? '\n\n✔ Pendências resolvidas.' : ''}</div>
+      <h3>Pendências e próximos passos</h3><div class="box">${E(v.pendencias || 'Nenhuma pendência.')}${v.pendenciasResolvidas ? '\n\nPendências resolvidas.' : ''}</div>
       ${(v.fotos || []).length ? `<h3>Evidências</h3><div class="box">${v.fotos.map(f => E(f)).join('\n')}</div>` : ''}
       <div class="assin">
         <div>${E(v.tecnico || cfg.usuario?.nome || '')}<br><span style="color:#6B7280">${E(cfg.empresa || 'Bikows Engenharia')}</span></div>

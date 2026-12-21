@@ -5,14 +5,14 @@ const Marketing = (() => {
 
   /* ---- Constantes ---- */
   const CANAIS = ['LinkedIn','Instagram','YouTube','Google Meu Negócio','Site/Blog'];
-  const CANAL_ICONS = { 'LinkedIn':'💼','Instagram':'📸','YouTube':'▶️','Google Meu Negócio':'📍','Site/Blog':'🌐' };
+  const CANAL_ICONS = { 'LinkedIn':'','Instagram':'','YouTube':'','Google Meu Negócio':'','Site/Blog':'' };
   const CANAL_COLORS = { 'LinkedIn':'#0077B5','Instagram':'#E1306C','YouTube':'#FF0000','Google Meu Negócio':'#4285F4','Site/Blog':'#059669' };
   const FORMATOS = ['Post Imagem','Carrossel','Vídeo Curto (Reels/Shorts)','Vídeo Longo','Artigo/Blog','Story','Notícia (GMN)','Outro'];
   const PILARES = ['Segurança do Trabalho','Engenharia e Projetos','Cases e Resultados','Equipe e Cultura','Dicas Técnicas','Licitações','Outro'];
   const STATUS_POST = ['ideia','rascunho','agendado','publicado','pausado'];
   const STATUS_CORES = { ideia:'#94a3b8', rascunho:'#d97706', agendado:'#2563eb', publicado:'#059669', pausado:'#dc2626' };
   const PRIORIDADES = ['alta','media','baixa'];
-  const PRIOR_ICONS = { alta:'🔴', media:'🟡', baixa:'🟢' };
+  const PRIOR_ICONS = { alta:'', media:'', baixa:'' };
 
   /* ---- Estado ---- */
   let _tab = 'canais';
@@ -26,27 +26,27 @@ const Marketing = (() => {
      esconderia que a origem não está sendo preenchida direito.
      ==================================================== */
   const CANAIS_AQUISICAO = [
-    { id: 1, nome: 'Tráfego pago',        icon: '🎯', cor: '#C42B2B',
+    { id: 1, nome: 'Tráfego pago',        icon: '', cor: '#C42B2B',
       papel: 'Motor de caixa imediato',
       meta: '15 a 20 leads/mês · CPL abaixo de R$ 250',
       origens: ['Tráfego Pago'], apelidos: ['google ads','adwords','ads','trafego','mídia paga','midia paga','anuncio','anúncio'] },
-    { id: 2, nome: 'Conteúdo e orgânico', icon: '🌐', cor: '#06b6d4',
+    { id: 2, nome: 'Conteúdo e orgânico', icon: '', cor: '#06b6d4',
       papel: 'Reduzir o custo de aquisição',
       meta: 'Publicar o estoque do Ciclo 1',
       origens: ['Site / SEO', 'LinkedIn'], apelidos: ['site','seo','blog','organico','orgânico','conteudo','conteúdo','instagram','youtube','google meu negocio','redes sociais'] },
-    { id: 3, nome: 'Prospecção ativa',    icon: '📞', cor: '#1D4F8C',
+    { id: 3, nome: 'Prospecção ativa',    icon: '', cor: '#1D4F8C',
       papel: 'Previsibilidade de agenda',
       meta: '40 contatos/semana · 4 propostas/mês',
       origens: ['Prospecção Ativa', 'Evento / Feira'], apelidos: ['prospeccao','prospecção','outbound','cold call','feira','evento','visita fria'] },
-    { id: 4, nome: 'Licitações',          icon: '🏛', cor: '#0f766e',
+    { id: 4, nome: 'Licitações',          icon: '', cor: '#0f766e',
       papel: 'Ticket alto e previsível',
       meta: '1ª proposta nov/26 · 1º contrato mar/27',
       origens: ['Licitação Pública'], apelidos: ['licitacao','licitação','pregao','pregão','pncp','edital','orgao publico','órgão público'] },
-    { id: 5, nome: 'Recorrência e indicação', icon: '🔁', cor: '#8b5cf6',
+    { id: 5, nome: 'Recorrência e indicação', icon: '', cor: '#8b5cf6',
       papel: 'Receita previsível, maior margem',
       meta: '3 contratos até dez/26 · 10 até dez/27',
       origens: ['Recorrência', 'Indicação'], apelidos: ['recorrencia','recorrência','indicacao','indicação','cliente antigo','retorno','pos-venda','pós-venda','renovacao','renovação'] },
-    { id: 6, nome: 'Produtos fabricados', icon: '🏭', cor: '#f59e0b',
+    { id: 6, nome: 'Produtos fabricados', icon: '', cor: '#f59e0b',
       papel: 'Diversificação e uso de ociosidade',
       meta: '3 a 5 SKUs · margem acima de 35%',
       origens: ['Produto / Loja'], apelidos: ['produto','loja','marketplace','mercado livre','ecommerce','e-commerce'] },
@@ -108,12 +108,12 @@ const Marketing = (() => {
 
       <div class="tabs" style="margin:16px 0 0 0">
         ${[
-          {id:'canais',     label:'🧭 Canais'},
-          {id:'calendario', label:'📅 Calendário'},
-          {id:'campanhas',  label:'🚀 Campanhas'},
-          {id:'ideias',     label:'💡 Banco de Ideias'},
-          {id:'kpis',       label:'📊 KPIs'},
-          {id:'estrategia', label:'🎯 Estratégia'},
+          {id:'canais',     label:'Canais'},
+          {id:'calendario', label:'Calendário'},
+          {id:'campanhas',  label:'Campanhas'},
+          {id:'ideias',     label:'Banco de Ideias'},
+          {id:'kpis',       label:'KPIs'},
+          {id:'estrategia', label:'Estratégia'},
         ].map(t => `<button class="tab-btn${_tab===t.id?' active':''}" onclick="Marketing._setTab('${t.id}')">${t.label}</button>`).join('')}
       </div>
 
@@ -212,7 +212,7 @@ const Marketing = (() => {
               <div class="text-xs text-muted">Meta do plano</div>
               <div style="font-size:17px;font-weight:700">até ${META_DEPENDENCIA.pct}% em ${META_DEPENDENCIA.prazo}</div>
               <div class="text-xs" style="color:${dentroDaMeta ? 'var(--success)' : 'var(--danger)'};font-weight:700">
-                ${dentroDaMeta ? '✓ dentro da meta' : `${pctCanal1 - META_DEPENDENCIA.pct} pontos acima`}
+                ${dentroDaMeta ? 'dentro da meta' : `${pctCanal1 - META_DEPENDENCIA.pct} pontos acima`}
               </div>
             </div>
           </div>
@@ -250,7 +250,7 @@ const Marketing = (() => {
             </tr>`;
           }).join('')}
           ${soltos.leads ? `<tr style="background:var(--surface-2)">
-            <td><div class="font-bold text-sm">⚪ Não classificado</div>
+            <td><div class="font-bold text-sm">Não classificado</div>
                 <div class="text-xs text-muted">${Object.entries(soltos.origens).map(([o, n]) => `${Utils.escHtml(o)} (${n})`).join(', ')}</div></td>
             <td class="text-xs text-muted">Origem que não casa com nenhum canal do plano</td>
             <td class="font-bold">${soltos.leads}</td>
@@ -318,9 +318,9 @@ const Marketing = (() => {
           ${STATUS_POST.map(s => `<option value="${s}"${_filtroStatus===s?' selected':''}>${s}</option>`).join('')}
         </select>
         <div style="flex:1"></div>
-        <button class="btn btn-ghost btn-sm" onclick="Marketing._downloadTemplate()">⬇ Template CSV</button>
+        <button class="btn btn-ghost btn-sm" onclick="Marketing._downloadTemplate()">Template CSV</button>
         <label class="btn btn-ghost btn-sm" style="cursor:pointer">
-          📥 Importar CSV
+          Importar CSV
           <input type="file" accept=".csv" style="display:none" onchange="Marketing._importCSV(event)">
         </label>
         <button class="btn btn-primary btn-sm" onclick="Marketing.openPostForm()">+ Novo Post</button>
@@ -329,7 +329,7 @@ const Marketing = (() => {
       <!-- Lista de posts -->
       ${filtrados.length === 0 ? `
         <div class="empty-state">
-          <div class="empty-icon">📅</div>
+          <div class="empty-icon"></div>
           <div class="empty-title">Nenhum conteúdo planejado para este mês</div>
           <div class="empty-sub">Clique em "+ Novo Post" para começar a preencher o calendário.</div>
         </div>
@@ -339,7 +339,7 @@ const Marketing = (() => {
 
   function _renderPostCard(p) {
     const cor = CANAL_COLORS[p.canal] || '#64748b';
-    const icon = CANAL_ICONS[p.canal] || '📢';
+    const icon = CANAL_ICONS[p.canal] || '';
     const statusCor = STATUS_CORES[p.status] || '#94a3b8';
     const dataFmt = p.data ? Utils.formatDate(p.data) : '—';
     return `
@@ -353,9 +353,9 @@ const Marketing = (() => {
           <span class="status-post-badge" style="background:${statusCor}">${p.status||'—'}</span>
         </div>
         <div class="tbl-actions">
-          <button class="btn-icon" title="Editar" onclick="Marketing.openPostForm('${p.id}')">✏</button>
-          <button class="btn-icon" title="Duplicar" onclick="Marketing.duplicatePost('${p.id}')">📋</button>
-          <button class="btn-icon text-danger" title="Excluir" onclick="Marketing.deletePost('${p.id}')">🗑</button>
+          <button class="btn-icon" title="Editar" onclick="Marketing.openPostForm('${p.id}')">Editar</button>
+          <button class="btn-icon" title="Duplicar" onclick="Marketing.duplicatePost('${p.id}')">Duplicar</button>
+          <button class="btn-icon text-danger" title="Excluir" onclick="Marketing.deletePost('${p.id}')">Excluir</button>
         </div>
       </div>
     `;
@@ -577,7 +577,7 @@ const Marketing = (() => {
       <!-- Cards -->
       ${campanhas.length === 0 ? `
         <div class="empty-state">
-          <div class="empty-icon">🚀</div>
+          <div class="empty-icon"></div>
           <div class="empty-title">Nenhuma campanha cadastrada</div>
           <div class="empty-sub">Crie sua primeira campanha de marketing.</div>
         </div>
@@ -605,7 +605,7 @@ const Marketing = (() => {
           <span class="status-post-badge" style="background:${cor}">${c.status||'—'}</span>
         </div>
         <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px">
-          📅 ${c.dataInicio ? Utils.formatDate(c.dataInicio) : '—'} → ${c.dataFim ? Utils.formatDate(c.dataFim) : '—'}
+          ${c.dataInicio ? Utils.formatDate(c.dataInicio) : '—'} → ${c.dataFim ? Utils.formatDate(c.dataFim) : '—'}
         </div>
         <div style="margin-bottom:8px;display:flex;flex-wrap:wrap;gap:4px">${canais}</div>
         ${orcamento > 0 ? `
@@ -619,11 +619,11 @@ const Marketing = (() => {
             </div>
           </div>
         ` : ''}
-        ${c.leads ? `<div style="font-size:12px;color:var(--success);margin-bottom:8px">🎯 ${c.leads} leads gerados</div>` : ''}
+        ${c.leads ? `<div style="font-size:12px;color:var(--success);margin-bottom:8px">${c.leads} leads gerados</div>` : ''}
         <div class="tbl-actions" style="justify-content:flex-end">
-          <button class="btn-icon" onclick="Marketing.viewCampanha('${c.id}')">👁</button>
-          <button class="btn-icon" onclick="Marketing.openCampanhaForm('${c.id}')">✏</button>
-          <button class="btn-icon text-danger" onclick="Marketing.deleteCampanha('${c.id}')">🗑</button>
+          <button class="btn-icon" onclick="Marketing.viewCampanha('${c.id}')">Ver</button>
+          <button class="btn-icon" onclick="Marketing.openCampanhaForm('${c.id}')">Editar</button>
+          <button class="btn-icon text-danger" onclick="Marketing.deleteCampanha('${c.id}')">Excluir</button>
         </div>
       </div>
     `;
@@ -803,7 +803,7 @@ const Marketing = (() => {
 
       ${ideias.length === 0 ? `
         <div class="empty-state">
-          <div class="empty-icon">💡</div>
+          <div class="empty-icon"></div>
           <div class="empty-title">Banco de ideias vazio</div>
           <div class="empty-sub">Registre suas ideias de conteúdo para não perder nada.</div>
         </div>
@@ -813,8 +813,8 @@ const Marketing = (() => {
 
   function _renderIdeiaCard(i) {
     const cor = CANAL_COLORS[i.canal] || '#64748b';
-    const icon = CANAL_ICONS[i.canal] || '📢';
-    const priorIcon = PRIOR_ICONS[i.prioridade] || '⚪';
+    const icon = CANAL_ICONS[i.canal] || '';
+    const priorIcon = PRIOR_ICONS[i.prioridade] || '';
     const borderCor = i.prioridade === 'alta' ? '#dc2626' : i.prioridade === 'media' ? '#d97706' : '#059669';
     return `
       <div class="ideia-card" style="border-left-color:${borderCor}">
@@ -828,9 +828,9 @@ const Marketing = (() => {
           ${i.formato ? `<span class="pilar-badge">${Utils.escHtml(i.formato)}</span>` : ''}
         </div>
         <div class="tbl-actions">
-          <button class="btn-icon" title="Editar" onclick="Marketing.openIdeiaForm('${i.id}')">✏</button>
-          <button class="btn-icon" title="Usar como post" onclick="Marketing.usarIdeia('${i.id}')">➡</button>
-          <button class="btn-icon text-danger" title="Excluir" onclick="Marketing.deleteIdeia('${i.id}')">🗑</button>
+          <button class="btn-icon" title="Editar" onclick="Marketing.openIdeiaForm('${i.id}')">Editar</button>
+          <button class="btn-icon" title="Usar como post" onclick="Marketing.usarIdeia('${i.id}')">Usar</button>
+          <button class="btn-icon text-danger" title="Excluir" onclick="Marketing.deleteIdeia('${i.id}')">Excluir</button>
         </div>
       </div>
     `;
@@ -991,7 +991,7 @@ const Marketing = (() => {
   }
 
   function _renderKpiCanalCard(canal, dados, mes) {
-    const icon = CANAL_ICONS[canal] || '📊';
+    const icon = CANAL_ICONS[canal] || '';
     const cor  = CANAL_COLORS[canal] || '#64748b';
     const metricas = KPI_METRICAS[canal] || [];
 
@@ -1002,7 +1002,7 @@ const Marketing = (() => {
             <span style="font-size:22px">${icon}</span>
             <span style="font-size:13px;font-weight:700;color:${cor}">${canal}</span>
           </div>
-          <button class="btn btn-ghost btn-sm" onclick="Marketing.editKpi('${mes}','${canal}')">✏ Editar</button>
+          <button class="btn btn-ghost btn-sm" onclick="Marketing.editKpi('${mes}','${canal}')">Editar</button>
         </div>
         ${metricas.map(m => `
           <div class="kpi-canal-metric">
@@ -1089,8 +1089,8 @@ const Marketing = (() => {
         <!-- Persona -->
         <div class="estrategia-section">
           <div style="display:flex;justify-content:space-between;align-items:flex-start">
-            <div class="estrategia-section-title">👤 Persona Principal</div>
-            <button class="btn btn-ghost btn-sm" onclick="Marketing._editEstrategia('persona')">✏ Editar</button>
+            <div class="estrategia-section-title">Persona Principal</div>
+            <button class="btn btn-ghost btn-sm" onclick="Marketing._editEstrategia('persona')">Editar</button>
           </div>
           <div class="estrategia-section-content" style="margin-top:8px">${Utils.escHtml(est.persona || 'Clique em Editar para definir a persona principal da Bikows.')}</div>
         </div>
@@ -1098,8 +1098,8 @@ const Marketing = (() => {
         <!-- Proposta de Valor -->
         <div class="estrategia-section">
           <div style="display:flex;justify-content:space-between;align-items:flex-start">
-            <div class="estrategia-section-title">💎 Proposta de Valor</div>
-            <button class="btn btn-ghost btn-sm" onclick="Marketing._editEstrategia('proposta')">✏ Editar</button>
+            <div class="estrategia-section-title">Proposta de Valor</div>
+            <button class="btn btn-ghost btn-sm" onclick="Marketing._editEstrategia('proposta')">Editar</button>
           </div>
           <div class="estrategia-section-content" style="margin-top:8px">${Utils.escHtml(est.proposta || 'Descreva o que torna a Bikows única no mercado.')}</div>
         </div>
@@ -1107,8 +1107,8 @@ const Marketing = (() => {
         <!-- Tom de Voz -->
         <div class="estrategia-section">
           <div style="display:flex;justify-content:space-between;align-items:flex-start">
-            <div class="estrategia-section-title">🗣 Tom de Voz</div>
-            <button class="btn btn-ghost btn-sm" onclick="Marketing._editEstrategia('tom')">✏ Editar</button>
+            <div class="estrategia-section-title">Tom de Voz</div>
+            <button class="btn btn-ghost btn-sm" onclick="Marketing._editEstrategia('tom')">Editar</button>
           </div>
           <div class="estrategia-section-content" style="margin-top:8px">${Utils.escHtml(est.tom || 'Defina como a Bikows se comunica: técnico mas acessível, confiante...')}</div>
         </div>
@@ -1116,8 +1116,8 @@ const Marketing = (() => {
         <!-- Objetivos -->
         <div class="estrategia-section">
           <div style="display:flex;justify-content:space-between;align-items:flex-start">
-            <div class="estrategia-section-title">🎯 Objetivos de Marketing</div>
-            <button class="btn btn-ghost btn-sm" onclick="Marketing._editEstrategia('objetivos')">✏ Editar</button>
+            <div class="estrategia-section-title">Objetivos de Marketing</div>
+            <button class="btn btn-ghost btn-sm" onclick="Marketing._editEstrategia('objetivos')">Editar</button>
           </div>
           <div class="estrategia-section-content" style="margin-top:8px">${Utils.escHtml(est.objetivos || 'Liste os principais objetivos de marketing da empresa.')}</div>
         </div>
@@ -1125,8 +1125,8 @@ const Marketing = (() => {
         <!-- Concorrência -->
         <div class="estrategia-section">
           <div style="display:flex;justify-content:space-between;align-items:flex-start">
-            <div class="estrategia-section-title">⚔ Concorrência</div>
-            <button class="btn btn-ghost btn-sm" onclick="Marketing._editEstrategia('concorrencia')">✏ Editar</button>
+            <div class="estrategia-section-title">Concorrência</div>
+            <button class="btn btn-ghost btn-sm" onclick="Marketing._editEstrategia('concorrencia')">Editar</button>
           </div>
           <div class="estrategia-section-content" style="margin-top:8px">${Utils.escHtml(est.concorrencia || 'Liste principais concorrentes e diferenciais competitivos.')}</div>
         </div>
@@ -1134,8 +1134,8 @@ const Marketing = (() => {
         <!-- Pilares de Conteúdo -->
         <div class="estrategia-section">
           <div style="display:flex;justify-content:space-between;align-items:flex-start">
-            <div class="estrategia-section-title">🏻 Pilares de Conteúdo</div>
-            <button class="btn btn-ghost btn-sm" onclick="Marketing._editEstrategia('pilares')">✏ Editar</button>
+            <div class="estrategia-section-title">Pilares de Conteúdo</div>
+            <button class="btn btn-ghost btn-sm" onclick="Marketing._editEstrategia('pilares')">Editar</button>
           </div>
           <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px">
             ${PILARES.map(p => `
@@ -1150,8 +1150,8 @@ const Marketing = (() => {
         <!-- Frequência por Canal -->
         <div class="estrategia-section">
           <div style="display:flex;justify-content:space-between;align-items:flex-start">
-            <div class="estrategia-section-title">📆 Frequência por Canal</div>
-            <button class="btn btn-ghost btn-sm" onclick="Marketing._editEstrategia('frequencia')">✏ Editar</button>
+            <div class="estrategia-section-title">Frequência por Canal</div>
+            <button class="btn btn-ghost btn-sm" onclick="Marketing._editEstrategia('frequencia')">Editar</button>
           </div>
           <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
             ${CANAIS.map(canal => `

@@ -163,11 +163,11 @@ const Trafego = (() => {
 
       <div class="tabs" style="margin:16px 0 0 0">
         ${[
-          { id: 'dashboard',  label: '📊 Dashboard' },
-          { id: 'campanhas',  label: '🎯 Campanhas' },
-          { id: 'contatos',   label: '👥 Contatos' },
-          { id: 'analise',    label: '📈 Análise' },
-          { id: 'metas',      label: '🏆 Metas' },
+          { id: 'dashboard',  label: 'Dashboard' },
+          { id: 'campanhas',  label: 'Campanhas' },
+          { id: 'contatos',   label: 'Contatos' },
+          { id: 'analise',    label: 'Análise' },
+          { id: 'metas',      label: 'Metas' },
         ].map(t => `<button class="tab-btn${_tab === t.id ? ' active' : ''}" onclick="Trafego._setTab('${t.id}')">${t.label}</button>`).join('')}
       </div>
 
@@ -246,22 +246,22 @@ const Trafego = (() => {
       <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:12px">
         <div class="kpi-card" style="--kpi-color:#3b82f6">
           <div class="kpi-value">${Utils.formatCurrency(investido)}</div>
-          <div class="kpi-label">💰 Total Investido</div>
+          <div class="kpi-label">Total Investido</div>
           <div style="font-size:11px;color:var(--text-muted);margin-top:4px">Google Ads · período selecionado</div>
         </div>
         <div class="kpi-card" style="--kpi-color:#8b5cf6">
           <div class="kpi-value">${leads.length}</div>
-          <div class="kpi-label">👥 Leads Gerados</div>
+          <div class="kpi-label">Leads Gerados</div>
           <div style="font-size:11px;color:var(--text-muted);margin-top:4px">${metaLeads > 0 ? `Meta: ${metaLeads} leads` : 'sem meta definida'}</div>
         </div>
         <div class="kpi-card" style="--kpi-color:#f59e0b">
           <div class="kpi-value">${leads.length > 0 ? Utils.formatCurrency(cpl) : '—'}</div>
-          <div class="kpi-label">🎯 CPL (Custo/Lead)</div>
+          <div class="kpi-label">CPL (Custo/Lead)</div>
           <div style="font-size:11px;color:var(--text-muted);margin-top:4px">${metaCPL > 0 ? `Meta: ${Utils.formatCurrency(metaCPL)}` : 'sem meta'}</div>
         </div>
         <div class="kpi-card" style="--kpi-color:#10b981">
           <div class="kpi-value">${taxaQual.toFixed(0)}%</div>
-          <div class="kpi-label">✅ Taxa Qualificação</div>
+          <div class="kpi-label">Taxa Qualificação</div>
           <div style="font-size:11px;color:var(--text-muted);margin-top:4px">${qualifs.length} de ${leads.length} qualificados</div>
         </div>
       </div>
@@ -270,22 +270,22 @@ const Trafego = (() => {
       <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px">
         <div class="kpi-card" style="--kpi-color:#f97316">
           <div class="kpi-value">${propostas.length}</div>
-          <div class="kpi-label">📄 Propostas Geradas</div>
+          <div class="kpi-label">Propostas Geradas</div>
           <div style="font-size:11px;color:var(--text-muted);margin-top:4px">${leads.length > 0 ? taxaProp.toFixed(0) + '% dos leads' : '—'}</div>
         </div>
         <div class="kpi-card" style="--kpi-color:#eab308">
           <div class="kpi-value">${negoc.length}</div>
-          <div class="kpi-label">🤝 Em Negociação</div>
+          <div class="kpi-label">Em Negociação</div>
           <div style="font-size:11px;color:var(--text-muted);margin-top:4px">${negoc.length > 0 ? Utils.formatCurrency(negoc.reduce((s,l)=>s+(parseFloat(l.valorEstimado)||0),0)) + ' estimado' : '—'}</div>
         </div>
         <div class="kpi-card" style="--kpi-color:#059669">
           <div class="kpi-value">${Utils.formatCurrency(receita)}</div>
-          <div class="kpi-label">🏆 Receita Gerada</div>
+          <div class="kpi-label">Receita Gerada</div>
           <div style="font-size:11px;color:var(--text-muted);margin-top:4px">${ganhos.length} contrato${ganhos.length !== 1 ? 's' : ''} fechado${ganhos.length !== 1 ? 's' : ''}</div>
         </div>
         <div class="kpi-card" style="--kpi-color:${roi >= 0 ? '#10b981' : '#ef4444'}">
           <div class="kpi-value" style="color:${roiColor}">${investido > 0 ? roi.toFixed(0) + '%' : '—'}</div>
-          <div class="kpi-label">📈 ROI</div>
+          <div class="kpi-label">ROI</div>
           <div style="font-size:11px;color:var(--text-muted);margin-top:4px">${investido > 0 ? (roi >= 0 ? 'Retorno positivo' : 'Retorno negativo') : 'sem investimento'}</div>
         </div>
       </div>
@@ -447,7 +447,7 @@ const Trafego = (() => {
 
       ${campanhas.length === 0 ? `
         <div class="empty-state">
-          <div class="empty-icon">🎯</div>
+          <div class="empty-icon"></div>
           <div class="empty-title">Nenhuma campanha cadastrada</div>
           <div class="empty-sub">Clique em "+ Nova Campanha" para começar a rastrear seus investimentos em Google Ads.</div>
         </div>
@@ -485,8 +485,8 @@ const Trafego = (() => {
                     <td style="text-align:center;font-weight:700">${leads.length}</td>
                     <td>${cpl > 0 ? Utils.formatCurrency(cpl) : '—'}</td>
                     <td class="tbl-actions">
-                      <button class="btn-icon" title="Editar" onclick="Trafego.openFormCampanha('${c.id}')">✏</button>
-                      <button class="btn-icon text-danger" title="Excluir" onclick="Trafego.deleteCampanha('${c.id}')">🗑</button>
+                      <button class="btn-icon" title="Editar" onclick="Trafego.openFormCampanha('${c.id}')">Editar</button>
+                      <button class="btn-icon text-danger" title="Excluir" onclick="Trafego.deleteCampanha('${c.id}')">Excluir</button>
                     </td>
                   </tr>
                 `;
@@ -674,7 +674,7 @@ const Trafego = (() => {
 
       ${filtrados.length === 0 ? `
         <div class="empty-state">
-          <div class="empty-icon">👥</div>
+          <div class="empty-icon"></div>
           <div class="empty-title">Nenhum lead de tráfego pago encontrado</div>
           <div class="empty-sub">Os leads com origem "Tráfego Pago" cadastrados no pipeline aparecem aqui automaticamente.</div>
         </div>
@@ -716,11 +716,11 @@ const Trafego = (() => {
         <td><span class="${stBadge}">${Utils.escHtml(stLabel)}</span></td>
         <td>
           <button class="btn btn-sm ${qual ? 'btn-success' : 'btn-ghost'}" style="min-width:80px;font-size:12px" onclick="Trafego.toggleQualificado('${l.id}','${qual}')">
-            ${qual ? '✅ Sim' : '○ Não'}
+            ${qual ? 'Sim' : 'Não'}
           </button>
         </td>
         <td class="tbl-actions">
-          <button class="btn-icon" title="Ver no Pipeline" onclick="Trafego._verNoPipeline('${l.id}')">🔗</button>
+          <button class="btn-icon" title="Ver no Pipeline" onclick="Trafego._verNoPipeline('${l.id}')">Pipeline</button>
         </td>
       </tr>
     `;
@@ -787,7 +787,7 @@ const Trafego = (() => {
       <div class="grid-2 mb-4">
         <!-- Card: Orçamento faz sentido? -->
         <div class="card">
-          <div class="card-header"><span>💡 Orçamento faz sentido?</span></div>
+          <div class="card-header"><span>Orçamento faz sentido?</span></div>
           <div class="card-body">
             <div style="text-align:center;padding:8px 0 16px">
               <div style="font-size:48px;margin-bottom:8px">${rec.icon}</div>
@@ -813,7 +813,7 @@ const Trafego = (() => {
 
         <!-- Card: Meta vs Realizado -->
         <div class="card">
-          <div class="card-header"><span>🎯 Meta vs Realizado — ${Utils.escHtml(_formatMesLabel(periodo))}</span></div>
+          <div class="card-header"><span>Meta vs Realizado — ${Utils.escHtml(_formatMesLabel(periodo))}</span></div>
           <div class="card-body">
             ${meta ? `
               <table class="tbl">
@@ -829,7 +829,7 @@ const Trafego = (() => {
               </table>
             ` : `
               <div style="text-align:center;padding:32px 0;color:var(--text-muted)">
-                <div style="font-size:32px;margin-bottom:8px">📋</div>
+                <div style="font-size:14px;margin-bottom:8px;color:var(--text-muted)">Sem meta</div>
                 <div style="font-size:13px">Nenhuma meta definida para ${Utils.escHtml(_formatMesLabel(periodo))}</div>
                 <button class="btn btn-ghost btn-sm" style="margin-top:12px" onclick="Trafego._setTab('metas')">Definir Meta</button>
               </div>
@@ -845,24 +845,24 @@ const Trafego = (() => {
 
   function _recomendacao(nLeads, cpl, metaCPL, roi, ganhos) {
     if (nLeads === 0) {
-      return { icon: '⚠️', color: '#f97316', titulo: 'Sem leads gerados', texto: 'Nenhum lead gerado neste período — revise a segmentação, palavras-chave e os criativos da campanha.' };
+      return { icon: '', color: '#f97316', titulo: 'Sem leads gerados', texto: 'Nenhum lead gerado neste período — revise a segmentação, palavras-chave e os criativos da campanha.' };
     }
     if (metaCPL > 0 && cpl > metaCPL * 1.5) {
-      return { icon: '🔴', color: '#ef4444', titulo: 'CPL acima da meta', texto: `CPL atual (${Utils.formatCurrency(cpl)}) está muito acima da meta (${Utils.formatCurrency(metaCPL)}). Considere pausar a campanha e otimizar segmentação e lance.` };
+      return { icon: '', color: '#ef4444', titulo: 'CPL acima da meta', texto: `CPL atual (${Utils.formatCurrency(cpl)}) está muito acima da meta (${Utils.formatCurrency(metaCPL)}). Considere pausar a campanha e otimizar segmentação e lance.` };
     }
     if (metaCPL > 0 && cpl > metaCPL) {
-      return { icon: '🟡', color: '#f59e0b', titulo: 'CPL ligeiramente acima', texto: `CPL atual (${Utils.formatCurrency(cpl)}) supera a meta (${Utils.formatCurrency(metaCPL)}) por menos de 50%. Monitore e ajuste o lance gradualmente.` };
+      return { icon: '', color: '#f59e0b', titulo: 'CPL ligeiramente acima', texto: `CPL atual (${Utils.formatCurrency(cpl)}) supera a meta (${Utils.formatCurrency(metaCPL)}) por menos de 50%. Monitore e ajuste o lance gradualmente.` };
     }
     if (roi > 300) {
-      return { icon: '🚀', color: '#10b981', titulo: 'ROI Excelente!', texto: `ROI de ${roi.toFixed(0)}% é excepcional! Considere aumentar o orçamento para escalar os resultados.` };
+      return { icon: '', color: '#10b981', titulo: 'ROI Excelente!', texto: `ROI de ${roi.toFixed(0)}% é excepcional! Considere aumentar o orçamento para escalar os resultados.` };
     }
     if (roi > 100) {
-      return { icon: '✅', color: '#059669', titulo: 'Campanha saudável', texto: `ROI de ${roi.toFixed(0)}% indica campanha positiva. Continue otimizando para aumentar a taxa de conversão.` };
+      return { icon: '', color: '#059669', titulo: 'Campanha saudável', texto: `ROI de ${roi.toFixed(0)}% indica campanha positiva. Continue otimizando para aumentar a taxa de conversão.` };
     }
     if (roi >= 0) {
-      return { icon: '🟢', color: '#10b981', titulo: 'ROI positivo', texto: `Campanha gerando retorno positivo (${roi.toFixed(0)}%). Avalie o ciclo de vendas para acelerar conversões.` };
+      return { icon: '', color: '#10b981', titulo: 'ROI positivo', texto: `Campanha gerando retorno positivo (${roi.toFixed(0)}%). Avalie o ciclo de vendas para acelerar conversões.` };
     }
-    return { icon: '📊', color: '#64748b', titulo: 'ROI em desenvolvimento', texto: ganhos.length === 0 ? 'Ainda sem conversões fechadas. Acompanhe os leads em negociação — o ciclo pode ser longo.' : `ROI ainda negativo. Avalie o ciclo de vendas e o ticket médio versus o custo de aquisição.` };
+    return { icon: '', color: '#64748b', titulo: 'ROI em desenvolvimento', texto: ganhos.length === 0 ? 'Ainda sem conversões fechadas. Acompanhe os leads em negociação — o ciclo pode ser longo.' : `ROI ainda negativo. Avalie o ciclo de vendas e o ticket médio versus o custo de aquisição.` };
   }
 
   function _linhaMetaReal(label, meta, real, currency = false, inverso = false, sufixo = '') {
@@ -903,7 +903,7 @@ const Trafego = (() => {
 
     return `
       <div class="card">
-        <div class="card-header"><span>📅 Projeção do Mês — com base em ${diaHoje} dias de dados</span></div>
+        <div class="card-header"><span>Projeção do Mês — com base em ${diaHoje} dias de dados</span></div>
         <div class="card-body">
           <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)">
             <div class="kpi-card">
@@ -928,7 +928,7 @@ const Trafego = (() => {
             </div>
           </div>
           <p style="font-size:11px;color:var(--text-muted);margin-top:12px;text-align:center">
-            ⚠ Projeção baseada na taxa diária atual — resultado real pode variar conforme ciclo de vendas.
+            Projeção baseada na taxa diária atual — resultado real pode variar conforme ciclo de vendas.
           </p>
         </div>
       </div>
@@ -951,7 +951,7 @@ const Trafego = (() => {
       <div class="grid-2 mb-4" style="align-items:start">
         <!-- Formulário de meta -->
         <div class="card">
-          <div class="card-header"><span>📝 Definir / Editar Meta</span></div>
+          <div class="card-header"><span>Definir / Editar Meta</span></div>
           <div class="card-body">
             <div class="form-grid" style="grid-template-columns:1fr;gap:12px">
               <div class="form-group">
@@ -982,18 +982,18 @@ const Trafego = (() => {
                 <label class="form-label">Observações</label>
                 <textarea class="form-input" id="mObs" rows="2" placeholder="Estratégia, foco do mês...">${Utils.escHtml(metaAtual?.observacoes || '')}</textarea>
               </div>
-              <button class="btn btn-primary" onclick="Trafego.saveMeta()">💾 Salvar Meta</button>
+              <button class="btn btn-primary" onclick="Trafego.saveMeta()">Salvar Meta</button>
             </div>
           </div>
         </div>
 
         <!-- Metas recentes -->
         <div class="card">
-          <div class="card-header"><span>📋 Histórico de Metas</span></div>
+          <div class="card-header"><span>Histórico de Metas</span></div>
           <div class="card-body" style="padding:0">
             ${todasMetas.length === 0 ? `
               <div style="text-align:center;padding:32px 16px;color:var(--text-muted)">
-                <div style="font-size:32px;margin-bottom:8px">🎯</div>
+                <div style="font-size:14px;margin-bottom:8px;color:var(--text-muted)">Sem metas</div>
                 <div style="font-size:13px">Nenhuma meta definida ainda</div>
               </div>
             ` : `
@@ -1018,7 +1018,7 @@ const Trafego = (() => {
                     const pctReceita  = m.metaReceita > 0 ? (receitaReal / m.metaReceita) * 100 : null;
                     const atingida    = (pctLeads !== null && pctLeads >= 90) || (pctReceita !== null && pctReceita >= 90);
                     const badge       = atingida ? 'badge-green' : 'badge-gray';
-                    const badgeLabel  = atingida ? '✅ Atingida' : '— Em aberto';
+                    const badgeLabel  = atingida ? 'Atingida' : 'Em aberto';
                     return `
                       <tr style="cursor:pointer" onclick="Trafego._carregarMetaForm('${m.mes}')">
                         <td style="font-weight:600">${Utils.escHtml(_formatMesLabel(m.mes))}</td>

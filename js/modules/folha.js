@@ -64,7 +64,7 @@ const Folha = (() => {
     if (anoCompetencia <= TABELAS_ANO) return '';
     return `
       <div style="margin:0 16px 14px;padding:12px 14px;border-radius:8px;background:#fef3c7;border-left:4px solid #d97706">
-        <div style="font-weight:700;font-size:13px;color:#92400e">⚠ Tabelas de ${TABELAS_ANO} sendo usadas para competência de ${anoCompetencia}</div>
+        <div style="font-weight:700;font-size:13px;color:#92400e">Tabelas de ${TABELAS_ANO} sendo usadas para competência de ${anoCompetencia}</div>
         <div style="font-size:12px;color:#92400e;margin-top:4px">
           INSS, IRRF e dedução por dependente mudam todo ano. Confirme os valores de ${anoCompetencia}
           com a contabilidade antes de fechar esta folha: o cálculo roda sem reclamar, mas o desconto sai errado.
@@ -183,7 +183,7 @@ const Folha = (() => {
       <div class="fin-tabs" id="folhaTabs">
         ${['funcionarios','custo','folha','holerite','historico'].map(t => `
           <button class="fin-tab ${_tab === t ? 'active' : ''}" onclick="Folha.setTab('${t}')">
-            ${{ funcionarios:'👥 Funcionários', custo:'⏱ Base de custo', folha:'📋 Folha Mensal', holerite:'🧾 Holerite', historico:'📊 Histórico' }[t]}
+            ${{ funcionarios:'Funcionários', custo:'Base de custo', folha:'Folha Mensal', holerite:'Holerite', historico:'Histórico' }[t]}
           </button>
         `).join('')}
       </div>
@@ -224,11 +224,11 @@ const Folha = (() => {
 
     return `
       <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:20px">
-        <div class="kpi-card" style="--kpi-color:#1a56db"><div class="kpi-label">Funcionários Ativos</div><div class="kpi-value">${funcs.length}</div><div class="kpi-icon">👥</div></div>
-        <div class="kpi-card" style="--kpi-color:#059669"><div class="kpi-label">Folha Bruta Mensal</div><div class="kpi-value" style="font-size:18px">${Utils.formatCurrency(totalBruto)}</div><div class="kpi-icon">💰</div></div>
-        <div class="kpi-card" style="--kpi-color:#f59e0b"><div class="kpi-label">FGTS Mensal</div><div class="kpi-value" style="font-size:18px">${Utils.formatCurrency(totalFGTS)}</div><div class="kpi-icon">🏦</div></div>
-        <div class="kpi-card" style="--kpi-color:#C42B2B;cursor:pointer" title="Remuneracao + encargos + beneficios. Clique para abrir a base de custo." onclick="Folha.setTab('custo')"><div class="kpi-label">Custo Real da Equipe</div><div class="kpi-value" style="font-size:18px">${Utils.formatCurrency(totalCusto)}</div><div class="kpi-sub">com encargos e benefícios</div><div class="kpi-icon">💰</div></div>
-        <div class="kpi-card" style="--kpi-color:#1D4F8C;cursor:pointer" onclick="Folha.setTab('custo')"><div class="kpi-label">Horas Produtivas</div><div class="kpi-value" style="font-size:18px">${horasEq.toLocaleString('pt-BR')} h</div><div class="kpi-sub">base de rateio por mês</div><div class="kpi-icon">⏱</div></div>
+        <div class="kpi-card" style="--kpi-color:#1a56db"><div class="kpi-label">Funcionários Ativos</div><div class="kpi-value">${funcs.length}</div><div class="kpi-icon"></div></div>
+        <div class="kpi-card" style="--kpi-color:#059669"><div class="kpi-label">Folha Bruta Mensal</div><div class="kpi-value" style="font-size:18px">${Utils.formatCurrency(totalBruto)}</div><div class="kpi-icon"></div></div>
+        <div class="kpi-card" style="--kpi-color:#f59e0b"><div class="kpi-label">FGTS Mensal</div><div class="kpi-value" style="font-size:18px">${Utils.formatCurrency(totalFGTS)}</div><div class="kpi-icon"></div></div>
+        <div class="kpi-card" style="--kpi-color:#C42B2B;cursor:pointer" title="Remuneracao + encargos + beneficios. Clique para abrir a base de custo." onclick="Folha.setTab('custo')"><div class="kpi-label">Custo Real da Equipe</div><div class="kpi-value" style="font-size:18px">${Utils.formatCurrency(totalCusto)}</div><div class="kpi-sub">com encargos e benefícios</div><div class="kpi-icon"></div></div>
+        <div class="kpi-card" style="--kpi-color:#1D4F8C;cursor:pointer" onclick="Folha.setTab('custo')"><div class="kpi-label">Horas Produtivas</div><div class="kpi-value" style="font-size:18px">${horasEq.toLocaleString('pt-BR')} h</div><div class="kpi-sub">base de rateio por mês</div><div class="kpi-icon"></div></div>
       </div>
 
       <div class="card">
@@ -305,13 +305,13 @@ const Folha = (() => {
         </div>
         <div class="func-actions">
           <button class="btn btn-xs btn-primary" onclick="Folha.verFunc('${f.id}')">Abrir ficha</button>
-          <button class="btn btn-xs btn-secondary" onclick="Folha.imprimirHolerite('${f.id}','${_mesFolha}')" title="Imprimir Holerite">🖨 Holerite</button>
-          <button class="btn btn-xs btn-secondary" onclick="Folha.openFormFunc('${f.id}')">✏</button>
+          <button class="btn btn-xs btn-secondary" onclick="Folha.imprimirHolerite('${f.id}','${_mesFolha}')" title="Imprimir Holerite">Holerite</button>
+          <button class="btn btn-xs btn-secondary" onclick="Folha.openFormFunc('${f.id}')">Editar</button>
           ${f.ativo !== false
             ? `<button class="btn btn-xs btn-warning" onclick="Folha.toggleAtivo('${f.id}', false)" title="Desligar — mantém histórico">Desligar</button>`
             : `<button class="btn btn-xs btn-success" onclick="Folha.toggleAtivo('${f.id}', true)" title="Reativar funcionário">Reativar</button>`
           }
-          <button class="btn btn-xs btn-danger" onclick="Folha.deleteFunc('${f.id}')" title="Excluir permanentemente do sistema">🗑</button>
+          <button class="btn btn-xs btn-danger" onclick="Folha.deleteFunc('${f.id}')" title="Excluir permanentemente do sistema">Excluir</button>
         </div>
       </div>
     `;
@@ -449,9 +449,9 @@ const Folha = (() => {
             <input type="month" class="form-control" style="width:180px" value="${_mesFolha}" onchange="Folha.setMes(this.value)">
           </div>
           <div class="flex gap-2 ml-auto">
-            ${!jaGerada ? `<button class="btn btn-primary btn-sm" onclick="Folha.gerarFolha()">⚡ Gerar Folha de ${mesLabel}</button>` : ''}
-            ${jaGerada ? `<button class="btn btn-success btn-sm" onclick="Folha.marcarTodosPagos('${_mesFolha}')">✅ Marcar Todos como Pagos</button>` : ''}
-            ${jaGerada ? `<button class="btn btn-danger btn-sm" onclick="Folha.excluirFolha('${_mesFolha}')">🗑 Excluir Folha</button>` : ''}
+            ${!jaGerada ? `<button class="btn btn-primary btn-sm" onclick="Folha.gerarFolha()">Gerar Folha de ${mesLabel}</button>` : ''}
+            ${jaGerada ? `<button class="btn btn-success btn-sm" onclick="Folha.marcarTodosPagos('${_mesFolha}')">Marcar Todos como Pagos</button>` : ''}
+            ${jaGerada ? `<button class="btn btn-danger btn-sm" onclick="Folha.excluirFolha('${_mesFolha}')">Excluir Folha</button>` : ''}
           </div>
         </div>
 
@@ -484,8 +484,8 @@ const Folha = (() => {
                   <td>${r.pago ? '<span class="badge badge-green">Pago</span>' : '<span class="badge badge-yellow">Pendente</span>'}</td>
                   <td>
                     <div class="tbl-actions">
-                      <button class="btn btn-xs btn-secondary" onclick="Folha.verHolerite('${r.funcionarioId}','${_mesFolha}')">🧾 Holerite</button>
-                      ${!r.pago ? `<button class="btn btn-xs btn-success" onclick="Folha.marcarPago('${r.id}')">✅ Pago</button>` : ''}
+                      <button class="btn btn-xs btn-secondary" onclick="Folha.verHolerite('${r.funcionarioId}','${_mesFolha}')">Holerite</button>
+                      ${!r.pago ? `<button class="btn btn-xs btn-success" onclick="Folha.marcarPago('${r.id}')">Pago</button>` : ''}
                     </div>
                   </td>
                 </tr>`;
@@ -498,11 +498,11 @@ const Folha = (() => {
         </div>
         ` : `
         <div class="empty-state">
-          <div class="empty-icon">📋</div>
+          <div class="empty-icon"></div>
           <div class="empty-title">Folha não gerada para ${mesLabel}</div>
           <div class="empty-sub">Clique em "Gerar Folha" para calcular automaticamente com base nos dados dos funcionários.
             O que estiver lançado na ficha de cada pessoa entra junto, já descontado.</div>
-          <button class="btn btn-primary mt-4" onclick="Folha.gerarFolha()">⚡ Gerar Folha de ${mesLabel}</button>
+          <button class="btn btn-primary mt-4" onclick="Folha.gerarFolha()">Gerar Folha de ${mesLabel}</button>
         </div>
         `}
       </div>
@@ -559,13 +559,13 @@ const Folha = (() => {
             <label class="form-label mb-0">Competência:</label>
             <select class="form-control" style="width:200px" onchange="Folha.setHoleitreRef(this.value)">${mesOpts || `<option value="${_mesFolha}">${mesLabel}</option>`}</select>
           </div>
-          ${folhaRec ? `<button class="btn btn-secondary btn-sm ml-auto" onclick="window.print()">🖨 Imprimir</button>` : ''}
+          ${folhaRec ? `<button class="btn btn-secondary btn-sm ml-auto" onclick="window.print()">Imprimir</button>` : ''}
         </div>
       </div>
 
       ${folhaRec && funcSel ? renderHoleriteDoc(funcSel, folhaRec, cfg, mesLabel) : `
         <div class="empty-state">
-          <div class="empty-icon">🧾</div>
+          <div class="empty-icon"></div>
           <div class="empty-title">Holerite não disponível</div>
           <div class="empty-sub">Selecione um funcionário e gere a folha do mês na aba "Folha Mensal".</div>
         </div>
@@ -592,7 +592,7 @@ const Folha = (() => {
           <div style="text-align:right">
             <div style="font-size:15px;font-weight:700">RECIBO DE PAGAMENTO</div>
             <div style="font-size:13px;color:#64748b">Competência: ${mesLabel}</div>
-            ${r.pago ? '<div style="font-size:12px;color:#059669;font-weight:600;margin-top:4px">✓ PAGO</div>' : ''}
+            ${r.pago ? '<div style="font-size:12px;color:#059669;font-weight:600;margin-top:4px">PAGO</div>' : ''}
           </div>
         </div>
 
@@ -701,7 +701,7 @@ const Folha = (() => {
     });
 
     if (Object.keys(porMes).length === 0) {
-      return `<div class="empty-state"><div class="empty-icon">📊</div><div class="empty-title">Nenhuma folha gerada</div><div class="empty-sub">Gere folhas na aba "Folha Mensal" para ver o histórico.</div></div>`;
+      return `<div class="empty-state"><div class="empty-title">Nenhuma folha gerada</div><div class="empty-sub">Gere folhas na aba "Folha Mensal" para ver o histórico.</div></div>`;
     }
 
     return `
@@ -754,7 +754,7 @@ const Folha = (() => {
           </div>
           <div>
             <label class="btn btn-xs btn-secondary" style="cursor:pointer">
-              📷 Foto
+              Foto
               <input type="file" id="ffAvatar" accept="image/*" style="display:none" onchange="Folha._previewAvatarFunc(event)">
             </label>
             ${f?.avatar ? `<button type="button" class="btn btn-xs btn-danger ml-2" onclick="document.getElementById('avatarPreviewFunc').innerHTML='<span style=\\'color:#fff;font-size:24px;font-weight:800\\'>${Utils.escHtml((f?.nome||'?')[0].toUpperCase())}</span>';document.getElementById('ffAvatarData').value='__remove__'">Remover</button>` : ''}
@@ -897,8 +897,8 @@ const Folha = (() => {
       ? (meses.length === 1 ? ` (${meses[0]})` : ` (de ${meses[0]} a ${meses[meses.length - 1]})`)
       : '';
     const aviso = folhas.length
-      ? `⚠ Isso apaga também ${folhas.length} registro(s) de folha${periodo}, com INSS, FGTS e IRRF. Não pode ser desfeito. Para manter o histórico, use "Desligar" em vez de excluir.`
-      : `⚠ Esta ação não pode ser desfeita. Este funcionário não tem registro de folha.`;
+      ? `Isso apaga também ${folhas.length} registro(s) de folha${periodo}, com INSS, FGTS e IRRF. Não pode ser desfeito. Para manter o histórico, use "Desligar" em vez de excluir.`
+      : `Esta ação não pode ser desfeita. Este funcionário não tem registro de folha.`;
 
     Confirm.show(
       'Excluir Funcionário Permanentemente',
@@ -1178,10 +1178,10 @@ const Folha = (() => {
 
     return `
       <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px">
-        <div class="kpi-card" style="--kpi-color:#7c3aed"><div class="kpi-label">Sócios Cadastrados</div><div class="kpi-value">${ativos.length}</div><div class="kpi-icon">💼</div></div>
-        <div class="kpi-card" style="--kpi-color:#1a56db"><div class="kpi-label">Total Pró-labore</div><div class="kpi-value" style="font-size:18px">${Utils.formatCurrency(totalProLabore)}</div><div class="kpi-icon">💼</div></div>
-        <div class="kpi-card" style="--kpi-color:#059669"><div class="kpi-label">Total Dividendos</div><div class="kpi-value" style="font-size:18px">${Utils.formatCurrency(totalDividendos)}</div><div class="kpi-icon">💰</div></div>
-        <div class="kpi-card" style="--kpi-color:#f59e0b"><div class="kpi-label">INSS s/ Pró-labore</div><div class="kpi-value" style="font-size:18px">${Utils.formatCurrency(totalINSS)}</div><div class="kpi-icon">🏦</div></div>
+        <div class="kpi-card" style="--kpi-color:#7c3aed"><div class="kpi-label">Sócios Cadastrados</div><div class="kpi-value">${ativos.length}</div><div class="kpi-icon"></div></div>
+        <div class="kpi-card" style="--kpi-color:#1a56db"><div class="kpi-label">Total Pró-labore</div><div class="kpi-value" style="font-size:18px">${Utils.formatCurrency(totalProLabore)}</div><div class="kpi-icon"></div></div>
+        <div class="kpi-card" style="--kpi-color:#059669"><div class="kpi-label">Total Dividendos</div><div class="kpi-value" style="font-size:18px">${Utils.formatCurrency(totalDividendos)}</div><div class="kpi-icon"></div></div>
+        <div class="kpi-card" style="--kpi-color:#f59e0b"><div class="kpi-label">INSS s/ Pró-labore</div><div class="kpi-value" style="font-size:18px">${Utils.formatCurrency(totalINSS)}</div><div class="kpi-icon"></div></div>
       </div>
 
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
@@ -1191,7 +1191,7 @@ const Folha = (() => {
 
       ${ativos.length === 0 ? `
         <div class="empty-state" style="padding:60px 20px">
-          <div style="font-size:48px;margin-bottom:12px">💼</div>
+          <div style="font-size:14px;margin-bottom:12px;color:var(--text-muted)">Nenhum socio</div>
           <p style="color:var(--text-muted)">Nenhum sócio cadastrado. Clique em <strong>+ Adicionar Sócio</strong> para começar.</p>
         </div>` : `
         <div style="display:grid;gap:16px">
@@ -1209,7 +1209,7 @@ const Folha = (() => {
               <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
                 <div style="flex:1;min-width:220px">
                   <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
-                    <span style="font-size:22px">👤</span>
+                    <span style="font-size:14px;font-weight:600;color:var(--text-muted)">S</span>
                     <div>
                       <div style="font-weight:700;font-size:15px;color:var(--text)">${Utils.escHtml(s.nome)}</div>
                       <div style="font-size:12px;color:var(--text-muted)">${Utils.escHtml(s.cargo || 'Sócio')} ${s.percentualSociedade ? '· ' + s.percentualSociedade + '% da sociedade' : ''}</div>
@@ -1238,8 +1238,8 @@ const Folha = (() => {
                   </div>
                 </div>
                 <div style="display:flex;gap:8px;align-items:center">
-                  <button class="btn-secondary btn-sm" onclick="Folha.openFormSocio('${s.id}')">✏️</button>
-                  <button class="btn-secondary btn-sm" onclick="Folha.deleteSocio('${s.id}')" style="color:#dc2626">🗑️</button>
+                  <button class="btn-secondary btn-sm" onclick="Folha.openFormSocio('${s.id}')">Editar</button>
+                  <button class="btn-secondary btn-sm" onclick="Folha.deleteSocio('${s.id}')" style="color:#dc2626">Excluir</button>
                 </div>
               </div>
               ${s.observacoes ? `<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--text-muted)">${Utils.escHtml(s.observacoes)}</div>` : ''}
@@ -1292,7 +1292,7 @@ const Folha = (() => {
           <div id="sDividendosRow" style="${!s?.tipo || s?.tipo === 'prolabore' ? 'display:none' : ''}">
             <label style="font-size:12px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:4px">Dividendos Mensais (R$)</label>
             <input class="form-input" id="sDividendos" type="number" min="0" step="0.01" value="${s?.dividendos || ''}" placeholder="0,00">
-            <div style="font-size:11px;color:#059669;margin-top:4px">✅ Isento de Imposto de Renda (Lei 9.249/1995)</div>
+            <div style="font-size:11px;color:#059669;margin-top:4px">Isento de Imposto de Renda (Lei 9.249/1995)</div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
             <div>

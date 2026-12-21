@@ -23,11 +23,11 @@ const FuncionarioFicha = (() => {
   let _complexidade = 'simples';
 
   const ABAS = [
-    ['custo',       '💰 Custo e preço'],
-    ['lancamentos', '🧾 Lançamentos'],
-    ['alocacao',    '🔧 Alocação'],
-    ['folha',       '📄 Folha'],
-    ['cadastro',    '📋 Cadastro'],
+    ['custo',       'Custo e preço'],
+    ['lancamentos', 'Lançamentos'],
+    ['alocacao',    'Alocação'],
+    ['folha',       'Folha'],
+    ['cadastro',    'Cadastro'],
   ];
 
   const VAZIO = '—';
@@ -240,9 +240,9 @@ const FuncionarioFicha = (() => {
           </div>
         </div>
         <div class="ficha-acoes">
-          <button class="btn btn-sm btn-primary" onclick="FuncionarioFicha.novoVale()" title="Adiantamento que será descontado no pagamento">💵 Lançar vale</button>
+          <button class="btn btn-sm btn-primary" onclick="FuncionarioFicha.novoVale()" title="Adiantamento que será descontado no pagamento">Lançar vale</button>
           <button class="btn btn-sm btn-secondary" onclick="FuncionarioFicha.novoLancamento()">+ Lançamento</button>
-          <button class="btn btn-sm btn-secondary" onclick="FuncionarioFicha.editar()">✏ Editar cadastro</button>
+          <button class="btn btn-sm btn-secondary" onclick="FuncionarioFicha.editar()">Editar cadastro</button>
           <button class="btn btn-sm btn-ghost" onclick="FuncionarioFicha.voltar()">← Equipe</button>
         </div>
       </div>`;
@@ -422,11 +422,11 @@ const FuncionarioFicha = (() => {
     if (!m.lancs.length) {
       return `<div class="card"><div class="card-body">
         <div class="empty-state">
-          <div class="empty-icon">🧾</div>
+          <div class="empty-icon"></div>
           <div class="empty-title">Nenhum lançamento</div>
           <div class="empty-sub">É aqui que entram vale, adiantamento, bônus, comissão, reembolso e custo com a pessoa
             (EPI, curso, exame, ferramenta). O que é custo soma no custo/hora dela; vale e desconto mexem no líquido a pagar.</div>
-          <button class="btn btn-primary btn-sm mt-2" onclick="FuncionarioFicha.novoVale()">💵 Lançar vale</button>
+          <button class="btn btn-primary btn-sm mt-2" onclick="FuncionarioFicha.novoVale()">Lançar vale</button>
           <button class="btn btn-secondary btn-sm mt-2" onclick="FuncionarioFicha.novoLancamento()">+ Outro lançamento</button>
         </div>
       </div></div>`;
@@ -446,7 +446,7 @@ const FuncionarioFicha = (() => {
         <div class="card-header">
           <div class="card-title">Lançamentos da pessoa</div>
           <div class="flex gap-2">
-            <button class="btn btn-xs btn-primary" onclick="FuncionarioFicha.novoVale()">💵 Vale</button>
+            <button class="btn btn-xs btn-primary" onclick="FuncionarioFicha.novoVale()">Vale</button>
             <button class="btn btn-xs btn-secondary" onclick="FuncionarioFicha.novoLancamento()">+ Lançamento</button>
           </div>
         </div>
@@ -475,11 +475,11 @@ const FuncionarioFicha = (() => {
               <td class="font-bold ${def.sinalCusto > 0 ? 'text-danger' : ''}">${Utils.formatCurrency(l.valor)}</td>
               <td>${sit}</td>
               <td><div class="tbl-actions">
-                <button class="btn btn-xs btn-secondary" onclick="FuncionarioFicha.editarLancamento('${l.id}')" title="Editar">✏</button>
+                <button class="btn btn-xs btn-secondary" onclick="FuncionarioFicha.editarLancamento('${l.id}')" title="Editar">Editar</button>
                 ${def.descontaLiq && !acertado && l.status !== 'cancelado'
-                  ? `<button class="btn btn-xs btn-success" onclick="FuncionarioFicha.marcarDescontado('${l.id}')" title="Já foi acertado por fora da folha — marcar como quitado">✓</button>` : ''}
+                  ? `<button class="btn btn-xs btn-success" onclick="FuncionarioFicha.marcarDescontado('${l.id}')" title="Já foi acertado por fora da folha — marcar como quitado">Quitado</button>` : ''}
                 ${l.status !== 'cancelado'
-                  ? `<button class="btn btn-xs btn-danger" onclick="FuncionarioFicha.cancelarLancamento('${l.id}')" title="Cancelar (mantém no histórico)">✕</button>` : ''}
+                  ? `<button class="btn btn-xs btn-danger" onclick="FuncionarioFicha.cancelarLancamento('${l.id}')" title="Cancelar (mantém no histórico)">Cancelar</button>` : ''}
               </div></td>
             </tr>`;
           }).join('')}</tbody>
@@ -511,7 +511,7 @@ const FuncionarioFicha = (() => {
     if (!m.apontamentos.length) {
       return `<div class="card"><div class="card-body">
         <div class="empty-state">
-          <div class="empty-icon">🔧</div>
+          <div class="empty-icon"></div>
           <div class="empty-title">Nenhuma hora apontada</div>
           <div class="empty-sub">Sem apontamento de hora, o custo de mão de obra dos serviços fica em branco e a margem
             de cada serviço sai maior do que é de verdade. O apontamento é feito dentro do serviço, na aba Horas.</div>
@@ -562,7 +562,7 @@ const FuncionarioFicha = (() => {
     if (!m.folhas.length) {
       return `<div class="card"><div class="card-body">
         <div class="empty-state">
-          <div class="empty-icon">📄</div>
+          <div class="empty-icon"></div>
           <div class="empty-title">Nenhuma folha gerada</div>
           <div class="empty-sub">A folha é gerada por mês, para toda a equipe de uma vez, na tela de RH.</div>
         </div>
@@ -608,7 +608,7 @@ const FuncionarioFicha = (() => {
     return `
       <div class="card">
         <div class="card-header"><div class="card-title">Dados cadastrais</div>
-          <button class="btn btn-xs btn-secondary" onclick="FuncionarioFicha.editar()">✏ Editar</button></div>
+          <button class="btn btn-xs btn-secondary" onclick="FuncionarioFicha.editar()">Editar</button></div>
         <div class="card-body">
           <div class="detail-grid">
             ${campo('CPF', Utils.escHtml(f.cpf || ''))}

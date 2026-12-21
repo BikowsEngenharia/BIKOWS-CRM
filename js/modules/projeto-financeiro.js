@@ -85,7 +85,7 @@ const ProjetoFinanceiro = (() => {
 
     _ondeEstou = 'janela';
     Modal.open({
-      title: `💰 Financeiro — ${Utils.escHtml(p.titulo)}`,
+      title: `Financeiro — ${Utils.escHtml(p.titulo)}`,
       size: 'modal-xl',
       body: `<div id="pfHost">${_buildBody(p)}</div>`,
       saveLabel: null,
@@ -117,23 +117,23 @@ const ProjetoFinanceiro = (() => {
       <div class="tabs-bar" style="margin-bottom:20px;border-bottom:2px solid var(--border);display:flex;gap:0">
         <button class="pf-tab active" onclick="ProjetoFinanceiro._switchTab('dre','${p.id}')" id="pftab-dre"
           style="padding:8px 18px;border:none;background:none;font-weight:600;color:var(--primary);border-bottom:2px solid var(--primary);cursor:pointer;margin-bottom:-2px">
-          📊 DRE
+          DRE
         </button>
         <button class="pf-tab" onclick="ProjetoFinanceiro._switchTab('rec','${p.id}')" id="pftab-rec"
           style="padding:8px 18px;border:none;background:none;color:var(--text-muted);cursor:pointer;margin-bottom:-2px">
-          💵 Recebimentos
+          Recebimentos
         </button>
         <button class="pf-tab" onclick="ProjetoFinanceiro._switchTab('custos','${p.id}')" id="pftab-custos"
           style="padding:8px 18px;border:none;background:none;color:var(--text-muted);cursor:pointer;margin-bottom:-2px">
-          📦 Custos
+          Custos
         </button>
         <button class="pf-tab" onclick="ProjetoFinanceiro._switchTab('parceiros','${p.id}')" id="pftab-parceiros"
           style="padding:8px 18px;border:none;background:none;color:var(--text-muted);cursor:pointer;margin-bottom:-2px">
-          🤝 Parceiros
+          Parceiros
         </button>
         <button class="pf-tab" onclick="ProjetoFinanceiro._switchTab('orc','${p.id}')" id="pftab-orc"
           style="padding:8px 18px;border:none;background:none;color:var(--text-muted);cursor:pointer;margin-bottom:-2px">
-          🎯 Orçado × Realizado${_seloOrcado(p)}
+          Orçado × Realizado${_seloOrcado(p)}
         </button>
       </div>
 
@@ -212,7 +212,7 @@ const ProjetoFinanceiro = (() => {
 
       <!-- Demonstrativo -->
       <div style="background:var(--bg);border-radius:var(--radius);padding:16px">
-        <div class="font-bold text-sm mb-3">📄 Demonstrativo de Resultado</div>
+        <div class="font-bold text-sm mb-3">Demonstrativo de Resultado</div>
         ${rows.map(r => `
           <div style="display:flex;justify-content:space-between;align-items:center;
             padding:7px 0;${r.sep ? 'border-top:1px solid var(--border);margin-top:4px' : ''}">
@@ -233,7 +233,7 @@ const ProjetoFinanceiro = (() => {
           <div style="width:${Math.max(0,Math.min(100,dre.margemPct))}%;height:100%;background:${margemColor};border-radius:99px;transition:width .4s"></div>
         </div>
         <div class="text-xs text-muted mt-1">
-          ${dre.margemPct >= 40 ? '✅ Excelente margem' : dre.margemPct >= 20 ? '⚠ Margem aceitável — revise custos' : '🔴 Margem baixa — atenção aos custos'}
+          ${dre.margemPct >= 40 ? 'Excelente margem' : dre.margemPct >= 20 ? 'Margem aceitável — revise custos' : 'Margem baixa — atenção aos custos'}
         </div>
       </div>
 
@@ -259,7 +259,7 @@ const ProjetoFinanceiro = (() => {
           <div class="text-xs text-muted">Valor do contrato: ${Utils.formatCurrency(p.valor)} |
             Configurado: ${Utils.formatCurrency(totalConfig)} |
             <span style="color:${Math.abs(diff)<0.01?'#10b981':'#ef4444'};font-weight:600">
-              ${Math.abs(diff) < 0.01 ? '✅ Balanceado' : `Falta: ${Utils.formatCurrency(diff)}`}
+              ${Math.abs(diff) < 0.01 ? 'Balanceado' : `Falta: ${Utils.formatCurrency(diff)}`}
             </span>
           </div>
         </div>
@@ -268,7 +268,7 @@ const ProjetoFinanceiro = (() => {
 
       ${recs.length === 0 ? `
         <div class="empty-state" style="padding:30px">
-          <div class="empty-icon">💵</div>
+          <div class="empty-icon"></div>
           <div>Nenhuma parcela configurada.</div>
           <div class="text-xs text-muted mt-1">Configure o cronograma de recebimentos do projeto.</div>
         </div>` : `
@@ -286,24 +286,24 @@ const ProjetoFinanceiro = (() => {
                 <td class="font-bold">${Utils.formatCurrency(r.valor)}</td>
                 <td class="text-sm ${atrasado ? 'text-danger' : ''}">
                   ${Utils.formatDate(r.vencimento)}
-                  ${atrasado ? `<div class="text-xs">⚠ ${Math.abs(dias)}d atraso</div>` : ''}
+                  ${atrasado ? `<div class="text-xs">${Math.abs(dias)}d atraso</div>` : ''}
                 </td>
                 <td class="text-xs text-muted">${Utils.escHtml(r.formaPagamento || '—')}</td>
                 <td>${r.status === 'recebido'
-                  ? `<span class="badge badge-green">✅ Recebido</span><div class="text-xs text-muted">${Utils.formatDate(r.dataRecebimento)}</div>`
-                  : `<span class="badge badge-yellow">⏳ Pendente</span>`}</td>
+                  ? `<span class="badge badge-green">Recebido</span><div class="text-xs text-muted">${Utils.formatDate(r.dataRecebimento)}</div>`
+                  : `<span class="badge badge-yellow">Pendente</span>`}</td>
                 <td>${r.lancadoFinanceiro
-                  ? `<span class="badge badge-green text-xs">✅ Lançado</span>`
+                  ? `<span class="badge badge-green text-xs">Lançado</span>`
                   : `<span class="badge badge-gray text-xs">Não lançado</span>`}</td>
                 <td>
                   <div class="tbl-actions">
                     ${Utils.parcelaAberta(r) ? `
-                      <button class="btn btn-xs btn-primary" onclick="ProjetoFinanceiro.marcarRecebido('${p.id}','${r.id}')">✅ Receber</button>
+                      <button class="btn btn-xs btn-primary" onclick="ProjetoFinanceiro.marcarRecebido('${p.id}','${r.id}')">Receber</button>
                     ` : ''}
                     ${!r.lancadoFinanceiro ? `
-                      <button class="btn btn-xs btn-secondary" onclick="ProjetoFinanceiro.lancarFinanceiro('${p.id}','${r.id}')">📤 Lançar</button>
+                      <button class="btn btn-xs btn-secondary" onclick="ProjetoFinanceiro.lancarFinanceiro('${p.id}','${r.id}')">Lançar</button>
                     ` : ''}
-                    <button class="btn btn-xs btn-danger" onclick="ProjetoFinanceiro.removeRecebimento('${p.id}','${r.id}')">🗑</button>
+                    <button class="btn btn-xs btn-danger" onclick="ProjetoFinanceiro.removeRecebimento('${p.id}','${r.id}')"></button>
                   </div>
                 </td>
               </tr>`;
@@ -312,7 +312,7 @@ const ProjetoFinanceiro = (() => {
         </table>
 
         <div style="margin-top:12px;padding:10px;background:var(--bg);border-radius:var(--radius);font-size:13px">
-          💡 <strong>Lançar no Financeiro:</strong> gera um recebível no controle geral da empresa com a data de vencimento configurada.
+          <strong>Lançar no Financeiro:</strong> gera um recebível no controle geral da empresa com a data de vencimento configurada.
           <strong>Receber:</strong> marca como pago e registra o recebimento no caixa.
         </div>
       `}
@@ -337,7 +337,7 @@ const ProjetoFinanceiro = (() => {
 
       ${custos.length === 0 ? `
         <div class="empty-state" style="padding:30px">
-          <div class="empty-icon">📦</div>
+          <div class="empty-icon"></div>
           <div>Nenhum custo lançado neste projeto.</div>
           <div class="text-xs text-muted mt-1">Lance deslocamentos, materiais, subcontratações e outros custos diretos.</div>
         </div>` : `
@@ -353,14 +353,14 @@ const ProjetoFinanceiro = (() => {
               <td class="text-sm text-muted">${Utils.formatDate(c.data)}</td>
               <td class="font-bold text-danger">${Utils.formatCurrency(c.valor)}</td>
               <td>${c.lancadoFinanceiro
-                ? `<span class="badge badge-green text-xs">✅ Lançado</span>`
+                ? `<span class="badge badge-green text-xs">Lançado</span>`
                 : `<span class="badge badge-gray text-xs">Não lançado</span>`}</td>
               <td>
                 <div class="tbl-actions">
                   ${!c.lancadoFinanceiro ? `
-                    <button class="btn btn-xs btn-secondary" onclick="ProjetoFinanceiro.lancarCustoFinanceiro('${p.id}','${c.id}')">📤 Lançar</button>
+                    <button class="btn btn-xs btn-secondary" onclick="ProjetoFinanceiro.lancarCustoFinanceiro('${p.id}','${c.id}')">Lançar</button>
                   ` : ''}
-                  <button class="btn btn-xs btn-danger" onclick="ProjetoFinanceiro.removeCusto('${p.id}','${c.id}')">🗑</button>
+                  <button class="btn btn-xs btn-danger" onclick="ProjetoFinanceiro.removeCusto('${p.id}','${c.id}')"></button>
                 </div>
               </td>
             </tr>`).join('')}
@@ -373,7 +373,7 @@ const ProjetoFinanceiro = (() => {
         </div>
 
         <div style="margin-top:8px;font-size:13px;color:var(--text-muted)">
-          💡 <strong>Lançar no Financeiro:</strong> registra como conta a pagar no controle geral da empresa,
+          <strong>Lançar no Financeiro:</strong> registra como conta a pagar no controle geral da empresa,
           garantindo que o caixa reflita esses gastos.
         </div>
       `}
@@ -397,13 +397,13 @@ const ProjetoFinanceiro = (() => {
 
       <!-- Aviso de base de cálculo -->
       <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:var(--radius);padding:10px 14px;margin-bottom:14px;font-size:13px">
-        📐 <strong>Base de cálculo:</strong> Lucro Bruto = ${Utils.formatCurrency(dre.lucroBruto)}
+        <strong>Base de cálculo:</strong> Lucro Bruto = ${Utils.formatCurrency(dre.lucroBruto)}
         (Receita ${Utils.formatCurrency(dre.receita)} − Custos ${Utils.formatCurrency(dre.custoTotal)})
       </div>
 
       ${parceiros.length === 0 ? `
         <div class="empty-state" style="padding:30px">
-          <div class="empty-icon">🤝</div>
+          <div class="empty-icon"></div>
           <div>Nenhum parceiro cadastrado.</div>
           <div class="text-xs text-muted mt-1">Adicione parceiros com comissão % sobre lucro bruto ou valor fixo.</div>
         </div>` : `
@@ -427,20 +427,20 @@ const ProjetoFinanceiro = (() => {
                 <td class="font-bold" style="color:#f59e0b">${Utils.formatCurrency(valorPagar)}</td>
                 <td class="text-sm text-muted">${Utils.formatDate(par.vencimento) || '—'}</td>
                 <td>${par.status === 'pago'
-                  ? `<span class="badge badge-green">✅ Pago</span>`
-                  : `<span class="badge badge-yellow">⏳ Pendente</span>`}</td>
+                  ? `<span class="badge badge-green">Pago</span>`
+                  : `<span class="badge badge-yellow">Pendente</span>`}</td>
                 <td>${par.lancadoFinanceiro
-                  ? `<span class="badge badge-green text-xs">✅ Lançado</span>`
+                  ? `<span class="badge badge-green text-xs">Lançado</span>`
                   : `<span class="badge badge-gray text-xs">Não lançado</span>`}</td>
                 <td>
                   <div class="tbl-actions">
                     ${par.status !== 'pago' ? `
-                      <button class="btn btn-xs btn-primary" onclick="ProjetoFinanceiro.marcarParceiroPago('${p.id}','${par.id}')">✅ Pagar</button>
+                      <button class="btn btn-xs btn-primary" onclick="ProjetoFinanceiro.marcarParceiroPago('${p.id}','${par.id}')">Pagar</button>
                     ` : ''}
                     ${!par.lancadoFinanceiro ? `
-                      <button class="btn btn-xs btn-secondary" onclick="ProjetoFinanceiro.lancarParceiroFinanceiro('${p.id}','${par.id}')">📤 Lançar</button>
+                      <button class="btn btn-xs btn-secondary" onclick="ProjetoFinanceiro.lancarParceiroFinanceiro('${p.id}','${par.id}')">Lançar</button>
                     ` : ''}
-                    <button class="btn btn-xs btn-danger" onclick="ProjetoFinanceiro.removeParceiro('${p.id}','${par.id}')">🗑</button>
+                    <button class="btn btn-xs btn-danger" onclick="ProjetoFinanceiro.removeParceiro('${p.id}','${par.id}')"></button>
                   </div>
                 </td>
               </tr>`;
@@ -544,7 +544,7 @@ const ProjetoFinanceiro = (() => {
 
     // Mini modal para confirmar data de recebimento
     Modal.open({
-      title: '✅ Confirmar Recebimento',
+      title: 'Confirmar Recebimento',
       size: 'modal-sm',
       body: `
         <p class="text-sm mb-3">Confirme a data de recebimento de <strong>${Utils.formatCurrency(rec.valor)}</strong> — ${Utils.escHtml(rec.descricao)}.</p>
@@ -810,7 +810,7 @@ const ProjetoFinanceiro = (() => {
             <input class="form-control" id="pfParPercentual" type="number" step="0.1" min="0" max="100" placeholder="Ex: 10">
           </div>
           <div style="background:#f0fdf4;border-radius:var(--radius);padding:8px 12px;font-size:13px;margin-bottom:12px">
-            💡 Lucro Bruto atual: <strong>${Utils.formatCurrency(dre.lucroBruto)}</strong>
+            Lucro Bruto atual: <strong>${Utils.formatCurrency(dre.lucroBruto)}</strong>
             — valor será recalculado ao fechar o projeto.
           </div>
         </div>
@@ -912,7 +912,7 @@ const ProjetoFinanceiro = (() => {
       : (par.valorFixo || 0);
 
     Modal.open({
-      title: '✅ Registrar Pagamento ao Parceiro',
+      title: 'Registrar Pagamento ao Parceiro',
       size: 'modal-sm',
       body: `
         <p class="text-sm mb-3">Confirmar pagamento de <strong>${Utils.formatCurrency(valorPagar)}</strong> para <strong>${Utils.escHtml(par.nome)}</strong>.</p>
@@ -1018,7 +1018,7 @@ const ProjetoFinanceiro = (() => {
 
     setTimeout(() => {
       Toast.show(
-        `💰 Projeto "<strong>${Utils.escHtml(p.titulo)}</strong>" em andamento. ` +
+        `Projeto "<strong>${Utils.escHtml(p.titulo)}</strong>" em andamento. ` +
         `<a href="#" onclick="ProjetoFinanceiro.open('${projetoId}');return false;" style="color:var(--primary);font-weight:600">` +
         `Configure o cronograma de recebimentos →</a>`,
         8000
@@ -1061,7 +1061,7 @@ const ProjetoFinanceiro = (() => {
     if (!c.temOrcamento) {
       return `
         <div class="empty-state">
-          <div class="empty-icon">🎯</div>
+          <div class="empty-icon"></div>
           <div class="empty-title">Nenhum orçamento previsto</div>
           <div class="empty-sub">Sem o custo previsto gravado, só dá para ver o resultado depois que o serviço acaba.
             Com ele, o sistema avisa enquanto ainda dá para fazer alguma coisa.<br><br>
@@ -1213,7 +1213,7 @@ const ProjetoFinanceiro = (() => {
       </div>
 
       <div class="flex gap-2 mt-4" style="flex-wrap:wrap">
-        <button class="btn btn-sm btn-secondary" onclick="ProjetoFinanceiro.definirOrcamento('${p.id}')">✏ Rever orçamento</button>
+        <button class="btn btn-sm btn-secondary" onclick="ProjetoFinanceiro.definirOrcamento('${p.id}')">Rever orçamento</button>
         <span class="text-xs text-muted" style="align-self:center">
           definido em ${Utils.formatDate(c.orcamento.definidoEm)} ·
           complexidade ${Utils.escHtml((CustoHora.COMPLEXIDADES.find(x => x.id === c.orcamento.complexidade) || {}).label || '—')} ·

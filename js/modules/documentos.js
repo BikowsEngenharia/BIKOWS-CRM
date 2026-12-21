@@ -5,17 +5,17 @@
 const Documentos = (() => {
 
   const TIPOS = [
-    { val: 'contrato',     label: '📋 Contrato',          cor: '#3b82f6' },
-    { val: 'proposta',     label: '📄 Proposta',           cor: '#8b5cf6' },
-    { val: 'laudo',        label: '📑 Laudo Técnico',      cor: '#10b981' },
-    { val: 'art',          label: '📜 ART',                cor: '#f59e0b' },
-    { val: 'nf',           label: '🧾 Nota Fiscal',        cor: '#ef4444' },
-    { val: 'projeto',      label: '📐 Projeto / Planta',   cor: '#0ea5e9' },
-    { val: 'foto',         label: '📷 Foto / Relatório',   cor: '#ec4899' },
-    { val: 'certificado',  label: '🏅 Certificado',        cor: '#84cc16' },
-    { val: 'checklist',    label: '✅ Checklist',          cor: '#14b8a6' },
-    { val: 'email',        label: '📧 E-mail / Comunicado',cor: '#6366f1' },
-    { val: 'outro',        label: '📎 Outro',              cor: '#94a3b8' },
+    { val: 'contrato',     label: 'Contrato',          cor: '#3b82f6' },
+    { val: 'proposta',     label: 'Proposta',           cor: '#8b5cf6' },
+    { val: 'laudo',        label: 'Laudo Técnico',      cor: '#10b981' },
+    { val: 'art',          label: 'ART',                cor: '#f59e0b' },
+    { val: 'nf',           label: 'Nota Fiscal',        cor: '#ef4444' },
+    { val: 'projeto',      label: 'Projeto / Planta',   cor: '#0ea5e9' },
+    { val: 'foto',         label: 'Foto / Relatório',   cor: '#ec4899' },
+    { val: 'certificado',  label: 'Certificado',        cor: '#84cc16' },
+    { val: 'checklist',    label: 'Checklist',          cor: '#14b8a6' },
+    { val: 'email',        label: 'E-mail / Comunicado',cor: '#6366f1' },
+    { val: 'outro',        label: 'Outro',              cor: '#94a3b8' },
   ];
 
   function getTipo(val) {
@@ -39,12 +39,12 @@ const Documentos = (() => {
 
     el.innerHTML = `
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-        <div class="font-bold text-sm">📎 Documentos e Arquivos (${docs.length})</div>
+        <div class="font-bold text-sm">Documentos e Arquivos (${docs.length})</div>
         <button class="btn btn-primary btn-sm" onclick="Documentos.abrirForm(${filtroExtra})">+ Novo Documento</button>
       </div>
       ${docs.length === 0 ? `
         <div style="text-align:center;padding:32px;color:var(--text-muted)">
-          <div style="font-size:32px;margin-bottom:8px">📎</div>
+          <div style="font-size:32px;margin-bottom:8px"></div>
           <div class="text-sm">Nenhum documento cadastrado.</div>
           <div class="text-xs text-muted mt-1">Adicione links de contratos, laudos, ARTs, fotos e outros arquivos.</div>
         </div>` : `
@@ -65,9 +65,9 @@ const Documentos = (() => {
               </div>
             </div>
             <div style="display:flex;gap:6px;margin-top:10px;padding-top:8px;border-top:1px solid var(--border)">
-              ${d.url ? `<a href="${Utils.escHtml(d.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-primary" style="flex:1;text-align:center">🔗 Abrir</a>` : `<span class="btn btn-xs btn-secondary" style="flex:1;text-align:center;opacity:.5;cursor:default">Sem link</span>`}
-              <button class="btn btn-xs btn-secondary" onclick="Documentos.abrirForm(${filtroExtra},'${d.id}')" title="Editar">✏</button>
-              <button class="btn btn-xs btn-danger" onclick="Documentos.remover('${d.id}','${containerId}',${filtroExtra})" title="Excluir">🗑</button>
+              ${d.url ? `<a href="${Utils.escHtml(d.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-primary" style="flex:1;text-align:center">Abrir</a>` : `<span class="btn btn-xs btn-secondary" style="flex:1;text-align:center;opacity:.5;cursor:default">Sem link</span>`}
+              <button class="btn btn-xs btn-secondary" onclick="Documentos.abrirForm(${filtroExtra},'${d.id}')" title="Editar">Editar</button>
+              <button class="btn btn-xs btn-danger" onclick="Documentos.remover('${d.id}','${containerId}',${filtroExtra})" title="Excluir">Excluir</button>
             </div>
           </div>`;
         }).join('')}
@@ -236,7 +236,7 @@ const Documentos = (() => {
         </div>
 
         ${list.length === 0 ?
-          `<div class="card-body"><div class="empty-state"><div class="empty-icon">📎</div><div class="empty-title">Nenhum documento encontrado</div><div class="empty-sub">Cadastre contratos, laudos, ARTs, fotos e outros arquivos</div><button class="btn btn-primary mt-4" onclick="Documentos.abrirFormGlobal()">+ Cadastrar Documento</button></div></div>` :
+          `<div class="card-body"><div class="empty-state"><div class="empty-icon"></div><div class="empty-title">Nenhum documento encontrado</div><div class="empty-sub">Cadastre contratos, laudos, ARTs, fotos e outros arquivos</div><button class="btn btn-primary mt-4" onclick="Documentos.abrirFormGlobal()">+ Cadastrar Documento</button></div></div>` :
           `<div class="table-wrap">
             <table class="tbl">
               <thead><tr><th>Documento</th><th>Tipo</th><th>Cliente</th><th>Projeto</th><th>Data</th><th>Ações</th></tr></thead>
@@ -255,9 +255,9 @@ const Documentos = (() => {
                     <td class="text-sm text-muted">${Utils.formatDate(d.data || d.createdAt?.split('T')[0])}</td>
                     <td>
                       <div class="tbl-actions">
-                        ${d.url ? `<a href="${Utils.escHtml(d.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-primary">🔗 Abrir</a>` : ''}
-                        <button class="btn btn-xs btn-secondary" onclick="Documentos.abrirFormGlobal('${d.id}')">✏</button>
-                        <button class="btn btn-xs btn-danger" onclick="Documentos.removerGlobal('${d.id}')">🗑</button>
+                        ${d.url ? `<a href="${Utils.escHtml(d.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-primary">Abrir</a>` : ''}
+                        <button class="btn btn-xs btn-secondary" onclick="Documentos.abrirFormGlobal('${d.id}')"></button>
+                        <button class="btn btn-xs btn-danger" onclick="Documentos.removerGlobal('${d.id}')"></button>
                       </div>
                     </td>
                   </tr>`;

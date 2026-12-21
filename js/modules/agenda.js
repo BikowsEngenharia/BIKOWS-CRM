@@ -13,15 +13,15 @@ const Agenda = (() => {
   const ORDEM_EXIBICAO = [1,2,3,4,5,6,0];
 
   const CATEGORIAS = {
-    trabalho:     { label: 'Trabalho',        icon: '💼', cor: '#1D4F8C' },
-    treino:       { label: 'Treino',          icon: '🏋️', cor: '#10b981' },
-    alimentacao:  { label: 'Alimentação',     icon: '🍽️', cor: '#f97316' },
-    descanso:     { label: 'Descanso/Sono',   icon: '😴', cor: '#7c3aed' },
-    deslocamento: { label: 'Deslocamento',    icon: '🚗', cor: '#C42B2B' },
-    externo:      { label: 'Dia Externo',     icon: '📍', cor: '#8B2222' },
-    estudo:       { label: 'Estudo/Skill',    icon: '📚', cor: '#d97706' },
-    pessoal:      { label: 'Pessoal/Família', icon: '👨‍👩‍👧', cor: '#0891b2' },
-    outro:        { label: 'Outro',           icon: '📌', cor: '#64748b' },
+    trabalho:     { label: 'Trabalho',        icon: '', cor: '#1D4F8C' },
+    treino:       { label: 'Treino',          icon: '', cor: '#10b981' },
+    alimentacao:  { label: 'Alimentação',     icon: '', cor: '#f97316' },
+    descanso:     { label: 'Descanso/Sono',   icon: '', cor: '#7c3aed' },
+    deslocamento: { label: 'Deslocamento',    icon: '', cor: '#C42B2B' },
+    externo:      { label: 'Dia Externo',     icon: '', cor: '#8B2222' },
+    estudo:       { label: 'Estudo/Skill',    icon: '', cor: '#d97706' },
+    pessoal:      { label: 'Pessoal/Família', icon: '‍‍', cor: '#0891b2' },
+    outro:        { label: 'Outro',           icon: '', cor: '#64748b' },
   };
 
   let _diaFiltro = null; // null = semana toda; 0-6 = filtra um dia (mobile)
@@ -72,7 +72,7 @@ const Agenda = (() => {
       </div>
 
       <div class="card mt-4">
-        <div class="card-header"><div class="card-title">🎨 Categorias</div></div>
+        <div class="card-header"><div class="card-title">Categorias</div></div>
         <div class="card-body" style="display:flex;gap:12px;flex-wrap:wrap">
           ${Object.entries(CATEGORIAS).map(([k,c]) => `
             <span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text)">
@@ -124,7 +124,7 @@ const Agenda = (() => {
             <span class="font-bold text-sm">${DIAS[dia]}${hoje?' <span class="badge badge-blue" style="font-size:9px">Hoje</span>':''}</span>
             <button class="btn btn-xs btn-ghost" onclick="Agenda.novoBloco(${dia})" title="Adicionar bloco neste dia">+</button>
           </div>
-          ${diaExterno ? `<span class="badge" style="background:${CATEGORIAS.externo.cor}20;color:${CATEGORIAS.externo.cor};font-size:9px">📍 Dia Externo</span>` : ''}
+          ${diaExterno ? `<span class="badge" style="background:${CATEGORIAS.externo.cor}20;color:${CATEGORIAS.externo.cor};font-size:9px">Dia Externo</span>` : ''}
         </div>
         <div class="card-body" style="padding:8px;display:flex;flex-direction:column;gap:6px;min-height:80px">
           ${blocos.length === 0
@@ -189,7 +189,7 @@ const Agenda = (() => {
 
         <div class="form-group"><label class="form-label">Notas</label>
           <textarea class="form-control" id="agNotas" rows="2" placeholder="Detalhes, local, observações...">${Utils.escHtml(b?.notas||'')}</textarea></div>
-        ${id ? `<button type="button" class="btn btn-sm btn-danger" style="width:100%" onclick="Agenda.excluirBloco('${id}')">🗑 Excluir bloco</button>` : ''}
+        ${id ? `<button type="button" class="btn btn-sm btn-danger" style="width:100%" onclick="Agenda.excluirBloco('${id}')">Excluir bloco</button>` : ''}
       `,
       saveCb: () => _salvar(id),
     });

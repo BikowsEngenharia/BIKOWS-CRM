@@ -39,19 +39,19 @@ const Relatorios = (() => {
           <div style="display:flex;gap:4px;background:var(--surface-2);border-radius:var(--radius);padding:3px;border:1px solid var(--border)">
             ${['mes','trimestre','semestre','ano','tudo'].map(p => `<button onclick="Relatorios.setPeriodo('${p}')" style="padding:4px 12px;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:var(--t);${_periodo===p?'background:var(--primary);color:#fff;':'background:transparent;color:var(--text-muted);'}">${periodoLabels[p]}</button>`).join('')}
           </div>
-          <button class="btn btn-secondary" onclick="Relatorios.exportarCSV()">📥 Exportar CSV</button>
-          <button class="btn btn-secondary" onclick="Relatorios.exportarPDF()">📄 Exportar PDF</button>
-          <button class="btn btn-secondary" onclick="window.print()">🖨 Imprimir</button>
+          <button class="btn btn-secondary" onclick="Relatorios.exportarCSV()">Exportar CSV</button>
+          <button class="btn btn-secondary" onclick="Relatorios.exportarPDF()">Exportar PDF</button>
+          <button class="btn btn-secondary" onclick="window.print()">Imprimir</button>
         </div>
       </div>
       <div class="tabs">
-        <button class="tab-btn ${_tab==='comercial'?'active':''}" onclick="Relatorios.setTab('comercial')">📊 Comercial</button>
-        <button class="tab-btn ${_tab==='financeiro'?'active':''}" onclick="Relatorios.setTab('financeiro')">💰 Financeiro</button>
-        <button class="tab-btn ${_tab==='operacional'?'active':''}" onclick="Relatorios.setTab('operacional')">🔧 Operacional</button>
-        <button class="tab-btn ${_tab==='clientes'?'active':''}" onclick="Relatorios.setTab('clientes')">🏢 Clientes</button>
-        <button class="tab-btn ${_tab==='licitacoes'?'active':''}" onclick="Relatorios.setTab('licitacoes')">🏛 Licitações</button>
-        <button class="tab-btn ${_tab==='margem'?'active':''}" onclick="Relatorios.setTab('margem')">📊 Margem</button>
-        <button class="tab-btn ${_tab==='comissoes'?'active':''}" onclick="Relatorios.setTab('comissoes')">💰 Comissões</button>
+        <button class="tab-btn ${_tab==='comercial'?'active':''}" onclick="Relatorios.setTab('comercial')">Comercial</button>
+        <button class="tab-btn ${_tab==='financeiro'?'active':''}" onclick="Relatorios.setTab('financeiro')">Financeiro</button>
+        <button class="tab-btn ${_tab==='operacional'?'active':''}" onclick="Relatorios.setTab('operacional')">Operacional</button>
+        <button class="tab-btn ${_tab==='clientes'?'active':''}" onclick="Relatorios.setTab('clientes')">Clientes</button>
+        <button class="tab-btn ${_tab==='licitacoes'?'active':''}" onclick="Relatorios.setTab('licitacoes')">Licitações</button>
+        <button class="tab-btn ${_tab==='margem'?'active':''}" onclick="Relatorios.setTab('margem')">Margem</button>
+        <button class="tab-btn ${_tab==='comissoes'?'active':''}" onclick="Relatorios.setTab('comissoes')">Comissões</button>
       </div>
       <div id="relContent">${renderTab()}</div>
     `;
@@ -207,7 +207,7 @@ const Relatorios = (() => {
     return `
       <div class="kpi-grid mb-4">
         <div class="kpi-card" style="--kpi-color:#10b981"><div class="kpi-label">Recebido</div><div class="kpi-value" style="font-size:18px">${Utils.formatCurrency(totalRecebido)}</div><div class="kpi-sub">${txRecebimento}% do total</div></div>
-        <div class="kpi-card" style="--kpi-color:#ef4444"><div class="kpi-label">Inadimplente</div><div class="kpi-value" style="font-size:18px">${Utils.formatCurrency(totalVencido)}</div><div class="kpi-icon">⚠</div></div>
+        <div class="kpi-card" style="--kpi-color:#ef4444"><div class="kpi-label">Inadimplente</div><div class="kpi-value" style="font-size:18px">${Utils.formatCurrency(totalVencido)}</div><div class="kpi-icon"></div></div>
         <div class="kpi-card" style="--kpi-color:#f59e0b"><div class="kpi-label">A Vencer</div><div class="kpi-value" style="font-size:18px">${Utils.formatCurrency(totalPendente)}</div></div>
         <div class="kpi-card" style="--kpi-color:#1a56db"><div class="kpi-label">Receita Negócios Ganhos</div><div class="kpi-value" style="font-size:18px">${Utils.formatCurrency(receitaFechada)}</div></div>
       </div>
@@ -276,7 +276,7 @@ const Relatorios = (() => {
       </div>
 
       ${atrasados.length > 0 ? `<div class="card mb-4">
-        <div class="card-header"><div class="card-title" style="color:var(--danger)">⚠ Projetos Atrasados</div></div>
+        <div class="card-header"><div class="card-title" style="color:var(--danger)">Projetos Atrasados</div></div>
         <div class="card-body">
           <table class="tbl">
             <thead><tr><th>Projeto</th><th>Cliente</th><th>Responsável</th><th>Prazo</th><th>Atraso</th><th>Valor</th></tr></thead>
@@ -298,7 +298,7 @@ const Relatorios = (() => {
       </div>` : ''}
 
       <div class="card mb-4">
-        <div class="card-header"><div class="card-title">📜 Status das ARTs por Projeto</div></div>
+        <div class="card-header"><div class="card-title">Status das ARTs por Projeto</div></div>
         <div class="card-body">
           <table class="tbl">
             <thead><tr><th>OS</th><th>Projeto</th><th>Cliente</th><th>ART Nº</th><th>Status ART</th><th>Engenheiro</th></tr></thead>
@@ -560,7 +560,7 @@ const Relatorios = (() => {
         </div>
       </div>
 
-      ${lics.length === 0 ? '<div class="empty-state"><div class="empty-icon">🏛</div><div class="empty-title">Nenhuma licitação cadastrada</div><button class="btn btn-primary mt-4" onclick="App.navigate(\'licitacoes\')">Ir para Licitações</button></div>' : ''}
+      ${lics.length === 0 ? '<div class="empty-state"><div class="empty-icon"></div><div class="empty-title">Nenhuma licitação cadastrada</div><button class="btn btn-primary mt-4" onclick="App.navigate(\'licitacoes\')">Ir para Licitações</button></div>' : ''}
     `;
   }
 
@@ -591,7 +591,7 @@ const Relatorios = (() => {
     if (projetosComMargem.length === 0) {
       return `
         <div class="card" style="text-align:center;padding:48px 32px">
-          <div style="font-size:48px;margin-bottom:16px">📊</div>
+          <div style="font-size:48px;margin-bottom:16px"></div>
           <div class="font-bold" style="font-size:18px;margin-bottom:8px">Sem dados financeiros suficientes</div>
           <div class="text-muted" style="max-width:480px;margin:0 auto">
             Para visualizar a margem por serviço, cadastre os custos nos projetos e registre os recebimentos no módulo Financeiro.
@@ -625,9 +625,9 @@ const Relatorios = (() => {
     // Status de margem
     const statusMargem = (pct) => {
       if (pct === null) return '<span class="text-muted">—</span>';
-      if (pct >= 50) return '<span style="color:#10b981;font-weight:700">✅ Ótima</span>';
-      if (pct >= 30) return '<span style="color:#f59e0b;font-weight:700">⚠ Regular</span>';
-      return '<span style="color:#ef4444;font-weight:700">❌ Baixa</span>';
+      if (pct >= 50) return '<span style="color:#10b981;font-weight:700">Ótima</span>';
+      if (pct >= 30) return '<span style="color:#f59e0b;font-weight:700">Regular</span>';
+      return '<span style="color:#ef4444;font-weight:700">Baixa</span>';
     };
 
     // Top 5 maior e menor margem (projetos individuais com receita > 0)
@@ -885,7 +885,7 @@ const Relatorios = (() => {
 
         <!-- RESULTADO COMERCIAL -->
         <div style="margin-bottom:24px">
-          <h2 style="font-size:15px;font-weight:700;color:#1d4ed8;margin:0 0 12px;border-left:4px solid #1d4ed8;padding-left:8px">📊 Resultado Comercial</h2>
+          <h2 style="font-size:15px;font-weight:700;color:#1d4ed8;margin:0 0 12px;border-left:4px solid #1d4ed8;padding-left:8px">Resultado Comercial</h2>
           <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px">
             ${[
               { l:'Leads no Período', v:leads.length, u:'', c:'#1d4ed8' },
@@ -921,7 +921,7 @@ const Relatorios = (() => {
 
         <!-- TOP CLIENTES -->
         ${topClientes.length ? `<div style="margin-bottom:24px">
-          <h2 style="font-size:15px;font-weight:700;color:#1d4ed8;margin:0 0 12px;border-left:4px solid #1d4ed8;padding-left:8px">🏆 Top Clientes</h2>
+          <h2 style="font-size:15px;font-weight:700;color:#1d4ed8;margin:0 0 12px;border-left:4px solid #1d4ed8;padding-left:8px">Top Clientes</h2>
           <table class="tbl" style="width:100%;border-collapse:collapse;font-size:12px">
             <thead><tr style="background:#f8fafc">
               <th style="padding:8px;border:1px solid #e2e8f0;text-align:left">Cliente</th>
@@ -936,7 +936,7 @@ const Relatorios = (() => {
 
         <!-- RESULTADO FINANCEIRO -->
         <div style="margin-bottom:24px">
-          <h2 style="font-size:15px;font-weight:700;color:#1d4ed8;margin:0 0 12px;border-left:4px solid #1d4ed8;padding-left:8px">💰 Contratos em Vigência</h2>
+          <h2 style="font-size:15px;font-weight:700;color:#1d4ed8;margin:0 0 12px;border-left:4px solid #1d4ed8;padding-left:8px">Contratos em Vigência</h2>
           <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
             <div style="background:#f8fafc;border-radius:8px;padding:12px;text-align:center;border-top:3px solid #10b981">
               <div style="font-size:10px;color:#64748b;text-transform:uppercase;margin-bottom:4px">Contratos Ativos</div>
@@ -951,7 +951,7 @@ const Relatorios = (() => {
 
         <!-- PROJETOS -->
         <div>
-          <h2 style="font-size:15px;font-weight:700;color:#1d4ed8;margin:0 0 12px;border-left:4px solid #1d4ed8;padding-left:8px">🔧 Projetos em Andamento</h2>
+          <h2 style="font-size:15px;font-weight:700;color:#1d4ed8;margin:0 0 12px;border-left:4px solid #1d4ed8;padding-left:8px">Projetos em Andamento</h2>
           ${projetosAtivos.length ? `<table class="tbl" style="width:100%;border-collapse:collapse;font-size:12px">
             <thead><tr style="background:#f8fafc">
               <th style="padding:8px;border:1px solid #e2e8f0;text-align:left">Projeto</th>
@@ -1014,17 +1014,17 @@ const Relatorios = (() => {
       return { resp, fechados: d.leads.length, totalBase, percMedio: percMedio.toFixed(1), comissaoTotal };
     }).sort((a,b) => b.comissaoTotal - a.comissaoTotal);
 
-    if (!rows.length) return '<div class="empty-state"><div class="empty-icon">💰</div><div class="empty-title">Nenhum dado de comissão</div><div class="empty-sub">Adicione o campo comissão (%) nos leads fechados.</div></div>';
+    if (!rows.length) return '<div class="empty-state"><div class="empty-icon"></div><div class="empty-title">Nenhum dado de comissão</div><div class="empty-sub">Adicione o campo comissão (%) nos leads fechados.</div></div>';
 
     const totalComissao = rows.reduce((s,r) => s + r.comissaoTotal, 0);
 
     return `
       <div class="kpi-grid mb-4">
-        <div class="kpi-card" style="--kpi-color:#10b981"><div class="kpi-label">Total de Comissões</div><div class="kpi-value" style="font-size:18px">${Utils.formatCurrency(totalComissao)}</div><div class="kpi-icon">💰</div></div>
-        <div class="kpi-card" style="--kpi-color:#1a56db"><div class="kpi-label">Vendedores com Comissão</div><div class="kpi-value">${rows.length}</div><div class="kpi-icon">👤</div></div>
+        <div class="kpi-card" style="--kpi-color:#10b981"><div class="kpi-label">Total de Comissões</div><div class="kpi-value" style="font-size:18px">${Utils.formatCurrency(totalComissao)}</div><div class="kpi-icon"></div></div>
+        <div class="kpi-card" style="--kpi-color:#1a56db"><div class="kpi-label">Vendedores com Comissão</div><div class="kpi-value">${rows.length}</div><div class="kpi-icon"></div></div>
       </div>
       <div class="card">
-        <div class="card-header"><div class="card-title">💰 Comissões por Vendedor</div></div>
+        <div class="card-header"><div class="card-title">Comissões por Vendedor</div></div>
         <div class="table-wrap">
           <table class="tbl">
             <thead><tr><th>Vendedor</th><th>Contratos Fechados</th><th>Valor Total</th><th>Comissão %</th><th>Comissão R$</th></tr></thead>

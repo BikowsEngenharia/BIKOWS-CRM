@@ -56,10 +56,10 @@ const Clientes = (() => {
             ${['mes','trimestre','semestre','ano','tudo'].map(p => `<button onclick="Clientes.setPeriodo('${p}')" style="padding:4px 12px;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:var(--t);${_periodo===p?'background:var(--primary);color:#fff;':'background:transparent;color:var(--text-muted);'}">${periodoLabels[p]}</button>`).join('')}
           </div>
           <label class="btn btn-secondary" style="cursor:pointer" title="Importar CSV com colunas: nome, cnpj, segmento, porte, cidade, estado, email, telefone">
-            📥 Importar CSV
+            Importar CSV
             <input type="file" accept=".csv,.txt" style="display:none" onchange="Clientes.importCSV(event)">
           </label>
-          <button class="btn btn-secondary" onclick="Clientes.downloadCSVTemplate()">📋 Modelo CSV</button>
+          <button class="btn btn-secondary" onclick="Clientes.downloadCSVTemplate()">Modelo CSV</button>
           <button class="btn btn-primary" onclick="Clientes.openForm()">+ Novo Cliente</button>
         </div>
       </div>
@@ -123,8 +123,8 @@ const Clientes = (() => {
         for (const x of porCliente) { acum += x.receita; quantosMetade++; if (acum >= total / 2) break; }
         const alto = fatia >= 40;
         return `<div class="clientes-carteira" style="--cc:${alto ? '#C42B2B' : '#1D4F8C'}">
-          <span>📊 Carteira de <strong>${Utils.formatCurrency(total)}</strong> em ${porCliente.length} cliente(s) com receita.</span>
-          <span>${alto ? '⚠ ' : ''}O maior responde por <strong>${fatia}%</strong> do faturamento${alto ? ', concentração alta' : ''}.</span>
+          <span>Carteira de <strong>${Utils.formatCurrency(total)}</strong> em ${porCliente.length} cliente(s) com receita.</span>
+          <span>${alto ? '' : ''}O maior responde por <strong>${fatia}%</strong> do faturamento${alto ? ', concentração alta' : ''}.</span>
           <span>${quantosMetade} cliente(s) concentram metade da receita.</span>
           <button class="btn btn-xs btn-secondary" onclick="Clientes.view('${maior.c.id}')">Abrir ${Utils.escHtml(Utils.truncate(maior.c.nome || '', 22))}</button>
         </div>`;
@@ -196,9 +196,9 @@ const Clientes = (() => {
                     <div class="tbl-actions">
                       <button class="btn btn-xs btn-primary" onclick="Clientes.view('${c.id}')">Abrir ficha</button>
                       <button class="btn btn-xs btn-secondary" title="Tudo deste cliente numa folha, pronta para a reuniao" onclick="Dossie.abrir('${c.id}')">Dossie</button>
-                      <button class="btn btn-xs btn-secondary" onclick="Clientes.openForm('${c.id}')">✏</button>
-                      <button class="btn btn-xs btn-secondary" id="btnPortal_${c.id}" onclick="Clientes.gerarLinkPortal('${c.id}')" title="Gerar link do portal do cliente">🔗 Portal</button>
-                      <button class="btn btn-xs btn-danger" onclick="Clientes.deleteCliente('${c.id}')">🗑</button>
+                      <button class="btn btn-xs btn-secondary" onclick="Clientes.openForm('${c.id}')"></button>
+                      <button class="btn btn-xs btn-secondary" id="btnPortal_${c.id}" onclick="Clientes.gerarLinkPortal('${c.id}')" title="Gerar link do portal do cliente">Portal</button>
+                      <button class="btn btn-xs btn-danger" onclick="Clientes.deleteCliente('${c.id}')"></button>
                     </div>
                   </td>
                 </tr>`;
@@ -212,7 +212,7 @@ const Clientes = (() => {
   }
 
   function emptyState() {
-    return `<div class="empty-state"><div class="empty-icon">🏢</div><div class="empty-title">Nenhum cliente encontrado</div><div class="empty-sub">Cadastre seu primeiro cliente para começar</div><button class="btn btn-primary mt-4" onclick="Clientes.openForm()">+ Cadastrar Cliente</button></div>`;
+    return `<div class="empty-state"><div class="empty-icon"></div><div class="empty-title">Nenhum cliente encontrado</div><div class="empty-sub">Cadastre seu primeiro cliente para começar</div><button class="btn btn-primary mt-4" onclick="Clientes.openForm()">+ Cadastrar Cliente</button></div>`;
   }
 
   function setFilter(key, val) {
@@ -273,7 +273,7 @@ const Clientes = (() => {
       .filter(c => c.ativo !== false && !String(c.telefone || '').trim() && !String(c.email || '').trim());
     if (!semContato.length) { Toast.success('Todo cliente ativo tem telefone ou e-mail.'); return; }
     Modal.open({
-      title: `📇 ${semContato.length} cliente(s) sem telefone nem e-mail`,
+      title: `${semContato.length} cliente(s) sem telefone nem e-mail`,
       size: 'modal-lg', saveLabel: null,
       body: `
         <p class="text-sm text-muted" style="margin-bottom:12px">
@@ -322,7 +322,7 @@ const Clientes = (() => {
               <div style="flex:1">
                 <input class="form-control" id="fCnpj" value="${Utils.escHtml(c?.cnpj||'')}" placeholder="XX.XXX.XXX/XXXX-XX" maxlength="18" oninput="Utils.autoFormatCNPJ(this)">
               </div>
-              <button type="button" class="btn btn-secondary btn-sm" id="btnBuscarCnpj" onclick="Clientes.buscarCNPJ()" style="white-space:nowrap;flex-shrink:0">🔍 Buscar CNPJ</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnBuscarCnpj" onclick="Clientes.buscarCNPJ()" style="white-space:nowrap;flex-shrink:0">Buscar CNPJ</button>
             </div>
           </div>
         </div>
@@ -361,7 +361,7 @@ const Clientes = (() => {
           </div>
           <div>
             <label class="btn btn-xs btn-secondary" style="cursor:pointer">
-              📷 Foto/Logo
+              Foto/Logo
               <input type="file" id="fAvatar" accept="image/*" style="display:none" onchange="Clientes._previewAvatar(event)">
             </label>
             ${c?.avatar ? `<button type="button" class="btn btn-xs btn-danger ml-2" onclick="document.getElementById('avatarPreview').innerHTML='<span style=\\'color:#fff;font-size:24px;font-weight:800\\'>${Utils.escHtml((c?.nome||'?')[0].toUpperCase())}</span>';document.getElementById('fAvatarData').value='__remove__'">Remover</button>` : ''}
@@ -627,7 +627,7 @@ const Clientes = (() => {
     if (!c) return;
 
     const btn = document.getElementById(`btnPortal_${clienteId}`);
-    if (btn) { btn.textContent = '⏳ Gerando...'; btn.disabled = true; }
+    if (btn) { btn.textContent = 'Gerando...'; btn.disabled = true; }
 
     try {
       // Criar token via Supabase
@@ -648,15 +648,15 @@ const Clientes = (() => {
       const link = `https://portal.bikows.com.br/?token=${data.token}`;
 
       Modal.open({
-        title: '🔗 Link do Portal — ' + c.nome,
+        title: 'Link do Portal — ' + c.nome,
         body: `
           <div style="background:var(--success-light);border:1px solid var(--success-border);padding:16px;border-radius:var(--radius);margin-bottom:16px">
-            <div class="font-bold text-sm" style="color:var(--success);margin-bottom:8px">✅ Link gerado com sucesso!</div>
+            <div class="font-bold text-sm" style="color:var(--success);margin-bottom:8px">Link gerado com sucesso!</div>
             <div class="text-xs text-muted mb-2">Envie este link para ${Utils.escHtml(c.nome)}. Válido por 1 ano.</div>
             <div style="display:flex;gap:8px;align-items:center">
               <input type="text" value="${Utils.escHtml(link)}" id="portalLink" readonly
                 style="flex:1;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:12px;font-family:monospace;background:white">
-              <button class="btn btn-primary btn-sm" onclick="navigator.clipboard.writeText('${Utils.escHtml(link)}').then(()=>Toast.success('Link copiado!'))">📋 Copiar</button>
+              <button class="btn btn-primary btn-sm" onclick="navigator.clipboard.writeText('${Utils.escHtml(link)}').then(()=>Toast.success('Link copiado!'))">Copiar</button>
             </div>
           </div>
           <div class="detail-grid">
@@ -664,7 +664,7 @@ const Clientes = (() => {
             <div class="detail-field"><div class="detail-label">Expira em</div><div class="detail-value">1 ano</div></div>
           </div>
           <div style="background:var(--bg);padding:12px;border-radius:var(--radius);margin-top:12px">
-            <div class="text-xs font-bold text-muted mb-1">📧 Sugestão de mensagem WhatsApp/e-mail:</div>
+            <div class="text-xs font-bold text-muted mb-1">Sugestão de mensagem WhatsApp/e-mail:</div>
             <div style="font-size:12px;line-height:1.6;color:var(--text)">
               "Olá ${Utils.escHtml(c.nome)}! Criamos seu portal exclusivo Bikows onde você pode acompanhar projetos e aprovar propostas em tempo real. Acesse: ${Utils.escHtml(link)}"
             </div>
@@ -674,7 +674,7 @@ const Clientes = (() => {
     } catch (err) {
       Toast.error('Erro ao gerar link: ' + err.message);
     } finally {
-      if (btn) { btn.textContent = '🔗 Gerar Portal'; btn.disabled = false; }
+      if (btn) { btn.textContent = 'Gerar Portal'; btn.disabled = false; }
     }
   }
 
@@ -689,7 +689,7 @@ const Clientes = (() => {
     if (!tokens?.length) { Toast.show('Nenhum link gerado ainda para este cliente.'); return; }
 
     Modal.open({
-      title: `🔗 Links do Portal — ${c?.nome || ''}`,
+      title: `Links do Portal — ${c?.nome || ''}`,
       body: `
         <div class="table-wrap">
           <table class="tbl">
@@ -702,7 +702,7 @@ const Clientes = (() => {
                 <td class="text-xs">${t.expira_em ? Utils.formatDate(t.expira_em.split('T')[0]) : '∞'}</td>
                 <td>${t.ativo ? '<span class="badge badge-green">Ativo</span>' : '<span class="badge badge-gray">Inativo</span>'}</td>
                 <td>
-                  <button class="btn btn-xs btn-secondary" onclick="navigator.clipboard.writeText('https://portal.bikows.com.br/?token=${t.token}').then(()=>Toast.success('Copiado!'))">📋</button>
+                  <button class="btn btn-xs btn-secondary" onclick="navigator.clipboard.writeText('https://portal.bikows.com.br/?token=${t.token}').then(()=>Toast.success('Copiado!'))"></button>
                   ${t.ativo ? `<button class="btn btn-xs btn-danger" onclick="Clientes.revogarToken('${t.id}')">Revogar</button>` : ''}
                 </td>
               </tr>`).join('')}

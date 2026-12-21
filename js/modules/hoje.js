@@ -198,57 +198,57 @@ const Hoje = (() => {
 
     const blocos = [
       _bloco({
-        id: 'atv', icone: '📋', cor: '#1D4F8C',
+        id: 'atv', icone: '', cor: '#1D4F8C',
         titulo: _horizonte ? 'Atividades da semana' : 'Atividades de hoje e atrasadas',
         itens: atividades, linha: _linhaAtividade,
       }),
       _bloco({
-        id: 'fup', icone: '💼', cor: '#8b5cf6',
+        id: 'fup', icone: '', cor: '#8b5cf6',
         titulo: 'Follow-up de lead',
         itens: followups, linha: _linhaFollowup,
       }),
       _bloco({
-        id: 'prj', icone: '🏗', cor: '#0891b2',
+        id: 'prj', icone: '', cor: '#0891b2',
         titulo: 'Projetos com prazo estourando',
         itens: projetos, linha: _linhaProjeto,
       }),
       _bloco({
-        id: 'vis', icone: '🏭', cor: '#f97316',
+        id: 'vis', icone: '', cor: '#f97316',
         titulo: 'Visitas técnicas',
         itens: visitas, linha: _linhaVisita,
       }),
       _bloco({
-        id: 'lic', icone: '🏛', cor: '#0891b2',
+        id: 'lic', icone: '', cor: '#0891b2',
         titulo: 'Licitações abrindo',
         itens: licitacoes, linha: _linhaLicitacao,
       }),
       _bloco({
-        id: 'rec', icone: '💰', cor: '#10b981',
+        id: 'rec', icone: '', cor: '#10b981',
         titulo: 'Parcelas a receber',
         itens: parcelas, linha: _linhaParcela,
       }),
       _bloco({
-        id: 'cp', icone: '💸', cor: '#C42B2B',
+        id: 'cp', icone: '', cor: '#C42B2B',
         titulo: 'Contas a pagar',
         itens: contas, linha: _linhaConta,
       }),
       _bloco({
-        id: 'ins', icone: '⚙️', cor: '#8B2222',
+        id: 'ins', icone: '', cor: '#8B2222',
         titulo: 'Inspeções vencendo',
         itens: inspecoes, linha: _linhaInspecao,
       }),
       _bloco({
-        id: 'pess', icone: '💳', cor: '#64748b',
+        id: 'pess', icone: '', cor: '#64748b',
         titulo: 'Pessoal — contas do mês',
         itens: pessoais, linha: _linhaPessoal,
       }),
       _bloco({
-        id: 'plano', icone: '📘', cor: '#6366f1',
+        id: 'plano', icone: '', cor: '#6366f1',
         titulo: 'Ações do plano de negócios',
         itens: acoesPlano, linha: _linhaAcaoPlano,
       }),
       _bloco({
-        id: 'doc', icone: '📜', cor: '#f59e0b',
+        id: 'doc', icone: '', cor: '#f59e0b',
         titulo: 'Documentos vencendo',
         itens: documentos, linha: _linhaDocumento,
       }),
@@ -265,8 +265,8 @@ const Hoje = (() => {
             <button onclick="Hoje.setHorizonte(0)" style="padding:7px 14px;border:none;font-size:12.5px;font-weight:600;cursor:pointer;${_horizonte === 0 ? 'background:var(--primary);color:#fff' : 'background:var(--surface);color:var(--text-muted)'}">Hoje</button>
             <button onclick="Hoje.setHorizonte(7)" style="padding:7px 14px;border:none;border-left:1px solid var(--border);font-size:12.5px;font-weight:600;cursor:pointer;${_horizonte === 7 ? 'background:var(--primary);color:#fff' : 'background:var(--surface);color:var(--text-muted)'}">7 dias</button>
           </div>
-          <button class="btn btn-sm btn-secondary" onclick="ResumoSemana.abrir()" title="A semana em cinco linhas, pronta para mandar no WhatsApp">📆 Resumo da semana</button>
-          <button class="btn btn-sm btn-secondary" onclick="App.quickCapture()" title="Captura rápida (Q)">⚡ Anotar</button>
+          <button class="btn btn-sm btn-secondary" onclick="ResumoSemana.abrir()" title="A semana em cinco linhas, pronta para mandar no WhatsApp">Resumo da semana</button>
+          <button class="btn btn-sm btn-secondary" onclick="App.quickCapture()" title="Captura rápida (Q)">Anotar</button>
         </div>
       </div>
 
@@ -275,34 +275,34 @@ const Hoje = (() => {
           <div class="kpi-label">Atrasado</div>
           <div class="kpi-value">${atrasadas}</div>
           <div class="kpi-sub">${atrasadas ? 'precisa de decisão hoje' : 'nada em atraso'}</div>
-          <div class="kpi-icon">⏰</div>
+          <div class="kpi-icon"></div>
         </div>
         <div class="kpi-card" style="--kpi-color:#1D4F8C;cursor:pointer" onclick="Hoje.irPara('atv')">
           <div class="kpi-label">${_horizonte ? 'Na semana' : 'Para hoje'}</div>
           <div class="kpi-value">${_horizonte ? atividades.length - atrasadas : deHoje}</div>
           <div class="kpi-sub">${followups.length} follow-up(s) de lead</div>
-          <div class="kpi-icon">📋</div>
+          <div class="kpi-icon"></div>
         </div>
         <div class="kpi-card" style="--kpi-color:#10b981;cursor:pointer" onclick="Hoje.irPara('rec')">
           <div class="kpi-label">A receber</div>
           <div class="kpi-value" style="font-size:19px">${Utils.formatCurrency(aReceber)}</div>
           <div class="kpi-sub">${parcelas.length} parcela(s)</div>
-          <div class="kpi-icon">💰</div>
+          <div class="kpi-icon"></div>
         </div>
         <div class="kpi-card" style="--kpi-color:#f59e0b;cursor:pointer" onclick="Hoje.irPara('cp')">
           <div class="kpi-label">A pagar</div>
           <div class="kpi-value" style="font-size:19px">${Utils.formatCurrency(aPagar)}</div>
           <div class="kpi-sub">${contas.length} conta(s)</div>
-          <div class="kpi-icon">💸</div>
+          <div class="kpi-icon"></div>
         </div>
       </div>
 
       ${total === 0 ? `
         <div class="card"><div class="card-body">
           <div class="empty-state">
-            <div class="empty-icon">✅</div>
+            <div class="empty-icon"></div>
             <div class="empty-title">Nada pendente ${_horizonte ? 'nos próximos 7 dias' : 'para hoje'}</div>
-            <div class="empty-sub">Sem atividade vencida, follow-up, parcela ou licitação exigindo ação. Use ⚡ Anotar para registrar algo novo.</div>
+            <div class="empty-sub">Sem atividade vencida, follow-up, parcela ou licitação exigindo ação. Use Anotar para registrar algo novo.</div>
           </div>
         </div></div>` : blocos}
     `;
@@ -317,7 +317,7 @@ const Hoje = (() => {
     return `
       <div class="card" id="bloco-${id}" style="margin-bottom:14px">
         <div class="card-header" style="border-left:3px solid ${cor}">
-          <div class="card-title">${icone} ${titulo}
+          <div class="card-title">${titulo}
             <span class="badge badge-gray" style="margin-left:4px">${itens.length}</span>
           </div>
         </div>
@@ -343,22 +343,22 @@ const Hoje = (() => {
   }
 
   function _linhaAtividade(a) {
-    const tipo = Utils.ATIV_TIPO[a.tipo] || { icon: '✅', label: a.tipo || '' };
+    const tipo = Utils.ATIV_TIPO[a.tipo] || { icon: '', label: a.tipo || '' };
     const cli = a.clienteId ? Utils.getClientName(a.clienteId) : '';
     const sub = [
       tipo.icon + ' ' + tipo.label,
-      a.hora ? '🕑 ' + a.hora : '',
-      cli && cli !== '—' ? '🏢 ' + Utils.escHtml(cli) : '',
-      a.responsavel ? '👤 ' + Utils.escHtml(a.responsavel) : '',
+      a.hora || '',
+      cli && cli !== '—' ? Utils.escHtml(cli) : '',
+      a.responsavel ? Utils.escHtml(a.responsavel) : '',
     ].filter(Boolean).join(' · ');
     return _linha(
-      `${a.prioridade === 'alta' ? '🔴 ' : ''}${Utils.escHtml(a.titulo || '(sem título)')} ${_prazoLabel(a.data, 'atrasada')}`,
+      `${Utils.escHtml(a.titulo || '(sem título)')} ${_prazoLabel(a.data, 'atrasada')}`,
       sub,
-      `<button class="btn btn-xs btn-success" onclick="Hoje.concluir('${a.id}')" title="Marcar como concluída">✓ Feito</button>
+      `<button class="btn btn-xs btn-success" onclick="Hoje.concluir('${a.id}')" title="Marcar como concluída">Feito</button>
        <button class="btn btn-xs btn-secondary" onclick="Hoje.adiar('${a.id}',0)" title="Jogar para hoje">Hoje</button>
        <button class="btn btn-xs btn-secondary" onclick="Hoje.adiar('${a.id}',1)" title="Jogar para amanhã">+1d</button>
        <button class="btn btn-xs btn-secondary" onclick="Hoje.adiar('${a.id}',7)" title="Jogar para a semana que vem">+7d</button>
-       <button class="btn btn-xs btn-secondary" onclick="Hoje.abrirAtividade('${a.id}')" title="Abrir a atividade">✏</button>`
+       <button class="btn btn-xs btn-secondary" onclick="Hoje.abrirAtividade('${a.id}')" title="Abrir a atividade">Abrir</button>`
     );
   }
 
@@ -368,17 +368,17 @@ const Hoje = (() => {
     const fone = _telefoneLead(l);
     const sub = [
       etapa.label,
-      cli && cli !== '—' ? '🏢 ' + Utils.escHtml(cli) : '',
-      l.valorEstimado ? '💵 ' + Utils.formatCurrency(l.valorEstimado) : '',
-      l.proximaAcao ? '➜ ' + Utils.escHtml(l.proximaAcao) : '',
+      cli && cli !== '—' ? Utils.escHtml(cli) : '',
+      l.valorEstimado ? Utils.formatCurrency(l.valorEstimado) : '',
+      l.proximaAcao ? Utils.escHtml(l.proximaAcao) : '',
     ].filter(Boolean).join(' · ');
     return _linha(
       `${Utils.escHtml(l.titulo || '(sem título)')} ${_prazoLabel(l.dataProximaAcao, 'atrasado')}`,
       sub,
-      `${fone ? `<button class="btn btn-xs btn-success" style="background:#25D366;border-color:#25D366" onclick="Utils.openWhatsApp('${Utils.escJs(fone)}')" title="WhatsApp">💬</button>
-         <a class="btn btn-xs btn-secondary" href="tel:${Utils.escHtml(String(fone).replace(/\D/g, ''))}" title="Ligar">📞</a>` : ''}
+      `${fone ? `<button class="btn btn-xs btn-success" style="background:#25D366;border-color:#25D366" onclick="Utils.openWhatsApp('${Utils.escJs(fone)}')" title="WhatsApp">WhatsApp</button>
+         <a class="btn btn-xs btn-secondary" href="tel:${Utils.escHtml(String(fone).replace(/\D/g, ''))}" title="Ligar"></a>` : ''}
        ${l.status === 'proposta_elaboracao' && typeof Propostas !== 'undefined'
-         ? `<button class="btn btn-xs btn-secondary" onclick="Propostas.propostaRapida('${l.id}')" title="Gerar a proposta deste lead" style="background:#7c3aed;color:#fff;border-color:#7c3aed">⚡ Proposta</button>` : ''}
+         ? `<button class="btn btn-xs btn-secondary" onclick="Propostas.propostaRapida('${l.id}')" title="Gerar a proposta deste lead" style="background:#7c3aed;color:#fff;border-color:#7c3aed">Proposta</button>` : ''}
        <button class="btn btn-xs btn-primary" onclick="Hoje.registrarContato('${l.id}')" title="Registrar o que foi conversado e marcar o próximo passo">Registrar</button>
        <button class="btn btn-xs btn-secondary" onclick="Hoje.adiarLead('${l.id}',3)" title="Reagendar para 3 dias">+3d</button>
        <button class="btn btn-xs btn-secondary" onclick="Hoje.abrirLead('${l.id}')" title="Abrir o lead">Abrir</button>`
@@ -388,10 +388,10 @@ const Hoje = (() => {
   function _linhaVisita(v) {
     const cli = Utils.getClientName(v.clienteId);
     const sub = [
-      v.hora ? '🕑 ' + v.hora : '',
-      cli && cli !== '—' ? '🏢 ' + Utils.escHtml(cli) : '',
-      v.cidade ? '📍 ' + Utils.escHtml(v.cidade) : '',
-      v.responsavel ? '👤 ' + Utils.escHtml(v.responsavel) : '',
+      v.hora || '',
+      cli && cli !== '—' ? Utils.escHtml(cli) : '',
+      v.cidade ? Utils.escHtml(v.cidade) : '',
+      v.responsavel ? Utils.escHtml(v.responsavel) : '',
     ].filter(Boolean).join(' · ');
     return _linha(
       `${Utils.escHtml(v.objetivo || v.titulo || 'Visita')} ${_prazoLabel(v.data, 'atrasada')}`,
@@ -403,8 +403,8 @@ const Hoje = (() => {
   function _linhaLicitacao(l) {
     const sub = [
       l.numero ? 'Nº ' + Utils.escHtml(l.numero) : '',
-      l.orgao ? '🏛 ' + Utils.escHtml(Utils.truncate(l.orgao, 48)) : '',
-      l.valorEstimado ? '💵 ' + Utils.formatCurrency(l.valorEstimado) : '',
+      l.orgao ? Utils.escHtml(Utils.truncate(l.orgao, 48)) : '',
+      l.valorEstimado ? Utils.formatCurrency(l.valorEstimado) : '',
     ].filter(Boolean).join(' · ');
     return _linha(
       `${Utils.escHtml(Utils.truncate(l.objeto || l.titulo || 'Licitação', 70))} ${_prazoLabel(l.dataAbertura, '', 'abre em')}`,
@@ -417,7 +417,7 @@ const Hoje = (() => {
     const cli = Utils.getClientName(p._clienteId);
     return _linha(
       `${Utils.formatCurrency(p.valor)} ${_prazoLabel(p.vencimento, 'vencida', 'vence em')}`,
-      [cli && cli !== '—' ? '🏢 ' + Utils.escHtml(cli) : '', p.descricao ? Utils.escHtml(p.descricao) : ''].filter(Boolean).join(' · '),
+      [cli && cli !== '—' ? Utils.escHtml(cli) : '', p.descricao ? Utils.escHtml(p.descricao) : ''].filter(Boolean).join(' · '),
       p._projetoId
         ? `<button class="btn btn-xs btn-secondary" onclick="App.navigate('projetos');setTimeout(()=>Projetos.view('${p._projetoId}','financeiro'),150)" title="Abrir o financeiro do serviço">Abrir</button>`
         : `<button class="btn btn-xs btn-secondary" onclick="App.navigate('financeiro')" title="Abrir financeiro">Abrir</button>`
@@ -436,7 +436,7 @@ const Hoje = (() => {
     const cli = Utils.getClientName(e.clienteId);
     return _linha(
       `${Utils.escHtml(e.tag || e.nome || 'Equipamento')} ${_prazoLabel(e.proximaInspecao, 'vencida', 'vence em')}`,
-      [e.norma ? '📐 ' + Utils.escHtml(e.norma) : '', cli && cli !== '—' ? '🏢 ' + Utils.escHtml(cli) : ''].filter(Boolean).join(' · '),
+      [e.norma ? Utils.escHtml(e.norma) : '', cli && cli !== '—' ? Utils.escHtml(cli) : ''].filter(Boolean).join(' · '),
       `<button class="btn btn-xs btn-secondary" onclick="App.navigate('equipamentos')" title="Abrir equipamentos">Abrir</button>`
     );
   }
@@ -448,9 +448,9 @@ const Hoje = (() => {
     const emAberto = DB.getAll('atividades').filter(a => a.projetoId === p.id && a.status === 'pendente').length;
     const sub = [
       p.ordemServico ? Utils.escHtml(p.ordemServico) : '',
-      cli && cli !== '—' ? '🏢 ' + Utils.escHtml(cli) : '',
-      pct !== null ? '📊 ' + pct + '% concluído' : '',
-      emAberto ? '✅ ' + emAberto + ' atividade(s) em aberto' : '',
+      cli && cli !== '—' ? Utils.escHtml(cli) : '',
+      pct !== null ? pct + '% concluído' : '',
+      emAberto ? emAberto + ' atividade(s) em aberto' : '',
     ].filter(Boolean).join(' · ');
     return _linha(
       `${Utils.escHtml(p.titulo || 'Projeto')} ${_prazoLabel(p.prazo, 'atrasado', 'prazo em')}`,
@@ -472,10 +472,10 @@ const Hoje = (() => {
   function _linhaAcaoPlano(a) {
     const critica = String(a.criticidade || '').toLowerCase().startsWith('alta');
     const sub = [
-      a.area ? '📂 ' + Utils.escHtml(a.area) : '',
+      a.area ? '' + Utils.escHtml(a.area) : '',
       a.fase ? Utils.escHtml(a.fase) : '',
       critica ? '<span style="color:var(--danger);font-weight:700">crítica</span>' : '',
-      a.resultado ? '➜ ' + Utils.escHtml(Utils.truncate(a.resultado, 45)) : '',
+      a.resultado ? '' + Utils.escHtml(Utils.truncate(a.resultado, 45)) : '',
     ].filter(Boolean).join(' · ');
     return _linha(
       `${Utils.escHtml(Utils.truncate(a.acao || 'Ação', 70))} ${_prazoLabel(a.prazo, 'atrasada')}`,
@@ -562,7 +562,7 @@ const Hoje = (() => {
     const l = DB.get('leads', leadId);
     if (!l) return;
     Modal.open({
-      title: '📞 Registrar contato',
+      title: 'Registrar contato',
       body: `
         <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px">
           ${Utils.escHtml(l.titulo || '')}${l.clienteId ? ' · ' + Utils.escHtml(Utils.getClientName(l.clienteId)) : ''}

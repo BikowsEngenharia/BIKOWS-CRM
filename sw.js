@@ -114,7 +114,7 @@ function respostaSemSinal() {
      <body style="margin:0;display:flex;align-items:center;justify-content:center;height:100vh;
        background:#0B1B33;color:#DCE6F2;font-family:system-ui,sans-serif;text-align:center;padding:24px">
        <div>
-         <div style="font-size:40px;margin-bottom:12px">📡</div>
+         <div style="font-size:16px;font-weight:700;margin-bottom:12px;opacity:.6">OFFLINE</div>
          <h1 style="font-size:18px;margin:0 0 8px">Sem conexão</h1>
          <p style="font-size:14px;opacity:.75;margin:0 0 18px;max-width:320px">
            O CRM ainda não foi aberto neste aparelho com internet, então não há

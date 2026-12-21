@@ -91,11 +91,11 @@ const PropostaGenerator = (() => {
     ).join('');
 
     Modal.open({
-      title: '📄 Gerar Proposta Comercial',
+      title: 'Gerar Proposta Comercial',
       size: 'modal-lg',
       body: buildForm(nextNum, today, proposta, cliente, clientOpts),
       saveCb: () => generate(propostaId),
-      saveLabel: '🖨 Gerar Proposta PDF',
+      saveLabel: 'Gerar Proposta PDF',
     });
 
     // Preencher escopo e cronograma padrão se for nova proposta
@@ -131,9 +131,9 @@ const PropostaGenerator = (() => {
       </div>
       <div style="display:flex;gap:6px;flex-shrink:0">
         <button type="button" class="btn btn-sm" id="btnPreencherIA" onclick="PropostaGenerator.preencherComIA()"
-          style="background:#7c3aed;border-color:#7c3aed;color:#fff" title="Gera objetivo, escopo técnico, cronograma e inclusos automaticamente">✨ Preencher com IA</button>
-        <button type="button" class="btn btn-primary btn-sm" onclick="PropostaGenerator.generatePDF()">📄 Gerar PDF</button>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="PropostaGenerator.downloadHTML()">💾 Baixar HTML</button>
+          style="background:#7c3aed;border-color:#7c3aed;color:#fff" title="Gera objetivo, escopo técnico, cronograma e inclusos automaticamente">Preencher com IA</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="PropostaGenerator.generatePDF()">Gerar PDF</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="PropostaGenerator.downloadHTML()">Baixar HTML</button>
       </div>
     </div>
 
@@ -343,7 +343,7 @@ Restante faturado em 30 / 60 DDL.</textarea>
   function renderIncluiRow(text, idx) {
     return `<div class="form-row incl-row" data-idx="${idx}" style="margin-bottom:6px;align-items:center">
       <input class="form-control incl-input" value="${Utils.escHtml(text)}" placeholder="Item incluído no valor">
-      <button class="btn btn-xs btn-danger" type="button" onclick="this.closest('.incl-row').remove()" style="flex-shrink:0">✕</button>
+      <button class="btn btn-xs btn-danger" type="button" onclick="this.closest('.incl-row').remove()" style="flex-shrink:0"></button>
     </div>`;
   }
 
@@ -352,7 +352,7 @@ Restante faturado em 30 / 60 DDL.</textarea>
     return `<div class="escopo-sec" data-sec="${idx}" style="background:var(--bg);border-radius:var(--radius);padding:12px;border:1px solid var(--border)">
       <div class="form-row" style="margin-bottom:8px;align-items:center">
         <input class="form-control esc-titulo" value="${Utils.escHtml(sec.titulo||'')}" placeholder="Título da seção (ex: 1) LEVANTAMENTO DE CAMPO)" style="font-weight:700">
-        <button class="btn btn-xs btn-danger" type="button" onclick="this.closest('.escopo-sec').remove()">✕ Seção</button>
+        <button class="btn btn-xs btn-danger" type="button" onclick="this.closest('.escopo-sec').remove()">Seção</button>
       </div>
       <div class="esc-itens" style="display:flex;flex-direction:column;gap:6px">
         ${itensHtml}
@@ -365,7 +365,7 @@ Restante faturado em 30 / 60 DDL.</textarea>
     return `<div class="form-row esc-item" style="align-items:center">
       <span style="color:var(--primary);font-weight:700;margin-right:4px">•</span>
       <input class="form-control esc-item-input" value="${Utils.escHtml(text||'')}" placeholder="Item do escopo">
-      <button class="btn btn-xs btn-danger" type="button" onclick="this.closest('.esc-item').remove()">✕</button>
+      <button class="btn btn-xs btn-danger" type="button" onclick="this.closest('.esc-item').remove()"></button>
     </div>`;
   }
 
@@ -387,7 +387,7 @@ Restante faturado em 30 / 60 DDL.</textarea>
         <label class="form-label">Prazo</label>
         <input class="form-control cron-prazo" value="${Utils.escHtml(etapa.prazo||'')}">
       </div>
-      <button class="btn btn-xs btn-danger" type="button" style="margin-bottom:1px" onclick="this.closest('.cron-row').remove()">✕</button>
+      <button class="btn btn-xs btn-danger" type="button" style="margin-bottom:1px" onclick="this.closest('.cron-row').remove()"></button>
     </div>`;
   }
 
@@ -638,7 +638,7 @@ Restante faturado em 30 / 60 DDL.</textarea>
     const segmento = cliSelId ? (DB.get('clientes', cliSelId)?.segmento || '') : '';
 
     Modal.open({
-      title: '✨ Preencher proposta com IA',
+      title: 'Preencher proposta com IA',
       body: `
         <div style="background:#f5f3ff;border:1px solid #ddd6fe;border-radius:var(--radius);padding:12px 14px;margin-bottom:14px">
           <div class="text-sm font-bold" style="color:#6d28d9;margin-bottom:4px">${Utils.escHtml(servico)}</div>
@@ -657,7 +657,7 @@ Restante faturado em 30 / 60 DDL.</textarea>
         </div>
         <div class="text-xs text-muted">A IA vai gerar: objetivo, escopo técnico completo com normas aplicáveis, cronograma de execução, itens inclusos no valor e prazo. Você pode editar tudo depois.</div>
       `,
-      saveLabel: '✨ Gerar conteúdo',
+      saveLabel: 'Gerar conteúdo',
       saveCb: () => _executarIA({ servico, cliente, segmento, cidade, valor }),
     });
   }
@@ -666,7 +666,7 @@ Restante faturado em 30 / 60 DDL.</textarea>
     const detalhes     = document.getElementById('iaDetalhes')?.value?.trim() || '';
     const comMateriais = document.getElementById('iaComMateriais')?.value !== 'false';
     const btn = document.getElementById('btnModalSave');
-    if (btn) { btn.disabled = true; btn.textContent = '⏳ Gerando… (até 1 min)'; }
+    if (btn) { btn.disabled = true; btn.textContent = 'Gerando… (até 1 min)'; }
 
     try {
       const resp = await fetch(SUPABASE_URL + '/functions/v1/proposta-ia', {
@@ -681,17 +681,17 @@ Restante faturado em 30 / 60 DDL.</textarea>
 
       if (!json.ok) {
         Toast.error(json.erro || 'Não foi possível gerar o conteúdo.');
-        if (btn) { btn.disabled = false; btn.textContent = '✨ Gerar conteúdo'; }
+        if (btn) { btn.disabled = false; btn.textContent = 'Gerar conteúdo'; }
         return;
       }
 
       _aplicarConteudoIA(json.dados);
       Modal.close();
-      Toast.success('✨ Proposta preenchida! Revise o escopo antes de gerar o PDF.', 5000);
+      Toast.success('Proposta preenchida! Revise o escopo antes de gerar o PDF.', 5000);
     } catch (err) {
       console.error('[PropostaGenerator] IA:', err);
       Toast.error('Erro de conexão ao gerar conteúdo: ' + (err.message || ''));
-      if (btn) { btn.disabled = false; btn.textContent = '✨ Gerar conteúdo'; }
+      if (btn) { btn.disabled = false; btn.textContent = 'Gerar conteúdo'; }
     }
   }
 

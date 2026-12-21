@@ -72,7 +72,7 @@ const Plano = (() => {
         <h2 class="sec-title">Plano de Negócios</h2>
         <div class="sec-actions">
           ${total === 0
-            ? `<button class="btn btn-primary btn-sm" onclick="Plano.carregarPlano90()">📥 Carregar Plano 90 Dias</button>`
+            ? `<button class="btn btn-primary btn-sm" onclick="Plano.carregarPlano90()">Carregar Plano 90 Dias</button>`
             : `<button class="btn btn-secondary btn-sm" onclick="Plano.novaAcao()">+ Nova Ação</button>`}
         </div>
       </div>
@@ -95,7 +95,7 @@ const Plano = (() => {
       </div>` : ''}
 
       <div class="tabs mb-4">
-        ${[['resumo','📌 Resumo do Plano'],['acoes','✅ Plano 90 Dias'],['okrs','🎯 OKRs set–dez/2026'],['caixa','💰 Saúde de Caixa']]
+        ${[['resumo','Resumo do Plano'],['acoes','Plano 90 Dias'],['okrs','OKRs set–dez/2026'],['caixa','Saúde de Caixa']]
           .map(([id,lb]) => `<button class="tab-btn ${_tab===id?'active':''}" onclick="Plano.setTab('${id}')">${lb}</button>`).join('')}
       </div>
       <div id="planoContent"></div>`;
@@ -188,7 +188,7 @@ const Plano = (() => {
       ${criticas.length ? `
       <div class="card mb-4">
         <div class="card-header" style="border-left:4px solid #C42B2B">
-          <div><div class="card-title">🚨 Ações críticas em aberto</div>
+          <div><div class="card-title">Ações críticas em aberto</div>
           <div class="text-xs text-muted">Sustentam o caixa e liberam os canais novos. Não podem escorregar de fase.</div></div>
           <span class="badge badge-red">${criticas.length}</span>
         </div>
@@ -199,8 +199,8 @@ const Plano = (() => {
               <div style="flex:1;min-width:0">
                 <div class="text-sm font-semibold">${Utils.escHtml(a.acao||'')}</div>
                 <div class="text-xs text-muted" style="margin-top:3px">
-                  ${a.apoio?`⚙ ${Utils.escHtml(a.apoio)}`:''}
-                  ${a.prazo?` · <span class="${Utils.isOverdue(a.prazo)?'text-danger font-bold':''}">📅 ${Utils.formatDate(a.prazo)}</span>`:''}
+                  ${a.apoio?`${Utils.escHtml(a.apoio)}`:''}
+                  ${a.prazo?` · <span class="${Utils.isOverdue(a.prazo)?'text-danger font-bold':''}">${Utils.formatDate(a.prazo)}</span>`:''}
                 </div>
               </div>
             </div>`).join('')}
@@ -210,14 +210,14 @@ const Plano = (() => {
       ${atrasadas.length ? `
       <div class="card mb-4" style="border-left:4px solid var(--danger);background:var(--danger-light)">
         <div class="card-body">
-          <div class="font-bold" style="color:var(--danger);margin-bottom:4px">⏰ ${atrasadas.length} ação(ões) com prazo vencido</div>
+          <div class="font-bold" style="color:var(--danger);margin-bottom:4px">${atrasadas.length} ação(ões) com prazo vencido</div>
           <div class="text-sm">${atrasadas.map(a=>Utils.escHtml(a.acao)).join(' · ')}</div>
         </div>
       </div>` : ''}
 
       <div class="grid-2 mb-4">
         <div class="card">
-          <div class="card-header"><div class="card-title">🎯 Os 4 gatilhos automáticos</div></div>
+          <div class="card-header"><div class="card-title">Os 4 gatilhos automáticos</div></div>
           <div class="table-wrap">
             <table class="tbl">
               <thead><tr><th>Se acontecer isto</th><th>Faça isto, sem discussão</th></tr></thead>
@@ -235,7 +235,7 @@ const Plano = (() => {
         </div>
 
         <div class="card">
-          <div class="card-header"><div class="card-title">📊 Onde a empresa precisa chegar</div></div>
+          <div class="card-header"><div class="card-title">Onde a empresa precisa chegar</div></div>
           <div class="table-wrap">
             <table class="tbl">
               <thead><tr><th>Horizonte</th><th>Meta</th><th>Marco</th></tr></thead>
@@ -253,7 +253,7 @@ const Plano = (() => {
       </div>
 
       <div class="card">
-        <div class="card-header"><div class="card-title">📚 A descoberta que muda a estratégia</div></div>
+        <div class="card-header"><div class="card-title">A descoberta que muda a estratégia</div></div>
         <div class="card-body">
           <div class="text-sm" style="line-height:1.6">
             ${_plano().margemTexto || '<span class="text-muted">Texto não configurado.</span>'}
@@ -275,10 +275,10 @@ const Plano = (() => {
     if (acoes.length === 0) {
       return `<div class="card"><div class="card-body">
         <div class="empty-state">
-          <div class="empty-icon">📋</div>
+          <div class="empty-icon"></div>
           <div class="empty-title">Plano 90 Dias ainda não carregado</div>
           <div class="empty-sub">Carregue as 20 ações das 3 fases do Plano de Negócios 2026–2029 v3.0 e acompanhe a execução aqui.</div>
-          <button class="btn btn-primary mt-4" onclick="Plano.carregarPlano90()">📥 Carregar Plano 90 Dias</button>
+          <button class="btn btn-primary mt-4" onclick="Plano.carregarPlano90()">Carregar Plano 90 Dias</button>
         </div>
       </div></div>`;
     }
@@ -308,19 +308,19 @@ const Plano = (() => {
                     style="width:18px;height:18px;margin-top:2px;cursor:pointer;accent-color:var(--primary);flex-shrink:0">
                   <div style="flex:1;min-width:0">
                     <div class="text-sm font-semibold" style="${done?'text-decoration:line-through;opacity:.6':''}">${Utils.escHtml(a.acao||'')}</div>
-                    ${a.resultado ? `<div class="text-xs text-muted" style="margin-top:2px">🎯 ${Utils.escHtml(a.resultado)}</div>` : ''}
+                    ${a.resultado ? `<div class="text-xs text-muted" style="margin-top:2px">${Utils.escHtml(a.resultado)}</div>` : ''}
                     <div style="display:flex;gap:6px;align-items:center;margin-top:5px;flex-wrap:wrap">
                       <span class="badge ${st.badge}" style="font-size:10px">${st.label}</span>
                       ${a.criticidade && !done ? `<span class="badge ${CRITICIDADE[a.criticidade]||'badge-gray'}" style="font-size:10px">${Utils.escHtml(a.criticidade)}</span>` : ''}
                       ${a.area ? `<span class="text-xs text-muted">${Utils.escHtml(a.area)}</span>` : ''}
-                      ${a.apoio ? `<span class="text-xs text-muted">⚙ ${Utils.escHtml(a.apoio)}</span>` : ''}
-                      ${a.prazo ? `<span class="text-xs ${Utils.isOverdue(a.prazo)&&!done?'text-danger':'text-muted'}">📅 ${Utils.formatDate(a.prazo)}</span>` : ''}
+                      ${a.apoio ? `<span class="text-xs text-muted">${Utils.escHtml(a.apoio)}</span>` : ''}
+                      ${a.prazo ? `<span class="text-xs ${Utils.isOverdue(a.prazo)&&!done?'text-danger':'text-muted'}">${Utils.formatDate(a.prazo)}</span>` : ''}
                     </div>
                   </div>
                   <div class="tbl-actions" style="flex-shrink:0">
-                    <button class="btn btn-xs btn-secondary" onclick="Plano.editarAcao('${a.id}')" title="Editar">✏</button>
-                    <button class="btn btn-xs btn-secondary" onclick="Plano.viraAtividade('${a.id}')" title="Criar atividade no CRM">📌</button>
-                    <button class="btn btn-xs btn-danger" onclick="Plano.excluirAcao('${a.id}')">🗑</button>
+                    <button class="btn btn-xs btn-secondary" onclick="Plano.editarAcao('${a.id}')" title="Editar">Editar</button>
+                    <button class="btn btn-xs btn-secondary" onclick="Plano.viraAtividade('${a.id}')" title="Criar atividade no CRM">Atividade</button>
+                    <button class="btn btn-xs btn-danger" onclick="Plano.excluirAcao('${a.id}')"></button>
                   </div>
                 </div>`;
             }).join('')}
@@ -360,7 +360,7 @@ const Plano = (() => {
       </div>
 
       <div class="card">
-        <div class="card-header"><div class="card-title">🔄 Rituais de gestão</div></div>
+        <div class="card-header"><div class="card-title">Rituais de gestão</div></div>
         <div class="table-wrap">
           <table class="tbl">
             <thead><tr><th>Ritual</th><th>Quando</th><th>Duração</th><th>Pauta</th></tr></thead>
@@ -400,7 +400,7 @@ const Plano = (() => {
       ${alerta ? `
       <div class="card mb-4" style="border-left:4px solid var(--danger);background:var(--danger-light)">
         <div class="card-body">
-          <div class="font-bold" style="color:var(--danger);margin-bottom:4px">🚨 Gatilho de alerta acionado</div>
+          <div class="font-bold" style="color:var(--danger);margin-bottom:4px">Gatilho de alerta acionado</div>
           <div class="text-sm">O saldo está abaixo de ${Utils.formatCurrency(_caixa().gatilhoAlerta)}, o piso definido no plano de contingência.
           Ação prevista: <strong>prospecção intensiva</strong> e revisão dos compromissos do mês.</div>
         </div>
@@ -420,7 +420,7 @@ const Plano = (() => {
         <div class="fin-kpi-cell">
           <div class="fin-kpi-label">Reserva de operação</div>
           <div class="fin-kpi-val ${temReserva?'text-success':'text-warning'}">${Utils.formatCurrency(_caixa().reserva)}</div>
-          <div class="fk-sub">${temReserva ? '✓ Saldo cobre a reserva' : 'Meta a constituir — conta separada'}</div>
+          <div class="fk-sub">${temReserva ? 'Saldo cobre a reserva' : 'Meta a constituir — conta separada'}</div>
         </div>
         <div class="fin-kpi-cell">
           <div class="fin-kpi-label">Custos fixos mensais</div>
@@ -431,7 +431,7 @@ const Plano = (() => {
 
       <div class="card mb-4">
         <div class="card-header"><div>
-          <div class="card-title">⚖️ Os três patamares de equilíbrio</div>
+          <div class="card-title">Os três patamares de equilíbrio</div>
           <div class="text-xs text-muted">${Utils.escHtml(_plano().notaBreakEvenV2 || '')}</div>
         </div></div>
         <div class="table-wrap">
@@ -451,7 +451,7 @@ const Plano = (() => {
       </div>
 
       <div class="card">
-        <div class="card-header"><div class="card-title">🛡 Plano de contingência financeira</div></div>
+        <div class="card-header"><div class="card-title">Plano de contingência financeira</div></div>
         <div class="table-wrap">
           <table class="tbl">
             <thead><tr><th>Regra</th><th>Parâmetro</th><th>O que significa</th></tr></thead>
@@ -490,7 +490,7 @@ const Plano = (() => {
       });
     });
 
-    Toast.success(`📋 ${ACOES.length} ações do Plano 90 Dias carregadas!`);
+    Toast.success(`${ACOES.length} ações do Plano 90 Dias carregadas!`);
     render();
   }
 
@@ -501,7 +501,7 @@ const Plano = (() => {
     const a = DB.get('plano_acoes', id); if (!a) return;
     const novo = a.status === 'concluida' ? 'pendente' : 'concluida';
     DB.update('plano_acoes', id, { status: novo, dataConclusao: novo === 'concluida' ? Utils.todayStr() : null });
-    if (novo === 'concluida') Toast.success('✅ Ação concluída!');
+    if (novo === 'concluida') Toast.success('Ação concluída!');
     render();
   }
 
@@ -568,7 +568,7 @@ const Plano = (() => {
   function viraAtividade(id) {
     const a = DB.get('plano_acoes', id); if (!a) return;
     DB.create('atividades', {
-      titulo: '📋 ' + a.acao,
+      titulo: '' + a.acao,
       descricao: (a.resultado ? 'Resultado esperado: ' + a.resultado : '') + (a.apoio ? '\nApoio: ' + a.apoio : ''),
       tipo: 'tarefa',
       prioridade: 'alta',
@@ -577,7 +577,7 @@ const Plano = (() => {
       hora: '09:00',
       responsavel: DB.getConfig()?.usuario?.nome || '',
     });
-    Toast.success('📌 Atividade criada — veja em Atividades');
+    Toast.success('Atividade criada — veja em Atividades');
     if (typeof App !== 'undefined') App.updateNotifBadge();
   }
 

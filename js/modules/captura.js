@@ -99,10 +99,10 @@ const Captura = (() => {
     /* 2. prioridade */
     if (consumir(/\burgente\b/i) || consumir(/!{1,3}\s*$/)) {
       r.prioridade = 'alta';
-      r.lidos.push({ rotulo: 'prioridade', valor: '🔴 Alta' });
+      r.lidos.push({ rotulo: 'prioridade', valor: 'Alta' });
     } else if (consumir(/\bsem pressa\b/i)) {
       r.prioridade = 'baixa';
-      r.lidos.push({ rotulo: 'prioridade', valor: '🟢 Baixa' });
+      r.lidos.push({ rotulo: 'prioridade', valor: 'Baixa' });
     }
 
     /* 3. valor em R$ (ou número solto quando é lead/conta) */
@@ -268,7 +268,7 @@ const Captura = (() => {
       `<span class="badge badge-blue" style="font-weight:600">${Utils.escHtml(x.rotulo)}: ${Utils.escHtml(x.valor)}</span>`).join(' ');
     el.innerHTML = `
       <div style="color:var(--text);font-weight:600;font-size:12.5px;margin-bottom:5px">
-        ➜ ${Utils.escHtml(r.titulo || '(sem título)')}
+        ${Utils.escHtml(r.titulo || '(sem título)')}
       </div>
       <div style="display:flex;gap:4px;flex-wrap:wrap">${chips || '<span class="badge badge-gray">sem data reconhecida: usa hoje</span>'}</div>`;
   }

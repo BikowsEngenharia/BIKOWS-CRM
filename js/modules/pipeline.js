@@ -4,15 +4,15 @@
 const Pipeline = (() => {
 
   const STAGES = [
-    { key: 'lead_identificado',   label: '🔵 Lead Identificado',      color: '#64748b', prob: 5  },
-    { key: 'primeiro_contato',    label: '📞 Primeiro Contato',       color: '#3b82f6', prob: 10 },
-    { key: 'qualificacao',        label: '🔍 Qualificação',           color: '#8b5cf6', prob: 25 },
-    { key: 'proposta_elaboracao', label: '📋 Proposta em Elaboração', color: '#f59e0b', prob: 40 },
-    { key: 'proposta_enviada',    label: '📤 Proposta Enviada',       color: '#f97316', prob: 55 },
-    { key: 'negociacao',          label: '🤝 Negociação',             color: '#eab308', prob: 75 },
-    { key: 'fechado_ganho',       label: '✅ Fechado / Ganho',        color: '#10b981', prob: 100 },
-    { key: 'executado',           label: '🏁 Executado',              color: '#0891b2', prob: 100 },
-    { key: 'fechado_perdido',     label: '❌ Fechado / Perdido',      color: '#ef4444', prob: 0  },
+    { key: 'lead_identificado',   label: 'Lead Identificado',      color: '#64748b', prob: 5  },
+    { key: 'primeiro_contato',    label: 'Primeiro Contato',       color: '#3b82f6', prob: 10 },
+    { key: 'qualificacao',        label: 'Qualificação',           color: '#8b5cf6', prob: 25 },
+    { key: 'proposta_elaboracao', label: 'Proposta em Elaboração', color: '#f59e0b', prob: 40 },
+    { key: 'proposta_enviada',    label: 'Proposta Enviada',       color: '#f97316', prob: 55 },
+    { key: 'negociacao',          label: 'Negociação',             color: '#eab308', prob: 75 },
+    { key: 'fechado_ganho',       label: 'Fechado / Ganho',        color: '#10b981', prob: 100 },
+    { key: 'executado',           label: 'Executado',              color: '#0891b2', prob: 100 },
+    { key: 'fechado_perdido',     label: 'Fechado / Perdido',      color: '#ef4444', prob: 0  },
   ];
 
   // Dias sem atualização para considerar lead frio
@@ -45,13 +45,13 @@ const Pipeline = (() => {
     if (dias === null) return { badge: '', borderColor: '' };
     if (dias >= sla.vermelho) {
       return {
-        badge: `<span style="font-size:10px;background:#ef444420;color:#ef4444;padding:1px 5px;border-radius:99px;font-weight:700">🔴 ${dias}d</span>`,
+        badge: `<span style="font-size:10px;background:#ef444420;color:#ef4444;padding:1px 5px;border-radius:99px;font-weight:700">${dias}d</span>`,
         borderColor: '#ef4444',
       };
     }
     if (dias >= sla.amarelo) {
       return {
-        badge: `<span style="font-size:10px;background:#f59e0b20;color:#f59e0b;padding:1px 5px;border-radius:99px;font-weight:700">🕐 ${dias}d</span>`,
+        badge: `<span style="font-size:10px;background:#f59e0b20;color:#f59e0b;padding:1px 5px;border-radius:99px;font-weight:700">${dias}d</span>`,
         borderColor: '#f59e0b',
       };
     }
@@ -100,9 +100,9 @@ const Pipeline = (() => {
 
   function _scoreBadge(lead) {
     const { score } = calcLeadScore(lead);
-    if (score >= 70) return `<span style="font-size:11px;font-weight:700;color:#10b981" title="Score: ${score}/100">🔥${score}</span>`;
-    if (score >= 40) return `<span style="font-size:11px;font-weight:700;color:#f59e0b" title="Score: ${score}/100">⚡${score}</span>`;
-    return `<span style="font-size:11px;font-weight:700;color:#94a3b8" title="Score: ${score}/100">🧊${score}</span>`;
+    if (score >= 70) return `<span style="font-size:11px;font-weight:700;color:#10b981" title="Score: ${score}/100">${score}</span>`;
+    if (score >= 40) return `<span style="font-size:11px;font-weight:700;color:#f59e0b" title="Score: ${score}/100">${score}</span>`;
+    return `<span style="font-size:11px;font-weight:700;color:#94a3b8" title="Score: ${score}/100">${score}</span>`;
   }
 
   /* ---- Templates de e-mail por etapa ---- */
@@ -125,17 +125,17 @@ const Pipeline = (() => {
 
   /* ---- Mapa de canais de origem ---- */
   const _ORIGENS_MAP = {
-    'Tráfego Pago':      { icon: '🎯', color: '#ef4444', bg: '#fef2f2' },
-    'Indicação':         { icon: '🤝', color: '#10b981', bg: '#f0fdf4' },
-    'Recorrência':       { icon: '🔁', color: '#8b5cf6', bg: '#f5f3ff' },
-    'Prospecção Ativa':  { icon: '📞', color: '#3b82f6', bg: '#eff6ff' },
-    'Site / SEO':        { icon: '🌐', color: '#06b6d4', bg: '#ecfeff' },
-    'LinkedIn':          { icon: '💼', color: '#0a66c2', bg: '#eff6ff' },
-    'Evento / Feira':    { icon: '📅', color: '#f59e0b', bg: '#fffbeb' },
-    'Parceria':          { icon: '🔗', color: '#6366f1', bg: '#eef2ff' },
-    'Licitação Pública': { icon: '🏛', color: '#0f766e', bg: '#f0fdfa' },
-    'Produto / Loja':    { icon: '🏭', color: '#f59e0b', bg: '#fffbeb' },
-    'Outro':             { icon: '❓', color: '#94a3b8', bg: '#f8fafc' },
+    'Tráfego Pago':      { icon: '', color: '#ef4444', bg: '#fef2f2' },
+    'Indicação':         { icon: '', color: '#10b981', bg: '#f0fdf4' },
+    'Recorrência':       { icon: '', color: '#8b5cf6', bg: '#f5f3ff' },
+    'Prospecção Ativa':  { icon: '', color: '#3b82f6', bg: '#eff6ff' },
+    'Site / SEO':        { icon: '', color: '#06b6d4', bg: '#ecfeff' },
+    'LinkedIn':          { icon: '', color: '#0a66c2', bg: '#eff6ff' },
+    'Evento / Feira':    { icon: '', color: '#f59e0b', bg: '#fffbeb' },
+    'Parceria':          { icon: '', color: '#6366f1', bg: '#eef2ff' },
+    'Licitação Pública': { icon: '', color: '#0f766e', bg: '#f0fdfa' },
+    'Produto / Loja':    { icon: '', color: '#f59e0b', bg: '#fffbeb' },
+    'Outro':             { icon: '', color: '#94a3b8', bg: '#f8fafc' },
   };
 
   const _MODALIDADES_LIC = [
@@ -156,8 +156,8 @@ const Pipeline = (() => {
     const dias = Utils.daysUntil(dataEntrega);
     if (dias == null) return '';
     const cor  = dias < 0 ? '#ef4444' : dias <= 3 ? '#f97316' : dias <= 7 ? '#f59e0b' : '#0f766e';
-    const txt  = dias < 0 ? `Prazo vencido ${Math.abs(dias)}d` : dias === 0 ? '⚠ Vence HOJE' : `${dias}d p/ entrega`;
-    return `<div style="font-size:10px;font-weight:700;color:${cor};margin:2px 0">⏱ ${txt}</div>`;
+    const txt  = dias < 0 ? `Prazo vencido ${Math.abs(dias)}d` : dias === 0 ? 'Vence HOJE' : `${dias}d p/ entrega`;
+    return `<div style="font-size:10px;font-weight:700;color:${cor};margin:2px 0">${txt}</div>`;
   }
 
   /* Toggle da seção de licitação no formulário */
@@ -178,7 +178,7 @@ const Pipeline = (() => {
   function _origemBadge(o) {
     if (!o || !_ORIGENS_MAP[o]) return '';
     const m = _ORIGENS_MAP[o];
-    return `<span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:${m.color};background:${m.bg};padding:2px 8px;border-radius:99px;border:1px solid ${m.color}33">${m.icon} ${Utils.escHtml(o)}</span>`;
+    return `<span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:${m.color};background:${m.bg};padding:2px 8px;border-radius:99px;border:1px solid ${m.color}33">${Utils.escHtml(o)}</span>`;
   }
   function _previewOrigem(sel) {
     const el = document.getElementById('fOrigemPreview');
@@ -208,31 +208,31 @@ const Pipeline = (() => {
      gigante de "sem cliente".
      ================================================================ */
   const AGRUPAMENTOS = {
-    etapa:       { label: '🎯 Etapa' },
-    segmento:    { label: '🏭 Segmento' },
-    origem:      { label: '📡 Canal' },
-    prazo:       { label: '⏰ Prazo da ação' },
-    responsavel: { label: '👤 Responsável' },
+    etapa:       { label: 'Etapa' },
+    segmento:    { label: 'Segmento' },
+    origem:      { label: 'Canal' },
+    prazo:       { label: 'Prazo da ação' },
+    responsavel: { label: 'Responsável' },
   };
 
   const ORDENACOES = {
-    acao:    { label: '⏰ Ação mais urgente',
+    acao:    { label: 'Ação mais urgente',
                fn: (a, b) => (a.dataProximaAcao || '9999-12-31').localeCompare(b.dataProximaAcao || '9999-12-31') },
-    valor:   { label: '💰 Maior valor',
+    valor:   { label: 'Maior valor',
                fn: (a, b) => (Number(b.valorEstimado) || 0) - (Number(a.valorEstimado) || 0) },
-    parado:  { label: '🧊 Parado há mais tempo',
+    parado:  { label: 'Parado há mais tempo',
                fn: (a, b) => (a.updatedAt || a.createdAt || '').localeCompare(b.updatedAt || b.createdAt || '') },
-    recente: { label: '🆕 Mais recente',
+    recente: { label: 'Mais recente',
                fn: (a, b) => (b.createdAt || '').localeCompare(a.createdAt || '') },
   };
 
   /* Faixas de prazo: é o agrupamento mais acionável, porque responde
      "o que está me esperando" em vez de "onde o negócio está". */
   const FAIXAS_PRAZO = [
-    { key: 'atrasado', label: '⚠ Atrasado',    cor: '#C42B2B', teste: d => d !== null && d < 0 },
-    { key: 'hoje',     label: '📍 Hoje',        cor: '#ea580c', teste: d => d === 0 },
-    { key: 'semana',   label: '📅 Próximos 7 dias', cor: '#d97706', teste: d => d !== null && d > 0 && d <= 7 },
-    { key: 'depois',   label: '🗓 Depois',      cor: '#1D4F8C', teste: d => d !== null && d > 7 },
+    { key: 'atrasado', label: 'Atrasado',         cor: '#C42B2B', teste: d => d !== null && d < 0 },
+    { key: 'hoje',     label: 'Hoje',             cor: '#ea580c', teste: d => d === 0 },
+    { key: 'semana',   label: 'Próximos 7 dias',  cor: '#d97706', teste: d => d !== null && d > 0 && d <= 7 },
+    { key: 'depois',   label: 'Depois',            cor: '#1D4F8C', teste: d => d !== null && d > 7 },
     { key: 'sem_data', label: '— Sem data',     cor: '#94a3b8', teste: d => d === null },
   ];
 
@@ -407,7 +407,7 @@ const Pipeline = (() => {
     const amanha = new Date(); amanha.setDate(amanha.getDate() + 1);
     const amanhaStr = Utils.localDateStr(amanha);
     DB.create('atividades', {
-      titulo: `🧊 Follow-up automático — ${lead.titulo}`,
+      titulo: `Follow-up automático — ${lead.titulo}`,
       tipo: 'ligacao',
       prioridade: 'alta',
       status: 'pendente',
@@ -418,7 +418,7 @@ const Pipeline = (() => {
       leadId: leadId,
       descricao: `Lead frio: sem atualização há ${DIAS_FRIO}+ dias. Retomar contato.`,
     });
-    Toast.warning(`🧊 Lead frio detectado! Atividade de follow-up criada para "${lead.titulo}".`, 5000);
+    Toast.warning(`Lead frio detectado! Atividade de follow-up criada para "${lead.titulo}".`, 5000);
   }
 
   /* ---- Verificar leads frios e criar atividades ---- */
@@ -450,12 +450,12 @@ const Pipeline = (() => {
       <div class="sec-header">
         <h2 class="sec-title">Pipeline CRM</h2>
         <div class="sec-actions" data-keep="0">
-          <button class="btn btn-secondary" onclick="Pipeline.filtrarLicitacoes()" title="Mostrar somente leads vindos de licitação pública">🏛 Só licitações</button>
-          <button class="btn btn-secondary" onclick="Pipeline.reativarLeadsPerdidos()" title="Reabrir leads perdidos há mais de 90 dias">♻️ Reativar perdidos</button>
-          <button class="btn btn-secondary" onclick="Pipeline.relatorioOrigem()" title="Desempenho por canal de origem">📡 Relatório por canal</button>
-          <button class="btn btn-secondary" onclick="Pipeline.downloadCSVTemplate()" title="Baixar o modelo de planilha para importar leads">📋 Modelo CSV</button>
+          <button class="btn btn-secondary" onclick="Pipeline.filtrarLicitacoes()" title="Mostrar somente leads vindos de licitação pública">Licitações</button>
+          <button class="btn btn-secondary" onclick="Pipeline.reativarLeadsPerdidos()" title="Reabrir leads perdidos há mais de 90 dias">Reativar perdidos</button>
+          <button class="btn btn-secondary" onclick="Pipeline.relatorioOrigem()" title="Desempenho por canal de origem">Relatório por canal</button>
+          <button class="btn btn-secondary" onclick="Pipeline.downloadCSVTemplate()" title="Baixar o modelo de planilha para importar leads">Modelo CSV</button>
           <label class="btn btn-secondary" title="Importar leads de uma planilha CSV">
-            📥 Importar CSV
+            Importar CSV
             <input type="file" accept=".csv" style="display:none" onchange="Pipeline.importCSV(event)">
           </label>
           <button class="btn btn-primary" onclick="Pipeline.openForm()">+ Novo Lead</button>
@@ -475,7 +475,7 @@ const Pipeline = (() => {
         </button>
         <button class="kpi" onclick="Pipeline.drillDown('propostas_abertas')"
           title="Valor × probabilidade da etapa de cada lead em aberto. Clique para ver as propostas abertas.">
-          <span class="kpi-rot">Esperado 🎯</span>
+          <span class="kpi-rot">Esperado</span>
           <span class="kpi-val" style="color:var(--success)">${Utils.formatCurrency(receitaPond)}</span>
           <span class="kpi-sub">ponderado pela etapa</span>
         </button>
@@ -502,13 +502,13 @@ const Pipeline = (() => {
 
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px">
       <div style="display:flex;gap:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;width:fit-content">
-        <button onclick="Pipeline.setPipelineTab('ativo')" style="padding:8px 20px;border:none;font-size:13px;font-weight:600;cursor:pointer;transition:var(--t);${_pipelineTab==='ativo'?'background:var(--primary);color:#fff;':'background:var(--surface-2);color:var(--text-muted);'}">📋 Pipeline Ativo</button>
-        <button onclick="Pipeline.setPipelineTab('historico')" style="padding:8px 20px;border:none;border-left:1px solid var(--border);font-size:13px;font-weight:600;cursor:pointer;transition:var(--t);${_pipelineTab==='historico'?'background:var(--primary);color:#fff;':'background:var(--surface-2);color:var(--text-muted);'}">🗂 Histórico <span style="font-size:11px;opacity:.85">(${leads.filter(l=>['fechado_ganho','executado','fechado_perdido'].includes(l.status)).length})</span></button>
+        <button onclick="Pipeline.setPipelineTab('ativo')" style="padding:8px 20px;border:none;font-size:13px;font-weight:600;cursor:pointer;transition:var(--t);${_pipelineTab==='ativo'?'background:var(--primary);color:#fff;':'background:var(--surface-2);color:var(--text-muted);'}">Pipeline Ativo</button>
+        <button onclick="Pipeline.setPipelineTab('historico')" style="padding:8px 20px;border:none;border-left:1px solid var(--border);font-size:13px;font-weight:600;cursor:pointer;transition:var(--t);${_pipelineTab==='historico'?'background:var(--primary);color:#fff;':'background:var(--surface-2);color:var(--text-muted);'}">Histórico <span style="font-size:11px;opacity:.85">(${leads.filter(l=>['fechado_ganho','executado','fechado_perdido'].includes(l.status)).length})</span></button>
       </div>
         <div style="display:flex;gap:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;width:fit-content">
-          <button onclick="Pipeline.setVista('kanban')" title="Quadro com colunas (arrastar e soltar)" style="padding:8px 14px;border:none;font-size:12.5px;font-weight:600;cursor:pointer;transition:var(--t);${_vistaAtual()==='kanban'?'background:var(--primary);color:#fff;':'background:var(--surface-2);color:var(--text-muted);'}">▦ Quadro</button>
-          <button onclick="Pipeline.setVista('foco')" title="Lista vertical com ação direta (indicado para celular)" style="padding:8px 14px;border:none;border-left:1px solid var(--border);font-size:12.5px;font-weight:600;cursor:pointer;transition:var(--t);${_vistaAtual()==='foco'?'background:var(--primary);color:#fff;':'background:var(--surface-2);color:var(--text-muted);'}">☰ Foco</button>
-          <button onclick="Pipeline.setVista('conversao')" title="O que o funil diz que fechou contra o que entrou em caixa" style="padding:8px 14px;border:none;border-left:1px solid var(--border);font-size:12.5px;font-weight:600;cursor:pointer;transition:var(--t);${_vistaAtual()==='conversao'?'background:var(--primary);color:#fff;':'background:var(--surface-2);color:var(--text-muted);'}">💰 Conversão</button>
+          <button onclick="Pipeline.setVista('kanban')" title="Quadro com colunas (arrastar e soltar)" style="padding:8px 14px;border:none;font-size:12.5px;font-weight:600;cursor:pointer;transition:var(--t);${_vistaAtual()==='kanban'?'background:var(--primary);color:#fff;':'background:var(--surface-2);color:var(--text-muted);'}">Quadro</button>
+          <button onclick="Pipeline.setVista('foco')" title="Lista vertical com ação direta (indicado para celular)" style="padding:8px 14px;border:none;border-left:1px solid var(--border);font-size:12.5px;font-weight:600;cursor:pointer;transition:var(--t);${_vistaAtual()==='foco'?'background:var(--primary);color:#fff;':'background:var(--surface-2);color:var(--text-muted);'}">Foco</button>
+          <button onclick="Pipeline.setVista('conversao')" title="O que o funil diz que fechou contra o que entrou em caixa" style="padding:8px 14px;border:none;border-left:1px solid var(--border);font-size:12.5px;font-weight:600;cursor:pointer;transition:var(--t);${_vistaAtual()==='conversao'?'background:var(--primary);color:#fff;':'background:var(--surface-2);color:var(--text-muted);'}">Conversão</button>
         </div>
       </div>
 
@@ -533,7 +533,7 @@ const Pipeline = (() => {
           <button onclick="Pipeline.setDensidade('completo')" class="funil-dens${_densidade === 'completo' ? ' ativo' : ''}" title="Cartão com todos os detalhes">Completo</button>
         </div>`}
         <button class="btn btn-sm btn-secondary" onclick="Pipeline.toggleFiltros()">
-          ⚙ Filtros${(() => { const n = Object.values(_filter).filter(Boolean).length; return n ? ` <span class="badge badge-blue">${n}</span>` : ''; })()}
+          Filtros${(() => { const n = Object.values(_filter).filter(Boolean).length; return n ? ` <span class="badge badge-blue">${n}</span>` : ''; })()}
         </button>
       </div>
 
@@ -564,13 +564,13 @@ const Pipeline = (() => {
       <!-- CHIPS DE FILTROS ATIVOS -->
       ${(() => {
         const chips = [];
-        if (_filter.responsavel) chips.push(`<span class="badge badge-blue" style="cursor:pointer" onclick="Pipeline.setFilter('responsavel','')">👤 ${Utils.escHtml(_filter.responsavel)} ×</span>`);
-        if (_filter.origemLead) chips.push(`<span class="badge badge-blue" style="cursor:pointer" onclick="Pipeline.setFilter('origemLead','')">📡 ${Utils.escHtml(_filter.origemLead)} ×</span>`);
-        if (_filter.segmento) chips.push(`<span class="badge badge-blue" style="cursor:pointer" onclick="Pipeline.setFilter('segmento','')">🏭 ${Utils.escHtml(_filter.segmento)} ×</span>`);
+        if (_filter.responsavel) chips.push(`<span class="badge badge-blue" style="cursor:pointer" onclick="Pipeline.setFilter('responsavel','')">${Utils.escHtml(_filter.responsavel)} ×</span>`);
+        if (_filter.origemLead) chips.push(`<span class="badge badge-blue" style="cursor:pointer" onclick="Pipeline.setFilter('origemLead','')">${Utils.escHtml(_filter.origemLead)} ×</span>`);
+        if (_filter.segmento) chips.push(`<span class="badge badge-blue" style="cursor:pointer" onclick="Pipeline.setFilter('segmento','')">${Utils.escHtml(_filter.segmento)} ×</span>`);
         if (_filter.valorMin) chips.push(`<span class="badge badge-blue" style="cursor:pointer" onclick="Pipeline.setFilter('valorMin','')">≥ ${Utils.formatCurrency(Number(_filter.valorMin))} ×</span>`);
         if (_filter.valorMax) chips.push(`<span class="badge badge-blue" style="cursor:pointer" onclick="Pipeline.setFilter('valorMax','')">≤ ${Utils.formatCurrency(Number(_filter.valorMax))} ×</span>`);
-        if (_filter.dataEntradaDe) chips.push(`<span class="badge badge-blue" style="cursor:pointer" onclick="Pipeline.setFilter('dataEntradaDe','')">📅 De ${Utils.formatDate(_filter.dataEntradaDe)} ×</span>`);
-        if (_filter.dataEntradaAte) chips.push(`<span class="badge badge-blue" style="cursor:pointer" onclick="Pipeline.setFilter('dataEntradaAte','')">📅 Até ${Utils.formatDate(_filter.dataEntradaAte)} ×</span>`);
+        if (_filter.dataEntradaDe) chips.push(`<span class="badge badge-blue" style="cursor:pointer" onclick="Pipeline.setFilter('dataEntradaDe','')">De ${Utils.formatDate(_filter.dataEntradaDe)} ×</span>`);
+        if (_filter.dataEntradaAte) chips.push(`<span class="badge badge-blue" style="cursor:pointer" onclick="Pipeline.setFilter('dataEntradaAte','')">Até ${Utils.formatDate(_filter.dataEntradaAte)} ×</span>`);
         if (!chips.length) return '';
         const totalFiltrado = (() => {
           let ls = DB.getAll('leads');
@@ -598,10 +598,10 @@ const Pipeline = (() => {
         const chips = [];
         if (semAcao) chips.push(`<button class="funil-alerta" style="--c:#C42B2B;--cbg:#C42B2B14;--cbd:#C42B2B40"
           onclick="Pipeline.drillDown('sem_proxima_acao')"
-          title="Leads em aberto sem próxima ação marcada: ninguém é lembrado deles">⚠ ${semAcao} sem próxima ação</button>`);
+          title="Leads em aberto sem próxima ação marcada: ninguém é lembrado deles">${semAcao} sem próxima ação</button>`);
         if (frios) chips.push(`<button class="funil-alerta" style="--c:#d97706;--cbg:#d9770614;--cbd:#d9770640"
           onclick="Pipeline.listaLeadsFrios()"
-          title="Leads em aberto parados há muito tempo">🧊 ${frios} frios</button>`);
+          title="Leads em aberto parados há muito tempo">${frios} frios</button>`);
         return chips.length ? `<div class="funil-alertas">${chips.join('')}</div>` : '';
       })()}
 
@@ -625,7 +625,7 @@ const Pipeline = (() => {
         const escondidos = grupos.filter(g => _estaColapsada(g.key)).reduce((s, g) => s + g.leads.length, 0);
         const temAMostra = grupos.some(g => !_estaColapsada(g.key) && g.leads.length);
         const aviso = (escondidos && !temAMostra) ? `<div class="kanban-tudo-recolhido">
-            <span>🫥 ${escondidos} lead(s) estão em colunas recolhidas, por isso o quadro parece vazio.</span>
+            <span>${escondidos} lead(s) estão em colunas recolhidas, por isso o quadro parece vazio.</span>
             <button class="btn btn-xs btn-secondary" onclick="Pipeline.expandirTodas()">Abrir todas as colunas</button>
           </div>` : '';
 
@@ -635,7 +635,7 @@ const Pipeline = (() => {
     // Note: kanban board shows all leads regardless of period (period only affects KPI summary)
 
     if (_vistaAtual() === 'kanban') initDragDrop();
-    // Auto-check desabilitado: use o botão 🧊 Frios para verificar manualmente
+    // Auto-check desabilitado: use o botão Frios para verificar manualmente
     // setTimeout(() => _checkLeadsFrios(), 300);
   }
 
@@ -680,184 +680,184 @@ const Pipeline = (() => {
     render();
   }
 
-  /* ====================================================
-     VISTA CONVERSÃO — o funil confrontado com o caixa
-
-     O quadro e a lista mostram o que se espera vender. Esta vista mostra o
-     que de fato virou dinheiro: para cada negócio ganho, o que o lead diz
-     que fechou, o que o serviço foi contratado e o que entrou em caixa.
-     ==================================================== */
-  function renderConversao(allLeads) {
-    if (typeof FinNucleo === 'undefined') {
-      return '<div class="card"><div class="card-body text-muted">Núcleo financeiro não carregado.</div></div>';
-    }
-    const f = FinNucleo.funilRealizado();
-    const semLead = FinNucleo.servicosSemLead();
-
-    const kpi = (rot, val, sub, cor) => `
-      <div class="kpi" ${cor ? `style="--kc:${cor}"` : ''}>
-        <div class="kpi-rot">${rot}</div><div class="kpi-val">${val}</div>
-        <div class="kpi-sub">${sub}</div>
-      </div>`;
-
-    const corAlerta = {
-      sem_servico: 'var(--ruim-txt)', divergente: '#d97706',
-      nao_recebido: '#d97706', ok: 'var(--ok-txt)', aberto: 'var(--text-muted)',
-    };
-    const rotAlerta = {
-      sem_servico: 'Sem serviço', divergente: 'Valor diverge',
-      nao_recebido: 'Nada recebido', ok: 'Confere', aberto: 'Em aberto',
-    };
-
-    return `
-      ${f.nSemServico ? `<div class="ficha-aviso">
-        <div><strong>${f.nSemServico} de ${f.nGanhos} negócios ganhos não têm serviço vinculado</strong>,
-        somando ${Utils.formatCurrency(f.semServicoValor)}. Sem o vínculo, não dá para saber se esse
-        dinheiro entrou, e o funil conta uma história que o financeiro não confirma.
-        Use o botão "Vincular serviço" em cada um.</div>
-      </div>` : ''}
-
-      <div class="funil-kpis">
-        ${kpi('Ganhos', String(f.nGanhos), `${f.nComServico} com serviço vinculado`)}
-        ${kpi('O funil diz que fechou', Utils.formatCurrency(f.fechadoDeclarado), 'valor registrado nos leads')}
-        ${kpi('Contratado de verdade', Utils.formatCurrency(f.contratadoReal), 'soma dos serviços vinculados')}
-        ${kpi('Entrou em caixa', Utils.formatCurrency(f.recebidoReal), 'recebido nos serviços vinculados', 'var(--ok-txt)')}
-        ${f.nSemServico ? kpi('Sem rastro no caixa', Utils.formatCurrency(f.semServicoValor), `${f.nSemServico} negócio(s)`, 'var(--ruim-txt)') : ''}
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">Negócios ganhos × dinheiro</div>
-          <span class="text-sm text-muted">${f.linhas.length} negócio(s)</span>
-        </div>
-        <div class="table-wrap">
-          ${f.linhas.length === 0
-            ? '<div class="empty-state"><div class="empty-icon">🏁</div><div class="empty-title">Nenhum negócio ganho ainda</div></div>'
-            : `<table class="tbl">
-            <thead><tr>
-              <th>Negócio</th><th>Cliente</th><th class="text-right">Estimado</th>
-              <th class="text-right">Fechado</th><th class="text-right">Contratado</th>
-              <th class="text-right">Recebido</th><th>Margem</th><th>Situação</th><th>Ações</th>
-            </tr></thead>
-            <tbody>${f.linhas.map(x => {
-              const cli = Utils.getClientName(x.lead.clienteId);
-              return `<tr>
-                <td><div class="font-semibold text-sm">${Utils.escHtml(Utils.truncate(x.lead.titulo || '—', 32))}</div>
-                    ${x.servico ? `<div class="text-xs text-muted">${Utils.escHtml(Utils.truncate(x.servico.titulo, 28))}</div>` : ''}</td>
-                <td class="text-xs">${cli && cli !== '—' ? Utils.escHtml(Utils.truncate(cli, 18)) : '<span class="text-muted">—</span>'}</td>
-                <td class="text-right text-sm text-muted">${Utils.formatCurrency(x.estimado)}</td>
-                <td class="text-right font-semibold">${x.fechado ? Utils.formatCurrency(x.fechado) : '—'}</td>
-                <td class="text-right ${x.contratado == null ? 'text-muted' : 'font-semibold'}">${x.contratado == null ? 'sem serviço' : Utils.formatCurrency(x.contratado)}</td>
-                <td class="text-right ${x.recebido ? 'font-bold' : 'text-muted'}" ${x.recebido ? 'style="color:var(--ok-txt)"' : ''}>${x.recebido == null ? '—' : Utils.formatCurrency(x.recebido)}</td>
-                <td>${x.margemPct != null ? `<span class="font-bold" style="color:${FinNucleo.corDaMargem(x.margemPct)}">${x.margemPct}%</span>` : '<span class="text-xs text-muted">—</span>'}</td>
-                <td><span class="badge" style="background:${corAlerta[x.alerta]}22;color:${corAlerta[x.alerta]}" title="${Utils.escHtml(x.motivo || '')}">${rotAlerta[x.alerta]}</span></td>
-                <td><div class="tbl-actions">
-                  ${x.servico
-                    ? `<button class="btn btn-xs btn-secondary" onclick="Projetos.view('${x.servico.id}','financeiro')" title="Abrir o financeiro do serviço">💰</button>`
-                    : `<button class="btn btn-xs btn-primary" onclick="Pipeline.vincularServico('${x.lead.id}')">Vincular serviço</button>`}
-                  <button class="btn btn-xs btn-ghost" onclick="Pipeline.viewLead('${x.lead.id}')">Ver</button>
-                </div></td>
-              </tr>`;
-            }).join('')}</tbody>
-          </table>`}
-        </div>
-      </div>
-
-      ${semLead.length ? `
-      <div class="card mt-4">
-        <div class="card-header">
-          <div class="card-title">Serviços sem negócio de origem</div>
-          <span class="text-sm text-muted">${semLead.length}</span>
-        </div>
-        <div class="card-body">
-          <p class="text-sm text-muted mb-2">Trabalho executado que não aparece em nenhuma conta de conversão.
-            Ou veio de fora do funil (indicação direta, recorrência), ou o vínculo nunca foi feito.</p>
-          <div class="table-wrap"><table class="tbl">
-            <thead><tr><th>Serviço</th><th>Cliente</th><th class="text-right">Valor</th><th>Status</th><th></th></tr></thead>
-            <tbody>${semLead.map(p => {
-              const cli = Utils.getClientName(p.clienteId);
-              return `<tr>
-                <td class="font-semibold text-sm">${Utils.escHtml(Utils.truncate(p.titulo || '—', 34))}</td>
-                <td class="text-xs">${cli && cli !== '—' ? Utils.escHtml(Utils.truncate(cli, 18)) : '—'}</td>
-                <td class="text-right">${Utils.formatCurrency(p.valor)}</td>
-                <td><span class="badge badge-gray">${Utils.escHtml((p.status || '').replace('_', ' '))}</span></td>
-                <td><button class="btn btn-xs btn-secondary" onclick="Projetos.view('${p.id}')">Abrir</button></td>
-              </tr>`;
-            }).join('')}</tbody>
-          </table></div>
-        </div>
-      </div>` : ''}`;
-  }
-
-  /* Liga um negócio ganho a um serviço que já existe. Era o que faltava para
-     o histórico fechar: o caminho "criar projeto" só servia para negócio
-     novo, e nenhum dos ganhos antigos tinha por onde ser amarrado. */
-  function vincularServico(leadId) {
-    const lead = DB.get('leads', leadId);
-    if (!lead) return;
-    const candidatos = DB.getAll('projetos')
-      .filter(p => p.status !== 'cancelado')
-      .filter(p => !FinNucleo.leadDoServico(p) || p.leadOrigemId === leadId || lead.projetoId === p.id)
-      .sort((a, b) => {
-        /* Mesmo cliente primeiro, depois valor parecido com o fechado. */
-        const mesmoA = a.clienteId && a.clienteId === lead.clienteId ? 1 : 0;
-        const mesmoB = b.clienteId && b.clienteId === lead.clienteId ? 1 : 0;
-        if (mesmoA !== mesmoB) return mesmoB - mesmoA;
-        const alvo = Number(lead.valorFechado) || Number(lead.valorEstimado) || 0;
-        return Math.abs((a.valor || 0) - alvo) - Math.abs((b.valor || 0) - alvo);
-      });
-
-    if (!candidatos.length) {
-      Toast.error('Nenhum serviço livre para vincular. Use "Criar projeto" para gerar um a partir deste negócio.');
-      return;
-    }
-    const alvo = Number(lead.valorFechado) || Number(lead.valorEstimado) || 0;
-
-    Modal.open({
-      title: '🔗 Vincular serviço — ' + Utils.escHtml(Utils.truncate(lead.titulo || '', 34)),
-      size: 'modal-md',
-      saveLabel: 'Vincular',
-      body: `
-        <p class="text-sm mb-3">
-          Escolha o serviço que executou este negócio. A partir do vínculo, a vista Conversão
-          passa a comparar o que o lead registra como fechado com o que o serviço contratou
-          e com o que entrou em caixa.
-        </p>
-        <div class="detail-grid mb-3">
-          <div class="detail-field"><div class="detail-label">Cliente do negócio</div>
-            <div class="detail-value">${Utils.escHtml(Utils.getClientName(lead.clienteId))}</div></div>
-          <div class="detail-field"><div class="detail-label">Valor fechado</div>
-            <div class="detail-value font-bold">${alvo ? Utils.formatCurrency(alvo) : '—'}</div></div>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Serviço *</label>
-          <select class="form-control" id="vsProjeto">
-            <option value="">Escolha...</option>
-            ${candidatos.map(p => {
-              const cli = Utils.getClientName(p.clienteId);
-              const marca = p.clienteId && p.clienteId === lead.clienteId ? '★ ' : '';
-              return `<option value="${p.id}" ${lead.projetoId === p.id ? 'selected' : ''}>${marca}${Utils.escHtml(Utils.truncate(p.titulo, 40))} · ${Utils.formatCurrency(p.valor)}${cli && cli !== '—' ? ' · ' + Utils.escHtml(Utils.truncate(cli, 18)) : ''}</option>`;
-            }).join('')}
-          </select>
-          <div class="form-hint">★ marca os serviços do mesmo cliente do negócio</div>
-        </div>`,
-      saveCb: () => {
-        const pid = document.getElementById('vsProjeto').value;
-        if (!pid) { Toast.error('Escolha um serviço.'); return; }
-        const proj = DB.get('projetos', pid);
-        if (!proj) { Toast.error('Serviço não encontrado.'); return; }
-        /* Grava dos dois lados: foi exatamente a falta disso que deixou o
-           funil e o financeiro sem conversarem. */
-        DB.update('leads', leadId, { projetoId: pid });
-        DB.update('projetos', pid, { leadOrigemId: leadId });
-        if (!proj.clienteId && lead.clienteId) DB.update('projetos', pid, { clienteId: lead.clienteId });
-        Modal.close();
-        Toast.success('Vinculado. A vista Conversão já compara os valores.');
-        render();
-      },
-    });
-  }
-
+  /* ====================================================
+     VISTA CONVERSÃO — o funil confrontado com o caixa
+
+     O quadro e a lista mostram o que se espera vender. Esta vista mostra o
+     que de fato virou dinheiro: para cada negócio ganho, o que o lead diz
+     que fechou, o que o serviço foi contratado e o que entrou em caixa.
+     ==================================================== */
+  function renderConversao(allLeads) {
+    if (typeof FinNucleo === 'undefined') {
+      return '<div class="card"><div class="card-body text-muted">Núcleo financeiro não carregado.</div></div>';
+    }
+    const f = FinNucleo.funilRealizado();
+    const semLead = FinNucleo.servicosSemLead();
+
+    const kpi = (rot, val, sub, cor) => `
+      <div class="kpi" ${cor ? `style="--kc:${cor}"` : ''}>
+        <div class="kpi-rot">${rot}</div><div class="kpi-val">${val}</div>
+        <div class="kpi-sub">${sub}</div>
+      </div>`;
+
+    const corAlerta = {
+      sem_servico: 'var(--ruim-txt)', divergente: '#d97706',
+      nao_recebido: '#d97706', ok: 'var(--ok-txt)', aberto: 'var(--text-muted)',
+    };
+    const rotAlerta = {
+      sem_servico: 'Sem serviço', divergente: 'Valor diverge',
+      nao_recebido: 'Nada recebido', ok: 'Confere', aberto: 'Em aberto',
+    };
+
+    return `
+      ${f.nSemServico ? `<div class="ficha-aviso">
+        <div><strong>${f.nSemServico} de ${f.nGanhos} negócios ganhos não têm serviço vinculado</strong>,
+        somando ${Utils.formatCurrency(f.semServicoValor)}. Sem o vínculo, não dá para saber se esse
+        dinheiro entrou, e o funil conta uma história que o financeiro não confirma.
+        Use o botão "Vincular serviço" em cada um.</div>
+      </div>` : ''}
+
+      <div class="funil-kpis">
+        ${kpi('Ganhos', String(f.nGanhos), `${f.nComServico} com serviço vinculado`)}
+        ${kpi('O funil diz que fechou', Utils.formatCurrency(f.fechadoDeclarado), 'valor registrado nos leads')}
+        ${kpi('Contratado de verdade', Utils.formatCurrency(f.contratadoReal), 'soma dos serviços vinculados')}
+        ${kpi('Entrou em caixa', Utils.formatCurrency(f.recebidoReal), 'recebido nos serviços vinculados', 'var(--ok-txt)')}
+        ${f.nSemServico ? kpi('Sem rastro no caixa', Utils.formatCurrency(f.semServicoValor), `${f.nSemServico} negócio(s)`, 'var(--ruim-txt)') : ''}
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Negócios ganhos × dinheiro</div>
+          <span class="text-sm text-muted">${f.linhas.length} negócio(s)</span>
+        </div>
+        <div class="table-wrap">
+          ${f.linhas.length === 0
+            ? '<div class="empty-state"><div class="empty-title">Nenhum negócio ganho ainda</div></div>'
+            : `<table class="tbl">
+            <thead><tr>
+              <th>Negócio</th><th>Cliente</th><th class="text-right">Estimado</th>
+              <th class="text-right">Fechado</th><th class="text-right">Contratado</th>
+              <th class="text-right">Recebido</th><th>Margem</th><th>Situação</th><th>Ações</th>
+            </tr></thead>
+            <tbody>${f.linhas.map(x => {
+              const cli = Utils.getClientName(x.lead.clienteId);
+              return `<tr>
+                <td><div class="font-semibold text-sm">${Utils.escHtml(Utils.truncate(x.lead.titulo || '—', 32))}</div>
+                    ${x.servico ? `<div class="text-xs text-muted">${Utils.escHtml(Utils.truncate(x.servico.titulo, 28))}</div>` : ''}</td>
+                <td class="text-xs">${cli && cli !== '—' ? Utils.escHtml(Utils.truncate(cli, 18)) : '<span class="text-muted">—</span>'}</td>
+                <td class="text-right text-sm text-muted">${Utils.formatCurrency(x.estimado)}</td>
+                <td class="text-right font-semibold">${x.fechado ? Utils.formatCurrency(x.fechado) : '—'}</td>
+                <td class="text-right ${x.contratado == null ? 'text-muted' : 'font-semibold'}">${x.contratado == null ? 'sem serviço' : Utils.formatCurrency(x.contratado)}</td>
+                <td class="text-right ${x.recebido ? 'font-bold' : 'text-muted'}" ${x.recebido ? 'style="color:var(--ok-txt)"' : ''}>${x.recebido == null ? '—' : Utils.formatCurrency(x.recebido)}</td>
+                <td>${x.margemPct != null ? `<span class="font-bold" style="color:${FinNucleo.corDaMargem(x.margemPct)}">${x.margemPct}%</span>` : '<span class="text-xs text-muted">—</span>'}</td>
+                <td><span class="badge" style="background:${corAlerta[x.alerta]}22;color:${corAlerta[x.alerta]}" title="${Utils.escHtml(x.motivo || '')}">${rotAlerta[x.alerta]}</span></td>
+                <td><div class="tbl-actions">
+                  ${x.servico
+                    ? `<button class="btn btn-xs btn-secondary" onclick="Projetos.view('${x.servico.id}','financeiro')" title="Abrir o financeiro do serviço">Financeiro</button>`
+                    : `<button class="btn btn-xs btn-primary" onclick="Pipeline.vincularServico('${x.lead.id}')">Vincular serviço</button>`}
+                  <button class="btn btn-xs btn-ghost" onclick="Pipeline.viewLead('${x.lead.id}')">Ver</button>
+                </div></td>
+              </tr>`;
+            }).join('')}</tbody>
+          </table>`}
+        </div>
+      </div>
+
+      ${semLead.length ? `
+      <div class="card mt-4">
+        <div class="card-header">
+          <div class="card-title">Serviços sem negócio de origem</div>
+          <span class="text-sm text-muted">${semLead.length}</span>
+        </div>
+        <div class="card-body">
+          <p class="text-sm text-muted mb-2">Trabalho executado que não aparece em nenhuma conta de conversão.
+            Ou veio de fora do funil (indicação direta, recorrência), ou o vínculo nunca foi feito.</p>
+          <div class="table-wrap"><table class="tbl">
+            <thead><tr><th>Serviço</th><th>Cliente</th><th class="text-right">Valor</th><th>Status</th><th></th></tr></thead>
+            <tbody>${semLead.map(p => {
+              const cli = Utils.getClientName(p.clienteId);
+              return `<tr>
+                <td class="font-semibold text-sm">${Utils.escHtml(Utils.truncate(p.titulo || '—', 34))}</td>
+                <td class="text-xs">${cli && cli !== '—' ? Utils.escHtml(Utils.truncate(cli, 18)) : '—'}</td>
+                <td class="text-right">${Utils.formatCurrency(p.valor)}</td>
+                <td><span class="badge badge-gray">${Utils.escHtml((p.status || '').replace('_', ' '))}</span></td>
+                <td><button class="btn btn-xs btn-secondary" onclick="Projetos.view('${p.id}')">Abrir</button></td>
+              </tr>`;
+            }).join('')}</tbody>
+          </table></div>
+        </div>
+      </div>` : ''}`;
+  }
+
+  /* Liga um negócio ganho a um serviço que já existe. Era o que faltava para
+     o histórico fechar: o caminho "criar projeto" só servia para negócio
+     novo, e nenhum dos ganhos antigos tinha por onde ser amarrado. */
+  function vincularServico(leadId) {
+    const lead = DB.get('leads', leadId);
+    if (!lead) return;
+    const candidatos = DB.getAll('projetos')
+      .filter(p => p.status !== 'cancelado')
+      .filter(p => !FinNucleo.leadDoServico(p) || p.leadOrigemId === leadId || lead.projetoId === p.id)
+      .sort((a, b) => {
+        /* Mesmo cliente primeiro, depois valor parecido com o fechado. */
+        const mesmoA = a.clienteId && a.clienteId === lead.clienteId ? 1 : 0;
+        const mesmoB = b.clienteId && b.clienteId === lead.clienteId ? 1 : 0;
+        if (mesmoA !== mesmoB) return mesmoB - mesmoA;
+        const alvo = Number(lead.valorFechado) || Number(lead.valorEstimado) || 0;
+        return Math.abs((a.valor || 0) - alvo) - Math.abs((b.valor || 0) - alvo);
+      });
+
+    if (!candidatos.length) {
+      Toast.error('Nenhum serviço livre para vincular. Use "Criar projeto" para gerar um a partir deste negócio.');
+      return;
+    }
+    const alvo = Number(lead.valorFechado) || Number(lead.valorEstimado) || 0;
+
+    Modal.open({
+      title: 'Vincular serviço — ' + Utils.escHtml(Utils.truncate(lead.titulo || '', 34)),
+      size: 'modal-md',
+      saveLabel: 'Vincular',
+      body: `
+        <p class="text-sm mb-3">
+          Escolha o serviço que executou este negócio. A partir do vínculo, a vista Conversão
+          passa a comparar o que o lead registra como fechado com o que o serviço contratou
+          e com o que entrou em caixa.
+        </p>
+        <div class="detail-grid mb-3">
+          <div class="detail-field"><div class="detail-label">Cliente do negócio</div>
+            <div class="detail-value">${Utils.escHtml(Utils.getClientName(lead.clienteId))}</div></div>
+          <div class="detail-field"><div class="detail-label">Valor fechado</div>
+            <div class="detail-value font-bold">${alvo ? Utils.formatCurrency(alvo) : '—'}</div></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Serviço *</label>
+          <select class="form-control" id="vsProjeto">
+            <option value="">Escolha...</option>
+            ${candidatos.map(p => {
+              const cli = Utils.getClientName(p.clienteId);
+              const marca = p.clienteId && p.clienteId === lead.clienteId ? '' : '';
+              return `<option value="${p.id}" ${lead.projetoId === p.id ? 'selected' : ''}>${marca}${Utils.escHtml(Utils.truncate(p.titulo, 40))} · ${Utils.formatCurrency(p.valor)}${cli && cli !== '—' ? ' · ' + Utils.escHtml(Utils.truncate(cli, 18)) : ''}</option>`;
+            }).join('')}
+          </select>
+          <div class="form-hint">marca os serviços do mesmo cliente do negócio</div>
+        </div>`,
+      saveCb: () => {
+        const pid = document.getElementById('vsProjeto').value;
+        if (!pid) { Toast.error('Escolha um serviço.'); return; }
+        const proj = DB.get('projetos', pid);
+        if (!proj) { Toast.error('Serviço não encontrado.'); return; }
+        /* Grava dos dois lados: foi exatamente a falta disso que deixou o
+           funil e o financeiro sem conversarem. */
+        DB.update('leads', leadId, { projetoId: pid });
+        DB.update('projetos', pid, { leadOrigemId: leadId });
+        if (!proj.clienteId && lead.clienteId) DB.update('projetos', pid, { clienteId: lead.clienteId });
+        Modal.close();
+        Toast.success('Vinculado. A vista Conversão já compara os valores.');
+        render();
+      },
+    });
+  }
+
   function renderFoco(allLeads) {
     const TERMINAL = ['fechado_ganho','executado','fechado_perdido'];
     const stages = _pipelineTab === 'ativo'
@@ -890,7 +890,6 @@ const Pipeline = (() => {
 
     if (!blocos) {
       return `<div class="card"><div class="card-body"><div class="empty-state">
-        <div class="empty-icon">💼</div>
         <div class="empty-title">Nenhum lead nesta visão</div>
         <div class="empty-sub">Ajuste os filtros do topo ou cadastre um lead com o botão + Novo Lead.</div>
       </div></div></div>`;
@@ -909,27 +908,27 @@ const Pipeline = (() => {
     const proxima = podeAvancar ? (Utils.LEAD_STATUS[_ORDEM_MOVER[idx + 1]]?.label || '') : '';
 
     const sub = [
-      empresa ? '🏢 ' + Utils.escHtml(empresa) : '',
+      empresa ? Utils.escHtml(empresa) : '',
       lead.dataProximaAcao
-        ? '📅 ' + Utils.formatDate(lead.dataProximaAcao)
+        ? Utils.formatDate(lead.dataProximaAcao)
         : '<span style="color:var(--warning)">sem próxima ação</span>',
-      lead.proximaAcao ? '➜ ' + Utils.escHtml(Utils.truncate(lead.proximaAcao, 40)) : '',
+      lead.proximaAcao ? Utils.escHtml(Utils.truncate(lead.proximaAcao, 40)) : '',
     ].filter(Boolean).join(' · ');
 
     return `
       <div class="foco-card">
         <div class="foco-card-top">
-          <div class="foco-card-tit">${frio ? '🧊 ' : ''}${Utils.escHtml(lead.titulo || empresa || '(sem título)')}</div>
+          <div class="foco-card-tit">${Utils.escHtml(lead.titulo || empresa || '(sem título)')}</div>
           <div class="foco-card-val">${Utils.formatCurrency(lead.valorEstimado)}</div>
         </div>
         <div class="foco-card-sub">${sub} ${alerta}</div>
         <div class="foco-card-acts">
-          ${fone ? `<button class="btn btn-sm btn-success" style="background:#25D366;border-color:#25D366" onclick="Utils.openWhatsApp('${Utils.escJs(fone)}')" title="WhatsApp">💬 WhatsApp</button>
-            <a class="btn btn-sm btn-secondary" href="tel:${Utils.escHtml(String(fone).replace(/\D/g, ''))}" title="Ligar">📞</a>` : ''}
+          ${fone ? `<button class="btn btn-sm btn-success" style="background:#25D366;border-color:#25D366" onclick="Utils.openWhatsApp('${Utils.escJs(fone)}')" title="WhatsApp">WhatsApp</button>
+            <a class="btn btn-sm btn-secondary" href="tel:${Utils.escHtml(String(fone).replace(/\D/g, ''))}" title="Ligar">Ligar</a>` : ''}
           ${typeof Hoje !== 'undefined' ? `<button class="btn btn-sm btn-primary" onclick="Hoje.registrarContato('${lead.id}')" title="Registrar o que foi conversado e marcar o próximo passo">Registrar</button>` : ''}
           ${['qualificacao','proposta_elaboracao','proposta_enviada','negociacao'].includes(lead.status) && typeof Propostas !== 'undefined'
-            ? `<button class="btn btn-sm btn-secondary" onclick="Propostas.propostaRapida('${lead.id}')" title="Gerar proposta a partir de um modelo de serviço" style="background:#7c3aed;color:#fff;border-color:#7c3aed">⚡ Proposta</button>` : ''}
-          ${podeAvancar ? `<button class="btn btn-sm btn-secondary" onclick="Pipeline.moverEtapa('${lead.id}',1)" title="Avançar para ${Utils.escHtml(proxima)}">▶ Avançar</button>` : ''}
+            ? `<button class="btn btn-sm btn-secondary" onclick="Propostas.propostaRapida('${lead.id}')" title="Gerar proposta a partir de um modelo de serviço" style="background:#7c3aed;color:#fff;border-color:#7c3aed">Proposta</button>` : ''}
+          ${podeAvancar ? `<button class="btn btn-sm btn-secondary" onclick="Pipeline.moverEtapa('${lead.id}',1)" title="Avançar para ${Utils.escHtml(proxima)}">Avançar</button>` : ''}
           <button class="btn btn-sm btn-secondary" onclick="Pipeline.viewLead('${lead.id}')">Abrir</button>
         </div>
       </div>`;
@@ -1038,24 +1037,24 @@ const Pipeline = (() => {
     const valColor = valor >= 20000 ? '#10b981' : valor >= 5000 ? '#3b82f6' : '#94a3b8';
     const prazo = !lead.dataProximaAcao
       ? `<span style="color:var(--text-muted);opacity:.65">sem data</span>`
-      : dias < 0 ? `<span style="color:#C42B2B;font-weight:700">⚠ ${Math.abs(dias)}d atrasado</span>`
-      : dias === 0 ? `<span style="color:#ea580c;font-weight:700">📍 hoje</span>`
+      : dias < 0 ? `<span style="color:#C42B2B;font-weight:700">${Math.abs(dias)}d atrasado</span>`
+      : dias === 0 ? `<span style="color:#ea580c;font-weight:700">hoje</span>`
       : dias <= 7 ? `<span style="color:#d97706;font-weight:600">em ${dias}d</span>`
       : `<span style="color:var(--text-muted)">${Utils.formatDate(lead.dataProximaAcao)}</span>`;
 
     return `<div class="kanban-card compacto${frio ? ' lead-frio' : ''}" data-id="${lead.id}" ${Anexos.alvo('leads', lead.id)}
       style="--card-color:${color}${sla.borderColor ? `;border-left:3px solid ${sla.borderColor}` : ''}"
       ${_podeArrastar() ? `draggable="true" ondragstart="Pipeline.dragStart(event,'${lead.id}')" ondragend="Pipeline.dragEnd(event)"` : ''}>
-      <div class="kc-compacto-titulo">${frio ? '🧊 ' : ''}${Utils.escHtml(lead.titulo || lead.empresa || '')}</div>
+      <div class="kc-compacto-titulo">${Utils.escHtml(lead.titulo || lead.empresa || '')}</div>
       <div class="kc-compacto-linha">
         <span style="font-weight:700;color:${valColor}">${valor > 0 ? Utils.formatCurrency(valor) : '—'}</span>
         <span>${prazo}</span>
       </div>
-      ${empresa ? `<div class="kc-compacto-sub">🏢 ${Utils.escHtml(empresa)}</div>` : ''}
+      ${empresa ? `<div class="kc-compacto-sub">${Utils.escHtml(empresa)}</div>` : ''}
       <div class="kc-compacto-acoes">
-        <button class="btn btn-xs btn-secondary" onclick="Pipeline.moverEtapa('${lead.id}',1)" title="Avançar para a próxima etapa">▶ Avançar</button>
+        <button class="btn btn-xs btn-secondary" onclick="Pipeline.moverEtapa('${lead.id}',1)" title="Avançar para a próxima etapa">Avançar</button>
         <button class="btn btn-xs btn-secondary" onclick="Pipeline.viewLead('${lead.id}')">Abrir</button>
-        ${lead.contato ? `<button class="btn btn-xs" style="background:#25D366;border-color:#25D366;color:#fff" onclick="Utils.openWhatsApp('${Utils.escJs(lead.contato)}')" title="WhatsApp">💬</button>` : ''}
+        ${lead.contato ? `<button class="btn btn-xs" style="background:#25D366;border-color:#25D366;color:#fff" onclick="Utils.openWhatsApp('${Utils.escJs(lead.contato)}')" title="WhatsApp">WhatsApp</button>` : ''}
       </div>
     </div>`;
   }
@@ -1073,7 +1072,7 @@ const Pipeline = (() => {
     const lic = _getLic(lead);
     const licBadge = lic ? `
       <div style="background:#f0fdfa;border:1px solid #0f766e33;border-radius:6px;padding:4px 7px;margin:3px 0;font-size:10px;line-height:1.4">
-        <div style="font-weight:700;color:#0f766e">🏛 ${Utils.escHtml(lic.edital||'')}</div>
+        <div style="font-weight:700;color:#0f766e">${Utils.escHtml(lic.edital||'')}</div>
         <div style="color:#0f766e88">${Utils.escHtml(lic.orgao||'')}${lic.modalidade ? ' · '+lic.modalidade : ''}</div>
         ${_editalPrazoBadge(lic.dataEntrega)}
       </div>` : '';
@@ -1081,11 +1080,11 @@ const Pipeline = (() => {
     const propBadge = proposta
       ? `<div style="margin:3px 0;display:flex;align-items:center;gap:4px">
            <span style="font-size:10px;background:${Utils.PROP_STATUS[proposta.status]?.badge==='badge-green'?'#dcfce7':'#eff6ff'};color:${proposta.status==='aprovada'?'#16a34a':'#1d4ed8'};padding:1px 6px;border-radius:99px;font-weight:600">
-             📄 ${Utils.escHtml(proposta.numero||'Proposta')} · ${Utils.PROP_STATUS[proposta.status]?.label||proposta.status}
+             ${Utils.escHtml(proposta.numero||'Proposta')} · ${Utils.PROP_STATUS[proposta.status]?.label||proposta.status}
            </span>
          </div>`
       : (['proposta_elaboracao','proposta_enviada','negociacao'].includes(lead.status)
-          ? `<div style="font-size:10px;color:var(--text-muted);margin:3px 0">📄 Sem proposta vinculada</div>`
+          ? `<div style="font-size:10px;color:var(--text-muted);margin:3px 0">Sem proposta vinculada</div>`
           : '');
 
     const sla = _slaBadge(lead);
@@ -1096,11 +1095,11 @@ const Pipeline = (() => {
       style="--card-color:${color};${borderStyle}"
       ${_podeArrastar() ? `draggable="true" ondragstart="Pipeline.dragStart(event,'${lead.id}')" ondragend="Pipeline.dragEnd(event)"` : ''}>
       <div class="kc-name" style="display:flex;align-items:flex-start;justify-content:space-between;gap:4px">
-        <span>${frio ? `<span title="Lead frio: ${diasSemAtualizar}d sem atualização" style="cursor:help">🧊</span> ` : ''}${Utils.escHtml(lead.titulo || lead.empresa || "")}</span>
+        <span>${frio ? `<span title="Lead frio: ${diasSemAtualizar}d sem atualização" style="cursor:help"></span> ` : ''}${Utils.escHtml(lead.titulo || lead.empresa || "")}</span>
         ${scoreEl}
       </div>
       <div class="kc-empresa" style="display:flex;align-items:center;justify-content:space-between;gap:4px">
-        <span>🏢 ${Utils.escHtml(empresa)}</span>
+        <span>${Utils.escHtml(empresa)}</span>
         ${lead.origemLead ? _origemBadge(lead.origemLead) : ''}
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin:2px 0">
@@ -1110,10 +1109,10 @@ const Pipeline = (() => {
       <!-- kc-valor removed — value shown above -->
       ${licBadge}
       ${propBadge}
-      ${frio ? `<div style="font-size:10px;color:#f59e0b;margin-bottom:4px">⚠ ${diasSemAtualizar}d sem atualização</div>` : ''}
+      ${frio ? `<div style="font-size:10px;color:#f59e0b;margin-bottom:4px">${diasSemAtualizar}d sem atualização</div>` : ''}
       <div class="kc-footer">
         <span class="text-xs ${dateClass}">
-          ${lead.dataProximaAcao ? '📅 ' + Utils.formatDate(lead.dataProximaAcao) : ''}
+          ${lead.dataProximaAcao ? '' + Utils.formatDate(lead.dataProximaAcao) : ''}
           ${alert}
         </span>
         <span class="text-xs text-muted">${Utils.escHtml(lead.responsavel || '')}</span>
@@ -1125,25 +1124,25 @@ const Pipeline = (() => {
         </span>
         <button class="btn btn-xs btn-secondary" onclick="Pipeline.viewLead('${lead.id}')">Ver</button>
         ${proposta
-          ? `<button class="btn btn-xs btn-secondary" onclick="Modal.close();Propostas.view('${proposta.id}')" title="Ver proposta">📄</button>`
+          ? `<button class="btn btn-xs btn-secondary" onclick="Modal.close();Propostas.view('${proposta.id}')" title="Ver proposta">Proposta</button>`
           : (['proposta_elaboracao','proposta_enviada','negociacao'].includes(lead.status)
-              ? `<button class="btn btn-xs btn-secondary" onclick="Propostas.propostaRapida('${lead.id}')" title="Proposta rápida por template de serviço" style="background:#7c3aed;color:#fff;border-color:#7c3aed">⚡</button>`
+              ? `<button class="btn btn-xs btn-secondary" onclick="Propostas.propostaRapida('${lead.id}')" title="Proposta rápida por template de serviço" style="background:#7c3aed;color:#fff;border-color:#7c3aed">Proposta</button>`
               : '')}
-        ${lead.status === 'fechado_ganho' ? `<button class="btn btn-xs btn-primary" onclick="Pipeline.abrirContratoLead('${lead.id}')" title="Preencher condições de pagamento, prazo e criar projeto" style="background:#059669;border-color:#059669;font-size:10px;padding:2px 6px">🤝 Contrato</button>` : ''}
-        ${lead.contato ? `<button class="btn btn-xs btn-success" style="background:#25D366;border-color:#25D366" onclick="Utils.openWhatsApp('${Utils.escJs(lead.contato)}')" title="WhatsApp">💬</button>` : ''}
-        ${frio ? `<button class="btn btn-xs btn-warning" onclick="Pipeline.criarFollowupAutomatico('${lead.id}')" title="Criar follow-up">🔔</button>` : ''}
-        <button class="btn btn-xs btn-secondary" onclick="Pipeline.openForm('${lead.id}')">✏</button>
-        <button class="btn btn-xs btn-danger" onclick="Pipeline.deleteLead('${lead.id}')">🗑</button>
+        ${lead.status === 'fechado_ganho' ? `<button class="btn btn-xs btn-primary" onclick="Pipeline.abrirContratoLead('${lead.id}')" title="Preencher condições de pagamento, prazo e criar projeto" style="background:#059669;border-color:#059669;font-size:10px;padding:2px 6px">Contrato</button>` : ''}
+        ${lead.contato ? `<button class="btn btn-xs btn-success" style="background:#25D366;border-color:#25D366" onclick="Utils.openWhatsApp('${Utils.escJs(lead.contato)}')" title="WhatsApp">WhatsApp</button>` : ''}
+        ${frio ? `<button class="btn btn-xs btn-warning" onclick="Pipeline.criarFollowupAutomatico('${lead.id}')" title="Criar follow-up">Follow-up</button>` : ''}
+        <button class="btn btn-xs btn-secondary" onclick="Pipeline.openForm('${lead.id}')">Editar</button>
+        <button class="btn btn-xs btn-danger" onclick="Pipeline.deleteLead('${lead.id}')">Excluir</button>
       </div>
     </div>`;
   }
 
   function listaLeadsFrios() {
     const frios = DB.getAll('leads').filter(l => _isLeadFrio(l));
-    if (!frios.length) { Toast.success('Nenhum lead frio no momento! 🎉'); return; }
+    if (!frios.length) { Toast.success('Nenhum lead frio no momento!'); return; }
 
     Modal.open({
-      title: `🧊 Leads Frios — ${frios.length} leads`,
+      title: `Leads Frios — ${frios.length} leads`,
       size: 'modal-lg',
       body: `
         <div style="margin-bottom:12px;padding:10px;background:#fef3c7;border-radius:var(--radius);border-left:3px solid #f59e0b">
@@ -1164,8 +1163,8 @@ const Pipeline = (() => {
                 <td>
                   <div style="display:flex;gap:4px">
                     <button class="btn btn-xs btn-primary" onclick="Modal.close();Pipeline.openForm('${l.id}')">Atualizar</button>
-                    <button class="btn btn-xs btn-warning" onclick="Pipeline.criarFollowupAutomatico('${l.id}');this.disabled=true;this.textContent='✓ Criado'">🔔 Follow-up</button>
-                    ${l.contato ? `<button class="btn btn-xs btn-success" style="background:#25D366;border-color:#25D366" onclick="Utils.openWhatsApp('${Utils.escJs(l.contato)}')">💬</button>` : ''}
+                    <button class="btn btn-xs btn-warning" onclick="Pipeline.criarFollowupAutomatico('${l.id}');this.disabled=true;this.textContent='Criado'">Follow-up</button>
+                    ${l.contato ? `<button class="btn btn-xs btn-success" style="background:#25D366;border-color:#25D366" onclick="Utils.openWhatsApp('${Utils.escJs(l.contato)}')">WhatsApp</button>` : ''}
                   </div>
                 </td>
               </tr>`;
@@ -1350,16 +1349,16 @@ const Pipeline = (() => {
     const addDias = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return Utils.localDateStr(d); };
     const clienteNome = Utils.getClientName(lead.clienteId) || lead.empresa || lead.titulo || '';
     [
-      { dias:3,  titulo:`📤 Follow-up proposta — ${clienteNome}`, desc:'Confirmar recebimento e tirar dúvidas iniciais.' },
-      { dias:7,  titulo:`📞 Follow-up proposta +7d — ${clienteNome}`, desc:'Verificar análise da proposta, perguntar sobre dúvidas técnicas ou de valor.' },
-      { dias:14, titulo:`🤝 Follow-up proposta +14d — ${clienteNome}`, desc:'Decisão: negociar, ajustar ou entender motivo da não aprovação.' },
+      { dias:3,  titulo:`Follow-up proposta — ${clienteNome}`, desc:'Confirmar recebimento e tirar dúvidas iniciais.' },
+      { dias:7,  titulo:`Follow-up proposta +7d — ${clienteNome}`, desc:'Verificar análise da proposta, perguntar sobre dúvidas técnicas ou de valor.' },
+      { dias:14, titulo:`Follow-up proposta +14d — ${clienteNome}`, desc:'Decisão: negociar, ajustar ou entender motivo da não aprovação.' },
     ].forEach(f => DB.create('atividades', {
       titulo: f.titulo, tipo:'ligacao', prioridade:'alta', status:'pendente',
       data: addDias(f.dias), hora:'09:00',
       responsavel: lead.responsavel||'', clienteId: lead.clienteId||'', leadId,
       descricao: f.desc,
     }));
-    Toast.success('📅 Sequência de follow-up criada: +3d, +7d e +14d', 4000);
+    Toast.success('Sequência de follow-up criada: +3d, +7d e +14d', 4000);
   }
 
   function viewLead(id) {
@@ -1369,7 +1368,7 @@ const Pipeline = (() => {
     const stage = STAGES.find(s => s.key === lead.status);
     const servicos = (lead.servicoInteresse || []).join(', ');
     const dias = Utils.daysUntil(lead.dataProximaAcao);
-    const diasLabel = dias == null ? '—' : dias < 0 ? `⚠ Atrasado ${Math.abs(dias)}d` : dias === 0 ? 'Hoje' : `Em ${dias} dias`;
+    const diasLabel = dias == null ? '—' : dias < 0 ? `Atrasado ${Math.abs(dias)}d` : dias === 0 ? 'Hoje' : `Em ${dias} dias`;
     const frio = _isLeadFrio(lead);
     const prob = stage?.prob || 0;
     const receitaEsperada = (lead.valorEstimado || 0) * (prob / 100);
@@ -1379,7 +1378,7 @@ const Pipeline = (() => {
       size: 'modal-lg',
       body: `
         ${frio ? `<div style="background:#fef3c7;border:1px solid #f59e0b;border-radius:var(--radius);padding:10px;margin-bottom:16px">
-          🧊 <strong>Lead frio!</strong> Sem atualização há ${_diasSemAtualizacao(lead)} dias. Reative o contato.
+          <strong>Lead frio!</strong> Sem atualização há ${_diasSemAtualizacao(lead)} dias. Reative o contato.
         </div>` : ''}
         <div class="detail-grid mb-4">
           <div class="detail-field"><div class="detail-label">Cliente</div><div class="detail-value">${Utils.escHtml(client?.nome || '—')}</div></div>
@@ -1401,11 +1400,11 @@ const Pipeline = (() => {
           if (!lic) return '';
           const diasEntrega = Utils.daysUntil(lic.dataEntrega);
           const prazoColor = diasEntrega == null ? '#94a3b8' : diasEntrega < 0 ? '#ef4444' : diasEntrega <= 3 ? '#f97316' : diasEntrega <= 7 ? '#f59e0b' : '#0f766e';
-          const prazoLabel = diasEntrega == null ? '—' : diasEntrega < 0 ? `⚠ Prazo vencido há ${Math.abs(diasEntrega)} dias` : diasEntrega === 0 ? '⚠ Vence HOJE' : `${diasEntrega} dias restantes`;
+          const prazoLabel = diasEntrega == null ? '—' : diasEntrega < 0 ? `Prazo vencido há ${Math.abs(diasEntrega)} dias` : diasEntrega === 0 ? 'Vence HOJE' : `${diasEntrega} dias restantes`;
           const desconto = lic.valorOrgao && lic.lance ? Math.round((1 - lic.lance / lic.valorOrgao) * 100) : null;
           const resultColors = { 'Ganhou': '#10b981', 'Perdeu': '#ef4444', 'Cancelado': '#94a3b8', 'Suspenso': '#f59e0b', 'Em disputa': '#3b82f6' };
           return `<div style="background:#f0fdfa;border:1px solid #0f766e33;border-radius:var(--radius);padding:14px;margin-bottom:14px">
-            <div style="font-weight:700;color:#0f766e;margin-bottom:10px;font-size:14px">🏛 Dados da Licitação</div>
+            <div style="font-weight:700;color:#0f766e;margin-bottom:10px;font-size:14px">Dados da Licitação</div>
             <div class="detail-grid">
               <div class="detail-field"><div class="detail-label">Edital / Processo</div><div class="detail-value font-bold">${Utils.escHtml(lic.edital||'—')}</div></div>
               <div class="detail-field"><div class="detail-label">Órgão Licitante</div><div class="detail-value">${Utils.escHtml(lic.orgao||'—')}</div></div>
@@ -1416,7 +1415,7 @@ const Pipeline = (() => {
               ${lic.lance ? `<div class="detail-field"><div class="detail-label">Nosso Lance</div><div class="detail-value font-bold text-primary">${Utils.formatCurrency(lic.lance)}${desconto !== null ? `<span class="text-xs text-muted ml-1">(${desconto}% abaixo do teto)</span>` : ''}</div></div>` : ''}
               ${lic.resultado ? `<div class="detail-field"><div class="detail-label">Resultado</div><div class="detail-value font-bold" style="color:${resultColors[lic.resultado]||'#64748b'}">${lic.resultado}</div></div>` : ''}
             </div>
-            ${lic.link ? `<div class="mt-2"><a href="${Utils.escHtml(lic.link)}" target="_blank" class="btn btn-xs btn-secondary">🔗 Abrir Edital</a></div>` : ''}
+            ${lic.link ? `<div class="mt-2"><a href="${Utils.escHtml(lic.link)}" target="_blank" class="btn btn-xs btn-secondary">Abrir Edital</a></div>` : ''}
           </div>`;
         })()}
         <div class="detail-field mb-3" style="background:var(--warning-bg);padding:12px;border-radius:var(--radius);border-left:3px solid var(--warning)">
@@ -1431,22 +1430,22 @@ const Pipeline = (() => {
           const prop = _getPropostaLead(lead.id);
           if (prop) {
             return `<div style="background:var(--bg);border-radius:var(--radius);padding:12px;margin:12px 0;border-left:3px solid var(--primary)">
-              <div class="text-xs text-muted mb-1">📄 Proposta Vinculada</div>
+              <div class="text-xs text-muted mb-1">Proposta Vinculada</div>
               <div class="flex items-center justify-between">
                 <div>
                   <div class="font-bold text-sm">${Utils.escHtml(prop.numero||'—')} · ${Utils.escHtml(prop.titulo)}</div>
                   <div class="text-xs text-muted">${Utils.formatCurrency(prop.valor)} · ${Utils.PROP_STATUS[prop.status]?.label||prop.status}</div>
                 </div>
                 <div class="flex gap-2">
-                  <button class="btn btn-xs btn-secondary" onclick="Modal.close();Propostas.view('${prop.id}')">📄 Ver</button>
-                  <button class="btn btn-xs btn-secondary" onclick="Modal.close();Propostas.openForm('${prop.id}')">✏ Editar</button>
-                  ${prop.status !== 'aprovada' ? `<button class="btn btn-xs btn-primary" onclick="Modal.close();Propostas.changeStatus('${prop.id}','aprovada')">🤝 Fechar</button>` : ''}
+                  <button class="btn btn-xs btn-secondary" onclick="Modal.close();Propostas.view('${prop.id}')">Ver</button>
+                  <button class="btn btn-xs btn-secondary" onclick="Modal.close();Propostas.openForm('${prop.id}')">Editar</button>
+                  ${prop.status !== 'aprovada' ? `<button class="btn btn-xs btn-primary" onclick="Modal.close();Propostas.changeStatus('${prop.id}','aprovada')">Fechar</button>` : ''}
                 </div>
               </div>
             </div>`;
           } else if (['proposta_elaboracao','proposta_enviada','negociacao'].includes(lead.status)) {
             return `<div style="background:#fef9c3;border-radius:var(--radius);padding:10px 14px;margin:12px 0;font-size:13px;color:#854d0e">
-              📄 Nenhuma proposta vinculada a este lead.
+              Nenhuma proposta vinculada a este lead.
               <button class="btn btn-xs btn-secondary" style="margin-left:8px" onclick="Modal.close();Pipeline.criarPropostaLead('${lead.id}')">+ Criar Proposta</button>
             </div>`;
           }
@@ -1457,7 +1456,7 @@ const Pipeline = (() => {
         ${(() => {
           const { score, detalhes } = calcLeadScore(lead);
           const scoreCor = score >= 70 ? '#10b981' : score >= 40 ? '#f59e0b' : '#94a3b8';
-          const scoreIcon = score >= 70 ? '🔥' : score >= 40 ? '⚡' : '🧊';
+          const scoreIcon = score >= 70 ? '' : score >= 40 ? '' : '';
           return `<div style="background:var(--bg);border-radius:var(--radius);padding:12px;margin-top:12px;border-left:3px solid ${scoreCor}">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
               <div class="font-bold text-sm">${scoreIcon} Score do Lead</div>
@@ -1479,12 +1478,12 @@ const Pipeline = (() => {
           const wppText = encodeURIComponent(texto);
           const telefone = lead.contato || '';
           return `<div style="background:var(--bg);border-radius:var(--radius);padding:12px;margin-top:12px">
-            <div class="font-bold text-sm mb-2">📧 Modelo de E-mail / Mensagem</div>
+            <div class="font-bold text-sm mb-2">Modelo de E-mail / Mensagem</div>
             <div id="emailTemplate_${lead.id}" style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:10px;font-size:12px;white-space:pre-wrap;max-height:140px;overflow-y:auto;color:var(--text)">${textEsc}</div>
             <div style="display:flex;gap:8px;margin-top:8px">
-              <button class="btn btn-xs btn-secondary" onclick="navigator.clipboard.writeText(document.getElementById('emailTemplate_${lead.id}').textContent).then(()=>Toast.success('Copiado!'))">📋 Copiar</button>
-              ${telefone ? `<button class="btn btn-xs btn-success" style="background:#25D366;border-color:#25D366;color:#fff" onclick="window.open('https://wa.me/55${encodeURIComponent(telefone.replace(/\D/g,''))}?text=${wppText}','_blank')">📱 WhatsApp</button>` : ''}
-              <button class="btn btn-xs btn-secondary" onclick="Pipeline.showEmailTemplates('${lead.id}')">📨 Ver todos modelos</button>
+              <button class="btn btn-xs btn-secondary" onclick="navigator.clipboard.writeText(document.getElementById('emailTemplate_${lead.id}').textContent).then(()=>Toast.success('Copiado!'))">Copiar</button>
+              ${telefone ? `<button class="btn btn-xs btn-success" style="background:#25D366;border-color:#25D366;color:#fff" onclick="window.open('https://wa.me/55${encodeURIComponent(telefone.replace(/\D/g,''))}?text=${wppText}','_blank')">WhatsApp</button>` : ''}
+              <button class="btn btn-xs btn-secondary" onclick="Pipeline.showEmailTemplates('${lead.id}')">Ver todos modelos</button>
             </div>
           </div>`;
         })()}
@@ -1492,9 +1491,9 @@ const Pipeline = (() => {
         <!-- HISTÓRICO DO REGISTRO -->
         ${(() => {
           const logs = (DB.getAuditLog ? DB.getAuditLog() : []).filter(l => l.recordId === lead.id);
-          if (!logs.length) return `<div style="margin-top:12px"><div class="font-bold text-sm mb-1">📜 Histórico</div><div class="text-xs text-muted">Nenhuma alteração registrada ainda.</div></div>`;
+          if (!logs.length) return `<div style="margin-top:12px"><div class="font-bold text-sm mb-1">Histórico</div><div class="text-xs text-muted">Nenhuma alteração registrada ainda.</div></div>`;
           return `<div style="background:var(--bg);border-radius:var(--radius);padding:12px;margin-top:12px">
-            <div class="font-bold text-sm mb-2">📜 Histórico de Alterações</div>
+            <div class="font-bold text-sm mb-2">Histórico de Alterações</div>
             <div style="max-height:120px;overflow-y:auto">
               ${logs.slice(-10).reverse().map(l => `<div style="font-size:11px;padding:4px 0;border-bottom:1px solid var(--border);display:flex;gap:8px">
                 <span style="color:var(--text-muted);white-space:nowrap">${Utils.formatDate(l.ts?.split('T')[0]||'')}</span>
@@ -1505,11 +1504,11 @@ const Pipeline = (() => {
         })()}
 
         <div class="mt-4 flex gap-2" style="flex-wrap:wrap">
-          ${lead.status === 'fechado_ganho' ? `<button class="btn btn-success btn-sm" onclick="Modal.close();Pipeline.abrirContratoLead('${id}')">🤝 Fechar Contrato</button>` : ''}
-          ${['proposta_elaboracao','proposta_enviada','negociacao'].includes(lead.status) && !_getPropostaLead(lead.id) ? `<button class="btn btn-secondary btn-sm" onclick="Modal.close();Pipeline.criarPropostaLead('${id}')">📄 Criar Proposta</button>` : ''}
-          ${frio ? `<button class="btn btn-warning btn-sm" onclick="Pipeline.criarFollowupAutomatico('${lead.id}');Modal.close()">🔔 Criar Follow-up</button>` : ''}
-          ${lead.contato ? `<button class="btn btn-sm" style="background:#25D366;border-color:#25D366;color:#fff" onclick="Utils.openWhatsApp('${Utils.escJs(lead.contato)}','Olá ${Utils.escJs(lead.decisor||'')}! Sou da Bikows Engenharia. Gostaria de falar sobre ${Utils.escJs(lead.titulo)}.')">💬 WhatsApp</button>` : ''}
-          <button class="btn btn-primary btn-sm" onclick="Modal.close();Pipeline.openForm('${id}')">✏ Editar</button>
+          ${lead.status === 'fechado_ganho' ? `<button class="btn btn-success btn-sm" onclick="Modal.close();Pipeline.abrirContratoLead('${id}')">Fechar Contrato</button>` : ''}
+          ${['proposta_elaboracao','proposta_enviada','negociacao'].includes(lead.status) && !_getPropostaLead(lead.id) ? `<button class="btn btn-secondary btn-sm" onclick="Modal.close();Pipeline.criarPropostaLead('${id}')">Criar Proposta</button>` : ''}
+          ${frio ? `<button class="btn btn-warning btn-sm" onclick="Pipeline.criarFollowupAutomatico('${lead.id}');Modal.close()">Criar Follow-up</button>` : ''}
+          ${lead.contato ? `<button class="btn btn-sm" style="background:#25D366;border-color:#25D366;color:#fff" onclick="Utils.openWhatsApp('${Utils.escJs(lead.contato)}','Olá ${Utils.escJs(lead.decisor||'')}! Sou da Bikows Engenharia. Gostaria de falar sobre ${Utils.escJs(lead.titulo)}.')">WhatsApp</button>` : ''}
+          <button class="btn btn-primary btn-sm" onclick="Modal.close();Pipeline.openForm('${id}')">Editar</button>
           <button class="btn btn-ghost btn-sm" onclick="Modal.close()">Fechar</button>
         </div>
       `,
@@ -1534,7 +1533,7 @@ const Pipeline = (() => {
     if (!_EMAIL_TEMPLATES[activeKey]) activeKey = 'followup';
 
     Modal.open({
-      title: '📧 Modelos de E-mail / Mensagem',
+      title: 'Modelos de E-mail / Mensagem',
       size: 'modal-lg',
       body: `
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
@@ -1542,8 +1541,8 @@ const Pipeline = (() => {
         </div>
         <div id="etmpl_text" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:14px;font-size:13px;white-space:pre-wrap;min-height:150px;color:var(--text)">${Utils.escHtml((_EMAIL_TEMPLATES[activeKey]||_EMAIL_TEMPLATES.followup)(lead, clienteNome))}</div>
         <div style="display:flex;gap:8px;margin-top:10px">
-          <button class="btn btn-secondary" onclick="navigator.clipboard.writeText(document.getElementById('etmpl_text').textContent).then(()=>Toast.success('Copiado!'))">📋 Copiar</button>
-          ${lead.contato ? `<button class="btn btn-success" style="background:#25D366;border-color:#25D366;color:#fff" onclick="window.open('https://wa.me/55'+document.getElementById('etmpl_text').textContent.replace(/\\D/g,'').slice(-11)+'?text='+encodeURIComponent(document.getElementById('etmpl_text').textContent),'_blank')">📱 WhatsApp</button>` : ''}
+          <button class="btn btn-secondary" onclick="navigator.clipboard.writeText(document.getElementById('etmpl_text').textContent).then(()=>Toast.success('Copiado!'))">Copiar</button>
+          ${lead.contato ? `<button class="btn btn-success" style="background:#25D366;border-color:#25D366;color:#fff" onclick="window.open('https://wa.me/55'+document.getElementById('etmpl_text').textContent.replace(/\\D/g,'').slice(-11)+'?text='+encodeURIComponent(document.getElementById('etmpl_text').textContent),'_blank')">WhatsApp</button>` : ''}
         </div>
       `,
       saveLabel: null,
@@ -1613,16 +1612,16 @@ const Pipeline = (() => {
       const lead = DB.get('leads', leadId);
       if (!lead) return;
       Modal.open({
-        title: '🤝 Fechar Contrato',
+        title: 'Fechar Contrato',
         size: 'modal-sm',
         body: `
           <p class="text-sm mb-3">Este lead não tem proposta vinculada.</p>
           <div style="display:flex;flex-direction:column;gap:10px">
             <button class="btn btn-primary" onclick="Modal.close();Pipeline.criarPropostaLead('${leadId}')">
-              📄 Criar proposta primeiro e depois fechar
+              Criar proposta primeiro e depois fechar
             </button>
             <button class="btn btn-secondary" onclick="Modal.close();Pipeline._fecharSemProposta('${leadId}')">
-              ⚡ Fechar contrato diretamente (sem proposta)
+              Fechar contrato diretamente (sem proposta)
             </button>
           </div>
         `,
@@ -1670,7 +1669,7 @@ const Pipeline = (() => {
     const sugestao = lead.empresa || '';
 
     Modal.open({
-      title: '🏢 Qual é o cliente deste negócio?',
+      title: 'Qual é o cliente deste negócio?',
       body: `
         <div style="background:var(--warning-light);border:1px solid var(--warning-border);border-radius:var(--radius);padding:11px;margin-bottom:14px;font-size:12.5px;color:var(--warning)">
           Negócio ganho sem cliente na base não gera ficha, nem parque de equipamentos,
@@ -1741,17 +1740,17 @@ const Pipeline = (() => {
       : 'Nenhuma proposta vinculada ainda.';
 
     Modal.open({
-      title: '🎉 Negócio Ganho! Iniciar Contratação?',
+      title: 'Negócio Ganho! Iniciar Contratação?',
       size: 'modal-sm',
       body: `
         <div style="text-align:center;padding:10px 0 16px">
-          <div style="font-size:40px;margin-bottom:8px">🎉</div>
+          <div style="font-size:40px;margin-bottom:8px"></div>
           <div class="font-bold" style="font-size:16px">${Utils.escHtml(lead?.titulo||'')}</div>
           <div class="text-sm text-muted mt-1">${propInfo}</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px">
           <button class="btn btn-primary" onclick="Modal.close();Pipeline.abrirContratoLead('${leadId}')">
-            🤝 Abrir fluxo de contratação
+            Abrir fluxo de contratação
           </button>
           <button class="btn btn-secondary" onclick="Modal.close()">
             Fazer depois
@@ -1769,7 +1768,7 @@ const Pipeline = (() => {
     if (propostaExistente) {
       // Já tem proposta — apenas informa
       Toast.show(
-        `📄 Proposta <strong>${Utils.escHtml(propostaExistente.numero||'')}</strong> já vinculada a este lead.`,
+        `Proposta <strong>${Utils.escHtml(propostaExistente.numero||'')}</strong> já vinculada a este lead.`,
         4000
       );
       return;
@@ -1780,7 +1779,7 @@ const Pipeline = (() => {
     if (!proposta) return;
     // Toast com o número reservado + link para abrir e preencher
     Toast.success(
-      `📋 Número <strong>${Utils.escHtml(proposta.numero)}</strong> reservado para ` +
+      `Número <strong>${Utils.escHtml(proposta.numero)}</strong> reservado para ` +
       `"<strong>${Utils.escHtml(lead?.titulo||'')}</strong>". ` +
       `<a href="#" onclick="Propostas.openForm('${proposta.id}');return false;" style="color:#fff;text-decoration:underline;font-weight:600">` +
       `Preencher proposta →</a>`,
@@ -1796,7 +1795,7 @@ const Pipeline = (() => {
     const codigo = Utils.proximoNumero(Utils.SERIE_PROJETO(), Utils.FONTES_PRJ, 3);
     const respOpts = cfg.responsaveis.map(r => `<option value="${Utils.escHtml(r)}" ${lead.responsavel===r?'selected':''}>${Utils.escHtml(r)}</option>`).join('');
     Modal.open({
-      title: '📋 Criar Projeto a partir do Lead',
+      title: 'Criar Projeto a partir do Lead',
       size: 'modal-lg',
       body: `
         <div style="background:var(--primary-light);padding:12px;border-radius:var(--radius);margin-bottom:16px;border-left:3px solid var(--primary)">
@@ -1879,7 +1878,7 @@ const Pipeline = (() => {
     const d30 = new Date(); d30.setDate(d30.getDate() + 30);
 
     Modal.open({
-      title: `💰 Gerar Financeiro — ${Utils.escHtml(Utils.truncate(lead.titulo || '', 40))}`,
+      title: `Gerar Financeiro — ${Utils.escHtml(Utils.truncate(lead.titulo || '', 40))}`,
       body: `
         <p class="text-sm text-muted mb-3">Cria o recebível com as parcelas no Financeiro, vinculado ao cliente.</p>
         <div class="form-row">
@@ -1892,7 +1891,7 @@ const Pipeline = (() => {
         </div>
         <div class="text-xs text-muted">As parcelas seguintes vencem de 30 em 30 dias (mensal). Você pode ajustar depois em Financeiro → Contas a Receber.</div>
       `,
-      saveLabel: '✅ Criar Recebível',
+      saveLabel: 'Criar Recebível',
       saveCb: () => {
         const valor = Utils.parseMoney(document.getElementById('grValor').value);
         if (!valor) { Toast.error('Valor inválido — use o formato 1500,00'); return; }
@@ -1919,7 +1918,7 @@ const Pipeline = (() => {
         });
         DB.update('leads', leadId, { valorFechado: valor });
         Modal.close();
-        Toast.success(`💰 Recebível criado: ${nParc}x — 1ª parcela em ${Utils.formatDate(venc1)}`);
+        Toast.success(`Recebível criado: ${nParc}x — 1ª parcela em ${Utils.formatDate(venc1)}`);
       },
     });
   }
@@ -1986,7 +1985,7 @@ const Pipeline = (() => {
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Origem do Lead 📡</label>
+            <label class="form-label">Origem do Lead </label>
             <select class="form-control" id="fOrigem" onchange="Pipeline._previewOrigem(this)">
               ${origens.map(o => `<option value="${o}" ${lead?.origemLead===o?'selected':''}>${_origemIcon(o)} ${o||'— Selecionar —'}</option>`).join('')}
             </select>
@@ -2008,7 +2007,7 @@ const Pipeline = (() => {
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label">Telefone / WhatsApp do Contato 💬</label>
+          <label class="form-label">Telefone / WhatsApp do Contato </label>
           <input class="form-control" id="fContato" value="${Utils.escHtml(lead?.contato||'')}" placeholder="(XX) XXXXX-XXXX" oninput="Utils.autoFormatPhone(this)">
         </div>
         ${Utils.maisDetalhes(`
@@ -2051,7 +2050,7 @@ const Pipeline = (() => {
 
         <!-- SEÇÃO CAMPANHA GOOGLE ADS (exibida só quando origem = Tráfego Pago) -->
         <div id="campanhaTrafegoSection" style="display:${lead?.origemLead==='Tráfego Pago'?'block':'none'};background:var(--teal-light);border:1px solid #99f6e4;border-radius:var(--radius);padding:14px;margin-top:8px">
-          <div class="form-label" style="color:#0d9488;margin-bottom:8px">🎯 GOOGLE ADS — Campanha</div>
+          <div class="form-label" style="color:#0d9488;margin-bottom:8px">GOOGLE ADS — Campanha</div>
           <div class="form-group">
             <label class="form-label">Campanha vinculada</label>
             <select class="form-control" id="fCampanhaId">
@@ -2067,7 +2066,7 @@ const Pipeline = (() => {
         <!-- SEÇÃO LICITAÇÃO (exibida só quando origem = Licitação Pública) -->
         <div id="licitacaoSection" style="display:${lead?.origemLead==='Licitação Pública'?'block':'none'}">
           <div style="background:#f0fdfa;border:1px solid #0f766e44;border-radius:var(--radius);padding:14px;margin-top:4px">
-            <div style="font-weight:700;font-size:14px;color:#0f766e;margin-bottom:12px">🏛 Dados da Licitação</div>
+            <div style="font-weight:700;font-size:14px;color:#0f766e;margin-bottom:12px">Dados da Licitação</div>
             <div class="form-row">
               <div class="form-group" style="flex:2">
                 <label class="form-label">Nº do Edital / Processo *</label>
@@ -2093,7 +2092,7 @@ const Pipeline = (() => {
             </div>
             <div class="form-row">
               <div class="form-group">
-                <label class="form-label">Data Limite para Proposta ⏱</label>
+                <label class="form-label">Data Limite para Proposta </label>
                 <input class="form-control" id="fLicDataEntrega" type="date" value="${lead?.licitacao?.dataEntrega||''}">
                 <div class="text-xs text-muted mt-1">Gera alerta automático no card</div>
               </div>
@@ -2344,7 +2343,7 @@ const Pipeline = (() => {
     const leadsAtivos = allLeads.filter(l => !['fechado_ganho','executado','fechado_perdido'].includes(l.status));
 
     if (tipo === 'sem_proxima_acao') {
-      title = '⚠ Leads ativos sem próxima ação';
+      title = 'Leads ativos sem próxima ação';
       items = _semProximaAcao().sort((a, b) => (b.valorEstimado || 0) - (a.valorEstimado || 0));
       cols = ['Lead', 'Etapa', 'Valor', 'Marcar ação para'];
       rowFn = l => {
@@ -2467,7 +2466,7 @@ const Pipeline = (() => {
     const canalMaisLeads = rows[0]?.canal || '—';
 
     Modal.open({
-      title: '📡 Leads por Canal de Origem',
+      title: 'Leads por Canal de Origem',
       size: 'modal-lg',
       saveLabel: null,
       body: `
@@ -2529,13 +2528,13 @@ const Pipeline = (() => {
               <td style="text-align:right;color:#10b981;font-weight:700">${Utils.formatCurrency(r.valorFechado)}</td>
             </tr>`).join('')}
             ${semOrigem.length ? `<tr style="opacity:.6">
-              <td><span style="font-size:11px;color:var(--text-muted)">❓ Sem origem</span></td>
+              <td><span style="font-size:11px;color:var(--text-muted)">Sem origem</span></td>
               <td style="text-align:center">${semOrigem.length}</td>
               <td colspan="5" class="text-xs text-muted">Preencha o campo Origem nos leads</td>
             </tr>` : ''}
           </tbody>
         </table>
-        ${semOrigem.length ? `<div class="text-xs text-muted mt-3">⚠ ${semOrigem.length} lead(s) sem canal de origem preenchido. Edite-os para melhorar a análise.</div>` : ''}
+        ${semOrigem.length ? `<div class="text-xs text-muted mt-3">${semOrigem.length} lead(s) sem canal de origem preenchido. Edite-os para melhorar a análise.</div>` : ''}
       `,
     });
   }
@@ -2568,7 +2567,7 @@ const Pipeline = (() => {
     }
 
     Modal.open({
-      title: `♻️ Reativar Leads Perdidos — ${perdidos.length} leads`,
+      title: `Reativar Leads Perdidos — ${perdidos.length} leads`,
       size: 'modal-lg',
       body: `
         <div style="margin-bottom:12px;padding:10px;background:#ecfdf5;border-radius:var(--radius);border-left:3px solid #10b981">
@@ -2591,8 +2590,8 @@ const Pipeline = (() => {
                 <td class="text-xs">${Utils.escHtml(l.responsavel || '—')}</td>
                 <td>
                   <div style="display:flex;gap:4px">
-                    <button class="btn btn-xs btn-primary" onclick="Pipeline._reativarLead('${l.id}')">📞 Reativar</button>
-                    <button class="btn btn-xs btn-danger" onclick="Pipeline._arquivarLead('${l.id}')">🗑 Arquivar</button>
+                    <button class="btn btn-xs btn-primary" onclick="Pipeline._reativarLead('${l.id}')">Reativar</button>
+                    <button class="btn btn-xs btn-danger" onclick="Pipeline._arquivarLead('${l.id}')">Arquivar</button>
                   </div>
                 </td>
               </tr>`;
@@ -2643,7 +2642,7 @@ const Pipeline = (() => {
     var tmpl = templates[novoStatus];
     if (!tmpl) return;
     DB.create('atividades', Object.assign({}, tmpl, { status: 'pendente', clienteId: '' }));
-    Toast.success('📌 Atividade criada: ' + tmpl.titulo);
+    Toast.success('Atividade criada: ' + tmpl.titulo);
     if (typeof App !== 'undefined') App.updateNotifBadge();
   }
 

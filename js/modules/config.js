@@ -14,7 +14,7 @@ const Config = (() => {
       <div class="grid-2">
         <!-- Dados da Empresa -->
         <div class="card">
-          <div class="card-header"><div class="card-title">🏢 Dados da Empresa</div></div>
+          <div class="card-header"><div class="card-title">Dados da Empresa</div></div>
           <div class="card-body">
             <div class="form-group">
               <label class="form-label">Nome da Empresa</label>
@@ -40,7 +40,7 @@ const Config = (() => {
 
         <!-- Usuário -->
         <div class="card">
-          <div class="card-header"><div class="card-title">👤 Meu Perfil</div></div>
+          <div class="card-header"><div class="card-title">Meu Perfil</div></div>
           <div class="card-body">
             <div class="form-group">
               <label class="form-label">Nome</label>
@@ -57,7 +57,7 @@ const Config = (() => {
         <!-- Responsáveis -->
         <div class="card">
           <div class="card-header">
-            <div class="card-title">👥 Responsáveis / Equipe</div>
+            <div class="card-title">Responsáveis / Equipe</div>
             <button class="btn btn-sm btn-secondary" onclick="Config.addResponsavel()">+ Adicionar</button>
           </div>
           <div class="card-body">
@@ -65,7 +65,7 @@ const Config = (() => {
               ${(cfg.responsaveis||[]).map((r,i) => `
                 <div class="parcela-row" data-idx="${i}">
                   <span class="flex-1 font-bold text-sm">${Utils.escHtml(r)}</span>
-                  <button class="btn btn-xs btn-danger" onclick="Config.removeResponsavel(${i})">✕</button>
+                  <button class="btn btn-xs btn-danger" onclick="Config.removeResponsavel(${i})"></button>
                 </div>
               `).join('')}
             </div>
@@ -76,7 +76,7 @@ const Config = (() => {
         <!-- Segmentos -->
         <div class="card">
           <div class="card-header">
-            <div class="card-title">🏭 Segmentos de Mercado</div>
+            <div class="card-title">Segmentos de Mercado</div>
             <button class="btn btn-sm btn-secondary" onclick="Config.addSegmento()">+ Adicionar</button>
           </div>
           <div class="card-body">
@@ -84,7 +84,7 @@ const Config = (() => {
               ${(cfg.segmentos||[]).map((s,i) => `
                 <div class="parcela-row" data-idx="${i}">
                   <span class="flex-1 font-bold text-sm">${Utils.escHtml(s)}</span>
-                  <button class="btn btn-xs btn-danger" onclick="Config.removeSegmento(${i})">✕</button>
+                  <button class="btn btn-xs btn-danger" onclick="Config.removeSegmento(${i})"></button>
                 </div>
               `).join('')}
             </div>
@@ -94,7 +94,7 @@ const Config = (() => {
         <!-- Serviços -->
         <div class="card col-span-2">
           <div class="card-header">
-            <div class="card-title">🔧 Serviços Oferecidos</div>
+            <div class="card-title">Serviços Oferecidos</div>
             <button class="btn btn-sm btn-secondary" onclick="Config.addServico()">+ Adicionar</button>
           </div>
           <div class="card-body">
@@ -102,7 +102,7 @@ const Config = (() => {
               ${(cfg.servicos||[]).map((s,i) => `
                 <div style="display:flex;align-items:center;gap:6px;background:var(--bg);padding:6px 10px;border-radius:100px;border:1px solid var(--border)">
                   <span class="text-sm font-bold">${Utils.escHtml(s)}</span>
-                  <button class="btn btn-xs btn-danger" style="padding:1px 5px;border-radius:100px" onclick="Config.removeServico(${i})">✕</button>
+                  <button class="btn btn-xs btn-danger" style="padding:1px 5px;border-radius:100px" onclick="Config.removeServico(${i})"></button>
                 </div>
               `).join('')}
             </div>
@@ -112,7 +112,7 @@ const Config = (() => {
         <!-- Perfis de Usuário -->
         <div class="card col-span-2">
           <div class="card-header">
-            <div class="card-title">🔐 Perfis de Acesso da Equipe</div>
+            <div class="card-title">Perfis de Acesso da Equipe</div>
             <button class="btn btn-sm btn-secondary" onclick="Config.addUsuarioPerfil()">+ Adicionar Usuário</button>
           </div>
           <div class="card-body">
@@ -130,7 +130,7 @@ const Config = (() => {
         <!-- Templates de Proposta -->
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📋 Templates de Proposta</div>
+            <div class="card-title">Templates de Proposta</div>
             <button class="btn btn-sm btn-secondary" onclick="Config.addTemplateProposta()">+ Novo Template</button>
           </div>
           <div class="card-body" id="listaTemplatesPropostas">
@@ -140,7 +140,7 @@ const Config = (() => {
 
         <!-- Regime Tributário -->
         <div class="card">
-          <div class="card-header"><div class="card-title">📊 Configurações Financeiras</div></div>
+          <div class="card-header"><div class="card-title">Configurações Financeiras</div></div>
           <div class="card-body">
             <div class="form-group">
               <label class="form-label">Regime Tributário</label>
@@ -159,7 +159,7 @@ const Config = (() => {
 
         <!-- Precificação: a base de todo preço de hora -->
         <div class="card">
-          <div class="card-header"><div class="card-title">⏱ Precificação e custo/hora</div></div>
+          <div class="card-header"><div class="card-title">Precificação e custo/hora</div></div>
           <div class="card-body">
             <p class="text-sm text-muted mb-3">
               Estes quatro parâmetros definem o custo e o preço da hora de toda a equipe, e por consequência
@@ -205,29 +205,29 @@ const Config = (() => {
 
         <!-- Faxina do sistema -->
         <div class="card">
-          <div class="card-header"><div class="card-title">🧹 Faxina do sistema</div></div>
+          <div class="card-header"><div class="card-title">Faxina do sistema</div></div>
           <div class="card-body">
             <p class="text-sm text-muted mb-3">Varredura em nove pontos que sujam o número do mês: negócio ganho que nunca virou serviço, proposta vencida ainda contando como aberta, equipamento que nunca vai avisar vencimento, vínculo apontando para registro apagado. <strong>Ela nunca apaga nada</strong>: desvincula, acerta campo que o próprio sistema calcula, e aponta o que depende da sua decisão.</p>
-            <button class="btn btn-primary" onclick="App.navigate('faxina')">🧹 Abrir a faxina</button>
+            <button class="btn btn-primary" onclick="App.navigate('faxina')">Abrir a faxina</button>
           </div>
         </div>
 
         <!-- Backup e Restauração (consolidado) -->
         <div class="card">
-          <div class="card-header"><div class="card-title">💾 Backup e Restauração</div></div>
+          <div class="card-header"><div class="card-title">Backup e Restauração</div></div>
           <div class="card-body">
             <p class="text-sm text-muted mb-3">Exporte um backup completo de todos os dados do CRM ou restaure a partir de um arquivo anterior. Dados são sincronizados com o Supabase.</p>
             <div class="flex gap-2 mb-3" style="flex-wrap:wrap">
-              <button class="btn btn-primary" onclick="Config.exportBackup()">📥 Baixar Backup Completo</button>
+              <button class="btn btn-primary" onclick="Config.exportBackup()">Baixar Backup Completo</button>
               <label class="btn btn-secondary" style="cursor:pointer">
-                📤 Restaurar Backup
+                Restaurar Backup
                 <input type="file" accept=".json" style="display:none" onchange="Config.importBackup(event)">
               </label>
-              <button class="btn btn-danger" onclick="Config.resetData()">🗑 Limpar Todos os Dados</button>
+              <button class="btn btn-danger" onclick="Config.resetData()">Limpar Todos os Dados</button>
             </div>
             <div class="text-xs text-muted">
               Último backup: <span id="lastBackupDate">—</span><br>
-              ⚠ <strong>Exporte regularmente!</strong> O reset apaga dados sem recuperação.
+              <strong>Exporte regularmente!</strong> O reset apaga dados sem recuperação.
             </div>
           </div>
         </div>
@@ -235,12 +235,12 @@ const Config = (() => {
         <!-- Log de Auditoria -->
         <div class="card" style="grid-column:1/-1">
           <div class="card-header">
-            <div class="card-title">🔍 Log de Auditoria</div>
+            <div class="card-title">Log de Auditoria</div>
             <div style="display:flex;gap:8px;align-items:center">
               <input class="form-control" style="max-width:200px;font-size:12px"
                 placeholder="Filtrar por entidade ou resumo..."
                 id="auditSearch" oninput="Config.filterAudit(this.value)">
-              <button class="btn btn-xs btn-secondary" onclick="Config.clearAudit()">🗑 Limpar</button>
+              <button class="btn btn-xs btn-secondary" onclick="Config.clearAudit()">Limpar</button>
             </div>
           </div>
           <div class="card-body" style="padding:0;max-height:320px;overflow-y:auto" id="auditLogContainer">
@@ -250,7 +250,7 @@ const Config = (() => {
 
         <!-- Notificações -->
         <div class="card" style="grid-column:1/-1;">
-          <div class="card-header"><div class="card-title">🔔 Notificações e Lembretes</div></div>
+          <div class="card-header"><div class="card-title">Notificações e Lembretes</div></div>
           <div class="card-body">
             <div class="grid-2" style="gap:16px;">
               <div>
@@ -258,15 +258,15 @@ const Config = (() => {
                 <div style="display:flex;flex-direction:column;gap:10px;">
                   <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
                     <input type="checkbox" id="cfgNotifBrowser" ${(cfg.notificacoes?.browser!==false)?'checked':''}>
-                    <span class="text-sm"><strong>🖥 Navegador (push)</strong> — notifica mesmo com app em background</span>
+                    <span class="text-sm"><strong>Navegador (push)</strong> — notifica mesmo com app em background</span>
                   </label>
                   <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
                     <input type="checkbox" id="cfgNotifInApp" ${(cfg.notificacoes?.inApp!==false)?'checked':''}>
-                    <span class="text-sm"><strong>🔔 In-app</strong> — toast visual ao usar o CRM</span>
+                    <span class="text-sm"><strong>In-app</strong> — toast visual ao usar o CRM</span>
                   </label>
                   <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
                     <input type="checkbox" id="cfgNotifEmail" ${cfg.notificacoes?.email?'checked':''} onchange="Config.toggleEmailDest()">
-                    <span class="text-sm"><strong>📧 E-mail</strong> — resumo diário (requer configuração)</span>
+                    <span class="text-sm"><strong>E-mail</strong> — resumo diário (requer configuração)</span>
                   </label>
                   <div class="form-group" id="emailDestGrp" style="${cfg.notificacoes?.email?'':'display:none'}">
                     <label class="form-label">E-mail de destino</label>
@@ -278,13 +278,13 @@ const Config = (() => {
                 <div class="detail-label mb-2">Antecedência por tipo (dias)</div>
                 <div style="display:flex;flex-direction:column;gap:8px;">
                   ${[
-                    ['atividades','📋 Atividades',1],
-                    ['reunioes','🤝 Reuniões',1],
-                    ['leads','💼 Follow-ups',0],
-                    ['parcelas','💰 Parcelas',3],
-                    ['licitacoes','🏛 Licitações',3],
-                    ['marketing','📢 Posts marketing',1],
-                    ['contasPagar','💸 Contas a pagar',3],
+                    ['atividades','Atividades',1],
+                    ['reunioes','Reuniões',1],
+                    ['leads','Follow-ups',0],
+                    ['parcelas','Parcelas',3],
+                    ['licitacoes','Licitações',3],
+                    ['marketing','Posts marketing',1],
+                    ['contasPagar','Contas a pagar',3],
                   ].map(([key,label,def]) => `
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
                       <span class="text-sm">${label}</span>
@@ -298,15 +298,15 @@ const Config = (() => {
               </div>
             </div>
             <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
-              <button class="btn btn-primary" onclick="Config.saveNotificacoes()">💾 Salvar configurações</button>
-              <button class="btn btn-ghost" onclick="Notifications.requestPermission()">🖥 Ativar push no navegador</button>
-              <button class="btn btn-ghost" onclick="Notifications.checkAll()">🔄 Verificar lembretes agora</button>
-              <button class="btn btn-secondary" onclick="Notifications.sendTestEmail()" title="Dispara o e-mail diário agora para testar">📧 Testar e-mail</button>
+              <button class="btn btn-primary" onclick="Config.saveNotificacoes()">Salvar configurações</button>
+              <button class="btn btn-ghost" onclick="Notifications.requestPermission()">Ativar push no navegador</button>
+              <button class="btn btn-ghost" onclick="Notifications.checkAll()">Verificar lembretes agora</button>
+              <button class="btn btn-secondary" onclick="Notifications.sendTestEmail()" title="Dispara o e-mail diário agora para testar">Testar e-mail</button>
             </div>
             <div style="margin-top:14px;padding:12px 16px;background:var(--surface-2);border-radius:var(--radius);border:1px solid var(--border);font-size:12px;color:var(--text-muted)">
-              📅 <strong>Agendamentos automáticos:</strong>
+              <strong>Agendamentos automáticos:</strong>
               Resumo diário <strong>08h</strong> (seg–dom) · Relatório semanal <strong>segunda às 08h</strong> · Alertas urgentes <strong>07h</strong> (seg–sex, somente se houver itens críticos).<br>
-              ⚙️ Requer a <strong>RESEND_API_KEY</strong> configurada nos segredos do Supabase para funcionar.
+              Requer a <strong>RESEND_API_KEY</strong> configurada nos segredos do Supabase para funcionar.
             </div>
           </div>
         </div>
@@ -314,7 +314,7 @@ const Config = (() => {
         <!-- Google Calendar -->
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📅 Google Calendar</div>
+            <div class="card-title">Google Calendar</div>
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.9rem;font-weight:500">
               <input type="checkbox" id="gcalEnabledToggle" ${DB.getConfig()?.gcalEnabled ? 'checked' : ''}
                 onchange="Config.toggleGcal(this.checked)"
@@ -332,7 +332,7 @@ const Config = (() => {
 
         <!-- Atalhos de teclado -->
         <div class="card">
-          <div class="card-header"><div class="card-title">⌨ Atalhos de Teclado</div></div>
+          <div class="card-header"><div class="card-title">Atalhos de Teclado</div></div>
           <div class="card-body">
             <div class="detail-grid">
               <div class="detail-field"><div class="detail-label"><kbd class="shortcut-hint">N</kbd></div><div class="detail-value text-sm">Novo item na tela atual</div></div>
@@ -684,9 +684,9 @@ const Config = (() => {
       return '<div class="empty-state" style="padding:24px"><div class="empty-sub">Nenhum registro de auditoria ainda.</div></div>';
     }
 
-    const opIcon  = { create: '✅', update: '✏️', delete: '🗑' };
+    const opIcon  = { create: '+', update: '~', delete: 'x' };
     const opColor = { create: '#10b981', update: '#3b82f6', delete: '#ef4444' };
-    const entIcon = { leads:'💼', clientes:'🏢', projetos:'🔧', propostas:'📄', contratos:'📋', licitacoes:'🏛', atividades:'📌' };
+    const entIcon = { leads:'L', clientes:'C', projetos:'P', propostas:'PR', contratos:'CT', licitacoes:'LC', atividades:'AT' };
 
     return `
       <table class="tbl">
@@ -697,7 +697,7 @@ const Config = (() => {
             const dataHora = dt.toLocaleDateString('pt-BR') + ' ' + dt.toLocaleTimeString('pt-BR', {hour:'2-digit',minute:'2-digit'});
             const cor   = opColor[l.op] || '#94a3b8';
             const icone = opIcon[l.op]  || '•';
-            const entIcn = entIcon[l.entidade] || '📦';
+            const entIcn = entIcon[l.entidade] || '·';
             return `<tr>
               <td class="text-xs text-muted" style="font-family:var(--font-mono)">${dataHora}</td>
               <td><span style="font-size:11px;font-weight:700;color:${cor};background:${cor}18;padding:2px 6px;border-radius:99px">${icone} ${l.op}</span></td>
@@ -778,8 +778,8 @@ const Config = (() => {
             <div class="text-xs text-muted">${Utils.escHtml(u.email||'—')}</div>
           </div>
           <span style="font-size:11px;font-weight:700;padding:2px 10px;border-radius:99px;background:${role.cor}20;color:${role.cor};border:1px solid ${role.cor}44">${role.label}</span>
-          <button class="btn btn-xs btn-secondary" onclick="Config.editUsuarioPerfil(${i})">✏</button>
-          <button class="btn btn-xs btn-danger" onclick="Config.removeUsuarioPerfil(${i})">✕</button>
+          <button class="btn btn-xs btn-secondary" onclick="Config.editUsuarioPerfil(${i})"></button>
+          <button class="btn btn-xs btn-danger" onclick="Config.removeUsuarioPerfil(${i})"></button>
         </div>`;
     }).join('');
   }
@@ -853,8 +853,8 @@ const Config = (() => {
           <div class="font-bold text-sm">${Utils.escHtml(t.nome)}</div>
           <div class="text-xs text-muted">${t.formaPagamento ? `Pgto: ${Utils.escHtml(t.formaPagamento)}` : ''} ${t.prazoExecucao ? `· Prazo: ${Utils.escHtml(t.prazoExecucao)}` : ''}</div>
         </div>
-        <button class="btn btn-xs btn-secondary" onclick="Config.editTemplateProposta(${i})">✏ Editar</button>
-        <button class="btn btn-xs btn-danger" onclick="Config.removeTemplateProposta(${i})">🗑</button>
+        <button class="btn btn-xs btn-secondary" onclick="Config.editTemplateProposta(${i})">Editar</button>
+        <button class="btn btn-xs btn-danger" onclick="Config.removeTemplateProposta(${i})">Excluir</button>
       </div>`).join('');
   }
 

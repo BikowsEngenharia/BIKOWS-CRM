@@ -38,11 +38,11 @@ const MemoriaPreco = (() => {
   ]);
 
   const ORIGENS = {
-    projeto:  { rotulo: 'Serviço concluído',  icone: '🏁', peso: 3, cor: '#10b981' },
-    aprovada: { rotulo: 'Proposta aprovada',  icone: '✅', peso: 2, cor: '#1D4F8C' },
-    recusada: { rotulo: 'Proposta recusada',  icone: '❌', peso: 1, cor: '#C42B2B' },
-    enviada:  { rotulo: 'Proposta enviada',   icone: '📤', peso: 1, cor: '#f59e0b' },
-    catalogo: { rotulo: 'Tabela do catálogo', icone: '📘', peso: 0, cor: '#64748b' },
+    projeto:  { rotulo: 'Serviço concluído',  icone: '', peso: 3, cor: '#10b981' },
+    aprovada: { rotulo: 'Proposta aprovada',  icone: '', peso: 2, cor: '#1D4F8C' },
+    recusada: { rotulo: 'Proposta recusada',  icone: '', peso: 1, cor: '#C42B2B' },
+    enviada:  { rotulo: 'Proposta enviada',   icone: '', peso: 1, cor: '#f59e0b' },
+    catalogo: { rotulo: 'Tabela do catálogo', icone: '', peso: 0, cor: '#64748b' },
   };
 
   /* ---------- semelhança ---------- */
@@ -262,7 +262,7 @@ const MemoriaPreco = (() => {
     _ultimoTexto = texto || '';
     _aoEscolher = typeof aoEscolher === 'function' ? aoEscolher : null;
     Modal.open({
-      title: '💡 O que já cobrei por isso',
+      title: 'O que já cobrei por isso',
       size: 'modal-lg',
       body: `
         <div class="form-group">
@@ -340,7 +340,7 @@ const MemoriaPreco = (() => {
   function botao(idCampoTexto, idCampoValor) {
     return `<button type="button" class="btn btn-xs btn-secondary"
       onclick="MemoriaPreco.abrirDoCampo('${Utils.escJs(idCampoTexto)}'${idCampoValor ? `,'${Utils.escJs(idCampoValor)}'` : ''})"
-      title="Ver o que já foi cobrado em serviço parecido">💡 Já cobrei quanto?</button>`;
+      title="Ver o que já foi cobrado em serviço parecido">Já cobrei quanto?</button>`;
   }
 
   function abrirDoCampo(idTexto, idValor) {

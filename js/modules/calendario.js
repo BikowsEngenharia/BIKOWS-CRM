@@ -46,7 +46,7 @@ const Calendario = (() => {
     // ── Atividades ────────────────────────────────────────────────────────
     DB.getAll('atividades').forEach(a => {
       if (!a.data) return;
-      const tipo = (Utils.ATIV_TIPO && Utils.ATIV_TIPO[a.tipo]) || { icon: '📌', label: a.tipo || 'Atividade' };
+      const tipo = (Utils.ATIV_TIPO && Utils.ATIV_TIPO[a.tipo]) || { icon: '', label: a.tipo || 'Atividade' };
 
       // Sufixo de horário para chips
       let timeSuffix = '';
@@ -87,7 +87,7 @@ const Calendario = (() => {
       } else {
         // Evento de dia único (com ou sem horário)
         const label = a.diaInteiro
-          ? `${tipo.icon} 📅 ${titulo}`
+          ? `${tipo.icon} ${titulo}`
           : `${tipo.icon}${timeSuffix} ${titulo}`;
         addEvent(a.data, { ...baseEvent, label });
       }
@@ -102,7 +102,7 @@ const Calendario = (() => {
       addEvent(v.data, {
         type: 'visita', color: '#fff', bg: v.status === 'realizada' ? '#0f766e' : '#0891b2',
         entityId: v.id, entityType: 'visitas', raw: v,
-        label: `🏭${hora} ${Utils.escHtml(v.numero || 'Visita')} · ${Utils.escHtml(Utils.truncate(Utils.getClientName(v.clienteId), 18))}`,
+        label: `${hora} ${Utils.escHtml(v.numero || 'Visita')} · ${Utils.escHtml(Utils.truncate(Utils.getClientName(v.clienteId), 18))}`,
       });
     });
 
@@ -112,7 +112,7 @@ const Calendario = (() => {
       if (['fechado_ganho','executado','fechado_perdido'].includes(l.status)) return;
       addEvent(l.dataProximaAcao, {
         type: 'followup',
-        label: `🔵 ${Utils.escHtml(l.titulo || 'Lead')}`,
+        label: `${Utils.escHtml(l.titulo || 'Lead')}`,
         color: '#fff',
         bg: '#2563eb',
         entityId: l.id,
@@ -127,7 +127,7 @@ const Calendario = (() => {
       if (['aprovada','recusada','reprovada','cancelada'].includes(p.status)) return;
       addEvent(p.validade, {
         type: 'proposta',
-        label: `📄 ${Utils.escHtml(p.titulo || p.numero || 'Proposta')}`,
+        label: `${Utils.escHtml(p.titulo || p.numero || 'Proposta')}`,
         color: '#fff',
         bg: '#ea580c',
         entityId: p.id,
@@ -145,7 +145,7 @@ const Calendario = (() => {
         const nearDue = !overdue && Utils.daysUntil(parc.vencimento) <= 3;
         addEvent(parc.vencimento, {
           type: 'parcela',
-          label: `💰 ${Utils.escHtml(r.descricao || 'Parcela')} — ${Utils.formatCurrency(parc.valor)}`,
+          label: `${Utils.escHtml(r.descricao || 'Parcela')} — ${Utils.formatCurrency(parc.valor)}`,
           color: '#fff',
           bg: overdue ? '#dc2626' : nearDue ? '#d97706' : '#f59e0b',
           entityId: r.id,
@@ -161,7 +161,7 @@ const Calendario = (() => {
       if (['concluido','cancelado'].includes(p.status)) return;
       addEvent(p.prazo, {
         type: 'projeto',
-        label: `🏗 ${Utils.escHtml(p.titulo || p.codigo || 'Projeto')}`,
+        label: `${Utils.escHtml(p.titulo || p.codigo || 'Projeto')}`,
         color: '#fff',
         bg: '#059669',
         entityId: p.id,
@@ -176,7 +176,7 @@ const Calendario = (() => {
       .forEach(l => {
         addEvent(l.dataAbertura, {
           type: 'licitacao',
-          label: `🏛 ${Utils.escHtml(l.numero || 'Licitação')}`,
+          label: `${Utils.escHtml(l.numero || 'Licitação')}`,
           color: '#fff',
           bg: '#0f766e',
           entityId: l.id,
@@ -189,8 +189,8 @@ const Calendario = (() => {
     if (typeof GoogleCal !== 'undefined') {
       GoogleCal.getImportedEvents().forEach(ev => {
         const label = ev.isAllDay
-          ? `🗓 ${Utils.escHtml(ev.summary)}`
-          : `🗓 ${ev.timeLabel ? ev.timeLabel + ' ' : ''}${Utils.escHtml(ev.summary)}`;
+          ? `${Utils.escHtml(ev.summary)}`
+          : `${ev.timeLabel ? ev.timeLabel + ' ' : ''}${Utils.escHtml(ev.summary)}`;
         addEvent(ev.dateStr, {
           type:       'gcal',
           label,
@@ -283,7 +283,7 @@ const Calendario = (() => {
 
       let actionBtn = '';
       if (ev.type === 'atividade') {
-        actionBtn = `<button class="btn btn-sm btn-secondary" onclick="Atividades.openForm('${ev.entityId}');Modal.close()">✏ Editar</button>`;
+        actionBtn = `<button class="btn btn-sm btn-secondary" onclick="Atividades.openForm('${ev.entityId}');Modal.close()">Editar</button>`;
       } else if (ev.type === 'followup') {
         actionBtn = `<button class="btn btn-sm btn-secondary" onclick="App.navigate('pipeline');Modal.close()">→ Pipeline</button>`;
       } else if (ev.type === 'proposta') {
@@ -309,10 +309,10 @@ const Calendario = (() => {
             ${clienteNome ? `<div class="text-xs text-muted mt-1">Cliente: ${clienteNome}</div>` : ''}
             ${ev.raw && ev.raw.diaInteiro
               ? (ev.raw.dataFim && ev.raw.dataFim !== ev.raw.data
-                ? `<div class="text-xs text-muted">📅 ${Utils.formatDate(ev.raw.data)} → ${Utils.formatDate(ev.raw.dataFim)}</div>`
-                : `<div class="text-xs text-muted">📅 Dia inteiro</div>`)
+                ? `<div class="text-xs text-muted">${Utils.formatDate(ev.raw.data)} → ${Utils.formatDate(ev.raw.dataFim)}</div>`
+                : `<div class="text-xs text-muted">Dia inteiro</div>`)
               : (ev.raw && ev.raw.hora
-                ? `<div class="text-xs text-muted">🕐 ${ev.raw.hora}${ev.raw.horaFim ? ` – ${ev.raw.horaFim}` : ''}</div>`
+                ? `<div class="text-xs text-muted">${ev.raw.hora}${ev.raw.horaFim ? ` – ${ev.raw.horaFim}` : ''}</div>`
                 : '')
             }
             ${ev.raw && ev.raw.status ? `<div class="text-xs text-muted">Status: ${Utils.escHtml(ev.raw.status)}</div>` : ''}
@@ -323,7 +323,7 @@ const Calendario = (() => {
     }).join('');
 
     Modal.open({
-      title: `📅 ${dateLabel}`,
+      title: `${dateLabel}`,
       size: 'md',
       body: `
         <div style="max-height:60vh;overflow-y:auto">
@@ -333,7 +333,7 @@ const Calendario = (() => {
         </div>
         <div style="margin-top:16px;display:flex;gap:8px">
           <button class="btn btn-primary btn-sm" onclick="Atividades.openForm(null,'${dateStr}')">+ Nova Atividade</button>
-          <button class="btn btn-secondary btn-sm" onclick="Atividades.openForm(null,'${dateStr}');document.getElementById('faDiaInteiro').checked=true;Atividades._toggleDiaInteiro(true)">📅 Dia inteiro</button>
+          <button class="btn btn-secondary btn-sm" onclick="Atividades.openForm(null,'${dateStr}');document.getElementById('faDiaInteiro').checked=true;Atividades._toggleDiaInteiro(true)">Dia inteiro</button>
         </div>
       `,
     });
@@ -457,19 +457,19 @@ const Calendario = (() => {
           <div class="kpi-label">Eventos no Mês</div>
           <div class="kpi-value">${totalEventos}</div>
           <div class="kpi-sub">${labelMesAno(year, month)}</div>
-          <div class="kpi-icon">📅</div>
+          <div class="kpi-icon"></div>
         </div>
         <div class="kpi-card" style="--kpi-color:#f59e0b">
           <div class="kpi-label">Atividades Pendentes</div>
           <div class="kpi-value">${pendentes}</div>
           <div class="kpi-sub">no mês atual</div>
-          <div class="kpi-icon">⏳</div>
+          <div class="kpi-icon"></div>
         </div>
         <div class="kpi-card" style="--kpi-color:#dc2626">
           <div class="kpi-label">Itens Vencidos</div>
           <div class="kpi-value">${vencidos}</div>
           <div class="kpi-sub">requerem atenção</div>
-          <div class="kpi-icon">🚨</div>
+          <div class="kpi-icon"></div>
         </div>
       </div>`;
   }

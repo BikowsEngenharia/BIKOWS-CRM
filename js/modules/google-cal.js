@@ -46,7 +46,7 @@ const GoogleCal = (() => {
 
   function _showNotConfiguredModal() {
     Modal.open({
-      title: '🔗 Configurar Google Calendar',
+      title: 'Configurar Google Calendar',
       body: `
         <div style="line-height:1.7;font-size:0.95rem">
           <p class="mb-3">Para conectar o Google Calendar:</p>
@@ -60,7 +60,7 @@ const GoogleCal = (() => {
             <li>Cole o Client ID no arquivo <code style="background:var(--bg-secondary,#f1f5f9);padding:1px 5px;border-radius:4px">js/modules/google-cal.js</code></li>
           </ol>
           <div style="background:#fef3c7;border:1px solid #fbbf24;border-radius:8px;padding:12px;font-size:0.85rem;color:#92400e">
-            ⚠ <strong>Atenção:</strong> A origem <code>https://bikowsengenharia.github.io</code> precisa estar cadastrada no Google Cloud Console, caso contrário o login será bloqueado.
+            <strong>Atenção:</strong> A origem <code>https://bikowsengenharia.github.io</code> precisa estar cadastrada no Google Cloud Console, caso contrário o login será bloqueado.
           </div>
         </div>
       `,
@@ -475,12 +475,12 @@ const GoogleCal = (() => {
       el.innerHTML = `
         <div class="card" style="border-left:4px solid #f59e0b">
           <div class="card-body" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-            <div style="font-size:2rem">📅</div>
+            <div style="font-size:2rem"></div>
             <div style="flex:1;min-width:200px">
               <div class="font-bold" style="margin-bottom:4px">Google Calendar</div>
               <div class="text-sm text-muted">Integração não configurada. Configure o Client ID para ativar.</div>
             </div>
-            <button class="btn btn-secondary" onclick="GoogleCal.connect()">⚙ Configurar</button>
+            <button class="btn btn-secondary" onclick="GoogleCal.connect()">Configurar</button>
           </div>
         </div>`;
       return;
@@ -493,24 +493,24 @@ const GoogleCal = (() => {
         el.innerHTML = `
           <div class="card" style="border-left:4px solid #f59e0b">
             <div class="card-body" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-              <div style="font-size:2rem">📅</div>
+              <div style="font-size:2rem"></div>
               <div style="flex:1;min-width:200px">
                 <div class="font-bold" style="margin-bottom:4px">Google Calendar</div>
                 <div class="text-sm text-muted">Sessão expirada · Clique para reconectar (sem precisar refazer login)</div>
               </div>
-              <button class="btn btn-primary" onclick="GoogleCal.connect()">🔄 Reconectar Google Calendar</button>
+              <button class="btn btn-primary" onclick="GoogleCal.connect()">Reconectar Google Calendar</button>
             </div>
           </div>`;
       } else {
         el.innerHTML = `
           <div class="card" style="border-left:4px solid #64748b">
             <div class="card-body" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-              <div style="font-size:2rem">📅</div>
+              <div style="font-size:2rem"></div>
               <div style="flex:1;min-width:200px">
                 <div class="font-bold" style="margin-bottom:4px">Google Calendar</div>
                 <div class="text-sm text-muted">Não conectado · Sincronize atividades e veja seus eventos do Google</div>
               </div>
-              <button class="btn btn-primary" onclick="GoogleCal.connect()">⚡ Conectar Google Calendar</button>
+              <button class="btn btn-primary" onclick="GoogleCal.connect()">Conectar Google Calendar</button>
             </div>
           </div>`;
       }
@@ -523,10 +523,10 @@ const GoogleCal = (() => {
       <div class="card" style="border-left:4px solid #10b981">
         <div class="card-body">
           <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px">
-            <div style="font-size:2rem">📅</div>
+            <div style="font-size:2rem"></div>
             <div style="flex:1;min-width:200px">
               <div class="font-bold" style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
-                <span style="color:#10b981;font-size:1.1rem">✔</span> Google Calendar conectado
+                <span style="color:#10b981;font-size:1.1rem"></span> Google Calendar conectado
               </div>
               <div class="text-sm text-muted">${Utils.escHtml(_formatLastSync())}${importedCount > 0 ? ` · ${importedCount} evento(s) importado(s)` : ''}</div>
             </div>
@@ -534,16 +534,16 @@ const GoogleCal = (() => {
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <button class="btn btn-secondary" onclick="GoogleCal.syncAtividades()">
-              🔄 Exportar Atividades
+              Exportar Atividades
             </button>
             <button class="btn btn-secondary" onclick="GoogleCal.syncLeads()">
-              🎯 Exportar Follow-ups
+              Exportar Follow-ups
             </button>
             <button class="btn btn-secondary" onclick="GoogleCal._manualImport()">
-              📥 Importar do Google
+              Importar do Google
             </button>
             <button class="btn btn-primary" onclick="GoogleCal.showSyncModal()">
-              ⚙ Opções
+              Opções
             </button>
           </div>
         </div>
@@ -574,11 +574,11 @@ const GoogleCal = (() => {
     const pendLeads = DB.getAll('leads').filter(l => !closedSt.includes(l.status) && l.dataProximaAcao && l.dataProximaAcao >= today);
 
     const connStatus = _connected
-      ? `<span style="color:#10b981;font-weight:600">✔ Conectado</span>`
-      : `<span style="color:#ef4444;font-weight:600">✘ Desconectado</span>`;
+      ? `<span style="color:#10b981;font-weight:600">Conectado</span>`
+      : `<span style="color:#ef4444;font-weight:600">Desconectado</span>`;
 
     Modal.open({
-      title: '📅 Google Calendar — Sincronização',
+      title: 'Google Calendar — Sincronização',
       body: `
         <div id="gcalSyncBody">
           <div class="card mb-4" style="background:var(--bg-secondary,#f8fafc)">
@@ -642,7 +642,7 @@ const GoogleCal = (() => {
 
           ${!_connected ? `
           <div style="background:#fef3c7;border:1px solid #fbbf24;border-radius:8px;padding:12px 16px;font-size:0.9rem;margin-top:8px">
-            ⚠ Conecte o Google Calendar antes de sincronizar.
+            Conecte o Google Calendar antes de sincronizar.
             <button class="btn btn-sm btn-primary" style="margin-left:12px" onclick="Modal.close();GoogleCal.connect()">Conectar agora</button>
           </div>` : ''}
         </div>
@@ -652,7 +652,7 @@ const GoogleCal = (() => {
 
     const btn = document.getElementById('btnModalSave');
     if (btn) {
-      btn.textContent = '🔄 Sincronizar agora';
+      btn.textContent = 'Sincronizar agora';
       if (!_connected) btn.disabled = true;
     }
   }
@@ -718,7 +718,7 @@ const GoogleCal = (() => {
         result.style.display = 'block';
         result.innerHTML = `
           <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:14px 16px;font-size:0.95rem">
-            <div style="font-weight:600;color:#15803d;margin-bottom:6px">✔ Sincronização concluída</div>
+            <div style="font-weight:600;color:#15803d;margin-bottom:6px">Sincronização concluída</div>
             <ul style="margin:0;padding-left:1.2rem">
               ${summary.map(s => `<li>${s}</li>`).join('')}
             </ul>
@@ -734,7 +734,7 @@ const GoogleCal = (() => {
     } finally {
       if (saveBtn) {
         saveBtn.disabled    = false;
-        saveBtn.textContent = '🔄 Sincronizar novamente';
+        saveBtn.textContent = 'Sincronizar novamente';
       }
     }
   }

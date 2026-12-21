@@ -209,28 +209,28 @@ const Dashboard = (() => {
           <div class="kpi-label">Pipeline Ativo <span style="font-size:10px;font-weight:400;opacity:.7">(em aberto agora)</span></div>
           <div class="kpi-value">${Utils.formatCurrency(totalPipeline)}</div>
           <div class="kpi-sub">${ativos.length} oportunidades abertas</div>
-          <div class="kpi-icon">💼</div>
+          <div class="kpi-icon"></div>
         </div>
         <div class="kpi-card" style="--kpi-color:#10b981;cursor:pointer" onclick="Dashboard.drillDown('leads_ganhos')">
           <div class="kpi-label">Receita Fechada <span style="font-size:10px;font-weight:400;opacity:.7">(${periodoLabel})</span></div>
           <div class="kpi-value">${Utils.formatCurrency(receitaFechada)}</div>
           <div class="kpi-sub">${ganhos.length} negócios ganhos</div>
           ${_trendHtml(receitaFechada, receitaFechadaAnt)}
-          <div class="kpi-icon">🏆</div>
+          <div class="kpi-icon"></div>
         </div>
         <div class="kpi-card" style="--kpi-color:#f59e0b;cursor:pointer" onclick="Dashboard.drillDown('receber_avencer')">
           <div class="kpi-label">A Receber</div>
           <div class="kpi-value">${Utils.formatCurrency(totalReceberAtual)}</div>
-          <div class="kpi-sub ${totalReceberVencido > 0 ? 'text-danger' : ''}">${totalReceberVencido > 0 ? `⚠ ${Utils.formatCurrency(totalReceberVencido)} vencido` : 'Em dia'}</div>
+          <div class="kpi-sub ${totalReceberVencido > 0 ? 'text-danger' : ''}">${totalReceberVencido > 0 ? `${Utils.formatCurrency(totalReceberVencido)} vencido` : 'Em dia'}</div>
           ${_trendHtml(totalReceberAtual, totalReceberAnt)}
-          <div class="kpi-icon">💰</div>
+          <div class="kpi-icon"></div>
         </div>
         <div class="kpi-card" style="--kpi-color:#8b5cf6;cursor:pointer" onclick="Dashboard.drillDown('leads_novos')">
           <div class="kpi-label">Taxa de Conversão <span style="font-size:10px;font-weight:400;opacity:.7">(${periodoLabel})</span></div>
           <div class="kpi-value">${taxaConversao}%</div>
           <div class="kpi-sub">${ganhos.length} ganhos / ${perdidos.length} perdidos</div>
           ${_trendHtml(Number(taxaConversao), taxaConversaoAnt, true)}
-          <div class="kpi-icon">📈</div>
+          <div class="kpi-icon"></div>
         </div>
       </div>
 
@@ -240,22 +240,22 @@ const Dashboard = (() => {
         <div class="kpi-card" style="--kpi-color:#0f766e;cursor:pointer" onclick="Dashboard.drillDown('licitacoes_urgentes')">
           <div class="kpi-label">Licitações em Disputa</div>
           <div class="kpi-value">${licsAtivas.length}</div>
-          <div class="kpi-sub ${licsUrgentes > 0 ? 'text-danger' : ''}">${licsUrgentes > 0 ? `⚠ ${licsUrgentes} abrindo em ≤7 dias` : Utils.formatCurrency(valorLics) + ' em disputa'}</div>
-          <div class="kpi-icon">🏛</div>
+          <div class="kpi-sub ${licsUrgentes > 0 ? 'text-danger' : ''}">${licsUrgentes > 0 ? `${licsUrgentes} abrindo em ≤7 dias` : Utils.formatCurrency(valorLics) + ' em disputa'}</div>
+          <div class="kpi-icon"></div>
         </div>
         <!-- ARTs pendentes -->
         <div class="kpi-card" style="--kpi-color:${artSemNumero > 0 ? '#ef4444' : '#10b981'}">
           <div class="kpi-label">ARTs Pendentes</div>
           <div class="kpi-value">${artSemNumero}</div>
-          <div class="kpi-sub">${artSemNumero > 0 ? 'Projetos em andamento sem ART' : '✅ Todos os projetos com ART'}</div>
-          <div class="kpi-icon">📜</div>
+          <div class="kpi-sub">${artSemNumero > 0 ? 'Projetos em andamento sem ART' : 'Todos os projetos com ART'}</div>
+          <div class="kpi-icon"></div>
         </div>
         <!-- Canal principal de leads -->
         <div class="kpi-card" style="--kpi-color:#6366f1">
           <div class="kpi-label">Principal Canal</div>
           <div class="kpi-value" style="font-size:16px">${Utils.escHtml(canalPrincipal)}</div>
           <div class="kpi-sub">${canalPrincipalQtd} leads · ${canalPrincipalPct}% do total</div>
-          <div class="kpi-icon">📡</div>
+          <div class="kpi-icon"></div>
         </div>
         <!-- NPS médio -->
         <div class="kpi-card" style="--kpi-color:#f59e0b">
@@ -468,7 +468,7 @@ const Dashboard = (() => {
       <div class="card mt-4">
         <div class="card-header">
           <div>
-            <div class="font-bold text-sm">📅 Carteira de renovação — próximos 12 meses</div>
+            <div class="font-bold text-sm">Carteira de renovação · próximos 12 meses</div>
             <div class="text-xs text-muted">${c.qtd} vencimento(s) com data marcada · ${Utils.formatCurrency(c.total)} no total · ${Utils.formatCurrency(proximos3)} nos próximos 3 meses</div>
           </div>
           <button class="btn btn-sm btn-secondary" onclick="App.navigate('validades')">Ver validades</button>
@@ -514,7 +514,7 @@ const Dashboard = (() => {
 
       return `<div class="card mb-4" style="border-left:4px solid #f59e0b">
         <div class="card-header">
-          <div class="card-title" style="color:#f59e0b">⚠ Alertas de Contratos e Laudos</div>
+          <div class="card-title" style="color:#f59e0b">Alertas de Contratos e Laudos</div>
           <button class="btn btn-xs btn-secondary" onclick="App.navigate('contratos')">Ver contratos →</button>
         </div>
         <div class="card-body" style="padding:0 16px 16px">
@@ -537,7 +537,7 @@ const Dashboard = (() => {
       const valor = lista.reduce((s, e) => s + (Number(e.valorInspecao) || 0), 0);
       return `<div class="card mb-4" style="border-left:4px solid var(--danger)">
         <div class="card-header">
-          <div class="card-title" style="color:var(--danger)">⚙️ Inspeções a vencer (60 dias) · ${lista.length}${vencidas ? ' · ' + vencidas + ' vencida(s)' : ''}</div>
+          <div class="card-title" style="color:var(--danger)">Inspeções a vencer (60 dias) · ${lista.length}${vencidas ? ' · ' + vencidas + ' vencida(s)' : ''}</div>
           <div class="flex gap-2">
             ${valor ? `<span class="text-xs text-muted" style="align-self:center">${Utils.formatCurrency(valor)} em renovações</span>` : ''}
             <button class="btn btn-xs btn-secondary" onclick="App.navigate('equipamentos')">Ver equipamentos →</button>
@@ -599,7 +599,7 @@ const Dashboard = (() => {
       }
 
       if (laudos.length > 0) {
-        html += `<div class="font-bold text-sm mb-2" style="color:#ef4444">📋 Laudos / Certificados Vencendo (${laudos.length})</div>`;
+        html += `<div class="font-bold text-sm mb-2" style="color:#ef4444">Laudos / Certificados Vencendo (${laudos.length})</div>`;
         html += laudos.map(c => {
           const d = Utils.daysUntil(c.validadeLaudo);
           const cor = d == null ? '#94a3b8' : d < 0 ? '#ef4444' : d <= 30 ? '#ef4444' : '#f59e0b';
@@ -610,13 +610,13 @@ const Dashboard = (() => {
               <div class="text-xs text-muted">${Utils.escHtml(c.tipoLaudo || c.objeto || '—')} · ${Utils.escHtml(c.numero||'')}</div>
             </div>
             <span style="font-size:12px;font-weight:700;color:${cor}">${label}</span>
-            <button class="btn btn-xs btn-warning" onclick="Contratos.criarLeadRenovacaoLaudo('${c.id}')">📋 Lead</button>
+            <button class="btn btn-xs btn-warning" onclick="Contratos.criarLeadRenovacaoLaudo('${c.id}')">Lead</button>
           </div>`;
         }).join('');
       }
 
       if (vencendo.length > 0) {
-        html += `<div class="font-bold text-sm mb-2 mt-3" style="color:#f59e0b">📄 Contratos Vencendo em ${dias} Dias (${vencendo.length})</div>`;
+        html += `<div class="font-bold text-sm mb-2 mt-3" style="color:#f59e0b">Contratos Vencendo em ${dias} Dias (${vencendo.length})</div>`;
         html += vencendo.map(c => {
           const d = Utils.daysUntil(c.dataFim);
           const cor = d == null ? '#94a3b8' : d < 0 ? '#ef4444' : d <= 30 ? '#ef4444' : d <= 60 ? '#f59e0b' : '#10b981';
@@ -627,7 +627,7 @@ const Dashboard = (() => {
               <div class="text-xs text-muted">${Utils.escHtml(c.objeto||'—')} · ${Utils.formatCurrency(c.valor)}</div>
             </div>
             <span style="font-size:12px;font-weight:700;color:${cor}">${label}</span>
-            <button class="btn btn-xs btn-secondary" onclick="Contratos.criarLeadRenovacaoContrato('${c.id}');this.disabled=true;this.textContent='✓'">🔄 Renovar</button>
+            <button class="btn btn-xs btn-secondary" onclick="Contratos.criarLeadRenovacaoContrato('${c.id}');this.disabled=true;this.textContent=''">Renovar</button>
           </div>`;
         }).join('');
       }
@@ -674,7 +674,7 @@ const Dashboard = (() => {
       return `
         <div class="card mb-4" style="border-left:4px solid #ef4444">
           <div class="card-header">
-            <div class="card-title" style="color:#ef4444">🎯 Google Ads — ${mesLabel}</div>
+            <div class="card-title" style="color:#ef4444">Google Ads · ${mesLabel}</div>
             <button class="btn btn-xs btn-secondary" onclick="App.navigate('trafego')">Ver detalhes →</button>
           </div>
           <div class="card-body" style="padding:14px 18px">
@@ -715,7 +715,7 @@ const Dashboard = (() => {
     return `
       <div class="card mb-4" style="border-left:4px solid #0f766e">
         <div class="card-header">
-          <div class="card-title" style="color:#0f766e">🏛 Licitações com Abertura Próxima</div>
+          <div class="card-title" style="color:#0f766e">Licitações com Abertura Próxima</div>
           <button class="btn btn-xs btn-secondary" onclick="App.navigate('licitacoes')">Ver todas →</button>
         </div>
         <div class="card-body" style="padding:0">
@@ -725,7 +725,7 @@ const Dashboard = (() => {
               ${urgentes.map(l => {
                 const dias = Utils.daysUntil(l.dataAbertura);
                 const cor = dias < 0 ? '#ef4444' : dias <= 3 ? '#f97316' : dias <= 7 ? '#f59e0b' : '#0f766e';
-                const label = dias < 0 ? `Encerrado ${Math.abs(dias)}d` : dias === 0 ? '⚠ HOJE' : `${dias}d restantes`;
+                const label = dias < 0 ? `Encerrado ${Math.abs(dias)}d` : dias === 0 ? 'HOJE' : `${dias}d restantes`;
                 return `<tr>
                   <td class="font-bold text-sm" style="color:var(--primary)">${Utils.escHtml(l.numero||'—')}</td>
                   <td class="text-sm">${Utils.escHtml(l.orgao||'—')}</td>
@@ -838,7 +838,7 @@ const Dashboard = (() => {
 
     const cabecalho = `
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <div style="font-weight:700;color:var(--text)">⚙ Prontidão do sistema</div>
+        <div style="font-weight:700;color:var(--text)">Prontidão do sistema</div>
         <span class="badge badge-yellow">${prontos} de ${itens.length} prontos</span>
         <button class="btn btn-xs btn-ghost" style="margin-left:auto"
           onclick="Dashboard.toggleProntidao()">${recolhida ? 'Ver o que falta' : 'Recolher'}</button>
@@ -870,7 +870,7 @@ const Dashboard = (() => {
                 <button class="btn btn-xs btn-primary" onclick="${i.acao}">${Utils.escHtml(i.rotulo)}</button>
               </div>`).join('')}
             ${prontos ? `<div class="text-xs text-muted" style="padding-left:10px">
-              ✓ ${itens.filter(i => i.ok).map(i => Utils.escHtml(i.titulo)).join(' · ')}</div>` : ''}
+              ${itens.filter(i => i.ok).map(i => Utils.escHtml(i.titulo)).join(' · ')}</div>` : ''}
           </div>
         </div>
       </div>`;
@@ -893,7 +893,7 @@ const Dashboard = (() => {
       .filter(a => a.status === 'pendente' && a.data === hoje)
       .forEach(a => items.push({
         prioridade: 1,
-        icone: Utils.ATIV_TIPO[a.tipo]?.icon || '📌',
+        icone: Utils.ATIV_TIPO[a.tipo]?.icon || '',
         cor: '#1a56db',
         titulo: a.titulo,
         subtitulo: Utils.getClientName(a.clienteId) || '',
@@ -913,7 +913,7 @@ const Dashboard = (() => {
         const diasAtraso = Math.round((new Date(hoje) - new Date(a.data)) / 86400000);
         items.push({
           prioridade: 0,
-          icone: '⚠',
+          icone: '',
           cor: '#ef4444',
           titulo: a.titulo,
           subtitulo: `Atrasada ${diasAtraso}d — ${Utils.getClientName(a.clienteId)||''}`,
@@ -933,7 +933,7 @@ const Dashboard = (() => {
         const diasAtraso = Math.round((new Date(hoje) - new Date(l.dataProximaAcao)) / 86400000);
         items.push({
           prioridade: l.dataProximaAcao < hoje ? 0 : 1,
-          icone: '💼',
+          icone: '',
           cor: diasAtraso > 0 ? '#f59e0b' : '#8b5cf6',
           titulo: `Follow-up: ${l.titulo}`,
           subtitulo: diasAtraso > 0 ? `Atrasado ${diasAtraso}d` : 'Para hoje',
@@ -953,7 +953,7 @@ const Dashboard = (() => {
         const vencida = c.vencimento < hoje;
         items.push({
           prioridade: vencida ? 0 : 1,
-          icone: '💸',
+          icone: '',
           cor: vencida ? '#ef4444' : '#f59e0b',
           titulo: `${c.fornecedor} — ${Utils.formatCurrency(c.valor)}`,
           subtitulo: vencida ? `Vencida em ${Utils.formatDate(c.vencimento)}` : 'Vence hoje',
@@ -970,7 +970,7 @@ const Dashboard = (() => {
         const cli = DB.get('clientes', r.clienteId);
         items.push({
           prioridade: 1,
-          icone: '💰',
+          icone: '',
           cor: '#10b981',
           titulo: `Receber: ${cli?.nome || 'Cliente'} — ${Utils.formatCurrency(p.valor)}`,
           subtitulo: 'Parcela vence hoje',
@@ -990,7 +990,7 @@ const Dashboard = (() => {
     if (top5.length === 0) {
       return `<div class="card mb-4" style="border-left:4px solid var(--success)">
         <div class="card-body" style="display:flex;align-items:center;gap:12px;padding:16px">
-          <span style="font-size:28px">🎉</span>
+          <span style="font-size:16px;font-weight:700;color:var(--success)">OK</span>
           <div>
             <div class="font-bold">Dia limpo!</div>
             <div class="text-sm text-muted">Nenhuma tarefa urgente para hoje. Bom momento para trabalhar no pipeline.</div>
@@ -1001,7 +1001,7 @@ const Dashboard = (() => {
 
     return `<div class="card mb-4" style="border-left:4px solid var(--primary)">
       <div class="card-header">
-        <div class="card-title">⚡ Faça isso hoje</div>
+        <div class="card-title">Faça isso hoje</div>
         <div style="display:flex;align-items:center;gap:8px">
           <span class="badge badge-blue">${top5.length} item${top5.length > 1 ? 's' : ''}</span>
           <span class="text-xs text-muted" style="font-size:11px">Arraste atividades para reagendar</span>
@@ -1031,7 +1031,7 @@ const Dashboard = (() => {
 
         <!-- Zonas de reagendamento — visíveis durante drag -->
         <div id="dashDropZones" style="display:none;padding:12px 20px;gap:8px;background:var(--primary-light,#eff6ff)">
-          <div class="text-xs text-muted font-bold mb-2">📅 Arraste aqui para reagendar:</div>
+          <div class="text-xs text-muted font-bold mb-2">Arraste aqui para reagendar:</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             ${[{n:1,label:'Amanhã'},{n:3,label:'+3 dias'},{n:7,label:'Semana que vem'},{n:14,label:'+2 semanas'},{n:30,label:'Próximo mês'}].map(z=>`
             <div class="dash-drop-zone" data-dias="${z.n}"
@@ -1039,7 +1039,7 @@ const Dashboard = (() => {
               ondragleave="this.classList.remove('drag-over')"
               ondrop="Dashboard._drop(event,${z.n})"
               style="padding:8px 14px;border:2px dashed var(--border);border-radius:8px;font-size:12px;font-weight:600;color:var(--text-muted);cursor:default;transition:.15s;background:var(--surface)"
-            >📅 ${z.label}</div>`).join('')}
+            >${z.label}</div>`).join('')}
           </div>
         </div>
       </div>
@@ -1071,12 +1071,12 @@ const Dashboard = (() => {
     el.innerHTML = `
       <div style="margin-top:24px;">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-          <h3 style="font-size:14px;font-weight:700;color:var(--text);margin:0;">🎯 Metas do Trimestre — ${TRIMESTRES[qi]}</h3>
+          <h3 style="font-size:14px;font-weight:700;color:var(--text);margin:0;">Metas do Trimestre — ${TRIMESTRES[qi]}</h3>
           <button class="btn btn-xs btn-ghost" onclick="App.navigate('metas')">Ver tudo →</button>
         </div>
         <div class="card" style="padding:16px;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-            <span style="font-size:13px;font-weight:600;color:var(--text);">💰 Faturamento</span>
+            <span style="font-size:13px;font-weight:600;color:var(--text);">Faturamento</span>
             <span style="font-size:13px;font-weight:700;color:${color};">${pct}%</span>
           </div>
           <div style="height:8px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:6px;">
@@ -1091,9 +1091,9 @@ const Dashboard = (() => {
   }
 
   function renderAtividades(list) {
-    if (!list.length) return '<div class="empty-state" style="padding:30px"><div class="empty-icon">✅</div><div class="empty-sub">Nenhuma atividade pendente</div></div>';
+    if (!list.length) return '<div class="empty-state" style="padding:30px"><div class="empty-icon"></div><div class="empty-sub">Nenhuma atividade pendente</div></div>';
     return list.map(a => {
-      const tipo = Utils.ATIV_TIPO[a.tipo] || { icon: '📌', bg: '#f1f5f9' };
+      const tipo = Utils.ATIV_TIPO[a.tipo] || { icon: '', bg: '#f1f5f9' };
       const client = Utils.getClientName(a.clienteId);
       const alert = Utils.dateAlert(a.data, a.status);
       return `<div class="activity-item">
@@ -1108,7 +1108,7 @@ const Dashboard = (() => {
   }
 
   function renderProjetos(list) {
-    if (!list.length) return '<div class="empty-state" style="padding:30px"><div class="empty-icon">📋</div><div class="empty-sub">Nenhum projeto em andamento</div></div>';
+    if (!list.length) return '<div class="empty-state" style="padding:30px"><div class="empty-icon"></div><div class="empty-sub">Nenhum projeto em andamento</div></div>';
     return list.map(p => {
       const etapas = p.etapas || [];
       const totalPct = etapas.length ? Math.round(etapas.reduce((s,e) => s + (e.pct||0), 0) / etapas.length) : 0;
@@ -1133,7 +1133,7 @@ const Dashboard = (() => {
     const items = [...vencidos.map(l => ({ ...l, urgente: true })), ...hoje].slice(0, 5);
     return `<div class="card mb-4">
       <div class="card-header">
-        <div class="card-title">⚠ Ações de Follow-up Necessárias</div>
+        <div class="card-title">Ações de Follow-up Necessárias</div>
         <span class="badge badge-red">${vencidos.length + hoje.length}</span>
       </div>
       <div class="card-body">
@@ -1160,21 +1160,21 @@ const Dashboard = (() => {
     const hoje = Utils.localDateStr(new Date());
     const configs = {
       'leads_ativos': {
-        title: '💼 Leads Ativos',
+        title: 'Leads Ativos',
         get items() { return DB.getAll('leads').filter(l => !['fechado_ganho','executado','fechado_perdido'].includes(l.status)); },
         cols: ['Lead','Etapa','Valor','Responsável'],
         row: l => [Utils.escHtml(l.titulo||'—'), Utils.escHtml(l.status||'—'), Utils.formatCurrency(l.valorEstimado||0), Utils.escHtml(l.responsavel||'—')],
         action: l => `onclick="App.navigate('pipeline');Modal.close()"`,
       },
       'leads_ganhos': {
-        title: '🏆 Leads Ganhos',
+        title: 'Leads Ganhos',
         get items() { return _filtrarPorPeriodo(DB.getAll('leads').filter(l => ['fechado_ganho','executado'].includes(l.status)), 'dataMudancaStatus'); },
         cols: ['Lead','Valor Fechado','Responsável'],
         row: l => [Utils.escHtml(l.titulo||'—'), Utils.formatCurrency(_valorGanho(l)), Utils.escHtml(l.responsavel||'—')],
         action: l => `onclick="App.navigate('pipeline');Modal.close()"`,
       },
       'leads_novos': {
-        title: '🔵 Leads do Período',
+        title: 'Leads do Período',
         get items() {
           return _filtrarPorPeriodo(DB.getAll('leads'), 'dataEntrada');
         },
@@ -1183,21 +1183,21 @@ const Dashboard = (() => {
         action: l => `onclick="App.navigate('pipeline');Modal.close()"`,
       },
       'atividades_atrasadas': {
-        title: '⚠ Atividades Atrasadas',
+        title: 'Atividades Atrasadas',
         get items() { return DB.getAll('atividades').filter(a => a.status === 'pendente' && a.data && a.data < hoje); },
         cols: ['Atividade','Tipo','Data','Responsável'],
         row: a => [Utils.escHtml(a.titulo||'—'), Utils.escHtml(a.tipo||'—'), Utils.formatDate(a.data||''), Utils.escHtml(a.responsavel||'—')],
         action: a => `onclick="App.navigate('atividades');Modal.close()"`,
       },
       'projetos_ativos': {
-        title: '📋 Projetos em Andamento',
+        title: 'Projetos em Andamento',
         get items() { return DB.getAll('projetos').filter(p => p.status === 'em_andamento'); },
         cols: ['Projeto','Cliente','Prazo','Responsável'],
         row: p => [Utils.escHtml(p.titulo||'—'), Utils.escHtml(Utils.getClientName(p.clienteId)||'—'), Utils.formatDate(p.prazo||''), Utils.escHtml(p.responsavel||'—')],
         action: p => `onclick="App.navigate('projetos');Modal.close()"`,
       },
       'receber_avencer': {
-        title: '💰 Recebíveis a Vencer',
+        title: 'Recebíveis a Vencer',
         get items() {
           const list = [];
           DB.getAll('recebiveis').forEach(r => {
@@ -1214,7 +1214,7 @@ const Dashboard = (() => {
         action: p => `onclick="App.navigate('financeiro');Modal.close()"`,
       },
       'receber_vencido': {
-        title: '🔴 Recebíveis Vencidos',
+        title: 'Recebíveis Vencidos',
         get items() {
           const list = [];
           DB.getAll('recebiveis').forEach(r => {
@@ -1231,7 +1231,7 @@ const Dashboard = (() => {
         action: p => `onclick="App.navigate('financeiro');Modal.close()"`,
       },
       'licitacoes_urgentes': {
-        title: '🏛 Licitações — Abertura em ≤7 dias',
+        title: 'Licitações — Abertura em ≤7 dias',
         get items() {
           return DB.getAll('licitacoes').filter(l => {
             if (Utils.licEncerrada(l.status)) return false;
@@ -1244,7 +1244,7 @@ const Dashboard = (() => {
         action: l => `onclick="App.navigate('licitacoes');Modal.close()"`,
       },
       'contas_pagar': {
-        title: '💸 Contas a Pagar',
+        title: 'Contas a Pagar',
         get items() { return DB.getAll('contaspagar').filter(c => c.status === 'pendente'); },
         cols: ['Descrição','Valor','Vencimento'],
         row: c => [Utils.escHtml(c.fornecedor||c.descricao||'—'), Utils.formatCurrency(c.valor||0), Utils.formatDate(c.vencimento||'')],
@@ -1329,7 +1329,7 @@ const Dashboard = (() => {
     const novaData = Utils.localDateStr(base);
     DB.update('atividades', id, { data: novaData });
     _dragAtivId = null;
-    Toast.success(`📅 Reagendado para ${Utils.formatDate(novaData)}`);
+    Toast.success(`Reagendado para ${Utils.formatDate(novaData)}`);
     if (typeof App !== 'undefined') App.updateNotifBadge();
     render();
   }

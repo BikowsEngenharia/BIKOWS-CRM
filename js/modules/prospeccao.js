@@ -128,15 +128,15 @@ const Prospeccao = (() => {
 
     document.getElementById('pageContent').innerHTML = `
       <div class="sec-header">
-        <h2 class="sec-title">🔍 Prospecção de Leads</h2>
+        <h2 class="sec-title">Prospecção de Leads</h2>
         <div class="sec-actions">
-          <button class="btn btn-ghost btn-sm" onclick="Prospeccao._showAjuda()">❓ Ajuda</button>
+          <button class="btn btn-ghost btn-sm" onclick="Prospeccao._showAjuda()">Ajuda</button>
         </div>
       </div>
 
       <div class="card mb-4">
         <div class="card-header" style="border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:0">
-          <span style="font-size:13px;font-weight:600;color:var(--text)">🌐 Busca via Google Meu Negócio</span>
+          <span style="font-size:13px;font-weight:600;color:var(--text)">Busca via Google Meu Negócio</span>
           <span style="font-size:12px;color:var(--text-muted);margin-left:8px">Encontre empresas na sua região e adicione ao CRM em 1 clique</span>
         </div>
         <div style="padding:20px">
@@ -177,7 +177,7 @@ const Prospeccao = (() => {
             <div class="form-group" style="flex-shrink:0;align-self:flex-end">
               <button class="btn btn-primary" onclick="Prospeccao.buscar()" id="btnBuscar"
                 style="white-space:nowrap;padding:10px 20px">
-                🔍 Buscar Empresas
+                Buscar Empresas
               </button>
             </div>
           </div>
@@ -228,7 +228,7 @@ const Prospeccao = (() => {
     const btnBuscar = document.getElementById('btnBuscar');
     if (btnBuscar) {
       btnBuscar.disabled = true;
-      btnBuscar.textContent = '⏳ Buscando...';
+      btnBuscar.textContent = 'Buscando...';
     }
 
     const statusEl = document.getElementById('pStatus');
@@ -236,7 +236,7 @@ const Prospeccao = (() => {
       statusEl.style.display = 'block';
       statusEl.innerHTML = `<span style="display:inline-flex;align-items:center;gap:8px">
         <span style="display:inline-block;width:14px;height:14px;border:2px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin 0.8s linear infinite"></span>
-        🔍 Buscando empresas para "<strong>${Utils.escHtml(keyword)}</strong>" em ${cidade ? cidade + ' - ' : ''}${estado}...
+        Buscando empresas para "<strong>${Utils.escHtml(keyword)}</strong>" em ${cidade ? cidade + ' - ' : ''}${estado}...
       </span>`;
     }
 
@@ -271,7 +271,7 @@ const Prospeccao = (() => {
       _resultados = Array.isArray(data) ? data : (data.resultados || []);
 
       if (statusEl) {
-        statusEl.innerHTML = `✅ ${_resultados.length} empresa${_resultados.length !== 1 ? 's' : ''} encontrada${_resultados.length !== 1 ? 's' : ''} para "<strong>${Utils.escHtml(keyword)}</strong>" em ${cidade ? cidade + ' - ' : ''}${estado}`;
+        statusEl.innerHTML = `${_resultados.length} empresa${_resultados.length !== 1 ? 's' : ''} encontrada${_resultados.length !== 1 ? 's' : ''} para "<strong>${Utils.escHtml(keyword)}</strong>" em ${cidade ? cidade + ' - ' : ''}${estado}`;
       }
 
       _renderResultados(_resultados);
@@ -279,7 +279,7 @@ const Prospeccao = (() => {
     } catch (err) {
       console.error('[Prospeccao] Erro na busca:', err);
       if (statusEl) {
-        statusEl.innerHTML = `❌ Erro ao conectar com o servidor. Verifique sua conexão.`;
+        statusEl.innerHTML = `Erro ao conectar com o servidor. Verifique sua conexão.`;
         statusEl.style.color = 'var(--danger,#dc2626)';
       }
       _renderErroConexao();
@@ -287,7 +287,7 @@ const Prospeccao = (() => {
       _buscando = false;
       if (btnBuscar) {
         btnBuscar.disabled = false;
-        btnBuscar.textContent = '🔍 Buscar Empresas';
+        btnBuscar.textContent = 'Buscar Empresas';
       }
     }
   }
@@ -298,7 +298,7 @@ const Prospeccao = (() => {
 
     if (data?.error === 'API_KEY_NOT_CONFIGURED') {
       if (statusEl) {
-        statusEl.innerHTML = `⚙️ Configuração necessária — API Key não configurada`;
+        statusEl.innerHTML = `Configuração necessária — API Key não configurada`;
         statusEl.style.color = 'var(--warning,#f59e0b)';
       }
       if (resultadosEl) {
@@ -306,7 +306,7 @@ const Prospeccao = (() => {
           <div class="card" style="border-left:4px solid var(--warning,#f59e0b)">
             <div style="padding:24px">
               <div style="display:flex;align-items:flex-start;gap:16px">
-                <div style="font-size:32px;flex-shrink:0">⚙️</div>
+                <div style="font-size:32px;flex-shrink:0"></div>
                 <div>
                   <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:8px">Configuração necessária</div>
                   <div style="font-size:14px;color:var(--text-muted);margin-bottom:16px">
@@ -319,10 +319,10 @@ const Prospeccao = (() => {
                   </ol>
                   <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
                     <a href="https://console.cloud.google.com/apis/library/places-backend.googleapis.com" target="_blank" class="btn btn-primary btn-sm">
-                      🌐 Abrir Google Cloud Console
+                      Abrir Google Cloud Console
                     </a>
                     <a href="https://supabase.com/dashboard/project/mxvwccyopzfewhvscrzj/functions" target="_blank" class="btn btn-secondary btn-sm">
-                      ⚡ Abrir Supabase Edge Functions
+                      Abrir Supabase Edge Functions
                     </a>
                   </div>
                 </div>
@@ -333,14 +333,14 @@ const Prospeccao = (() => {
     } else {
       const msg = data?.message || 'Erro desconhecido ao buscar empresas';
       if (statusEl) {
-        statusEl.innerHTML = `❌ ${Utils.escHtml(msg)}`;
+        statusEl.innerHTML = `${Utils.escHtml(msg)}`;
         statusEl.style.color = 'var(--danger,#dc2626)';
       }
       if (resultadosEl) {
         resultadosEl.innerHTML = `
           <div class="card">
             <div style="padding:24px;text-align:center">
-              <div style="font-size:32px;margin-bottom:8px">❌</div>
+              <div style="font-size:32px;margin-bottom:8px"></div>
               <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px">Erro ao buscar empresas</div>
               <div style="font-size:13px;color:var(--text-muted)">${Utils.escHtml(msg)}</div>
             </div>
@@ -355,10 +355,10 @@ const Prospeccao = (() => {
     resultadosEl.innerHTML = `
       <div class="card">
         <div style="padding:24px;text-align:center">
-          <div style="font-size:32px;margin-bottom:8px">🔌</div>
+          <div style="font-size:32px;margin-bottom:8px"></div>
           <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px">Sem conexão com o servidor</div>
           <div style="font-size:13px;color:var(--text-muted);margin-bottom:16px">Verifique sua conexão com a internet e tente novamente.</div>
-          <button class="btn btn-primary btn-sm" onclick="Prospeccao.buscar()">🔄 Tentar novamente</button>
+          <button class="btn btn-primary btn-sm" onclick="Prospeccao.buscar()">Tentar novamente</button>
         </div>
       </div>`;
   }
@@ -397,7 +397,7 @@ const Prospeccao = (() => {
       el.innerHTML = `
         <div class="card">
           <div style="padding:40px;text-align:center">
-            <div style="font-size:40px;margin-bottom:12px">🔍</div>
+            <div style="font-size:40px;margin-bottom:12px"></div>
             <div style="font-size:16px;font-weight:600;color:var(--text);margin-bottom:6px">Nenhuma empresa encontrada</div>
             <div style="font-size:13px;color:var(--text-muted)">Tente palavras-chave diferentes ou amplie o raio de busca.</div>
           </div>
@@ -409,7 +409,7 @@ const Prospeccao = (() => {
     el.innerHTML = `
       <div class="sec-header" style="margin-bottom:16px">
         <h3 style="font-size:14px;font-weight:600;color:var(--text)">
-          📋 Resultados — ${lista.length} empresa${lista.length !== 1 ? 's' : ''} encontrada${lista.length !== 1 ? 's' : ''}
+          Resultados — ${lista.length} empresa${lista.length !== 1 ? 's' : ''} encontrada${lista.length !== 1 ? 's' : ''}
           ${jaNoCrm > 0 ? `<span style="font-size:12px;font-weight:600;color:var(--text-muted)"> · ${lista.length - jaNoCrm} nova(s) · ${jaNoCrm} já no CRM</span>` : ''}
         </h3>
         <span style="font-size:12px;color:var(--text-muted)">Clique em "+ Adicionar" para incluir no CRM</span>
@@ -424,9 +424,9 @@ const Prospeccao = (() => {
     const statusLabel = r.status === 'OPERATIONAL' ? 'Ativo' : r.status === 'CLOSED_TEMPORARILY' ? 'Temp. Fechado' : r.status === 'CLOSED_PERMANENTLY' ? 'Fechado' : '';
     const dup = _jaExiste(r);
     const dupBadge = dup.tipo === 'cliente'
-      ? `<span style="font-size:10px;font-weight:700;color:#10b981;background:#10b98118;padding:2px 8px;border-radius:99px" title="${Utils.escHtml(dup.nome)}">✔ Já é cliente</span>`
+      ? `<span style="font-size:10px;font-weight:700;color:#10b981;background:#10b98118;padding:2px 8px;border-radius:99px" title="${Utils.escHtml(dup.nome)}">Já é cliente</span>`
       : dup.tipo === 'lead'
-        ? `<span style="font-size:10px;font-weight:700;color:#f59e0b;background:#f59e0b18;padding:2px 8px;border-radius:99px" title="${Utils.escHtml(dup.nome)}">💼 Já em prospecção</span>`
+        ? `<span style="font-size:10px;font-weight:700;color:#f59e0b;background:#f59e0b18;padding:2px 8px;border-radius:99px" title="${Utils.escHtml(dup.nome)}">Já em prospecção</span>`
         : '';
 
     const stars = r.rating ? _renderStars(r.rating) : '';
@@ -438,7 +438,7 @@ const Prospeccao = (() => {
         <div style="padding:16px">
           <!-- Header do card -->
           <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:12px">
-            <div style="width:40px;height:40px;background:var(--primary-light,#eff6ff);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">🏭</div>
+            <div style="width:40px;height:40px;background:var(--primary-light,#eff6ff);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0"></div>
             <div style="flex:1;min-width:0">
               <div style="font-size:14px;font-weight:700;color:var(--text);line-height:1.3;margin-bottom:2px">${Utils.escHtml(r.nome || 'Empresa sem nome')}</div>
               <div style="display:flex;gap:4px;flex-wrap:wrap">
@@ -452,27 +452,27 @@ const Prospeccao = (() => {
           <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px">
             ${r.endereco ? `
               <div style="display:flex;gap:6px;align-items:flex-start">
-                <span style="flex-shrink:0;margin-top:1px">📍</span>
+                <span style="flex-shrink:0;margin-top:1px"></span>
                 <span style="font-size:12px;color:var(--text-muted)">${Utils.escHtml(r.endereco)}</span>
               </div>` : ''}
             ${r.telefone ? `
               <div style="display:flex;gap:6px;align-items:center">
-                <span style="flex-shrink:0">📞</span>
+                <span style="flex-shrink:0"></span>
                 <a href="tel:${Utils.escHtml(r.telefone)}" style="font-size:12px;color:var(--primary);text-decoration:none">${Utils.escHtml(r.telefone)}</a>
               </div>` : ''}
             ${r.website ? `
               <div style="display:flex;gap:6px;align-items:center">
-                <span style="flex-shrink:0">🌐</span>
+                <span style="flex-shrink:0"></span>
                 <a href="${Utils.escHtml(r.website)}" target="_blank" style="font-size:12px;color:var(--primary);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px">${Utils.escHtml(r.website.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a>
               </div>` : ''}
             ${ratingText ? `
               <div style="display:flex;gap:6px;align-items:center">
-                <span style="flex-shrink:0">⭐</span>
+                <span style="flex-shrink:0"></span>
                 <span>${ratingText}</span>
               </div>` : ''}
             ${r.categoria || r.categoriasBR?.length ? `
               <div style="display:flex;gap:6px;align-items:center">
-                <span style="flex-shrink:0">🏷️</span>
+                <span style="flex-shrink:0"></span>
                 <span style="font-size:12px;color:var(--text-muted)">${Utils.escHtml(r.categoriasBR?.[0] || r.categoria || '')}</span>
               </div>` : ''}
           </div>
@@ -480,14 +480,14 @@ const Prospeccao = (() => {
           <!-- Botões de ação -->
           <div style="display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:12px">
             <button class="btn btn-primary btn-sm" style="flex:1" ${dup.tipo === 'lead' ? 'disabled title="Já existe lead para esta empresa"' : ''} onclick="Prospeccao.adicionarLead(${idx})">
-              💼 + Lead
+              + Lead
             </button>
             <button class="btn btn-secondary btn-sm" style="flex:1" ${dup.tipo === 'cliente' ? 'disabled title="Já cadastrada como cliente"' : ''} onclick="Prospeccao.adicionarCliente(${idx})">
-              🏢 + Cliente
+              + Cliente
             </button>
             ${r.website ? `
               <a href="${Utils.escHtml(r.website)}" target="_blank" class="btn btn-ghost btn-sm" title="Abrir site">
-                🔗
+                
               </a>` : ''}
           </div>
         </div>
@@ -500,9 +500,9 @@ const Prospeccao = (() => {
     const empty = 5 - full - half;
     return (
       '<span style="color:#f59e0b;font-size:12px">' +
-      '★'.repeat(full) +
+      ''.repeat(full) +
       (half ? '½' : '') +
-      '<span style="color:var(--border)">' + '★'.repeat(empty) + '</span>' +
+      '<span style="color:var(--border)">' + ''.repeat(empty) + '</span>' +
       '</span>'
     );
   }
@@ -516,7 +516,7 @@ const Prospeccao = (() => {
       r.endereco ? `Endereço: ${r.endereco}` : '',
       r.telefone ? `Telefone: ${r.telefone}` : '',
       r.website  ? `Site: ${r.website}` : '',
-      r.rating   ? `Google: ⭐ ${r.rating} (${r.totalAvaliacoes || 0} avaliações)` : '',
+      r.rating   ? `Google:  ${r.rating} (${r.totalAvaliacoes || 0} avaliações)` : '',
       r.categoriasBR?.length ? `Categoria: ${r.categoriasBR.join(', ')}` : '',
     ].filter(Boolean).join('\n');
 
@@ -547,7 +547,7 @@ const Prospeccao = (() => {
       // Trigger onchange da origem para atualizar badge visual
       if (fOrigem) fOrigem.dispatchEvent(new Event('change'));
 
-      Toast.show(`📋 Formulário preenchido para ${r.nome}`);
+      Toast.show(`Formulário preenchido para ${r.nome}`);
     }, 300);
   }
 
@@ -591,7 +591,7 @@ const Prospeccao = (() => {
       if (fObs) {
         const obs = [
           'Importado via Prospecção Google',
-          r.rating ? `⭐ ${r.rating} (${r.totalAvaliacoes || 0} avaliações no Google)` : '',
+          r.rating ? ` ${r.rating} (${r.totalAvaliacoes || 0} avaliações no Google)` : '',
           r.categoriasBR?.length ? `Categoria: ${r.categoriasBR.join(', ')}` : '',
         ].filter(Boolean).join('\n');
         fObs.value = obs;
@@ -602,28 +602,28 @@ const Prospeccao = (() => {
         if (best) fSegmento.value = Array.from(fSegmento.options).find(o => o.value.toLowerCase() === best)?.value || fSegmento.value;
       }
 
-      Toast.show(`📋 Formulário preenchido para ${r.nome}`);
+      Toast.show(`Formulário preenchido para ${r.nome}`);
     }, 300);
   }
 
   function _showAjuda() {
     Modal.open({
-      title: '❓ Como usar a Prospecção',
+      title: 'Como usar a Prospecção',
       body: `
         <div style="font-size:14px;line-height:1.8;color:var(--text)">
-          <div style="font-weight:700;font-size:15px;margin-bottom:12px">🔍 Como funciona</div>
+          <div style="font-weight:700;font-size:15px;margin-bottom:12px">Como funciona</div>
           <p>Este módulo usa a <strong>Google Places API</strong> para encontrar empresas reais cadastradas no Google Meu Negócio na sua região.</p>
 
-          <div style="font-weight:700;margin:16px 0 8px">📋 Passo a passo</div>
+          <div style="font-weight:700;margin:16px 0 8px">Passo a passo</div>
           <ol style="padding-left:20px;display:flex;flex-direction:column;gap:8px">
             <li><strong>Palavra-chave</strong>: Use termos como "indústria", "agroindústria", "metal mecânica", "frigorífico", "NR-12"</li>
             <li><strong>Estado + Cidade</strong>: Filtra empresas na região desejada</li>
             <li><strong>Raio</strong>: Distância em km ao redor do centro da cidade</li>
-            <li>Clique em <strong>"🔍 Buscar Empresas"</strong></li>
-            <li>Nos resultados, clique em <strong>"💼 + Lead"</strong> ou <strong>"🏢 + Cliente"</strong> para adicionar ao CRM</li>
+            <li>Clique em <strong>"Buscar Empresas"</strong></li>
+            <li>Nos resultados, clique em <strong>"+ Lead"</strong> ou <strong>"+ Cliente"</strong> para adicionar ao CRM</li>
           </ol>
 
-          <div style="font-weight:700;margin:16px 0 8px">⚙️ Requisitos</div>
+          <div style="font-weight:700;margin:16px 0 8px">Requisitos</div>
           <p>Para funcionar, a <strong>Google Places API Key</strong> precisa estar configurada como secret na Edge Function do Supabase.</p>
           <p style="margin-top:8px">Se aparecer aviso de "Configuração necessária", acesse o Supabase Dashboard → Edge Functions → crm-prospeccao → Secrets e adicione a chave <code style="background:var(--surface-2);padding:2px 6px;border-radius:4px">GOOGLE_PLACES_API_KEY</code>.</p>
         </div>

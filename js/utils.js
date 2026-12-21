@@ -134,15 +134,15 @@ const Utils = (() => {
   }
 
   const LEAD_STATUS = {
-    lead_identificado:  { label: '🔵 Lead Identificado',     badge: 'badge-gray',   color: '#64748b' },
-    primeiro_contato:  { label: '📞 Primeiro Contato',      badge: 'badge-blue',   color: '#3b82f6' },
-    qualificacao:       { label: '🔍 Qualificação',          badge: 'badge-purple', color: '#8b5cf6' },
-    proposta_elaboracao:{ label: '📋 Proposta em Elaboração',badge: 'badge-yellow', color: '#f59e0b' },
-    proposta_enviada:   { label: '📤 Proposta Enviada',      badge: 'badge-orange', color: '#f97316' },
-    negociacao:         { label: '🤝 Negociação',            badge: 'badge-yellow', color: '#eab308' },
-    fechado_ganho:      { label: '✅ Fechado / Ganho',       badge: 'badge-green',  color: '#10b981' },
-    executado:          { label: '🏁 Executado',             badge: 'badge-teal',   color: '#0891b2' },
-    fechado_perdido:    { label: '❌ Fechado / Perdido',     badge: 'badge-red',    color: '#ef4444' },
+    lead_identificado:  { label: 'Lead Identificado',     badge: 'badge-gray',   color: '#64748b' },
+    primeiro_contato:   { label: 'Primeiro Contato',      badge: 'badge-blue',   color: '#3b82f6' },
+    qualificacao:       { label: 'Qualificação',          badge: 'badge-purple', color: '#8b5cf6' },
+    proposta_elaboracao:{ label: 'Proposta em Elaboração', badge: 'badge-yellow', color: '#f59e0b' },
+    proposta_enviada:   { label: 'Proposta Enviada',      badge: 'badge-orange', color: '#f97316' },
+    negociacao:         { label: 'Negociação',            badge: 'badge-yellow', color: '#eab308' },
+    fechado_ganho:      { label: 'Fechado / Ganho',       badge: 'badge-green',  color: '#10b981' },
+    executado:          { label: 'Executado',             badge: 'badge-teal',   color: '#0891b2' },
+    fechado_perdido:    { label: 'Fechado / Perdido',     badge: 'badge-red',    color: '#ef4444' },
   };
 
   const PROJ_STATUS = {
@@ -168,13 +168,13 @@ const Utils = (() => {
   };
 
   const ATIV_TIPO = {
-    ligacao:  { label: 'Ligação',    icon: '📞', bg: '#dbeafe' },
-    email:    { label: 'E-mail',     icon: '📧', bg: '#f0fdf4' },
-    reuniao:  { label: 'Reunião',    icon: '🤝', bg: '#ede9fe' },
-    followup: { label: 'Follow-up',  icon: '🔄', bg: '#fef9c3' },
-    tarefa:   { label: 'Tarefa',     icon: '✅', bg: '#f1f5f9' },
-    visita:   { label: 'Visita',     icon: '🏭', bg: '#ffedd5' },
-    nota:     { label: 'Nota',       icon: '📝', bg: '#fef3c7' },
+    ligacao:  { label: 'Ligação',    icon: '', bg: '#dbeafe' },
+    email:    { label: 'E-mail',     icon: '', bg: '#f0fdf4' },
+    reuniao:  { label: 'Reunião',    icon: '', bg: '#ede9fe' },
+    followup: { label: 'Follow-up',  icon: '', bg: '#fef9c3' },
+    tarefa:   { label: 'Tarefa',     icon: '', bg: '#f1f5f9' },
+    visita:   { label: 'Visita',     icon: '', bg: '#ffedd5' },
+    nota:     { label: 'Nota',       icon: '', bg: '#fef3c7' },
   };
 
   // Status de licitação que NÃO contam como "em disputa" (encerradas). Fonte
@@ -216,7 +216,7 @@ const Utils = (() => {
     if (status === 'concluida' || status === 'cancelada') return '';
     const days = daysUntil(dateStr);
     if (days == null) return '';
-    if (days < 0) return `<span class="badge badge-red">⚠ ${Math.abs(days)}d atrasado</span>`;
+    if (days < 0) return `<span class="badge badge-red">${Math.abs(days)}d atrasado</span>`;
     if (days === 0) return `<span class="badge badge-yellow">Hoje</span>`;
     if (days <= 3) return `<span class="badge badge-orange">Em ${days}d</span>`;
     return '';
@@ -594,7 +594,7 @@ const Utils = (() => {
 
   function waBtn(phone, cls = '') {
     if (!phone) return '';
-    return `<button class="btn btn-xs btn-success ${cls}" style="background:#25D366;border-color:#25D366" onclick="Utils.openWhatsApp('${escJs(phone)}')" title="Abrir WhatsApp">💬</button>`;
+    return `<button class="btn btn-xs btn-success ${cls}" style="background:#25D366;border-color:#25D366" onclick="Utils.openWhatsApp('${escJs(phone)}')" title="Abrir WhatsApp">WhatsApp</button>`;
   }
 
   /* Depois de salvar ou excluir, um modulo chamava render() e desenhava a
@@ -747,10 +747,10 @@ const Confirm = (() => {
    ========================================== */
 const Toast = (() => {
   function show(msg, type = 'default', duration = 3000) {
-    const icons = { success: '✅', error: '❌', warning: '⚠️', default: 'ℹ️' };
+    const icons = { success: '', error: '', warning: '', default: '' };
     const el = document.createElement('div');
     el.className = `toast toast-${type}`;
-    el.innerHTML = `<span class="toast-icon">${icons[type]||icons.default}</span><span class="toast-msg">${Utils.escHtml(msg)}</span><button class="toast-x" onclick="this.parentElement.remove()">✕</button>`;
+    el.innerHTML = `<span class="toast-icon">${icons[type]||icons.default}</span><span class="toast-msg">${Utils.escHtml(msg)}</span><button class="toast-x" onclick="this.parentElement.remove()"></button>`;
     document.getElementById('toastStack').appendChild(el);
     setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, duration);
   }
@@ -766,7 +766,7 @@ const Toast = (() => {
     el.className = 'toast toast-default';
     el.innerHTML = `<span class="toast-icon">↩️</span><span class="toast-msg">${Utils.escHtml(msg)}</span>` +
       `<button class="btn btn-xs btn-primary" style="margin-left:8px;flex-shrink:0" onclick="Toast._runUndo(this)">Desfazer</button>` +
-      `<button class="toast-x" onclick="this.parentElement.remove()">✕</button>`;
+      `<button class="toast-x" onclick="this.parentElement.remove()"></button>`;
     document.getElementById('toastStack').appendChild(el);
     setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, duration);
   }

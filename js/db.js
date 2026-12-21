@@ -110,7 +110,7 @@ const DB = (() => {
     if (agora - _lastSyncWarn < 30000) return; // avisa no máximo a cada 30s
     _lastSyncWarn = agora;
     if (typeof Toast !== 'undefined') {
-      Toast.warning('⚠ Sem conexão com a nuvem — dados salvos localmente, reenviando automaticamente…');
+      Toast.warning('Sem conexão com a nuvem — dados salvos localmente, reenviando automaticamente…');
     }
   }
 
@@ -126,7 +126,7 @@ const DB = (() => {
     }
     _persistQueue();   // o que falhou de novo voltou para a fila
     if (_syncQueue.length === 0 && pendentes.length > 0 && typeof Toast !== 'undefined') {
-      Toast.success('☁ Sincronização com a nuvem restabelecida');
+      Toast.success('Sincronização com a nuvem restabelecida');
     }
     if (typeof App !== 'undefined' && App.atualizarStatusRede) App.atualizarStatusRede();
   }

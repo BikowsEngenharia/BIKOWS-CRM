@@ -351,7 +351,7 @@ const Dossie = (() => {
     const pontos = pauta(d);
 
     Modal.open({
-      title: '📄 Dossiê de ' + Utils.truncate(d.cliente.nome || 'cliente', 40),
+      title: 'Dossiê de ' + Utils.truncate(d.cliente.nome || 'cliente', 40),
       size: 'modal-lg',
       body: `
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
@@ -377,7 +377,7 @@ const Dossie = (() => {
         </div>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-primary" onclick="Dossie.imprimir('${Utils.escJs(clienteId)}')">🖨 Abrir folha para imprimir</button>
+          <button class="btn btn-primary" onclick="Dossie.imprimir('${Utils.escJs(clienteId)}')">Abrir folha para imprimir</button>
           ${typeof ClienteFicha !== 'undefined' ? `<button class="btn btn-secondary" onclick="Modal.close();ClienteFicha.abrir('${Utils.escJs(clienteId)}')">Abrir ficha completa</button>` : ''}
         </div>
         <div class="text-xs text-muted" style="margin-top:10px">

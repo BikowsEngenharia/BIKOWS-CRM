@@ -33,13 +33,13 @@ const Metas = (() => {
   // Indicadores que podem receber meta. 'acumula' = soma ao longo do ano
   // (receita, leads…); indicadores de taxa não somam, são média.
   const INDICADORES = [
-    { key:'receita',            label:'Faturamento',        icon:'💰', tipo:'moeda',   acumula:true  },
-    { key:'novosLeads',         label:'Novos Leads',        icon:'💼', tipo:'numero',  acumula:true  },
-    { key:'propostas',          label:'Propostas Enviadas', icon:'📄', tipo:'numero',  acumula:true  },
-    { key:'novosClientes',      label:'Novos Clientes',     icon:'🏢', tipo:'numero',  acumula:true  },
-    { key:'projetosConcluidos', label:'Projetos Concluídos',icon:'📋', tipo:'numero',  acumula:true  },
-    { key:'licitacoesGanhas',   label:'Licitações Ganhas',  icon:'🏛', tipo:'numero',  acumula:true  },
-    { key:'taxaConversao',      label:'Taxa de Conversão',  icon:'📈', tipo:'percent', acumula:false },
+    { key:'receita',            label:'Faturamento',        icon:'', tipo:'moeda',   acumula:true  },
+    { key:'novosLeads',         label:'Novos Leads',        icon:'', tipo:'numero',  acumula:true  },
+    { key:'propostas',          label:'Propostas Enviadas', icon:'', tipo:'numero',  acumula:true  },
+    { key:'novosClientes',      label:'Novos Clientes',     icon:'', tipo:'numero',  acumula:true  },
+    { key:'projetosConcluidos', label:'Projetos Concluídos',icon:'', tipo:'numero',  acumula:true  },
+    { key:'licitacoesGanhas',   label:'Licitações Ganhas',  icon:'', tipo:'numero',  acumula:true  },
+    { key:'taxaConversao',      label:'Taxa de Conversão',  icon:'', tipo:'percent', acumula:false },
   ];
 
   const PERIODOS = {
@@ -162,8 +162,8 @@ const Metas = (() => {
     return 'var(--danger,#dc2626)';
   }
   function _badge(pct) {
-    if (pct >= 100) return `<span style="font-size:10px;font-weight:700;color:var(--success);background:#f0fdf4;padding:2px 7px;border-radius:99px;">✓ Meta atingida</span>`;
-    if (pct >= 70)  return `<span style="font-size:10px;font-weight:700;color:var(--warning,#d97706);background:#fefce8;padding:2px 7px;border-radius:99px;">⬆ Em progresso</span>`;
+    if (pct >= 100) return `<span style="font-size:10px;font-weight:700;color:var(--success);background:#f0fdf4;padding:2px 7px;border-radius:99px;">Meta atingida</span>`;
+    if (pct >= 70)  return `<span style="font-size:10px;font-weight:700;color:var(--warning,#d97706);background:#fefce8;padding:2px 7px;border-radius:99px;">Em progresso</span>`;
     return `<span style="font-size:10px;font-weight:700;color:var(--danger);background:#fef2f2;padding:2px 7px;border-radius:99px;">↓ Abaixo da meta</span>`;
   }
 
@@ -172,11 +172,11 @@ const Metas = (() => {
      ==================================================== */
   function render() {
     const tabs = [
-      { id:'painel',     label:'📊 Dashboard' },
-      { id:'definir',    label:'⚙️ Definir Metas' },
-      { id:'trimestres', label:'🎯 Por Trimestre' },
-      { id:'servicos',   label:'🔧 Por Serviço' },
-      { id:'anual',      label:'📅 Visão Anual' },
+      { id:'painel',     label:'Dashboard' },
+      { id:'definir',    label:'Definir Metas' },
+      { id:'trimestres', label:'Por Trimestre' },
+      { id:'servicos',   label:'Por Serviço' },
+      { id:'anual',      label:'Visão Anual' },
     ];
     document.getElementById('pageContent').innerHTML = `
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
@@ -229,7 +229,7 @@ const Metas = (() => {
 
       <!-- 1. PERÍODO -->
       <div class="card mb-4">
-        <div class="card-header"><div class="card-title">1️⃣ Período da meta — ${_ano}</div></div>
+        <div class="card-header"><div class="card-title">1. Período da meta — ${_ano}</div></div>
         <div class="card-body">
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             ${Object.entries(PERIODOS).map(([k, p]) => `
@@ -246,14 +246,14 @@ const Metas = (() => {
       <!-- 2. MODO DE DISTRIBUIÇÃO -->
       ${cfg.trimestres.length > 1 && _defPeriodo !== 'mensal' ? `
       <div class="card mb-4">
-        <div class="card-header"><div class="card-title">2️⃣ Como distribuir entre os trimestres</div></div>
+        <div class="card-header"><div class="card-title">2. Como distribuir entre os trimestres</div></div>
         <div class="card-body">
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button class="btn btn-sm ${_defModo==='linear'?'btn-primary':'btn-secondary'}" onclick="Metas.setDefModo('linear')">
-              ➗ Igual — mesmo valor por trimestre
+              Igual — mesmo valor por trimestre
             </button>
             <button class="btn btn-sm ${_defModo==='crescente'?'btn-primary':'btn-secondary'}" onclick="Metas.setDefModo('crescente')">
-              📈 Crescente — sobe ao longo do ano
+              Crescente — sobe ao longo do ano
             </button>
           </div>
           <div class="text-xs text-muted mt-2">
@@ -267,7 +267,7 @@ const Metas = (() => {
       <!-- 3. VALORES -->
       <div class="card mb-4">
         <div class="card-header">
-          <div class="card-title">${cfg.trimestres.length > 1 && _defPeriodo !== 'mensal' ? '3️⃣' : '2️⃣'} Metas do período</div>
+          <div class="card-title">${cfg.trimestres.length > 1 && _defPeriodo !== 'mensal' ? '3.' : '2.'} Metas do período</div>
           <span class="text-xs text-muted">${_defPeriodo === 'mensal' ? 'Informe o valor de UM mês' : 'Informe o total do período'}</span>
         </div>
         <div class="card-body">
@@ -288,7 +288,7 @@ const Metas = (() => {
       <!-- 4. METAS PERSONALIZADAS -->
       <div class="card mb-4">
         <div class="card-header">
-          <div class="card-title">🎯 Metas personalizadas</div>
+          <div class="card-title">Metas personalizadas</div>
           <button class="btn btn-sm btn-secondary" onclick="Metas.addCustom()">+ Adicionar</button>
         </div>
         <div class="card-body">
@@ -303,7 +303,7 @@ const Metas = (() => {
                   oninput="Metas.setCustom(${i},'valor',this.value)">
                 <input class="form-control" style="flex:1" placeholder="Unidade" value="${Utils.escHtml(c.unidade || '')}"
                   oninput="Metas.setCustom(${i},'unidade',this.value)">
-                <button class="btn btn-xs btn-danger" onclick="Metas.removeCustom(${i})">✕</button>
+                <button class="btn btn-xs btn-danger" onclick="Metas.removeCustom(${i})"></button>
               </div>`).join('')}
         </div>
       </div>
@@ -312,7 +312,7 @@ const Metas = (() => {
       ${temValor ? `
       <div class="card mb-4" style="border:2px solid var(--primary)">
         <div class="card-header" style="background:var(--primary-light)">
-          <div class="card-title">👁 Como vai ficar distribuído</div>
+          <div class="card-title">Como vai ficar distribuído</div>
         </div>
         <div class="table-wrap">
           <table class="tbl">
@@ -330,7 +330,7 @@ const Metas = (() => {
               ${_defCustom.filter(c => c.nome && c.valor).map(c => {
                 const vals = _distribuir(Utils.parseMoney(c.valor), cfg.trimestres.length, _defModo, true);
                 return `<tr>
-                  <td class="font-semibold text-sm">🎯 ${Utils.escHtml(c.nome)}</td>
+                  <td class="font-semibold text-sm">${Utils.escHtml(c.nome)}</td>
                   ${vals.map(v => `<td class="text-sm">${v} ${Utils.escHtml(c.unidade||'')}</td>`).join('')}
                   <td class="font-bold text-primary">${Utils.parseMoney(c.valor)} ${Utils.escHtml(c.unidade||'')}</td>
                 </tr>`;
@@ -339,13 +339,13 @@ const Metas = (() => {
           </table>
         </div>
         <div class="card-body" style="border-top:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <button class="btn btn-primary" onclick="Metas.salvarDefinicao()">✅ Aplicar metas em ${_ano}</button>
+          <button class="btn btn-primary" onclick="Metas.salvarDefinicao()">Aplicar metas em ${_ano}</button>
           <span class="text-xs text-muted">Sobrescreve apenas os indicadores preenchidos, nos trimestres do período escolhido.</span>
         </div>
       </div>` : `
       <div class="card"><div class="card-body">
         <div class="empty-state" style="padding:24px">
-          <div class="empty-icon">🎯</div>
+          <div class="empty-icon"></div>
           <div class="empty-title">Preencha ao menos uma meta acima</div>
           <div class="empty-sub">A prévia da distribuição aparece aqui automaticamente.</div>
         </div>
@@ -421,7 +421,7 @@ const Metas = (() => {
       else DB.create('metas', novo);
     });
 
-    Toast.success(`✅ Metas aplicadas em ${cfg.label} de ${_ano}`);
+    Toast.success(`Metas aplicadas em ${cfg.label} de ${_ano}`);
     _tab = 'painel';
     render();
   }
@@ -448,13 +448,13 @@ const Metas = (() => {
 
     // KPIs do trimestre atual
     const kpis = [
-      { icon:'💰', label:'Faturamento', real:real.receita,           meta:meta.receita,           currency:true },
-      { icon:'🏢', label:'Novos Clientes', real:real.novosClientes,  meta:meta.novosClientes,     currency:false },
-      { icon:'💼', label:'Novos Leads',    real:real.novosLeads,     meta:meta.novosLeads,        currency:false },
-      { icon:'📄', label:'Propostas',      real:real.propostas,      meta:meta.propostas,         currency:false },
-      { icon:'📈', label:'Conversão',      real:real.taxaConversao,  meta:meta.taxaConversao||30, currency:false, suffix:'%' },
-      { icon:'📋', label:'Projetos',       real:real.projetosConcluidos, meta:meta.projetosConcluidos, currency:false },
-      { icon:'🏛', label:'Licitações',     real:real.licitacoesGanhas,   meta:meta.licitacoesGanhas,   currency:false },
+      { icon:'', label:'Faturamento', real:real.receita,           meta:meta.receita,           currency:true },
+      { icon:'', label:'Novos Clientes', real:real.novosClientes,  meta:meta.novosClientes,     currency:false },
+      { icon:'', label:'Novos Leads',    real:real.novosLeads,     meta:meta.novosLeads,        currency:false },
+      { icon:'', label:'Propostas',      real:real.propostas,      meta:meta.propostas,         currency:false },
+      { icon:'', label:'Conversão',      real:real.taxaConversao,  meta:meta.taxaConversao||30, currency:false, suffix:'%' },
+      { icon:'', label:'Projetos',       real:real.projetosConcluidos, meta:meta.projetosConcluidos, currency:false },
+      { icon:'', label:'Licitações',     real:real.licitacoesGanhas,   meta:meta.licitacoesGanhas,   currency:false },
     ];
 
     // Dados para o mini gráfico de barras Q1-Q4
@@ -496,7 +496,7 @@ const Metas = (() => {
               <span style="color:#fff;font-size:12px;font-weight:800;">${Math.min(pctReceita,999)}%</span>
             </div>
           </div>
-          <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.2);white-space:nowrap" onclick="Metas.editMeta(${_ano},${qi})">✏ Editar</button>
+          <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.2);white-space:nowrap" onclick="Metas.editMeta(${_ano},${qi})">Editar</button>
         </div>
       </div>
 
@@ -526,7 +526,7 @@ const Metas = (() => {
       <!-- GRÁFICO DE BARRAS Q1-Q4 -->
       <div style="background:var(--surface,#fff);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px;">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
-          <div style="font-size:13px;font-weight:700;color:var(--text);">📊 Faturamento por Trimestre</div>
+          <div style="font-size:13px;font-weight:700;color:var(--text);">Faturamento por Trimestre</div>
           <div style="display:flex;gap:12px;font-size:11px;color:var(--text-muted);">
             <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;background:var(--primary,#2563eb);border-radius:2px;display:inline-block;"></span>Realizado</span>
             <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;background:var(--border);border-radius:2px;display:inline-block;"></span>Meta</span>
@@ -554,15 +554,15 @@ const Metas = (() => {
 
       <!-- RESUMO ANUAL -->
       <div style="background:var(--surface,#fff);border:1px solid var(--border);border-radius:12px;padding:20px;">
-        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:14px;">🏆 Totais Anuais ${_ano}</div>
+        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:14px;">Totais Anuais ${_ano}</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;">
           ${[
-            ['💰','Faturamento', totReal.receita, totMeta.receita, true],
-            ['🏢','Clientes',    totReal.novosClientes, totMeta.novosClientes, false],
-            ['💼','Leads',       totReal.novosLeads, totMeta.novosLeads, false],
-            ['📄','Propostas',   totReal.propostas, totMeta.propostas, false],
-            ['📋','Projetos',    totReal.projetosConcluidos, totMeta.projetosConcluidos, false],
-            ['🏛','Licitações',  totReal.licitacoesGanhas, totMeta.licitacoesGanhas, false],
+            ['','Faturamento', totReal.receita, totMeta.receita, true],
+            ['','Clientes',    totReal.novosClientes, totMeta.novosClientes, false],
+            ['','Leads',       totReal.novosLeads, totMeta.novosLeads, false],
+            ['','Propostas',   totReal.propostas, totMeta.propostas, false],
+            ['','Projetos',    totReal.projetosConcluidos, totMeta.projetosConcluidos, false],
+            ['','Licitações',  totReal.licitacoesGanhas, totMeta.licitacoesGanhas, false],
           ].map(([ic,lb,r,m,curr]) => {
             const p = m>0 ? Math.min(Math.round((r/m)*100),999) : (r>0?100:0);
             const c = _color(p);
@@ -586,7 +586,7 @@ const Metas = (() => {
 
       ${(meta.metasCustom||[]).length > 0 ? `
       <div style="margin-top:16px;background:var(--surface,#fff);border:1px solid var(--border);border-radius:12px;padding:16px;">
-        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:12px;">🎯 Metas Personalizadas — ${TRIMESTRES[qi]}</div>
+        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:12px;">Metas Personalizadas — ${TRIMESTRES[qi]}</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;">
           ${meta.metasCustom.map((c, i) => {
             const auto = _realizadoCustomAuto(c.nome, _ano, qi);
@@ -615,7 +615,7 @@ const Metas = (() => {
 
       ${meta.observacoes ? `
         <div style="margin-top:16px;padding:14px 16px;background:var(--surface,#fff);border:1px solid var(--border);border-radius:12px;border-left:4px solid var(--primary);">
-          <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">📝 ESTRATÉGIA / OBSERVAÇÕES</div>
+          <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">ESTRATÉGIA / OBSERVAÇÕES</div>
           <p style="font-size:13px;color:var(--text-secondary);white-space:pre-wrap;margin:0;">${Utils.escHtml(meta.observacoes)}</p>
         </div>` : ''}
     `;
@@ -668,11 +668,11 @@ const Metas = (() => {
           const col  = _color(pctR);
 
           const itens = [
-            ['🏢','Clientes',    real.novosClientes, meta.novosClientes, false],
-            ['💼','Leads',       real.novosLeads,    meta.novosLeads,    false],
-            ['📄','Propostas',   real.propostas,     meta.propostas,     false],
-            ['📋','Projetos',    real.projetosConcluidos, meta.projetosConcluidos, false],
-            ['🏛','Licitações',  real.licitacoesGanhas,   meta.licitacoesGanhas,   false],
+            ['','Clientes',    real.novosClientes, meta.novosClientes, false],
+            ['','Leads',       real.novosLeads,    meta.novosLeads,    false],
+            ['','Propostas',   real.propostas,     meta.propostas,     false],
+            ['','Projetos',    real.projetosConcluidos, meta.projetosConcluidos, false],
+            ['','Licitações',  real.licitacoesGanhas,   meta.licitacoesGanhas,   false],
           ];
 
           return `
@@ -719,10 +719,10 @@ const Metas = (() => {
               </div>
               ${(meta.metasCustom||[]).length > 0 ? `
               <div style="padding:0 14px 10px;">
-                <span class="badge badge-blue" style="font-size:10px">🎯 ${meta.metasCustom.length} meta(s) personalizada(s)</span>
+                <span class="badge badge-blue" style="font-size:10px">${meta.metasCustom.length} meta(s) personalizada(s)</span>
               </div>` : ''}
               <div style="padding:0 14px 14px;">
-                <button class="btn btn-sm btn-primary" style="width:100%;" onclick="Metas.editMeta(${_ano},${qi})">✏ Editar metas Q${qi+1}</button>
+                <button class="btn btn-sm btn-primary" style="width:100%;" onclick="Metas.editMeta(${_ano},${qi})">Editar metas Q${qi+1}</button>
               </div>
             </div>`;
         }).join('')}
@@ -754,12 +754,12 @@ const Metas = (() => {
                     <div style="font-size:18px;font-weight:800;${isAtual?'color:#fff':'color:var(--text)'};">${Utils.formatCurrency(totalMeta)}</div>
                     <div style="font-size:11px;${isAtual?'color:#7a9bbf':'color:var(--text-muted)'};">${totalQtd} serviços planejados</div>
                   </div>
-                  <button class="btn btn-xs" style="${isAtual?'background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.2);':'border:1px solid var(--border);'}" onclick="Metas.editServicos(${_ano},${qi})">✏ Editar</button>
+                  <button class="btn btn-xs" style="${isAtual?'background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.2);':'border:1px solid var(--border);'}" onclick="Metas.editServicos(${_ano},${qi})">Editar</button>
                 </div>
               </div>
               <div style="padding:14px;">
                 ${servicosMetas.length === 0
-                  ? `<div style="text-align:center;padding:20px 0;color:var(--text-muted);font-size:13px;">🔧 Nenhuma meta de serviço definida</div>`
+                  ? `<div style="text-align:center;padding:20px 0;color:var(--text-muted);font-size:13px;">Nenhuma meta de serviço definida</div>`
                   : servicosMetas.map(s => `
                       <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);">
                         <div style="font-size:13px;font-weight:600;color:var(--text);">${Utils.escHtml(s.servico)}</div>
@@ -814,10 +814,10 @@ const Metas = (() => {
           <div style="color:#fff;font-size:clamp(22px,7vw,32px);font-weight:800;line-height:1.2;">${Utils.formatCurrency(totReal.receita)}</div>
           <div style="color:#7a9bbf;font-size:13px;margin-top:6px;">de ${Utils.formatCurrency(totMeta.receita)} · <span style="color:${pctAnual>=100?'#4ade80':pctAnual>=70?'#fbbf24':'#f87171'};font-weight:700;">${pctAnual}% da meta anual</span></div>
           <div style="margin-top:12px;display:flex;gap:16px;flex-wrap:wrap;">
-            <span style="color:#a5c8f0;font-size:12px;">👥 ${totReal.novosClientes} clientes</span>
-            <span style="color:#a5c8f0;font-size:12px;">💼 ${totReal.novosLeads} leads</span>
-            <span style="color:#a5c8f0;font-size:12px;">📄 ${totReal.propostas} propostas</span>
-            <span style="color:#a5c8f0;font-size:12px;">📋 ${totReal.projetosConcluidos} projetos</span>
+            <span style="color:#a5c8f0;font-size:12px;">${totReal.novosClientes} clientes</span>
+            <span style="color:#a5c8f0;font-size:12px;">${totReal.novosLeads} leads</span>
+            <span style="color:#a5c8f0;font-size:12px;">${totReal.propostas} propostas</span>
+            <span style="color:#a5c8f0;font-size:12px;">${totReal.projetosConcluidos} projetos</span>
           </div>
         </div>
         <div style="position:relative;width:90px;height:90px;flex-shrink:0;">
@@ -831,20 +831,20 @@ const Metas = (() => {
 
       <!-- Faturamento por trimestre (barra) -->
       <div style="background:var(--surface,#fff);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px;">
-        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:14px;">📊 Faturamento por Trimestre</div>
+        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:14px;">Faturamento por Trimestre</div>
         ${qRows}
       </div>
 
       <!-- KPIs anuais com rings -->
       <div style="background:var(--surface,#fff);border:1px solid var(--border);border-radius:12px;padding:20px;">
-        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:14px;">🎯 KPIs Anuais</div>
+        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:14px;">KPIs Anuais</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;">
           ${[
-            ['🏢','Novos Clientes', totReal.novosClientes, totMeta.novosClientes, false],
-            ['💼','Novos Leads',    totReal.novosLeads,    totMeta.novosLeads,    false],
-            ['📄','Propostas',      totReal.propostas,     totMeta.propostas,     false],
-            ['📋','Projetos',       totReal.projetosConcluidos, totMeta.projetosConcluidos, false],
-            ['🏛','Licitações',     totReal.licitacoesGanhas,   totMeta.licitacoesGanhas,   false],
+            ['','Novos Clientes', totReal.novosClientes, totMeta.novosClientes, false],
+            ['','Novos Leads',    totReal.novosLeads,    totMeta.novosLeads,    false],
+            ['','Propostas',      totReal.propostas,     totMeta.propostas,     false],
+            ['','Projetos',       totReal.projetosConcluidos, totMeta.projetosConcluidos, false],
+            ['','Licitações',     totReal.licitacoesGanhas,   totMeta.licitacoesGanhas,   false],
           ].map(([ic,lb,r,m,curr]) => {
             const p = m>0 ? Math.min(Math.round((r/m)*100),999) : (r>0?100:0);
             const c = _color(p);
@@ -873,21 +873,21 @@ const Metas = (() => {
     const meta = _getMeta(ano, qi);
     const custom = meta.metasCustom || [];
     Modal.open({
-      title: `🎯 Metas — ${TRIMESTRES[qi]} / ${ano}`,
+      title: `Metas — ${TRIMESTRES[qi]} / ${ano}`,
       size: 'modal-lg',
       body: `
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-          <div class="form-group"><label class="form-label">💰 Faturamento (R$)</label><input class="form-control" type="text" inputmode="decimal" id="mReceita" value="${Utils.moneyToInput(meta.receita)}" placeholder="0"></div>
-          <div class="form-group"><label class="form-label">🏢 Novos Clientes</label><input class="form-control" type="number" id="mClientes" value="${meta.novosClientes}" placeholder="0"></div>
-          <div class="form-group"><label class="form-label">💼 Novos Leads</label><input class="form-control" type="number" id="mLeads" value="${meta.novosLeads}" placeholder="0"></div>
-          <div class="form-group"><label class="form-label">📄 Propostas Enviadas</label><input class="form-control" type="number" id="mPropostas" value="${meta.propostas}" placeholder="0"></div>
-          <div class="form-group"><label class="form-label">📈 Taxa de Conversão (%)</label><input class="form-control" type="number" id="mConversao" value="${meta.taxaConversao}" placeholder="30"></div>
-          <div class="form-group"><label class="form-label">📋 Projetos Concluídos</label><input class="form-control" type="number" id="mProjetos" value="${meta.projetosConcluidos}" placeholder="0"></div>
-          <div class="form-group"><label class="form-label">🏛 Licitações Ganhas</label><input class="form-control" type="number" id="mLicitacoes" value="${meta.licitacoesGanhas}" placeholder="0"></div>
+          <div class="form-group"><label class="form-label">Faturamento (R$)</label><input class="form-control" type="text" inputmode="decimal" id="mReceita" value="${Utils.moneyToInput(meta.receita)}" placeholder="0"></div>
+          <div class="form-group"><label class="form-label">Novos Clientes</label><input class="form-control" type="number" id="mClientes" value="${meta.novosClientes}" placeholder="0"></div>
+          <div class="form-group"><label class="form-label">Novos Leads</label><input class="form-control" type="number" id="mLeads" value="${meta.novosLeads}" placeholder="0"></div>
+          <div class="form-group"><label class="form-label">Propostas Enviadas</label><input class="form-control" type="number" id="mPropostas" value="${meta.propostas}" placeholder="0"></div>
+          <div class="form-group"><label class="form-label">Taxa de Conversão (%)</label><input class="form-control" type="number" id="mConversao" value="${meta.taxaConversao}" placeholder="30"></div>
+          <div class="form-group"><label class="form-label">Projetos Concluídos</label><input class="form-control" type="number" id="mProjetos" value="${meta.projetosConcluidos}" placeholder="0"></div>
+          <div class="form-group"><label class="form-label">Licitações Ganhas</label><input class="form-control" type="number" id="mLicitacoes" value="${meta.licitacoesGanhas}" placeholder="0"></div>
         </div>
 
         <div class="flex items-center justify-between mt-3 mb-2">
-          <label class="form-label" style="margin:0">🎯 Metas Personalizadas</label>
+          <label class="form-label" style="margin:0">Metas Personalizadas</label>
           <button type="button" class="btn btn-xs btn-secondary" onclick="Metas._addCustomEdit()">+ Adicionar</button>
         </div>
         <div id="mCustomList">
@@ -895,7 +895,7 @@ const Metas = (() => {
         </div>
 
         <div class="form-group mt-3">
-          <label class="form-label">📝 Estratégia / Observações</label>
+          <label class="form-label">Estratégia / Observações</label>
           <textarea class="form-control" id="mObs" rows="3" placeholder="Foco principal, estratégias, pontos de atenção...">${Utils.escHtml(meta.observacoes||'')}</textarea>
         </div>`,
       saveCb: () => saveMeta(ano, qi, meta.id),
@@ -908,7 +908,7 @@ const Metas = (() => {
       <input class="form-control mc-valor" style="flex:1" type="text" inputmode="decimal" placeholder="Meta" value="${c.valor||''}">
       <input class="form-control mc-unidade" style="flex:1" placeholder="Unidade" value="${Utils.escHtml(c.unidade||'')}">
       <input type="hidden" class="mc-realizado" value="${c.realizado||0}">
-      <button type="button" class="btn btn-xs btn-danger" onclick="this.closest('.mc-edit-row').remove()">✕</button>
+      <button type="button" class="btn btn-xs btn-danger" onclick="this.closest('.mc-edit-row').remove()"></button>
     </div>`;
   }
   function _addCustomEdit() {
@@ -953,7 +953,7 @@ const Metas = (() => {
     const servicos = cfg.servicos || [];
     const atual = meta.servicosMetas || [];
     Modal.open({
-      title: `🔧 Metas de Serviços — ${TRIMESTRES[qi]} / ${ano}`,
+      title: `Metas de Serviços — ${TRIMESTRES[qi]} / ${ano}`,
       size: 'modal-lg',
       body: `
         <p style="color:var(--text-muted);font-size:12px;margin-bottom:14px;">Defina a quantidade e o valor meta para cada tipo de serviço no trimestre.</p>

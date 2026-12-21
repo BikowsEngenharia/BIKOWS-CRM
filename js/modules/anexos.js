@@ -30,18 +30,18 @@ const Anexos = (() => {
   /* Tipos de arquivo. Mesma lista que o módulo Documentos usava, mantida
      aqui porque este passou a ser o lugar único de arquivo nas fichas. */
   const TIPOS = [
-    { val: 'foto',        label: '📷 Foto',               cor: '#ec4899' },
-    { val: 'laudo',       label: '📑 Laudo técnico',      cor: '#10b981' },
-    { val: 'art',         label: '📜 ART',                cor: '#f59e0b' },
-    { val: 'certificado', label: '🏅 Certificado',        cor: '#84cc16' },
-    { val: 'contrato',    label: '📋 Contrato',           cor: '#3b82f6' },
-    { val: 'proposta',    label: '📄 Proposta',           cor: '#8b5cf6' },
-    { val: 'projeto',     label: '📐 Projeto / planta',   cor: '#0ea5e9' },
-    { val: 'nf',          label: '🧾 Nota fiscal',        cor: '#ef4444' },
-    { val: 'checklist',   label: '✅ Checklist',          cor: '#14b8a6' },
-    { val: 'edital',      label: '🏛 Edital',             cor: '#0891b2' },
-    { val: 'email',       label: '📧 E-mail / comunicado', cor: '#6366f1' },
-    { val: 'outro',       label: '📎 Outro',              cor: '#94a3b8' },
+    { val: 'foto',        label: 'Foto',               cor: '#ec4899' },
+    { val: 'laudo',       label: 'Laudo técnico',      cor: '#10b981' },
+    { val: 'art',         label: 'ART',                cor: '#f59e0b' },
+    { val: 'certificado', label: 'Certificado',        cor: '#84cc16' },
+    { val: 'contrato',    label: 'Contrato',           cor: '#3b82f6' },
+    { val: 'proposta',    label: 'Proposta',           cor: '#8b5cf6' },
+    { val: 'projeto',     label: 'Projeto / planta',   cor: '#0ea5e9' },
+    { val: 'nf',          label: 'Nota fiscal',        cor: '#ef4444' },
+    { val: 'checklist',   label: 'Checklist',          cor: '#14b8a6' },
+    { val: 'edital',      label: 'Edital',             cor: '#0891b2' },
+    { val: 'email',       label: 'E-mail / comunicado', cor: '#6366f1' },
+    { val: 'outro',       label: 'Outro',              cor: '#94a3b8' },
   ];
 
   /* Tipos em que a validade é o que importa: são os que o sino vigia. */
@@ -94,8 +94,8 @@ const Anexos = (() => {
     if (!a.validade) return '';
     const d = Utils.daysUntil(a.validade);
     if (d === null) return '';
-    if (d < 0)   return `<span class="badge badge-red">⚠ vencido há ${Math.abs(d)}d</span>`;
-    if (d === 0) return `<span class="badge badge-red">⚠ vence hoje</span>`;
+    if (d < 0)   return `<span class="badge badge-red">vencido há ${Math.abs(d)}d</span>`;
+    if (d === 0) return `<span class="badge badge-red">vence hoje</span>`;
     if (d <= 30) return `<span class="badge badge-orange">vence em ${d}d</span>`;
     return `<span class="badge badge-gray">válido até ${Utils.formatDate(a.validade)}</span>`;
   }
@@ -138,7 +138,7 @@ const Anexos = (() => {
     const alerta = itens.some(a => a.validade && Utils.daysUntil(a.validade) <= 30);
     return `<button class="btn btn-sm btn-secondary" title="Arquivos deste registro"
       onclick="Anexos.abrir('${entidade}','${Utils.escJs(registroId)}','${Utils.escJs(titulo || '')}')">
-      📎 Arquivos${itens.length ? ` <span class="badge ${alerta ? 'badge-orange' : 'badge-blue'}" style="margin-left:2px">${itens.length}</span>` : ''}
+      Arquivos${itens.length ? ` <span class="badge ${alerta ? 'badge-orange' : 'badge-blue'}" style="margin-left:2px">${itens.length}</span>` : ''}
     </button>`;
   }
 
@@ -147,7 +147,7 @@ const Anexos = (() => {
     Modal.open({
       // sem saveCb: o Modal esconde o rodapé, porque aqui cada ação já
       // acontece na hora (enviar, classificar, baixar). Não há "salvar".
-      title: '📎 Arquivos' + (titulo ? ' — ' + Utils.truncate(titulo, 45) : ''),
+      title: 'Arquivos' + (titulo ? ' — ' + Utils.truncate(titulo, 45) : ''),
       size: 'modal-lg',
       body: `<div id="anxRaiz"></div>`,
     });
@@ -166,18 +166,18 @@ const Anexos = (() => {
     el.dataset.registro = registroId;
     el.innerHTML = `
       <div class="anx-zona" data-zona>
-        <div style="font-size:24px;margin-bottom:2px">📎</div>
+        <div style="font-size:24px;margin-bottom:2px"></div>
         <div style="font-size:13px;color:var(--text-secondary);margin-bottom:10px">
           Arraste aqui, ou escolha abaixo. Até ${LIMITE_MB} MB por arquivo.
         </div>
         <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
           <label class="btn btn-sm btn-primary" style="cursor:pointer">
-            📁 Escolher arquivo<input type="file" multiple style="display:none" data-entrada>
+            Escolher arquivo<input type="file" multiple style="display:none" data-entrada>
           </label>
           <label class="btn btn-sm btn-secondary" style="cursor:pointer">
-            📷 Tirar foto<input type="file" accept="image/*" capture="environment" style="display:none" data-entrada>
+            Tirar foto<input type="file" accept="image/*" capture="environment" style="display:none" data-entrada>
           </label>
-          <button class="btn btn-sm btn-secondary" data-abrir-link>🔗 Anexar link</button>
+          <button class="btn btn-sm btn-secondary" data-abrir-link>Anexar link</button>
         </div>
         <div data-progresso style="margin-top:10px;font-size:12px;color:var(--text-muted)"></div>
         <div data-form-link style="display:none;margin-top:12px;text-align:left;max-width:460px;margin-left:auto;margin-right:auto">
@@ -225,7 +225,7 @@ const Anexos = (() => {
         <div class="anx-linha">
           <div class="anx-icone" title="${Utils.escHtml(t.label)}">${t.label.split(' ')[0]}</div>
           <div class="anx-txt">
-            <div class="anx-nome">${a.url ? '🔗 ' : ''}${Utils.escHtml(a.nome || 'arquivo')}</div>
+            <div class="anx-nome">${a.url ? '' : ''}${Utils.escHtml(a.nome || 'arquivo')}</div>
             <div class="anx-sub">
               <span style="color:${t.cor};font-weight:600">${Utils.escHtml(t.label.replace(/^\S+\s/, ''))}</span>
               ${_tamanho(a.tamanho) ? ' · ' + _tamanho(a.tamanho) : ''}
@@ -237,8 +237,8 @@ const Anexos = (() => {
           <div class="anx-acts">
             <button class="btn btn-xs btn-secondary" onclick="Anexos.ver('${a.id}')" title="Abrir em nova aba">Ver</button>
             ${a.url ? '' : `<button class="btn btn-xs btn-secondary" onclick="Anexos.baixar('${a.id}')" title="Baixar o arquivo">⬇</button>`}
-            <button class="btn btn-xs btn-secondary" onclick="Anexos.editar('${a.id}')" title="Classificar e definir validade">✎</button>
-            <button class="btn btn-xs btn-danger" onclick="Anexos.remover('${a.id}')" title="Desvincular deste registro">✕</button>
+            <button class="btn btn-xs btn-secondary" onclick="Anexos.editar('${a.id}')" title="Classificar e definir validade">Classificar</button>
+            <button class="btn btn-xs btn-danger" onclick="Anexos.remover('${a.id}')" title="Desvincular deste registro">Desvincular</button>
           </div>
         </div>
         <div class="anx-editor" data-editor style="display:none">
@@ -335,7 +335,7 @@ const Anexos = (() => {
   async function enviar(arquivo, entidade, registroId) {
     if (!arquivo) return false;
     if (arquivo.size > LIMITE_MB * 1048576) {
-      Toast.error(`"${Utils.truncate(arquivo.name, 30)}" tem ${_tamanho(arquivo.size)} e o limite é ${LIMITE_MB} MB. Use 🔗 Anexar link para arquivo grande.`);
+      Toast.error(`"${Utils.truncate(arquivo.name, 30)}" tem ${_tamanho(arquivo.size)} e o limite é ${LIMITE_MB} MB. Use Anexar link para arquivo grande.`);
       return false;
     }
     const caminho = `${entidade}/${registroId}/${Date.now()}-${_nomeSeguro(arquivo.name)}`;
@@ -564,7 +564,7 @@ const Anexos = (() => {
   function _atualizarContador(el, entidade, registroId) {
     const n = contar(entidade, registroId);
     const marca = el.querySelector('[data-anexo-contador]');
-    if (marca) { marca.textContent = n ? '📎 ' + n : ''; return; }
+    if (marca) { marca.textContent = n ? '' + n : ''; return; }
     if (typeof App !== 'undefined') App.updateNotifBadge?.();
   }
 
@@ -575,7 +575,7 @@ const Anexos = (() => {
 
   function contador(entidade, registroId) {
     const n = contar(entidade, registroId);
-    return `<span data-anexo-contador class="anx-contador">${n ? '📎 ' + n : ''}</span>`;
+    return `<span data-anexo-contador class="anx-contador">${n ? '' + n : ''}</span>`;
   }
 
   return {

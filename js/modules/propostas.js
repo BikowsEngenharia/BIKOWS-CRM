@@ -71,7 +71,7 @@ const Propostas = (() => {
         <td><input class="form-control" style="width:110px;text-align:right" type="number" min="0" step="0.01" value="${it.unit}" oninput="Propostas._setItemField(${i},'unit',+this.value)"></td>
         <td><input class="form-control" style="width:60px;text-align:center" type="number" min="0" max="100" step="0.5" value="${it.disc}" oninput="Propostas._setItemField(${i},'disc',+this.value)"></td>
         <td class="font-bold text-primary text-sm" style="text-align:right;white-space:nowrap">${Utils.formatCurrency(it.total)}</td>
-        <td><button class="btn btn-xs btn-danger" onclick="Propostas.removeItemRow(${i})">✕</button></td>
+        <td><button class="btn btn-xs btn-danger" onclick="Propostas.removeItemRow(${i})"></button></td>
       </tr>`).join('');
     _updateItemsTotal();
   }
@@ -125,16 +125,16 @@ const Propostas = (() => {
           <div style="display:flex;gap:4px;background:var(--surface-2);border-radius:var(--radius);padding:3px;border:1px solid var(--border)">
             ${['mes','trimestre','semestre','ano','tudo'].map(p => `<button onclick="Propostas.setPeriodo('${p}')" style="padding:4px 12px;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:var(--t);${_periodo===p?'background:var(--primary);color:#fff;':'background:transparent;color:var(--text-muted);'}">${periodoLabels[p]}</button>`).join('')}
           </div>
-          <button class="btn btn-secondary" onclick="App.navigate('orcamento')" title="Montar a proposta a partir do catálogo de serviços, com preço, escopo e cronograma prontos">⚡ Orçamento Rápido</button>
+          <button class="btn btn-secondary" onclick="App.navigate('orcamento')" title="Montar a proposta a partir do catálogo de serviços, com preço, escopo e cronograma prontos">Orçamento Rápido</button>
           <button class="btn btn-primary" onclick="Propostas.openForm()">+ Nova Proposta</button>
         </div>
       </div>
 
       <div class="kpi-grid">
-        <div class="kpi-card" style="--kpi-color:#f97316;cursor:pointer" title="Clique para ver propostas em aberto" onclick="Propostas.drillDown('em_aberto')"><div class="kpi-label">Em Aberto <span style="font-size:10px;opacity:.7">(${periodoLabels[_periodo]})</span></div><div class="kpi-value">${totalEnviadas}</div><div class="kpi-sub">${Utils.formatCurrency(valorEmAberto)}</div><div class="kpi-icon">📤</div></div>
-        <div class="kpi-card" style="--kpi-color:#10b981;cursor:pointer" title="Clique para ver propostas aprovadas" onclick="Propostas.drillDown('aprovadas')"><div class="kpi-label">Aprovadas <span style="font-size:10px;opacity:.7">(${periodoLabels[_periodo]})</span></div><div class="kpi-value">${totalAprovadas}</div><div class="kpi-sub">${Utils.formatCurrency(valorAprovado)}</div><div class="kpi-icon">✅</div></div>
-        <div class="kpi-card" style="--kpi-color:#1a56db;cursor:pointer" title="Clique para ver propostas vencendo em 7 dias" onclick="Propostas.drillDown('vencendo')"><div class="kpi-label">Taxa de Aprovação <span style="font-size:10px;opacity:.7">(${periodoLabels[_periodo]})</span></div><div class="kpi-value">${taxa}%</div><div class="kpi-sub">${propostas.length} no período</div><div class="kpi-icon">📊</div></div>
-        <div class="kpi-card" style="--kpi-color:#8b5cf6;cursor:pointer" title="Clique para ver propostas reprovadas" onclick="Propostas.drillDown('reprovadas')"><div class="kpi-label">Total das Propostas <span style="font-size:10px;opacity:.7">(${periodoLabels[_periodo]})</span></div><div class="kpi-value" style="font-size:18px">${Utils.formatCurrency(Utils.sum(propostas,'valor'))}</div><div class="kpi-icon">💼</div></div>
+        <div class="kpi-card" style="--kpi-color:#f97316;cursor:pointer" title="Clique para ver propostas em aberto" onclick="Propostas.drillDown('em_aberto')"><div class="kpi-label">Em Aberto <span style="font-size:10px;opacity:.7">(${periodoLabels[_periodo]})</span></div><div class="kpi-value">${totalEnviadas}</div><div class="kpi-sub">${Utils.formatCurrency(valorEmAberto)}</div><div class="kpi-icon"></div></div>
+        <div class="kpi-card" style="--kpi-color:#10b981;cursor:pointer" title="Clique para ver propostas aprovadas" onclick="Propostas.drillDown('aprovadas')"><div class="kpi-label">Aprovadas <span style="font-size:10px;opacity:.7">(${periodoLabels[_periodo]})</span></div><div class="kpi-value">${totalAprovadas}</div><div class="kpi-sub">${Utils.formatCurrency(valorAprovado)}</div><div class="kpi-icon"></div></div>
+        <div class="kpi-card" style="--kpi-color:#1a56db;cursor:pointer" title="Clique para ver propostas vencendo em 7 dias" onclick="Propostas.drillDown('vencendo')"><div class="kpi-label">Taxa de Aprovação <span style="font-size:10px;opacity:.7">(${periodoLabels[_periodo]})</span></div><div class="kpi-value">${taxa}%</div><div class="kpi-sub">${propostas.length} no período</div><div class="kpi-icon"></div></div>
+        <div class="kpi-card" style="--kpi-color:#8b5cf6;cursor:pointer" title="Clique para ver propostas reprovadas" onclick="Propostas.drillDown('reprovadas')"><div class="kpi-label">Total das Propostas <span style="font-size:10px;opacity:.7">(${periodoLabels[_periodo]})</span></div><div class="kpi-value" style="font-size:18px">${Utils.formatCurrency(Utils.sum(propostas,'valor'))}</div><div class="kpi-icon"></div></div>
       </div>
 
       ${(() => {
@@ -142,7 +142,7 @@ const Propostas = (() => {
         if (!faltando.length) return '';
         const total = faltando.reduce((s, l) => s + (Number(l.valorEstimado) || 0), 0);
         return `<div class="propostas-alerta">
-          <span>📄 <strong>${faltando.length}</strong> negócio(s) em etapa de proposta sem proposta registrada${total > 0 ? `, somando ${Utils.formatCurrency(total)}` : ''}.</span>
+          <span><strong>${faltando.length}</strong> negócio(s) em etapa de proposta sem proposta registrada${total > 0 ? `, somando ${Utils.formatCurrency(total)}` : ''}.</span>
           <button class="btn btn-xs btn-secondary" onclick="Propostas.listarSemProposta()">Ver e registrar</button>
         </div>`;
       })()}
@@ -174,7 +174,7 @@ const Propostas = (() => {
                     <div style="font-weight:700;font-size:12px;color:var(--primary);white-space:nowrap">${Utils.escHtml(p.numero||'—')}</div>
                     <button class="btn btn-xs" style="margin-top:3px;padding:1px 6px;font-size:10px;color:var(--text-muted);border:1px solid var(--border);background:transparent"
                       onclick="navigator.clipboard.writeText('${Utils.escHtml(p.numero||'')}').then(()=>Toast.show('Número copiado!'))"
-                      title="Copiar número">📋</button>
+                      title="Copiar número">Copiar</button>
                   </td>
                   <td><div class="font-bold" style="max-width:200px">${Utils.escHtml(p.titulo)}</div>${p.descricao ? `<div class="text-xs text-muted">${Utils.escHtml(Utils.truncate(p.descricao,50))}</div>` : ''}</td>
                   <td class="text-sm">${Utils.escHtml(Utils.getClientName(p.clienteId) !== '—' ? Utils.getClientName(p.clienteId) : (p.clienteNome || '—'))}</td>
@@ -185,14 +185,14 @@ const Propostas = (() => {
                   <td>
                     <div class="tbl-actions">
                       <button class="btn btn-xs btn-secondary" onclick="Propostas.view('${p.id}')">Ver</button>
-                      <button class="btn btn-xs btn-success" onclick="PropostaDoc.abrir('${p.id}')" title="Abrir o documento pronto para imprimir ou salvar em PDF">📄 Documento</button>
-                      <button class="btn btn-xs btn-secondary" onclick="PropostaGenerator.open('${p.id}')" title="Ajustar objetivo, escopo e cronograma antes de imprimir">✏️ Ajustar</button>
-                      <button class="btn btn-xs" style="background:#25D366;color:#fff;border-color:#25D366" onclick="Propostas.enviarWhatsApp('${p.id}')" title="Enviar via WhatsApp">💬</button>
-                      <button class="btn btn-xs" style="background:#1a73e8;color:#fff;border-color:#1a73e8" onclick="Propostas.enviarEmail('${p.id}')" title="Enviar por e-mail">📧</button>
-                      <button class="btn btn-xs btn-secondary" onclick="Propostas.duplicar('${p.id}')" title="Duplicar">📋</button>
-                      ${p.canvaLink ? `<a href="${Utils.escHtml(p.canvaLink)}" target="_blank" rel="noopener" class="btn btn-xs btn-secondary" title="Abrir no Canva">🎨</a>` : ''}
-                      <button class="btn btn-xs btn-secondary" onclick="Propostas.openForm('${p.id}')">✏</button>
-                      <button class="btn btn-xs btn-danger" onclick="Propostas.deleteProposta('${p.id}')">🗑</button>
+                      <button class="btn btn-xs btn-success" onclick="PropostaDoc.abrir('${p.id}')" title="Abrir o documento pronto para imprimir ou salvar em PDF">Documento</button>
+                      <button class="btn btn-xs btn-secondary" onclick="PropostaGenerator.open('${p.id}')" title="Ajustar objetivo, escopo e cronograma antes de imprimir">Ajustar</button>
+                      <button class="btn btn-xs" style="background:#25D366;color:#fff;border-color:#25D366" onclick="Propostas.enviarWhatsApp('${p.id}')" title="Enviar via WhatsApp">WhatsApp</button>
+                      <button class="btn btn-xs" style="background:#1a73e8;color:#fff;border-color:#1a73e8" onclick="Propostas.enviarEmail('${p.id}')" title="Enviar por e-mail">E-mail</button>
+                      <button class="btn btn-xs btn-secondary" onclick="Propostas.duplicar('${p.id}')" title="Duplicar">Duplicar</button>
+                      ${p.canvaLink ? `<a href="${Utils.escHtml(p.canvaLink)}" target="_blank" rel="noopener" class="btn btn-xs btn-secondary" title="Abrir no Canva">Canva</a>` : ''}
+                      <button class="btn btn-xs btn-secondary" onclick="Propostas.openForm('${p.id}')">Editar</button>
+                      <button class="btn btn-xs btn-danger" onclick="Propostas.deleteProposta('${p.id}')">Excluir</button>
                     </div>
                   </td>
                 </tr>`;
@@ -205,7 +205,7 @@ const Propostas = (() => {
   }
 
   function emptyState() {
-    return `<div class="empty-state"><div class="empty-icon">📄</div><div class="empty-title">Nenhuma proposta</div><button class="btn btn-primary mt-4" onclick="Propostas.openForm()">+ Criar Proposta</button></div>`;
+    return `<div class="empty-state"><div class="empty-title">Nenhuma proposta</div><button class="btn btn-primary mt-4" onclick="Propostas.openForm()">+ Criar Proposta</button></div>`;
   }
 
   function setFilter(k, v) { _filter[k] = v; render(); }
@@ -226,7 +226,7 @@ const Propostas = (() => {
               <span style="font-size:22px;font-weight:800;letter-spacing:.02em">${Utils.escHtml(p.numero||'—')}</span>
               <button onclick="navigator.clipboard.writeText('${Utils.escHtml(p.numero||'')}').then(()=>Toast.show('Número copiado!'))"
                 style="background:rgba(255,255,255,.2);border:none;color:#fff;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:12px"
-                title="Copiar número">📋 Copiar</button>
+                title="Copiar número">Copiar</button>
             </div>
             <div>${Utils.propBadge(p.status)}</div>
           </div>
@@ -271,24 +271,24 @@ const Propostas = (() => {
 
         ${p.canvaLink ? `
         <div class="detail-field mb-3" style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:12px">
-          <div class="detail-label mb-2">🎨 Proposta no Canva</div>
+          <div class="detail-label mb-2">Proposta no Canva</div>
           <div style="display:flex;align-items:center;gap:10px">
             <a href="${Utils.escHtml(p.canvaLink)}" target="_blank" rel="noopener"
               style="display:inline-flex;align-items:center;gap:6px;background:var(--primary);color:#fff;padding:8px 14px;border-radius:var(--radius);text-decoration:none;font-size:13px;font-weight:600">
-              🔗 Abrir no Canva
+              Abrir no Canva
             </a>
             <button onclick="navigator.clipboard.writeText('${Utils.escHtml(p.canvaLink)}').then(()=>Toast.show('Link copiado!'))"
-              class="btn btn-sm btn-secondary">📋 Copiar link</button>
+              class="btn btn-sm btn-secondary">Copiar link</button>
           </div>
         </div>` : ''}
 
         ${(p.origem === 'gerador-pdf' || p.origem === 'gerador-canva') ? `
-        <div class="text-xs text-muted mb-3">Origem: ${p.origem === 'gerador-canva' ? '🎨 Gerado via Canva' : '📄 Gerado via PDF/HTML'}</div>` : ''}
+        <div class="text-xs text-muted mb-3">Origem: ${p.origem === 'gerador-canva' ? 'Gerado via Canva' : 'Gerado via PDF/HTML'}</div>` : ''}
 
         <!-- HISTÓRICO DE VERSÕES -->
         ${versoes.length > 0 ? `
         <div class="detail-field mb-3">
-          <div class="detail-label mb-2">📋 Histórico de Versões</div>
+          <div class="detail-label mb-2">Histórico de Versões</div>
           <div style="display:flex;flex-direction:column;gap:6px">
             ${[...versoes].reverse().map((v, i) => `
               <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bg);border-radius:var(--radius);border-left:3px solid ${i===0?'var(--primary)':'var(--border)'}">
@@ -314,15 +314,15 @@ const Propostas = (() => {
         </div>
 
         <div class="mt-4 flex gap-2" style="flex-wrap:wrap">
-          <button class="btn btn-success btn-sm" onclick="Modal.close();PropostaDoc.abrir('${id}')">📄 Abrir documento</button>
-          <button class="btn btn-secondary btn-sm" onclick="PropostaDoc.baixar('${id}')" title="Baixa o documento como arquivo único, para anexar em e-mail">⬇️ Baixar arquivo</button>
-          <button class="btn btn-secondary btn-sm" onclick="Modal.close();PropostaGenerator.open('${id}')">✏️ Ajustar texto</button>
-          <button class="btn btn-sm" style="background:#25D366;color:#fff;border-color:#25D366" onclick="Propostas.enviarWhatsApp('${id}')">💬 WhatsApp</button>
-          <button class="btn btn-sm" style="background:#1a73e8;color:#fff;border-color:#1a73e8" onclick="Propostas.enviarEmail('${id}')">📧 E-mail</button>
-          ${p.canvaLink ? `<a href="${Utils.escHtml(p.canvaLink)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">🎨 Canva</a>` : ''}
-          ${p.status === 'aprovada' ? `<button class="btn btn-primary btn-sm" onclick="Modal.close();Propostas.criarRecebivel('${id}')">💰 Recebível</button>` : ''}
-          ${p.status === 'aprovada' ? `<button class="btn btn-primary btn-sm" onclick="Modal.close();Contratos.criarDePropostal('${id}')">📝 Contrato</button>` : ''}
-          <button class="btn btn-secondary btn-sm" onclick="Modal.close();Propostas.openForm('${id}')">✏ Editar</button>
+          <button class="btn btn-success btn-sm" onclick="Modal.close();PropostaDoc.abrir('${id}')">Abrir documento</button>
+          <button class="btn btn-secondary btn-sm" onclick="PropostaDoc.baixar('${id}')" title="Baixa o documento como arquivo único, para anexar em e-mail">Baixar arquivo</button>
+          <button class="btn btn-secondary btn-sm" onclick="Modal.close();PropostaGenerator.open('${id}')">Ajustar texto</button>
+          <button class="btn btn-sm" style="background:#25D366;color:#fff;border-color:#25D366" onclick="Propostas.enviarWhatsApp('${id}')">WhatsApp</button>
+          <button class="btn btn-sm" style="background:#1a73e8;color:#fff;border-color:#1a73e8" onclick="Propostas.enviarEmail('${id}')">E-mail</button>
+          ${p.canvaLink ? `<a href="${Utils.escHtml(p.canvaLink)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Canva</a>` : ''}
+          ${p.status === 'aprovada' ? `<button class="btn btn-primary btn-sm" onclick="Modal.close();Propostas.criarRecebivel('${id}')">Recebível</button>` : ''}
+          ${p.status === 'aprovada' ? `<button class="btn btn-primary btn-sm" onclick="Modal.close();Contratos.criarDePropostal('${id}')">Contrato</button>` : ''}
+          <button class="btn btn-secondary btn-sm" onclick="Modal.close();Propostas.openForm('${id}')">Editar</button>
           <button class="btn btn-ghost btn-sm" onclick="Modal.close()">Fechar</button>
         </div>
       `,
@@ -382,7 +382,7 @@ const Propostas = (() => {
         ${!id && typeof Puxar !== 'undefined' ? Puxar.linha('proposta') : ''}
         ${!id && templates.length > 0 ? `
         <div style="background:var(--surface-2,#f8fafc);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px">
-          <span style="font-size:13px;font-weight:600;color:var(--text-muted)">📋 Usar template:</span>
+          <span style="font-size:13px;font-weight:600;color:var(--text-muted)">Usar template:</span>
           <select class="form-control" style="flex:1" onchange="Propostas._aplicarTemplate(this.value)">
             <option value="">— Selecionar template —</option>
             ${templates.map((t,i)=>`<option value="${i}">${Utils.escHtml(t.nome)}</option>`).join('')}
@@ -426,7 +426,7 @@ const Propostas = (() => {
         <!-- ITENS DA PROPOSTA -->
         <div class="form-group">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <label class="form-label" style="margin:0">📋 Itens da Proposta</label>
+            <label class="form-label" style="margin:0">Itens da Proposta</label>
             <button type="button" class="btn btn-sm btn-secondary" onclick="Propostas.addItemRow()">+ Adicionar Item</button>
           </div>
           <div style="overflow-x:auto">
@@ -577,10 +577,10 @@ const Propostas = (() => {
     const codSuggest = Utils.proximoNumero(Utils.SERIE_PROJETO(), Utils.FONTES_PRJ, 3);
 
     Modal.open({
-      title: `🤝 Fechar Contrato — ${Utils.escHtml(prop.titulo)}`,
+      title: `Fechar Contrato — ${Utils.escHtml(prop.titulo)}`,
       size: 'modal-xl',
       body: _buildContratoBody(prop, cli, respOpts, codSuggest),
-      saveLabel: '✅ Confirmar e Criar Projeto',
+      saveLabel: 'Confirmar e Criar Projeto',
       saveCb: () => _confirmarContrato(propostaId),
     });
 
@@ -607,11 +607,11 @@ const Propostas = (() => {
       <div style="display:flex;border-bottom:2px solid var(--border);margin-bottom:20px">
         <button id="ctab-fin" onclick="Propostas._ctab('fin')"
           style="padding:8px 20px;border:none;background:none;font-weight:700;color:var(--primary);border-bottom:2px solid var(--primary);margin-bottom:-2px;cursor:pointer">
-          💰 Financeiro
+          Financeiro
         </button>
         <button id="ctab-proj" onclick="Propostas._ctab('proj')"
           style="padding:8px 20px;border:none;background:none;color:var(--text-muted);border-bottom:2px solid transparent;margin-bottom:-2px;cursor:pointer">
-          📋 Projeto & Escopo
+          Projeto & Escopo
         </button>
       </div>
 
@@ -625,9 +625,9 @@ const Propostas = (() => {
           <div class="form-group" style="flex:3">
             <label class="form-label">Condição de Pagamento *</label>
             <select class="form-control" id="cCondicao" onchange="Propostas._toggleCondicao()">
-              <option value="avista">💵 À Vista</option>
-              <option value="parcelas">📅 Parcelas Fixas</option>
-              <option value="medicoes">📐 Medições / Vinculado a Etapas</option>
+              <option value="avista">À Vista</option>
+              <option value="parcelas">Parcelas Fixas</option>
+              <option value="medicoes">Medições / Vinculado a Etapas</option>
             </select>
           </div>
         </div>
@@ -686,7 +686,7 @@ const Propostas = (() => {
 
         <!-- Medições (aviso) -->
         <div id="cGrpMedicoes" style="display:none;background:#f0fdf4;border:1px solid #86efac;border-radius:var(--radius);padding:12px;margin-bottom:12px;font-size:13px">
-          📐 <strong>Vinculado a Etapas:</strong> configure as etapas na aba "Projeto & Escopo" e marque
+          <strong>Vinculado a Etapas:</strong> configure as etapas na aba "Projeto & Escopo" e marque
           quais geram recebimento. O valor e data de vencimento de cada recebível serão definidos lá.
         </div>
 
@@ -748,14 +748,14 @@ const Propostas = (() => {
 
         <!-- Etapas -->
         <div class="flex items-center justify-between mb-2 mt-2">
-          <div class="font-bold text-sm">📌 Etapas do Projeto</div>
+          <div class="font-bold text-sm">Etapas do Projeto</div>
           <button class="btn btn-sm btn-secondary" type="button" onclick="Propostas._addEtapaContrato()">+ Etapa</button>
         </div>
         <div id="cEtapasContainer"></div>
 
         <div style="background:#fef9c3;border-radius:var(--radius);padding:10px 14px;font-size:13px;margin-top:8px;color:#854d0e">
-          ✅ <strong>Criar atividade:</strong> lança a etapa no módulo de Atividades/Agenda com as datas definidas.<br>
-          💰 <strong>Vinc. Pagamento:</strong> cria um recebível no financeiro do projeto com a data fim da etapa como vencimento.
+          <strong>Criar atividade:</strong> lança a etapa no módulo de Atividades/Agenda com as datas definidas.<br>
+          <strong>Vinc. Pagamento:</strong> cria um recebível no financeiro do projeto com a data fim da etapa como vencimento.
         </div>
       </div>
     `;
@@ -834,7 +834,7 @@ const Propostas = (() => {
       <div style="background:var(--bg);border-radius:var(--radius);padding:12px;margin-bottom:10px;border-left:3px solid var(--primary)">
         <div class="flex items-center justify-between mb-2">
           <span class="font-bold text-sm" style="color:var(--primary)">Etapa ${i+1}</span>
-          <button class="btn btn-xs btn-danger" type="button" onclick="Propostas._removeEtapaContrato(${i})">✕</button>
+          <button class="btn btn-xs btn-danger" type="button" onclick="Propostas._removeEtapaContrato(${i})"></button>
         </div>
         <div class="form-row" style="margin:0 0 8px 0">
           <div class="form-group" style="flex:3;margin-bottom:0">
@@ -873,13 +873,13 @@ const Propostas = (() => {
           <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px">
             <input type="checkbox" ${e.criarAtividade?'checked':''}
               onchange="Propostas._setEtapaCampo(${i},'criarAtividade',this.checked)">
-            <span>📅 Criar atividade/agenda</span>
+            <span>Criar atividade/agenda</span>
           </label>
           ${showPgto ? `
           <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px">
             <input type="checkbox" ${e.vincPagamento?'checked':''}
               onchange="Propostas._setEtapaCampo(${i},'vincPagamento',this.checked)">
-            <span>💰 Vinculada a recebimento</span>
+            <span>Vinculada a recebimento</span>
           </label>` : ''}
         </div>
       </div>
@@ -1114,7 +1114,7 @@ const Propostas = (() => {
     // Resumo do que foi criado
     const recCount = fin.recebimentos.length;
     Toast.success(
-      `🎉 Contrato fechado! Projeto criado, ` +
+      `Contrato fechado! Projeto criado, ` +
       `${recCount} recebível(is) lançado(s) e ` +
       `${atividadesCriadas} atividade(s) criada(s) na agenda.`,
       7000
@@ -1332,7 +1332,7 @@ const Propostas = (() => {
      TEMPLATES DE SERVIÇO — Proposta Rápida
      ============================================================ */
   const TEMPLATES_SERVICOS = {
-    'NR-12': { emoji:'⚙️', grupo:'NR', titulo:'Adequação NR-12 — Segurança em Máquinas e Equipamentos', prazo:'45 dias', formaPagamento:'50% na assinatura + 50% na entrega do laudo',
+    'NR-12': { emoji:'', grupo:'NR', titulo:'Adequação NR-12 — Segurança em Máquinas e Equipamentos', prazo:'45 dias', formaPagamento:'50% na assinatura + 50% na entrega do laudo',
       itens:[
         {desc:'Levantamento técnico e inventário das máquinas/equipamentos',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
         {desc:'Apreciação de Riscos conforme ABNT NBR ISO 12100',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
@@ -1346,14 +1346,14 @@ const Propostas = (() => {
         {desc:'Memorial descritivo e cálculo estrutural das ancoragens',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
         {desc:'Laudo técnico de aprovação da estrutura + ART CREA-PR',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
       ],observacoes:'Inclui: Projeto executivo, Memorial de cálculo, ART CREA-PR e Laudo de aprovação. Não inclui fornecimento e instalação dos equipamentos.'},
-    'NR-33': { emoji:'🏭', grupo:'NR', titulo:'Programa de Espaços Confinados — NR-33', prazo:'30 dias', formaPagamento:'À vista na entrega',
+    'NR-33': { emoji:'', grupo:'NR', titulo:'Programa de Espaços Confinados — NR-33', prazo:'30 dias', formaPagamento:'À vista na entrega',
       itens:[
         {desc:'Identificação e cadastro dos espaços confinados',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
         {desc:'Classificação de riscos e elaboração do PEC (Programa de Entrada)',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
         {desc:'Procedimento operacional de entrada em espaço confinado',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
         {desc:'Laudo técnico + ART CREA-PR',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
       ],observacoes:'Inclui: PEC, Fichas de entrada, Laudo técnico e ART CREA-PR.'},
-    'NR-10': { emoji:'⚡', grupo:'NR', titulo:'Prontuário e Adequação NR-10 — Segurança Elétrica', prazo:'30 dias', formaPagamento:'50% na assinatura + 50% na entrega',
+    'NR-10': { emoji:'', grupo:'NR', titulo:'Prontuário e Adequação NR-10 — Segurança Elétrica', prazo:'30 dias', formaPagamento:'50% na assinatura + 50% na entrega',
       itens:[
         {desc:'Levantamento da instalação elétrica existente',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
         {desc:'Elaboração do Prontuário NR-10 com diagrama unifilar',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
@@ -1366,41 +1366,41 @@ const Propostas = (() => {
         {desc:'Programa de condições de trabalho e AET',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
         {desc:'Laudo Ergonômico + recomendações + ART CREA-PR',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
       ],observacoes:'Inclui: Análise Ergonômica do Trabalho (AET), Laudo Ergonômico e ART CREA-PR.'},
-    'Laudo Técnico': { emoji:'📋', grupo:'Laudos', titulo:'Laudo Técnico de Engenharia', prazo:'20 dias', formaPagamento:'À vista',
+    'Laudo Técnico': { emoji:'', grupo:'Laudos', titulo:'Laudo Técnico de Engenharia', prazo:'20 dias', formaPagamento:'À vista',
       itens:[
         {desc:'Vistoria técnica in loco com registro fotográfico',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
         {desc:'Análise de documentos, projetos e normas aplicáveis',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
         {desc:'Elaboração do Laudo Técnico com conclusões e recomendações',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
         {desc:'Emissão de ART CREA-PR',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
       ],observacoes:'Laudo com força legal, assinado por engenheiro habilitado com ART CREA-PR. Inclui registros fotográficos e embasamento normativo.'},
-    'Projeto Estrutural': { emoji:'🏗', grupo:'Projetos', titulo:'Projeto Estrutural de Engenharia', prazo:'45 dias', formaPagamento:'50% aprovação anteprojeto + 50% entrega',
+    'Projeto Estrutural': { emoji:'', grupo:'Projetos', titulo:'Projeto Estrutural de Engenharia', prazo:'45 dias', formaPagamento:'50% aprovação anteprojeto + 50% entrega',
       itens:[
         {desc:'Levantamento de dados e medições em campo',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
         {desc:'Projeto executivo estrutural (pranchas técnicas)',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
         {desc:'Memorial descritivo e de cálculo',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
         {desc:'ART CREA-PR',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
       ],observacoes:'Conforme NBR aplicável. Inclui memorial de cálculo, pranchas técnicas PDF/DWG e ART CREA-PR.'},
-    'Projeto Elétrico': { emoji:'🔌', grupo:'Projetos', titulo:'Projeto Elétrico de Engenharia', prazo:'30 dias', formaPagamento:'50% na assinatura + 50% na entrega',
+    'Projeto Elétrico': { emoji:'', grupo:'Projetos', titulo:'Projeto Elétrico de Engenharia', prazo:'30 dias', formaPagamento:'50% na assinatura + 50% na entrega',
       itens:[
         {desc:'Levantamento da demanda e levantamento em campo',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
         {desc:'Projeto elétrico executivo (unifilares, diagramas, layout)',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
         {desc:'Memorial descritivo e lista de materiais',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
         {desc:'ART CREA-PR',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
       ],observacoes:'Inclui projeto conforme ABNT NBR 5410, memorial descritivo, pranchas técnicas e ART CREA-PR.'},
-    'Treinamento NR': { emoji:'🎓', grupo:'Treinamentos', titulo:'Treinamento em Normas Regulamentadoras', prazo:'15 dias', formaPagamento:'À vista',
+    'Treinamento NR': { emoji:'', grupo:'Treinamentos', titulo:'Treinamento em Normas Regulamentadoras', prazo:'15 dias', formaPagamento:'À vista',
       itens:[
         {desc:'Elaboração do material didático personalizado',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
         {desc:'Treinamento presencial (carga horária conforme NR)',qtd:1,un:'Turma',unit:0,disc:0,total:0},
         {desc:'Certificados de conclusão para todos os participantes',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
       ],observacoes:'Inclui: material didático, avaliação, certificados com carga horária e lista de presença assinada. Treinamento registrado no CREA-PR.'},
-    'PGR/LTCAT': { emoji:'📊', grupo:'Programas', titulo:'Programa de Gerenciamento de Riscos — PGR + LTCAT', prazo:'30 dias', formaPagamento:'50% na assinatura + 50% na entrega',
+    'PGR/LTCAT': { emoji:'', grupo:'Programas', titulo:'Programa de Gerenciamento de Riscos — PGR + LTCAT', prazo:'30 dias', formaPagamento:'50% na assinatura + 50% na entrega',
       itens:[
         {desc:'Levantamento de riscos ocupacionais e ambientais em campo',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
         {desc:'Elaboração do PGR com inventário de riscos e plano de ação',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
         {desc:'LTCAT — Laudo Técnico das Condições Ambientais do Trabalho',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
         {desc:'ART CREA-PR',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
       ],observacoes:'Conforme Portaria MTE 671/2021. Inclui: PGR, Inventário de Riscos, Plano de Ação, LTCAT e ART CREA-PR.'},
-    'Consultoria': { emoji:'💡', grupo:'Consultoria', titulo:'Consultoria Técnica de Engenharia', prazo:'20 dias', formaPagamento:'À vista',
+    'Consultoria': { emoji:'', grupo:'Consultoria', titulo:'Consultoria Técnica de Engenharia', prazo:'20 dias', formaPagamento:'À vista',
       itens:[
         {desc:'Diagnóstico técnico da situação atual',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
         {desc:'Relatório técnico com recomendações priorizadas',qtd:1,un:'Serv.',unit:0,disc:0,total:0},
@@ -1426,7 +1426,7 @@ const Propostas = (() => {
     if (!leads.length) { Toast.success('Todo negocio em etapa de proposta ja tem proposta registrada.'); return; }
     const ETAPA = { proposta_elaboracao: 'Em elaboração', proposta_enviada: 'Enviada', negociacao: 'Em negociação' };
     Modal.open({
-      title: `📄 ${leads.length} negócio(s) sem proposta registrada`,
+      title: `${leads.length} negócio(s) sem proposta registrada`,
       size: 'modal-lg', saveLabel: null,
       body: `
         <p class="text-sm text-muted" style="margin-bottom:12px">
@@ -1443,7 +1443,7 @@ const Propostas = (() => {
                     <div class="text-xs text-muted">${Utils.escHtml(l.empresa || '')}</div></td>
                 <td class="text-sm">${ETAPA[l.status] || l.status}</td>
                 <td class="font-bold text-sm">${l.valorEstimado ? Utils.formatCurrency(l.valorEstimado) : '—'}</td>
-                <td><button class="btn btn-xs btn-primary" onclick="Modal.close();Propostas.propostaRapida('${l.id}')">⚡ Registrar</button></td>
+                <td><button class="btn btn-xs btn-primary" onclick="Modal.close();Propostas.propostaRapida('${l.id}')">Registrar</button></td>
               </tr>`).join('')}
             </tbody>
           </table>
@@ -1462,7 +1462,7 @@ const Propostas = (() => {
     });
     const validadeDefault = (() => { const d = new Date(); d.setDate(d.getDate() + 15); return Utils.localDateStr(d); })();
     Modal.open({
-      title: '⚡ Proposta Rápida', size: 'modal-lg', saveLabel: null,
+      title: 'Proposta Rápida', size: 'modal-lg', saveLabel: null,
       body: `
         ${lead ? `<div style="background:var(--surface-2);border-radius:var(--radius);padding:10px 14px;margin-bottom:16px;border-left:3px solid var(--primary)">
           <div class="text-xs text-muted">Lead de origem</div>
@@ -1502,7 +1502,7 @@ const Propostas = (() => {
           </div>
           <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:4px">
             <button type="button" class="btn btn-ghost" onclick="Modal.close()">Cancelar</button>
-            <button type="button" class="btn btn-primary" onclick="Propostas._gerarPropostaRapida('${leadId||''}')">⚡ Gerar Proposta Agora</button>
+            <button type="button" class="btn btn-primary" onclick="Propostas._gerarPropostaRapida('${leadId||''}')">Gerar Proposta Agora</button>
           </div>
         </div>`,
     });
@@ -1555,7 +1555,7 @@ const Propostas = (() => {
     if (leadId) DB.update('leads', leadId, { propostaId: proposta.id, propostaNum: proposta.numero });
     _templateSelecionado = null;
     Modal.close();
-    Toast.success(`✅ Proposta ${numero} criada!`);
+    Toast.success(`Proposta ${numero} criada!`);
     setTimeout(() => PropostaGenerator.open(proposta.id), 350);
   }
 
@@ -1565,17 +1565,17 @@ const Propostas = (() => {
     const cliente = DB.get('clientes', p.clienteId);
     const nome1 = (cliente?.nome||'').split(' ')[0];
     const msg = [
-      `Olá${nome1?' '+nome1:''}! 👋`,
+      `Olá${nome1?' '+nome1:''}! `,
       ``,
       `Segue nossa proposta comercial:`,
       ``,
-      `📋 *${p.numero||''}* — ${p.titulo||''}`,
-      `💰 Valor: *${Utils.formatCurrency(p.valor)}*`,
-      p.prazoEntrega ? `⏱ Prazo: ${p.prazoEntrega}` : '',
-      p.validade ? `📅 Válida até: ${Utils.formatDate(p.validade)}` : '',
-      p.formaPagamento ? `💳 Pgto: ${p.formaPagamento}` : '',
+      `*${p.numero||''}* — ${p.titulo||''}`,
+      `Valor: *${Utils.formatCurrency(p.valor)}*`,
+      p.prazoEntrega ? `Prazo: ${p.prazoEntrega}` : '',
+      p.validade ? `Válida até: ${Utils.formatDate(p.validade)}` : '',
+      p.formaPagamento ? `Pgto: ${p.formaPagamento}` : '',
       ``,
-      `Ficou alguma dúvida? Estou à disposição! 😊`,
+      `Ficou alguma dúvida? Estou à disposição! `,
       ``,
       `*Bikows Engenharia*`,
     ].filter(l => l !== null && l !== undefined && !(l === '' && false)).join('\n').trim();

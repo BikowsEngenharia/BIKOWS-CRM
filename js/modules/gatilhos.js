@@ -86,11 +86,11 @@ const Gatilhos = (() => {
       if (_projetoDaProposta(reg)) return null;
       return {
         chave: 'proposta_aprovada',
-        icone: '🤝',
+        icone: '',
         titulo: 'Proposta aprovada',
         texto: 'O passo seguinte é fechar o contrato e abrir o serviço. O fluxo já vem preenchido com os dados desta proposta.',
         acoes: [
-          { rotulo: '🤝 Fechar contrato e abrir o serviço', principal: true,
+          { rotulo: 'Fechar contrato e abrir o serviço', principal: true,
             chamada: `Propostas.abrirFluxoContratacao('${esc(id)}')` },
         ],
       };
@@ -103,11 +103,11 @@ const Gatilhos = (() => {
       if (_leadFechado(lead)) return null;
       return {
         chave: 'proposta_recusada',
-        icone: '📉',
+        icone: '',
         titulo: 'Proposta recusada',
         texto: `O negócio "${lead.titulo || 'sem título'}" continua aberto no funil. Registrar a perda agora mantém a taxa de conversão verdadeira.`,
         acoes: [
-          { rotulo: '📉 Registrar o motivo da perda', principal: true,
+          { rotulo: 'Registrar o motivo da perda', principal: true,
             chamada: `Pipeline.fecharPerdido('${esc(lead.id)}')` },
         ],
       };
@@ -119,11 +119,11 @@ const Gatilhos = (() => {
       if (_projetoDoContrato(reg)) return null;
       return {
         chave: 'contrato_ativo',
-        icone: '📝',
+        icone: '',
         titulo: 'Contrato ativo',
         texto: 'Nenhum serviço está ligado a este contrato ainda. Abrir agora já traz cliente, valor e prazo preenchidos.',
         acoes: [
-          { rotulo: '📋 Abrir o serviço deste contrato', principal: true,
+          { rotulo: 'Abrir o serviço deste contrato', principal: true,
             chamada: `Gatilhos.abrirProjetoDe('contratos','${esc(id)}')` },
         ],
       };
@@ -135,11 +135,11 @@ const Gatilhos = (() => {
       if (_projetoDaLicitacao(reg)) return null;
       return {
         chave: 'licitacao_ganhou',
-        icone: '🏛',
+        icone: '',
         titulo: 'Licitação ganha',
         texto: 'Falta abrir o serviço para executar o que foi adjudicado.',
         acoes: [
-          { rotulo: '📋 Criar o projeto da licitação', principal: true,
+          { rotulo: 'Criar o projeto da licitação', principal: true,
             chamada: `Licitacoes.criarProjeto('${esc(id)}')` },
         ],
       };
@@ -154,11 +154,11 @@ const Gatilhos = (() => {
       if (jaTem) return null;
       return {
         chave: 'visita_pendencia',
-        icone: '🏭',
+        icone: '',
         titulo: 'Visita realizada com pendência',
         texto: 'A pendência anotada no relatório some da sua frente se não virar uma tarefa com data.',
         acoes: [
-          { rotulo: '📅 Criar o follow-up da pendência', principal: true,
+          { rotulo: 'Criar o follow-up da pendência', principal: true,
             chamada: `Visitas.criarFollowup('${esc(id)}')` },
         ],
       };
@@ -174,11 +174,11 @@ const Gatilhos = (() => {
       const nomes = falta.map(f => f.rotulo || f.chave).join(', ');
       return {
         chave: 'projeto_concluido',
-        icone: '✅',
+        icone: '',
         titulo: 'Serviço concluído, com pontas soltas',
         texto: `Antes de encerrar de vez, ainda falta: ${nomes}.`,
         acoes: [
-          { rotulo: '🔎 Ver o trilho do serviço', principal: true,
+          { rotulo: 'Ver o trilho do serviço', principal: true,
             chamada: `Projetos.view('${esc(id)}')` },
         ],
       };

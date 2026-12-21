@@ -75,16 +75,16 @@ const Atividades = (() => {
       </div>
 
       <div style="display:flex;gap:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:16px;width:fit-content">
-        <button onclick="Atividades.setTab('pendentes')" style="padding:8px 20px;border:none;font-size:13px;font-weight:600;cursor:pointer;transition:var(--t);${_tab==='pendentes'?'background:var(--primary);color:#fff;':'background:var(--surface-2);color:var(--text-muted);'}">⏳ Pendentes <span style="font-size:11px;opacity:.85">(${pendentes})</span></button>
-        <button onclick="Atividades.setTab('concluidas')" style="padding:8px 20px;border:none;border-left:1px solid var(--border);font-size:13px;font-weight:600;cursor:pointer;transition:var(--t);${_tab==='concluidas'?'background:var(--primary);color:#fff;':'background:var(--surface-2);color:var(--text-muted);'}">✅ Concluídas <span style="font-size:11px;opacity:.85">(${concluidas})</span></button>
+        <button onclick="Atividades.setTab('pendentes')" style="padding:8px 20px;border:none;font-size:13px;font-weight:600;cursor:pointer;transition:var(--t);${_tab==='pendentes'?'background:var(--primary);color:#fff;':'background:var(--surface-2);color:var(--text-muted);'}">Pendentes <span style="font-size:11px;opacity:.85">(${pendentes})</span></button>
+        <button onclick="Atividades.setTab('concluidas')" style="padding:8px 20px;border:none;border-left:1px solid var(--border);font-size:13px;font-weight:600;cursor:pointer;transition:var(--t);${_tab==='concluidas'?'background:var(--primary);color:#fff;':'background:var(--surface-2);color:var(--text-muted);'}">Concluídas <span style="font-size:11px;opacity:.85">(${concluidas})</span></button>
       </div>
 
       ${_selected.size > 0 ? `
       <div class="bulk-bar">
         <span class="text-sm font-bold">${_selected.size} selecionada(s)</span>
-        <button class="btn btn-sm btn-success" onclick="Atividades.bulkConcluir()">✓ Concluir selecionadas</button>
-        <button class="btn btn-sm btn-danger" onclick="Atividades.bulkExcluir()">🗑 Excluir selecionadas</button>
-        <button class="btn btn-sm btn-ghost" onclick="Atividades.clearSelection()">✕ Cancelar</button>
+        <button class="btn btn-sm btn-success" onclick="Atividades.bulkConcluir()">Concluir selecionadas</button>
+        <button class="btn btn-sm btn-danger" onclick="Atividades.bulkExcluir()">Excluir selecionadas</button>
+        <button class="btn btn-sm btn-ghost" onclick="Atividades.clearSelection()">Cancelar</button>
       </div>` : ''}
 
       <div class="card">
@@ -110,7 +110,7 @@ const Atividades = (() => {
             </tr></thead>
             <tbody>
               ${list.map(a => {
-                const tipo = Utils.ATIV_TIPO[a.tipo] || { icon:'📌', bg:'#f1f5f9', label: a.tipo };
+                const tipo = Utils.ATIV_TIPO[a.tipo] || { icon:'', bg:'#f1f5f9', label: a.tipo };
                 const client = Utils.getClientName(a.clienteId);
                 const alert = Utils.dateAlert(a.data, a.status);
                 const prioColors = { alta: 'badge-red', media: 'badge-yellow', baixa: 'badge-gray' };
@@ -127,8 +127,8 @@ const Atividades = (() => {
                   <td class="text-sm">${Utils.escHtml(client)}</td>
                   <td class="text-sm">
                     ${a.diaInteiro
-                      ? `📅 ${Utils.formatDate(a.data)}${a.dataFim && a.dataFim !== a.data ? `<br>↳ ${Utils.formatDate(a.dataFim)}` : ''}<br><span style="font-size:10px;background:#7c3aed20;color:#7c3aed;padding:1px 6px;border-radius:3px;font-weight:600">Dia inteiro</span>`
-                      : `${Utils.formatDate(a.data)}<br>${a.hora ? `🕐 ${a.hora}${a.horaFim ? `–${a.horaFim}` : ''}` : '—'}`
+                      ? `${Utils.formatDate(a.data)}${a.dataFim && a.dataFim !== a.data ? `<br>↳ ${Utils.formatDate(a.dataFim)}` : ''}<br><span style="font-size:10px;background:#7c3aed20;color:#7c3aed;padding:1px 6px;border-radius:3px;font-weight:600">Dia inteiro</span>`
+                      : `${Utils.formatDate(a.data)}<br>${a.hora ? `${a.hora}${a.horaFim ? `–${a.horaFim}` : ''}` : '—'}`
                     }
                     <br>${alert}
                   </td>
@@ -137,9 +137,9 @@ const Atividades = (() => {
                   <td>${Utils.activBadge(a.status)}</td>
                   <td>
                     <div class="tbl-actions">
-                      ${a.status === 'pendente' ? `<button class="btn btn-xs btn-success" onclick="Atividades.concluir('${a.id}')">✓</button>` : ''}
-                      <button class="btn btn-xs btn-secondary" onclick="Atividades.openForm('${a.id}')">✏</button>
-                      <button class="btn btn-xs btn-danger" onclick="Atividades.deleteAtividade('${a.id}')">🗑</button>
+                      ${a.status === 'pendente' ? `<button class="btn btn-xs btn-success" onclick="Atividades.concluir('${a.id}')"></button>` : ''}
+                      <button class="btn btn-xs btn-secondary" onclick="Atividades.openForm('${a.id}')"></button>
+                      <button class="btn btn-xs btn-danger" onclick="Atividades.deleteAtividade('${a.id}')"></button>
                     </div>
                   </td>
                 </tr>`;
@@ -152,7 +152,7 @@ const Atividades = (() => {
   }
 
   function emptyState() {
-    return `<div class="empty-state"><div class="empty-icon">✅</div><div class="empty-title">Nenhuma atividade</div><button class="btn btn-primary mt-4" onclick="Atividades.openForm()">+ Criar Atividade</button></div>`;
+    return `<div class="empty-state"><div class="empty-icon"></div><div class="empty-title">Nenhuma atividade</div><button class="btn btn-primary mt-4" onclick="Atividades.openForm()">+ Criar Atividade</button></div>`;
   }
 
   function setTab(t) { _tab = t; _selected.clear(); render(); }
@@ -195,9 +195,9 @@ const Atividades = (() => {
           <div class="form-group">
             <label class="form-label">Prioridade</label>
             <select class="form-control" id="faPrioridade">
-              <option value="baixa" ${a?.prioridade==='baixa'?'selected':''}>🟢 Baixa</option>
-              <option value="media" ${(a?.prioridade||'media')==='media'?'selected':''}>🟡 Média</option>
-              <option value="alta" ${a?.prioridade==='alta'?'selected':''}>🔴 Alta</option>
+              <option value="baixa" ${a?.prioridade==='baixa'?'selected':''}>Baixa</option>
+              <option value="media" ${(a?.prioridade||'media')==='media'?'selected':''}>Média</option>
+              <option value="alta" ${a?.prioridade==='alta'?'selected':''}>Alta</option>
             </select>
           </div>
           <div class="form-group">
@@ -213,7 +213,7 @@ const Atividades = (() => {
               <input type="checkbox" id="faDiaInteiro" ${isDiaInteiro?'checked':''}
                 onchange="Atividades._toggleDiaInteiro(this.checked)"
                 style="width:16px;height:16px;cursor:pointer;accent-color:var(--primary)">
-              📅 Dia inteiro / Período de dias
+              Dia inteiro / Período de dias
             </label>
             <span id="faDuracaoInfo" style="font-size:12px;color:var(--primary);font-weight:600;margin-left:auto;background:var(--primary-light,#eff6ff);padding:2px 8px;border-radius:12px;display:none"></span>
           </div>

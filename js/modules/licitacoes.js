@@ -17,23 +17,23 @@ const Licitacoes = (() => {
   ];
 
   const STATUS = {
-    identificada:        { label: '🔍 Identificada',          badge: 'badge-gray',   color: '#64748b', desc: 'Edital encontrado, em análise inicial' },
-    em_analise:          { label: '📋 Em Análise',            badge: 'badge-blue',   color: '#3b82f6', desc: 'Avaliando viabilidade técnica e financeira' },
-    habilitacao:         { label: '📁 Habilitação',           badge: 'badge-purple', color: '#7c3aed', desc: 'Preparando documentação de habilitação' },
-    proposta_preparando: { label: '📝 Preparando Proposta',   badge: 'badge-yellow', color: '#d97706', desc: 'Elaborando proposta técnica e de preços' },
-    proposta_enviada:    { label: '📤 Proposta Enviada',      badge: 'badge-orange', color: '#ea580c', desc: 'Proposta submetida, aguardando sessão' },
-    sessao_realizada:    { label: '🏛 Sessão Realizada',      badge: 'badge-blue',   color: '#0891b2', desc: 'Sessão pública realizada, aguardando resultado' },
-    recurso:             { label: '⚖ Em Recurso',            badge: 'badge-yellow', color: '#ca8a04', desc: 'Recurso interposto ou prazo recursal aberto' },
-    ganhou:              { label: '✅ Ganhou',                badge: 'badge-green',  color: '#059669', desc: 'Adjudicada e homologada' },
-    perdeu:              { label: '❌ Perdeu',                badge: 'badge-red',    color: '#dc2626', desc: 'Outro licitante foi adjudicado' },
-    deserta:             { label: '🚫 Deserta/Fracassada',    badge: 'badge-gray',   color: '#94a3b8', desc: 'Sem proposta válida ou revogada' },
-    cancelada:           { label: '🗑 Cancelada',             badge: 'badge-gray',   color: '#94a3b8', desc: 'Licitação cancelada ou revogada' },
-    expirada:            { label: '⌛ Expirada',              badge: 'badge-gray',   color: '#94a3b8', desc: 'Abertura passou sem participação da Bikows' },
+    identificada:        { label: 'Identificada',          badge: 'badge-gray',   color: '#64748b', desc: 'Edital encontrado, em análise inicial' },
+    em_analise:          { label: 'Em Análise',            badge: 'badge-blue',   color: '#3b82f6', desc: 'Avaliando viabilidade técnica e financeira' },
+    habilitacao:         { label: 'Habilitação',           badge: 'badge-purple', color: '#7c3aed', desc: 'Preparando documentação de habilitação' },
+    proposta_preparando: { label: 'Preparando Proposta',   badge: 'badge-yellow', color: '#d97706', desc: 'Elaborando proposta técnica e de preços' },
+    proposta_enviada:    { label: 'Proposta Enviada',      badge: 'badge-orange', color: '#ea580c', desc: 'Proposta submetida, aguardando sessão' },
+    sessao_realizada:    { label: 'Sessão Realizada',      badge: 'badge-blue',   color: '#0891b2', desc: 'Sessão pública realizada, aguardando resultado' },
+    recurso:             { label: 'Em Recurso',            badge: 'badge-yellow', color: '#ca8a04', desc: 'Recurso interposto ou prazo recursal aberto' },
+    ganhou:              { label: 'Ganhou',                badge: 'badge-green',  color: '#059669', desc: 'Adjudicada e homologada' },
+    perdeu:              { label: 'Perdeu',                badge: 'badge-red',    color: '#dc2626', desc: 'Outro licitante foi adjudicado' },
+    deserta:             { label: 'Deserta/Fracassada',    badge: 'badge-gray',   color: '#94a3b8', desc: 'Sem proposta válida ou revogada' },
+    cancelada:           { label: 'Cancelada',             badge: 'badge-gray',   color: '#94a3b8', desc: 'Licitação cancelada ou revogada' },
+    expirada:            { label: 'Expirada',              badge: 'badge-gray',   color: '#94a3b8', desc: 'Abertura passou sem participação da Bikows' },
   };
 
   const CHECKLIST_GRUPOS = {
     juridica: {
-      label: '📜 Habilitação Jurídica',
+      label: 'Habilitação Jurídica',
       itens: [
         'Contrato Social / Estatuto + alterações',
         'Ata de eleição da diretoria atual',
@@ -42,7 +42,7 @@ const Licitacoes = (() => {
       ],
     },
     fiscal: {
-      label: '💰 Regularidade Fiscal e Trabalhista',
+      label: 'Regularidade Fiscal e Trabalhista',
       itens: [
         'CNPJ — Cartão CNPJ atualizado',
         'CND Federal (Receita + Dívida Ativa)',
@@ -54,7 +54,7 @@ const Licitacoes = (() => {
       ],
     },
     tecnica: {
-      label: '🔧 Qualificação Técnica',
+      label: 'Qualificação Técnica',
       itens: [
         'Registro no CREA / CFT',
         'Certidão de Acervo Técnico (CAT / CREA)',
@@ -65,7 +65,7 @@ const Licitacoes = (() => {
       ],
     },
     economica: {
-      label: '📊 Qualificação Econômico-Financeira',
+      label: 'Qualificação Econômico-Financeira',
       itens: [
         'Balanço Patrimonial + DRE último exercício',
         'Certidão Negativa de Falência / Concordata',
@@ -73,7 +73,7 @@ const Licitacoes = (() => {
       ],
     },
     proposta: {
-      label: '📄 Documentos da Proposta',
+      label: 'Documentos da Proposta',
       itens: [
         'Proposta de preços assinada',
         'Planilha de composição de custos',
@@ -172,15 +172,15 @@ const Licitacoes = (() => {
           <div style="display:flex;gap:4px;background:var(--surface-2);border-radius:var(--radius);padding:3px;border:1px solid var(--border)">
             ${['mes','trimestre','semestre','ano','tudo'].map(p => `<button onclick="Licitacoes.setPeriodo('${p}')" style="padding:4px 12px;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:var(--t);${_periodo===p?'background:var(--primary);color:#fff;':'background:transparent;color:var(--text-muted);'}">${periodoLabels[p]}</button>`).join('')}
           </div>
-          <button class="btn btn-secondary" onclick="Licitacoes.setTab('lista')" id="btnTabLista">📋 Em disputa</button>
-          <button class="btn btn-secondary" onclick="Licitacoes.setTab('historico')" id="btnTabHist">🗂 Histórico <span style="font-size:11px;opacity:.85">(${lics.filter(l => Utils.licEncerrada(l.status)).length})</span></button>
-          <button class="btn btn-secondary" onclick="Licitacoes.setTab('kanban')" id="btnTabKanban">🏛 Kanban</button>
-          <button class="btn btn-secondary" onclick="Licitacoes.setTab('pncp')" id="btnTabPncp" style="position:relative">🔍 PNCP Monitor<span id="pncpBadge" style="display:none;position:absolute;top:-5px;right:-5px;background:#ef4444;color:#fff;border-radius:99px;font-size:10px;font-weight:700;padding:1px 5px;min-width:16px;text-align:center"></span></button>
+          <button class="btn btn-secondary" onclick="Licitacoes.setTab('lista')" id="btnTabLista">Em disputa</button>
+          <button class="btn btn-secondary" onclick="Licitacoes.setTab('historico')" id="btnTabHist">Histórico <span style="font-size:11px;opacity:.85">(${lics.filter(l => Utils.licEncerrada(l.status)).length})</span></button>
+          <button class="btn btn-secondary" onclick="Licitacoes.setTab('kanban')" id="btnTabKanban">Kanban</button>
+          <button class="btn btn-secondary" onclick="Licitacoes.setTab('pncp')" id="btnTabPncp" style="position:relative">PNCP Monitor<span id="pncpBadge" style="display:none;position:absolute;top:-5px;right:-5px;background:#ef4444;color:#fff;border-radius:99px;font-size:10px;font-weight:700;padding:1px 5px;min-width:16px;text-align:center"></span></button>
           <label class="btn btn-secondary" style="cursor:pointer" title="Importar licitações via CSV">
-            📥 Importar CSV
+            Importar CSV
             <input type="file" accept=".csv,.txt" style="display:none" onchange="Licitacoes.importCSV(event)">
           </label>
-          <button class="btn btn-secondary" onclick="Licitacoes.downloadCSVTemplate()">📋 Modelo CSV</button>
+          <button class="btn btn-secondary" onclick="Licitacoes.downloadCSVTemplate()">Modelo CSV</button>
           <button class="btn btn-primary" onclick="Licitacoes.openForm()">+ Nova Licitação</button>
         </div>
       </div>
@@ -190,31 +190,31 @@ const Licitacoes = (() => {
           <div class="kpi-label">Em Andamento</div>
           <div class="kpi-value">${emAndamento.length}</div>
           <div class="kpi-sub">${Utils.formatCurrency(valorDisputa)} em disputa</div>
-          <div class="kpi-icon">🏛</div>
+          <div class="kpi-icon"></div>
         </div>
         <div class="kpi-card" style="--kpi-color:#f97316;cursor:pointer" title="Clique para ver abertura em ≤7 dias" onclick="Licitacoes.setFilter('status','proposta_enviada');Licitacoes.setTab('lista')">
           <div class="kpi-label">Abertura em ≤7 dias</div>
           <div class="kpi-value">${urgentes}</div>
-          <div class="kpi-sub">${urgentes > 0 ? '⚠ Atenção necessária' : 'Sem urgências'}</div>
-          <div class="kpi-icon">⏰</div>
+          <div class="kpi-sub">${urgentes > 0 ? 'Atenção necessária' : 'Sem urgências'}</div>
+          <div class="kpi-icon"></div>
         </div>
         <div class="kpi-card" style="--kpi-color:#10b981;cursor:pointer" title="Clique para ver ganhas" onclick="Licitacoes.setFilter('status','ganhou');Licitacoes.setTab('lista')">
           <div class="kpi-label">Ganhas</div>
           <div class="kpi-value">${ganhou.length}</div>
           <div class="kpi-sub">${Utils.formatCurrency(valorGanho)}</div>
-          <div class="kpi-icon">✅</div>
+          <div class="kpi-icon"></div>
         </div>
         <div class="kpi-card" style="--kpi-color:#ef4444;cursor:pointer" title="Clique para ver perdidas" onclick="Licitacoes.setFilter('status','perdeu');Licitacoes.setTab('lista')">
           <div class="kpi-label">Perdidas</div>
           <div class="kpi-value">${perdeu.length}</div>
           <div class="kpi-sub">${lics.length} total no período</div>
-          <div class="kpi-icon">❌</div>
+          <div class="kpi-icon"></div>
         </div>
         <div class="kpi-card" style="--kpi-color:#7c3aed">
           <div class="kpi-label">Taxa de Vitória</div>
           <div class="kpi-value">${taxa}%</div>
           <div class="kpi-sub">${ganhou.length} de ${lics.length} disputadas</div>
-          <div class="kpi-icon">🎯</div>
+          <div class="kpi-icon"></div>
         </div>
       </div>
 
@@ -260,7 +260,7 @@ const Licitacoes = (() => {
         status: 'expirada', statusAnterior: l.status, expiradaEm: hoje,
         motivoPerda: l.motivoPerda || 'Abertura passou sem participação',
       }));
-      Toast.show(`⌛ ${vencidas.length} licitação(ões) com abertura já passada marcada(s) como Expirada (nada foi excluído — em Licitações, marque "Mostrar encerradas" para vê-las).`, 7000);
+      Toast.show(`${vencidas.length} licitação(ões) com abertura já passada marcada(s) como Expirada (nada foi excluído — em Licitações, marque "Mostrar encerradas" para vê-las).`, 7000);
       if (typeof App !== 'undefined') { App.updateNotifBadge(); App.refreshIfNeeded('licitacoes'); }
       if (!silencioso) render();
     }, 50);
@@ -315,7 +315,7 @@ const Licitacoes = (() => {
         const { error: upErr } = await _supabase.from('crm_licitacoes').upsert(payload.slice(i, i + 200));
         if (upErr) { console.warn('[Licitacoes] expirar PNCP em lote:', upErr.message); return; }
       }
-      Toast.show(`🗑 ${vencidas.length} licitação(ões) do PNCP com prazo vencido movida(s) para Descartada (nada foi excluído).`, 7000);
+      Toast.show(`${vencidas.length} licitação(ões) do PNCP com prazo vencido movida(s) para Descartada (nada foi excluído).`, 7000);
       _loadPncpBadge();
       if (_tab === 'pncp') recarregarPncp();
     } catch (e) { console.warn('[Licitacoes] autoExpirarVencidasPncp:', e); }
@@ -369,18 +369,18 @@ const Licitacoes = (() => {
     _pncpVisiveis = _filtrarPncp(_pncpData.filter(l => (l.data?.kanban || 'nova') !== 'descartada'), 'nova').length;
 
     const kanbanCols = [
-      { key: 'nova',       label: '🔍 Novas',           color: '#3b82f6' },
-      { key: 'analisando', label: '📋 Analisando',      color: '#f59e0b' },
-      { key: 'proposta',   label: '📝 Elaborando Prop.', color: '#7c3aed' },
-      { key: 'participar', label: '✅ Vamos Participar', color: '#10b981' },
-      { key: 'descartada', label: '❌ Descartada',       color: '#ef4444' },
+      { key: 'nova',       label: 'Novas',           color: '#3b82f6' },
+      { key: 'analisando', label: 'Analisando',      color: '#f59e0b' },
+      { key: 'proposta',   label: 'Elaborando Prop.', color: '#7c3aed' },
+      { key: 'participar', label: 'Vamos Participar', color: '#10b981' },
+      { key: 'descartada', label: 'Descartada',       color: '#ef4444' },
     ];
 
     if (_pncpData.length === 0) {
       return `
         <div class="card">
           <div style="padding:24px;text-align:center">
-            <div style="font-size:32px;margin-bottom:8px">🏛</div>
+            <div style="font-size:14px;font-weight:700;color:var(--text-muted);margin-bottom:8px">PNCP</div>
             <div class="font-bold" style="margin-bottom:6px">Carregando licitações do PNCP...</div>
             <div class="text-sm text-muted">Buscando licitações encontradas automaticamente pelo monitor</div>
           </div>
@@ -391,7 +391,7 @@ const Licitacoes = (() => {
       <div class="card mb-3">
         <div style="padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
           <div style="flex:1;min-width:220px">
-            <div class="font-bold">🔍 PNCP Monitor — Licitações Descobertas Automaticamente</div>
+            <div class="font-bold">PNCP Monitor — Licitações Descobertas Automaticamente</div>
             <div class="text-xs text-muted">
               ${_pncpTotais.ativas != null ? `${_pncpTotais.ativas} em aberto no banco` : `${_pncpData.length} capturadas`}
               · ${_pncpVisiveis} no filtro atual
@@ -403,16 +403,16 @@ const Licitacoes = (() => {
             </div>` : ''}
           </div>
           <button class="btn btn-sm btn-secondary" onclick="Licitacoes.togglePncpDescartadas()" title="As descartadas não são carregadas por padrão: são metade da tabela e não aparecem na triagem">
-            ${_pncpVerDescartadas ? '🙈 Ocultar descartadas' : '👁 Ver descartadas'}
+            ${_pncpVerDescartadas ? 'Ocultar descartadas' : 'Ver descartadas'}
           </button>
-          <button class="btn btn-sm btn-secondary" onclick="Licitacoes.expirarPncpAgora()" title="Move para Descartada tudo que já venceu ou está parado há muito tempo (nada é excluído)">🧹 Limpar vencidas</button>
-          <button class="btn btn-sm btn-secondary" onclick="Licitacoes.recarregarPncp()">🔄 Atualizar</button>
+          <button class="btn btn-sm btn-secondary" onclick="Licitacoes.expirarPncpAgora()" title="Move para Descartada tudo que já venceu ou está parado há muito tempo (nada é excluído)">Limpar vencidas</button>
+          <button class="btn btn-sm btn-secondary" onclick="Licitacoes.recarregarPncp()">Atualizar</button>
         </div>
         <div style="padding:0 18px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
           <input class="form-control" style="flex:2;min-width:180px" placeholder="Buscar objeto, órgão ou município..." value="${Utils.escHtml(_pncpFiltro.busca)}" oninput="Licitacoes.setPncpFiltro('busca', this.value)">
           <select class="filter-select" onchange="Licitacoes.setPncpFiltro('relevancia', this.value)">
             <option value="0" ${_pncpFiltro.relevancia == 0 ? 'selected' : ''}>Toda relevância</option>
-            <option value="3" ${_pncpFiltro.relevancia == 3 ? 'selected' : ''}>⭐ Relevância 3+ (mais aderentes)</option>
+            <option value="3" ${_pncpFiltro.relevancia == 3 ? 'selected' : ''}>Relevância 3+ (mais aderentes)</option>
             <option value="2" ${_pncpFiltro.relevancia == 2 ? 'selected' : ''}>Relevância 2+</option>
           </select>
           <select class="filter-select" onchange="Licitacoes.setPncpFiltro('uf', this.value)">
@@ -441,7 +441,7 @@ const Licitacoes = (() => {
                     ${_pncpTotais.descartadas != null ? _pncpTotais.descartadas : '—'} descartada(s) no banco, fora da carga.<br>
                     <button class="btn btn-xs btn-ghost" style="margin-top:4px" onclick="Licitacoes.togglePncpDescartadas()">Carregar para ver</button>
                   </div>` : ''}
-                  ${col.key === 'descartada' && _pncpVerDescartadas && todas.length > 0 ? `<button class="btn btn-xs btn-danger" style="margin-top:6px;width:100%;font-size:10px" onclick="Licitacoes.limparDescartadasPncp()">🗑 Excluir descartadas (${todas.length})</button>` : ''}
+                  ${col.key === 'descartada' && _pncpVerDescartadas && todas.length > 0 ? `<button class="btn btn-xs btn-danger" style="margin-top:6px;width:100%;font-size:10px" onclick="Licitacoes.limparDescartadasPncp()">Excluir descartadas (${todas.length})</button>` : ''}
                 </div>
                 ${visiveis.map(l => _renderPncpCard(l, kanbanCols)).join('')}
                 ${cards.length > visiveis.length ? `<button class="btn btn-xs btn-secondary" style="width:100%;font-size:10px" onclick="Licitacoes.verMaisPncp()">▼ Ver mais (${cards.length - visiveis.length} restantes)</button>` : ''}
@@ -495,7 +495,7 @@ const Licitacoes = (() => {
   /* Botão "Limpar vencidas": roda a expiração na hora, mesmo que já tenha
      rodado nesta sessão. */
   function expirarPncpAgora() {
-    Toast.show('🧹 Verificando licitações vencidas...', 3000);
+    Toast.show('Verificando licitações vencidas...', 3000);
     _autoExpirarVencidasPncp();
   }
 
@@ -508,19 +508,19 @@ const Licitacoes = (() => {
 
     return `
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;margin-bottom:8px;${encAlert ? 'border-left:3px solid #ef4444' : ''}">
-        <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:3px">${Number(d.relevancia) >= 3 ? '⭐ ' : ''}${Utils.escHtml(d.numero||d.numeroControlePNCP||'—')} · ${Utils.escHtml(d.uf||'')} · ${Utils.escHtml(d.municipio||'')}</div>
+        <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:3px">${Number(d.relevancia) >= 3 ? '' : ''}${Utils.escHtml(d.numero||d.numeroControlePNCP||'—')} · ${Utils.escHtml(d.uf||'')} · ${Utils.escHtml(d.municipio||'')}</div>
         <div style="font-size:12px;font-weight:600;color:var(--text);line-height:1.4;margin-bottom:6px">${Utils.escHtml(Utils.truncate(d.titulo||'',80))}</div>
-        <div style="font-size:11px;color:var(--text-muted);margin-bottom:3px">🏛 ${Utils.escHtml(Utils.truncate(d.orgao||'',35))}</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:3px">${Utils.escHtml(Utils.truncate(d.orgao||'',35))}</div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
           <div style="font-size:12px;font-weight:700;color:var(--primary)">${valor}</div>
-          ${diasEnc != null && diasEnc >= 0 ? `<span style="font-size:10px;color:${encAlert?'#ef4444':'#94a3b8'};font-weight:600">📅 ${diasEnc}d restantes</span>` : ''}
+          ${diasEnc != null && diasEnc >= 0 ? `<span style="font-size:10px;color:${encAlert?'#ef4444':'#94a3b8'};font-weight:600">${diasEnc}d restantes</span>` : ''}
           ${diasEnc != null && diasEnc < 0 ? `<span style="font-size:10px;color:#94a3b8;font-weight:600">Vencida há ${Math.abs(diasEnc)}d</span>` : ''}
         </div>
-        ${d.analiseIA ? `<div style="font-size:10px;color:var(--text-muted);margin-top:5px;padding-top:5px;border-top:1px dashed var(--border)">🤖 <b>${Utils.escHtml(d.analiseIA.aderencia||'')}</b>${d.analiseIA.servicoSugerido?' · '+Utils.escHtml(d.analiseIA.servicoSugerido):''}<br>${Utils.escHtml(Utils.truncate(d.analiseIA.justificativa||'',90))}</div>` : ''}
-        ${!d.analiseIA && d.descartadoMotivo ? `<div style="font-size:10px;color:#94a3b8;margin-top:5px;padding-top:5px;border-top:1px dashed var(--border)">ℹ ${Utils.escHtml(d.descartadoMotivo)}</div>` : ''}
-        ${(d.palavrasChave || []).length ? `<div style="font-size:9.5px;color:var(--text-muted);margin-top:5px">🔑 ${Utils.escHtml((d.palavrasChave || []).slice(0, 3).join(', '))}</div>` : ''}
+        ${d.analiseIA ? `<div style="font-size:10px;color:var(--text-muted);margin-top:5px;padding-top:5px;border-top:1px dashed var(--border)"><b>${Utils.escHtml(d.analiseIA.aderencia||'')}</b>${d.analiseIA.servicoSugerido?' · '+Utils.escHtml(d.analiseIA.servicoSugerido):''}<br>${Utils.escHtml(Utils.truncate(d.analiseIA.justificativa||'',90))}</div>` : ''}
+        ${!d.analiseIA && d.descartadoMotivo ? `<div style="font-size:10px;color:#94a3b8;margin-top:5px;padding-top:5px;border-top:1px dashed var(--border)">${Utils.escHtml(d.descartadoMotivo)}</div>` : ''}
+        ${(d.palavrasChave || []).length ? `<div style="font-size:9.5px;color:var(--text-muted);margin-top:5px">${Utils.escHtml((d.palavrasChave || []).slice(0, 3).join(', '))}</div>` : ''}
         <div style="display:flex;gap:4px;margin-top:8px;flex-wrap:wrap">
-          ${d.linkPNCP ? `<a href="${Utils.escHtml(d.linkPNCP)}" target="_blank" rel="noopener" class="btn btn-xs btn-secondary" style="font-size:10px">🔗 Edital</a>` : ''}
+          ${d.linkPNCP ? `<a href="${Utils.escHtml(d.linkPNCP)}" target="_blank" rel="noopener" class="btn btn-xs btn-secondary" style="font-size:10px">Edital</a>` : ''}
           <button class="btn btn-xs btn-primary" style="font-size:10px" onclick="Licitacoes.importarPncp('${l.id}')">↗ Criar Licitação</button>
           <select class="form-control" style="font-size:10px;padding:2px 4px;height:auto;flex:1;min-width:80px" onchange="Licitacoes.moverKanbanPncp('${l.id}',this.value)">
             ${kanbanCols.map(c => `<option value="${c.key}" ${(d.kanban||'nova')===c.key?'selected':''}>${c.label}</option>`).join('')}
@@ -636,7 +636,7 @@ const Licitacoes = (() => {
     // Marcar como importada no banco PNCP
     moverKanbanPncp(id, 'participar');
 
-    Toast.success('✅ Licitação criada no CRM! Configure os detalhes e adicione ao pipeline.');
+    Toast.success('Licitação criada no CRM! Configure os detalhes e adicione ao pipeline.');
     _tab = 'lista';
     render();
   }
@@ -708,7 +708,7 @@ const Licitacoes = (() => {
       Toast.warning('Licitações finalizadas não são lançadas no pipeline.'); return;
     }
     _criarLeadNoPipeline(l);
-    Toast.success(`🏛 Licitação "${l.numero}" lançada no pipeline!`);
+    Toast.success(`Licitação "${l.numero}" lançada no pipeline!`);
     Modal.close();
     render();
   }
@@ -754,7 +754,7 @@ const Licitacoes = (() => {
                 // Coluna Pipeline
                 let pipelineCell;
                 if (l.leadId) {
-                  pipelineCell = `<span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#0f766e;background:#f0fdfa;padding:2px 8px;border-radius:99px;border:1px solid #0f766e33">✅ No pipeline</span>
+                  pipelineCell = `<span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#0f766e;background:#f0fdfa;padding:2px 8px;border-radius:99px;border:1px solid #0f766e33">No pipeline</span>
                     <div class="text-xs text-muted" style="margin-top:2px">${Utils.formatDate(l.dataLancamentoPipeline)}</div>`;
                 } else if (terminal) {
                   pipelineCell = `<span class="text-xs text-muted">—</span>`;
@@ -765,7 +765,7 @@ const Licitacoes = (() => {
 
                 // Alerta de abertura próxima
                 const aberturaColor = dias == null ? '' : dias < 0 ? '#ef4444' : dias <= 3 ? '#f97316' : dias <= 10 ? '#f59e0b' : '';
-                const aberturaLabel = dias == null ? '—' : dias < 0 ? `Encerrado ${Math.abs(dias)}d` : dias === 0 ? '⚠ HOJE' : `${dias}d restantes`;
+                const aberturaLabel = dias == null ? '—' : dias < 0 ? `Encerrado ${Math.abs(dias)}d` : dias === 0 ? 'HOJE' : `${dias}d restantes`;
 
                 const lic_status = STATUS[l.status] || { label: l.status, badge: 'badge-gray' };
                 return `<tr>
@@ -787,8 +787,8 @@ const Licitacoes = (() => {
                   <td>
                     <div class="tbl-actions">
                       <button class="btn btn-xs btn-secondary" onclick="Licitacoes.view('${l.id}')">Ver</button>
-                      <button class="btn btn-xs btn-secondary" onclick="Licitacoes.openForm('${l.id}')">✏</button>
-                      <button class="btn btn-xs btn-danger" onclick="Licitacoes.deleteLic('${l.id}')">🗑</button>
+                      <button class="btn btn-xs btn-secondary" onclick="Licitacoes.openForm('${l.id}')">Editar</button>
+                      <button class="btn btn-xs btn-danger" onclick="Licitacoes.deleteLic('${l.id}')">Excluir</button>
                     </div>
                   </td>
                 </tr>`;
@@ -825,7 +825,7 @@ const Licitacoes = (() => {
                      onmouseout="this.style.boxShadow='none'">
                   <div style="font-size:12px;font-weight:700;color:${s.color}">${s.label}</div>
                   <div style="font-size:11px;color:var(--text-muted)">${cards.length} · ${Utils.formatCurrency(total)}</div>
-                  <div style="font-size:10px;color:var(--text-muted);margin-top:2px;opacity:.7">🔍 Ver lista filtrada</div>
+                  <div style="font-size:10px;color:var(--text-muted);margin-top:2px;opacity:.7">Ver lista filtrada</div>
                 </div>
                 ${cards.map(l => renderKanbanCard(l)).join('')}
               </div>`;
@@ -838,19 +838,19 @@ const Licitacoes = (() => {
                  onclick="Licitacoes.filtrarKanban('ganhou')"
                  onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,.12)'"
                  onmouseout="this.style.boxShadow='none'">
-              <div style="font-size:12px;font-weight:700;color:#10b981">✅ Ganhas</div>
+              <div style="font-size:12px;font-weight:700;color:#10b981">Ganhas</div>
               <div style="font-size:11px;color:var(--text-muted)">${lics.filter(l=>l.status==='ganhou').length} · ${Utils.formatCurrency(lics.filter(l=>l.status==='ganhou').reduce((s,l)=>s+(l.valorAdjudicado||l.valorProposta||0),0))}</div>
-              <div style="font-size:10px;color:var(--text-muted);margin-top:2px;opacity:.7">🔍 Ver lista filtrada</div>
+              <div style="font-size:10px;color:var(--text-muted);margin-top:2px;opacity:.7">Ver lista filtrada</div>
             </div>
             ${lics.filter(l=>l.status==='ganhou').map(l => renderKanbanCard(l)).join('')}
           </div>
           <div style="width:200px;flex-shrink:0">
             <div style="padding:10px 12px;border-radius:var(--radius);background:var(--surface);border-top:3px solid #ef4444;margin-bottom:8px;transition:box-shadow .15s">
-              <div style="font-size:12px;font-weight:700;color:#ef4444">❌ Encerradas</div>
+              <div style="font-size:12px;font-weight:700;color:#ef4444">Encerradas</div>
               <div style="font-size:11px;color:var(--text-muted)">${encerradasNaoGanhas.length} · ${expiradas.length} expirada(s)</div>
               <div style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap">
-                <button class="btn btn-xs btn-secondary" style="flex:1;font-size:10px" onclick="Licitacoes.filtrarKanban('perdeu')">🔍 Ver lista</button>
-                <button class="btn btn-xs btn-secondary" style="flex:1;font-size:10px" onclick="Licitacoes.toggleEncerradas(${_mostrarEncerradas ? 'false' : 'true'})">${_mostrarEncerradas ? '🙈 Ocultar' : '👁 Mostrar'}</button>
+                <button class="btn btn-xs btn-secondary" style="flex:1;font-size:10px" onclick="Licitacoes.filtrarKanban('perdeu')">Ver lista</button>
+                <button class="btn btn-xs btn-secondary" style="flex:1;font-size:10px" onclick="Licitacoes.toggleEncerradas(${_mostrarEncerradas ? 'false' : 'true'})">${_mostrarEncerradas ? 'Ocultar' : 'Mostrar'}</button>
               </div>
             </div>
             ${_mostrarEncerradas ? encerradasNaoGanhas.map(l => renderKanbanCard(l)).join('') : `<div class="text-xs text-muted" style="padding:8px 4px">${encerradasNaoGanhas.length} card(s) oculto(s)</div>`}
@@ -868,19 +868,19 @@ const Licitacoes = (() => {
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;margin-bottom:8px;${isEncerrada?'opacity:.8;':'cursor:pointer;'}${alertStyle}" ${!isEncerrada ? `onclick="Licitacoes.view('${l.id}')"` : ''}>
         <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:3px">${Utils.escHtml(l.numero||'—')}</div>
         <div style="font-size:12px;font-weight:600;color:var(--text);line-height:1.4;margin-bottom:6px">${Utils.escHtml(Utils.truncate(l.objeto||'',60))}</div>
-        <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">🏛 ${Utils.escHtml(Utils.truncate(l.orgao||'',30))}</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">${Utils.escHtml(Utils.truncate(l.orgao||'',30))}</div>
         ${l.valorEstimado ? `<div style="font-size:12px;font-weight:700;color:var(--primary)">${Utils.formatCurrency(l.valorEstimado)}</div>` : ''}
-        ${dias != null && dias >= 0 ? `<div style="font-size:10px;color:${dias<=3?'#ef4444':dias<=7?'#d97706':'#94a3b8'};margin-top:4px">📅 Abertura em ${dias}d</div>` : ''}
+        ${dias != null && dias >= 0 ? `<div style="font-size:10px;color:${dias<=3?'#ef4444':dias<=7?'#d97706':'#94a3b8'};margin-top:4px">Abertura em ${dias}d</div>` : ''}
         ${isEncerrada ? `
         <div style="display:flex;gap:4px;margin-top:8px;padding-top:6px;border-top:1px solid var(--border)">
           <button class="btn btn-xs btn-secondary" style="flex:1;font-size:10px" onclick="Licitacoes.view('${l.id}')">Ver</button>
-          <button class="btn btn-xs btn-danger" style="flex:1;font-size:10px" onclick="event.stopPropagation();Licitacoes.deleteLic('${l.id}')">🗑 Excluir</button>
+          <button class="btn btn-xs btn-danger" style="flex:1;font-size:10px" onclick="event.stopPropagation();Licitacoes.deleteLic('${l.id}')">Excluir</button>
         </div>` : ''}
       </div>`;
   }
 
   function emptyState() {
-    return `<div class="empty-state"><div class="empty-icon">🏛</div><div class="empty-title">Nenhuma licitação cadastrada</div><div class="empty-sub">Cadastre processos licitatórios para acompanhar os prazos e a documentação</div><button class="btn btn-primary mt-4" onclick="Licitacoes.openForm()">+ Nova Licitação</button></div>`;
+    return `<div class="empty-state"><div class="empty-title">Nenhuma licitação cadastrada</div><div class="empty-sub">Cadastre processos licitatórios para acompanhar os prazos e a documentação</div><button class="btn btn-primary mt-4" onclick="Licitacoes.openForm()">+ Nova Licitação</button></div>`;
   }
 
   function setFilter(k, v) { _filter[k] = v; render(); }
@@ -907,7 +907,7 @@ const Licitacoes = (() => {
     const pctChecklist = totalItens > 0 ? Math.round((marcados / totalItens) * 100) : 0;
 
     Modal.open({
-      title: `🏛 ${l.numero || 'Licitação'}`,
+      title: `${l.numero || 'Licitação'}`,
       size: 'modal-lg',
       body: `
         <!-- Header -->
@@ -916,21 +916,21 @@ const Licitacoes = (() => {
             <div style="flex:1">
               <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">${Utils.escHtml(l.modalidade||'')} · ${Utils.escHtml(l.portal||'')}</div>
               <div style="font-size:16px;font-weight:700;color:var(--text);line-height:1.4">${Utils.escHtml(l.objeto||'—')}</div>
-              <div style="font-size:13px;color:var(--text-secondary);margin-top:4px">🏛 ${Utils.escHtml(l.orgao||'—')}${l.uasg ? ` <span class="text-muted" style="font-size:11px">UASG: ${Utils.escHtml(l.uasg)}</span>` : ''}</div>
+              <div style="font-size:13px;color:var(--text-secondary);margin-top:4px">${Utils.escHtml(l.orgao||'—')}${l.uasg ? ` <span class="text-muted" style="font-size:11px">UASG: ${Utils.escHtml(l.uasg)}</span>` : ''}</div>
             </div>
             <div style="text-align:right">
               <span class="badge ${lic_status.badge}" style="font-size:12px;padding:4px 10px">${lic_status.label}</span>
-              ${l.linkPortal ? `<br><a href="${Utils.escHtml(l.linkPortal)}" target="_blank" class="btn btn-xs btn-secondary mt-2">🔗 Portal</a>` : ''}
+              ${l.linkPortal ? `<br><a href="${Utils.escHtml(l.linkPortal)}" target="_blank" class="btn btn-xs btn-secondary mt-2">Portal</a>` : ''}
             </div>
           </div>
         </div>
 
         <!-- Tabs -->
         <div class="tabs mb-3">
-          <button class="tab-btn active" onclick="switchTab(this,'licTabInfo')">📋 Informações</button>
-          <button class="tab-btn" onclick="switchTab(this,'licTabChecklist')">✅ Checklist <span class="badge ${pctChecklist===100?'badge-green':pctChecklist>0?'badge-yellow':'badge-gray'}" style="margin-left:4px">${pctChecklist}%</span></button>
-          <button class="tab-btn" onclick="switchTab(this,'licTabProposta')">💰 Proposta</button>
-          <button class="tab-btn" onclick="switchTab(this,'licTabHistorico')">📝 Notas</button>
+          <button class="tab-btn active" onclick="switchTab(this,'licTabInfo')">Informações</button>
+          <button class="tab-btn" onclick="switchTab(this,'licTabChecklist')">Checklist <span class="badge ${pctChecklist===100?'badge-green':pctChecklist>0?'badge-yellow':'badge-gray'}" style="margin-left:4px">${pctChecklist}%</span></button>
+          <button class="tab-btn" onclick="switchTab(this,'licTabProposta')">Proposta</button>
+          <button class="tab-btn" onclick="switchTab(this,'licTabHistorico')">Notas</button>
         </div>
 
         <!-- TAB: Informações -->
@@ -951,7 +951,7 @@ const Licitacoes = (() => {
             <div class="detail-field"><div class="detail-label">Previsão de Resultado</div><div class="detail-value">${Utils.formatDate(l.dataResultado)}</div></div>
             <div class="detail-field"><div class="detail-label">Prazo de Execução</div><div class="detail-value">${l.prazoExecucao ? l.prazoExecucao + ' dias' : '—'}</div></div>
           </div>
-          ${l.linkEdital ? `<div class="mt-2"><a href="${Utils.escHtml(l.linkEdital)}" target="_blank" class="btn btn-sm btn-secondary">📄 Baixar Edital</a></div>` : ''}
+          ${l.linkEdital ? `<div class="mt-2"><a href="${Utils.escHtml(l.linkEdital)}" target="_blank" class="btn btn-sm btn-secondary">Baixar Edital</a></div>` : ''}
           ${l.servicos?.length ? `<div class="detail-field mt-3"><div class="detail-label">Serviços Envolvidos</div><div class="detail-value" style="display:flex;flex-wrap:wrap;gap:6px">${l.servicos.map(s => `<span class="badge badge-blue">${Utils.escHtml(s)}</span>`).join('')}</div></div>` : ''}
           ${l.observacoes ? `<div class="detail-field mt-3"><div class="detail-label">Observações</div><div class="detail-value" style="white-space:pre-wrap">${Utils.escHtml(l.observacoes)}</div></div>` : ''}
         </div>
@@ -990,10 +990,10 @@ const Licitacoes = (() => {
           </div>
           ${l.status === 'ganhou' ? `
             <div style="background:var(--success-light);border:1px solid var(--success-border);padding:14px;border-radius:var(--radius);margin-top:8px">
-              <div class="font-bold text-sm" style="color:var(--success)">🎉 Licitação Ganha!</div>
+              <div class="font-bold text-sm" style="color:var(--success)">Licitação Ganha!</div>
               <div class="text-sm mt-1">Crie um projeto para iniciar a execução do contrato.</div>
-              <button class="btn btn-success btn-sm mt-2" onclick="Modal.close();Licitacoes.criarProjeto('${id}')">📋 Criar Projeto</button>
-              <button class="btn btn-primary btn-sm mt-2" onclick="Modal.close();Licitacoes.criarRecebivel('${id}')">💰 Criar Recebível</button>
+              <button class="btn btn-success btn-sm mt-2" onclick="Modal.close();Licitacoes.criarProjeto('${id}')">Criar Projeto</button>
+              <button class="btn btn-primary btn-sm mt-2" onclick="Modal.close();Licitacoes.criarRecebivel('${id}')">Criar Recebível</button>
             </div>` : ''}
         </div>
 
@@ -1003,14 +1003,14 @@ const Licitacoes = (() => {
             <label class="form-label">Notas e Andamento do Processo</label>
             <textarea class="form-control" id="licNota" rows="6" placeholder="Registre aqui informações do processo: impugnações, esclarecimentos, habilitação, recursos...">${Utils.escHtml(l.notas||'')}</textarea>
           </div>
-          <button class="btn btn-primary btn-sm" onclick="Licitacoes.saveNotas('${id}')">💾 Salvar Notas</button>
+          <button class="btn btn-primary btn-sm" onclick="Licitacoes.saveNotas('${id}')">Salvar Notas</button>
         </div>
 
         <!-- Pipeline status no view -->
         ${(() => {
           if (l.leadId) {
             return `<div style="background:#f0fdfa;border:1px solid #0f766e44;border-radius:var(--radius);padding:12px;margin-top:12px;display:flex;align-items:center;gap:12px">
-              <span style="font-size:22px">🏛</span>
+              <span style="font-size:22px"></span>
               <div style="flex:1">
                 <div class="font-bold text-sm" style="color:#0f766e">No pipeline desde ${Utils.formatDate(l.dataLancamentoPipeline)}</div>
                 <div class="text-xs text-muted">Acompanhe o andamento na tela Pipeline → filtro "Licitação Pública"</div>
@@ -1020,7 +1020,7 @@ const Licitacoes = (() => {
           }
           if (_TERMINAL.includes(l.status)) return '';
           return `<div style="background:#fffbeb;border:1px solid #f59e0b44;border-radius:var(--radius);padding:12px;margin-top:12px;display:flex;align-items:center;gap:12px">
-            <span style="font-size:22px">🏛</span>
+            <span style="font-size:22px"></span>
             <div style="flex:1">
               <div class="font-bold text-sm">Ainda não está no Pipeline comercial</div>
               <div class="text-xs text-muted">Lance manualmente só quando estiver realmente participando/disputando esta licitação.</div>
@@ -1037,7 +1037,7 @@ const Licitacoes = (() => {
             ).join('')}
           </div>
           <div class="flex gap-2">
-            <button class="btn btn-secondary btn-sm" onclick="Modal.close();Licitacoes.openForm('${id}')">✏ Editar</button>
+            <button class="btn btn-secondary btn-sm" onclick="Modal.close();Licitacoes.openForm('${id}')">Editar</button>
             <button class="btn btn-ghost btn-sm" onclick="Modal.close()">Fechar</button>
           </div>
         </div>
@@ -1183,7 +1183,7 @@ const Licitacoes = (() => {
             </div>
           </div>
           <div style="background:var(--warning-light);border:1px solid var(--warning-border);padding:12px;border-radius:var(--radius);margin-top:8px">
-            <div class="text-sm font-bold" style="color:var(--warning)">⏰ Atenção com Prazos</div>
+            <div class="text-sm font-bold" style="color:var(--warning)">Atenção com Prazos</div>
             <div class="text-xs text-muted mt-1">Confira no edital os prazos para: impugnações, pedidos de esclarecimento, envio de proposta e habilitação. Registre nas Notas (aba no detalhamento da licitação).</div>
           </div>
         </div>
@@ -1308,11 +1308,11 @@ const Licitacoes = (() => {
     const respOpts = cfg.responsaveis.map(r => `<option value="${Utils.escHtml(r)}" ${l.responsavel===r?'selected':''}>${Utils.escHtml(r)}</option>`).join('');
 
     Modal.open({
-      title: '📋 Criar Projeto — ' + l.numero,
+      title: 'Criar Projeto — ' + l.numero,
       size: 'modal-lg',
       body: `
         <div style="background:var(--success-light);border:1px solid var(--success-border);padding:12px;border-radius:var(--radius);margin-bottom:16px;border-left:3px solid var(--success)">
-          <div class="text-xs font-bold" style="color:var(--success)">Licitação Ganhou 🎉</div>
+          <div class="text-xs font-bold" style="color:var(--success)">Licitação Ganhou </div>
           <div class="font-bold text-sm mt-1">${Utils.escHtml(l.numero)}</div>
           <div class="text-sm text-muted">${Utils.escHtml(l.orgao)} · ${Utils.formatCurrency(l.valorAdjudicado||l.valorProposta||0)}</div>
         </div>

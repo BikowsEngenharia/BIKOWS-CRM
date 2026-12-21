@@ -84,30 +84,29 @@ const Projetos = (() => {
           <div style="display:flex;gap:4px;background:var(--surface-2);border-radius:var(--radius);padding:3px;border:1px solid var(--border)">
             ${['mes','trimestre','semestre','ano','tudo'].map(p => `<button onclick="Projetos.setPeriodo('${p}')" style="padding:4px 12px;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:var(--t);${_periodo===p?'background:var(--primary);color:#fff;':'background:transparent;color:var(--text-muted);'}">${periodoLabels[p]}</button>`).join('')}
           </div>
-          ${_duplicados().length ? `<button class="btn btn-secondary" onclick="Projetos.renumerarDuplicados()" title="Há projetos com o mesmo código">⚠ Renumerar ${_duplicados().length} código(s) repetido(s)</button>` : ''}
-          <button class="btn btn-secondary" onclick="Projetos.verRentabilidade()">📊 Rentabilidade</button>
+          ${_duplicados().length ? `<button class="btn btn-secondary" onclick="Projetos.renumerarDuplicados()" title="Há projetos com o mesmo código">Renumerar ${_duplicados().length} código(s) repetido(s)</button>` : ''}
+          <button class="btn btn-secondary" onclick="Projetos.verRentabilidade()">Rentabilidade</button>
           <button class="btn btn-primary" onclick="Projetos.openForm()">+ Novo Projeto</button>
         </div>
       </div>
 
       <!-- Tabs principais -->
       <div class="fin-tabs" style="margin-bottom:16px">
-        <button class="fin-tab ${_tabProjetos==='andamento'?'active':''}" onclick="Projetos.setTabProjetos('andamento')">🔧 Em Andamento <span style="font-size:11px;opacity:.7">(${projetos.filter(p=>!['concluido','cancelado'].includes(p.status)).length})</span></button>
-        <button class="fin-tab ${_tabProjetos==='concluidos'?'active':''}" onclick="Projetos.setTabProjetos('concluidos')">✅ Concluídos <span style="font-size:11px;opacity:.7">(${projetos.filter(p=>p.status==='concluido').length})</span></button>
-        <button class="fin-tab ${_tabProjetos==='todos'?'active':''}" onclick="Projetos.setTabProjetos('todos')">📋 Todos <span style="font-size:11px;opacity:.7">(${projetos.length})</span></button>
-        <button class="fin-tab ${_tabProjetos==='arts'?'active':''}" onclick="Projetos.setTabProjetos('arts')">📜 ARTs <span style="font-size:11px;opacity:.7">(${DB.getAll('arts').length})</span></button>
-        <button class="fin-tab ${_tabProjetos==='gantt'?'active':''}" onclick="Projetos.setTabProjetos('gantt')">📊 Gantt</button>
+        <button class="fin-tab ${_tabProjetos==='andamento'?'active':''}" onclick="Projetos.setTabProjetos('andamento')">Em Andamento <span style="font-size:11px;opacity:.7">(${projetos.filter(p=>!['concluido','cancelado'].includes(p.status)).length})</span></button>
+        <button class="fin-tab ${_tabProjetos==='concluidos'?'active':''}" onclick="Projetos.setTabProjetos('concluidos')">Concluídos <span style="font-size:11px;opacity:.7">(${projetos.filter(p=>p.status==='concluido').length})</span></button>
+        <button class="fin-tab ${_tabProjetos==='todos'?'active':''}" onclick="Projetos.setTabProjetos('todos')">Todos <span style="font-size:11px;opacity:.7">(${projetos.length})</span></button>
+        <button class="fin-tab ${_tabProjetos==='arts'?'active':''}" onclick="Projetos.setTabProjetos('arts')">ARTs <span style="font-size:11px;opacity:.7">(${DB.getAll('arts').length})</span></button>
+        <button class="fin-tab ${_tabProjetos==='gantt'?'active':''}" onclick="Projetos.setTabProjetos('gantt')">Gantt</button>
       </div>
 
       <div class="kpi-grid" style="grid-template-columns:repeat(5,1fr)">
-        <div class="kpi-card" style="--kpi-color:#3b82f6;cursor:pointer" onclick="Projetos.drillDown('em_andamento')"><div class="kpi-label">Em Andamento</div><div class="kpi-value">${emAnd}</div><div class="kpi-sub">todos</div><div class="kpi-icon">🔧</div></div>
-        <div class="kpi-card" style="--kpi-color:#ef4444;cursor:pointer" onclick="Projetos.drillDown('atrasados')"><div class="kpi-label">Atrasados</div><div class="kpi-value">${atrasados}</div><div class="kpi-icon">⚠</div></div>
-        <div class="kpi-card" style="--kpi-color:#1a56db;cursor:pointer" onclick="Projetos.drillDown('concluidos')"><div class="kpi-label">Iniciados <span style="font-size:10px;opacity:.7">(${periodoLabels[_periodo]})</span></div><div class="kpi-value">${iniciadosPeriodo}</div><div class="kpi-icon">🚀</div></div>
-        <div class="kpi-card" style="--kpi-color:#10b981;cursor:pointer" onclick="Projetos.drillDown('concluidos')"><div class="kpi-label">Concluídos <span style="font-size:10px;opacity:.7">(${periodoLabels[_periodo]})</span></div><div class="kpi-value">${concluidosPeriodo}</div><div class="kpi-icon">✅</div></div>
+        <div class="kpi-card" style="--kpi-color:#3b82f6;cursor:pointer" onclick="Projetos.drillDown('em_andamento')"><div class="kpi-label">Em Andamento</div><div class="kpi-value">${emAnd}</div><div class="kpi-sub">todos</div></div>
+        <div class="kpi-card" style="--kpi-color:#ef4444;cursor:pointer" onclick="Projetos.drillDown('atrasados')"><div class="kpi-label">Atrasados</div><div class="kpi-value">${atrasados}</div></div>
+        <div class="kpi-card" style="--kpi-color:#1a56db;cursor:pointer" onclick="Projetos.drillDown('concluidos')"><div class="kpi-label">Iniciados <span style="font-size:10px;opacity:.7">(${periodoLabels[_periodo]})</span></div><div class="kpi-value">${iniciadosPeriodo}</div></div>
+        <div class="kpi-card" style="--kpi-color:#10b981;cursor:pointer" onclick="Projetos.drillDown('concluidos')"><div class="kpi-label">Concluídos <span style="font-size:10px;opacity:.7">(${periodoLabels[_periodo]})</span></div><div class="kpi-value">${concluidosPeriodo}</div></div>
         <div class="kpi-card" style="--kpi-color:${margemGeral >= 40 ? '#10b981' : margemGeral >= 20 ? '#f59e0b' : '#ef4444'};cursor:pointer" onclick="Projetos.drillDown('sem_art')">
           <div class="kpi-label">Margem Média</div>
           <div class="kpi-value">${margemGeral}%</div>
-          <div class="kpi-icon">📈</div>
         </div>
       </div>
 
@@ -136,12 +135,12 @@ const Projetos = (() => {
                 const pct = etapas.length ? Math.round(etapas.reduce((s,e)=>s+(e.pct||0),0)/etapas.length) : 0;
                 const dias = Utils.daysUntil(p.prazo);
                 const prazoClass = (p.status !== 'concluido' && dias != null && dias < 0) ? 'text-danger' : 'text-muted';
-                const prazoLabel = dias == null ? '—' : dias < 0 ? `⚠ ${Math.abs(dias)}d atraso` : dias === 0 ? 'Hoje' : `${dias}d`;
+                const prazoLabel = dias == null ? '—' : dias < 0 ? `${Math.abs(dias)}d atraso` : dias === 0 ? 'Hoje' : `${dias}d`;
                 const rent = _calcRentabilidade(p);
                 const margemColor = rent.margemPct >= 40 ? '#10b981' : rent.margemPct >= 20 ? '#f59e0b' : rent.custoTotal > 0 ? '#ef4444' : '#94a3b8';
                 const artStatus = p.art?.numero
-                  ? (p.art.status === 'registrada' ? `<span class="badge badge-green text-xs" title="${p.art.numero}">✅ ART</span>` : `<span class="badge badge-yellow text-xs">${p.art.numero}</span>`)
-                  : (p.status === 'em_andamento' ? `<span class="badge badge-red text-xs">⚠ Sem ART</span>` : `<span class="text-muted text-xs">—</span>`);
+                  ? (p.art.status === 'registrada' ? `<span class="badge badge-green text-xs" title="${p.art.numero}">ART</span>` : `<span class="badge badge-yellow text-xs">${p.art.numero}</span>`)
+                  : (p.status === 'em_andamento' ? `<span class="badge badge-red text-xs">Sem ART</span>` : `<span class="text-muted text-xs">—</span>`);
                 const checkPct = p.checklist?.length
                   ? Math.round(p.checklist.filter(c=>c.concluido).length / p.checklist.length * 100)
                   : null;
@@ -161,9 +160,9 @@ const Projetos = (() => {
                   <td>
                     <div class="tbl-actions">
                       <button class="btn btn-xs btn-secondary" onclick="Projetos.view('${p.id}')">Ver</button>
-                      <button class="btn btn-xs btn-primary" onclick="ProjetoFinanceiro.open('${p.id}')" title="Controle Financeiro">💰</button>
-                      <button class="btn btn-xs btn-secondary" onclick="Projetos.openForm('${p.id}')">✏</button>
-                      <button class="btn btn-xs btn-danger" onclick="Projetos.deleteProjeto('${p.id}')">🗑</button>
+                      <button class="btn btn-xs btn-primary" onclick="ProjetoFinanceiro.open('${p.id}')" title="Controle Financeiro">Financeiro</button>
+                      <button class="btn btn-xs btn-secondary" onclick="Projetos.openForm('${p.id}')">Editar</button>
+                      <button class="btn btn-xs btn-danger" onclick="Projetos.deleteProjeto('${p.id}')">Excluir</button>
                     </div>
                   </td>
                 </tr>`;
@@ -181,7 +180,7 @@ const Projetos = (() => {
   function _renderArtsGlobal() {
     const arts = DB.getAll('arts');
     const projetos = DB.getAll('projetos');
-    const artStatusLabel = { pendente:'⏳ Pendente', registrada:'✅ Registrada', baixada:'🏁 Baixada', cancelada:'❌ Cancelada' };
+    const artStatusLabel = { pendente:'Pendente', registrada:'Registrada', baixada:'Baixada', cancelada:'Cancelada' };
     const artStatusColor = { pendente:'#f59e0b', registrada:'#10b981', baixada:'#3b82f6', cancelada:'#ef4444' };
 
     const porStatus = { pendente: 0, registrada: 0, baixada: 0, cancelada: 0 };
@@ -192,16 +191,16 @@ const Projetos = (() => {
 
     return `
       <div class="kpi-grid" style="grid-template-columns:repeat(5,1fr);margin-bottom:16px">
-        <div class="kpi-card" style="--kpi-color:#64748b"><div class="kpi-label">Total ARTs</div><div class="kpi-value">${arts.length}</div><div class="kpi-icon">📜</div></div>
-        <div class="kpi-card" style="--kpi-color:#10b981"><div class="kpi-label">Registradas</div><div class="kpi-value">${porStatus.registrada}</div><div class="kpi-icon">✅</div></div>
-        <div class="kpi-card" style="--kpi-color:#f59e0b"><div class="kpi-label">Pendentes</div><div class="kpi-value">${porStatus.pendente}</div><div class="kpi-icon">⏳</div></div>
-        <div class="kpi-card" style="--kpi-color:#3b82f6"><div class="kpi-label">Baixadas</div><div class="kpi-value">${porStatus.baixada}</div><div class="kpi-icon">🏁</div></div>
-        <div class="kpi-card" style="--kpi-color:${projSemArt.length > 0 ? '#ef4444' : '#10b981'}"><div class="kpi-label">Proj. sem ART</div><div class="kpi-value">${projSemArt.length}</div><div class="kpi-icon">⚠</div></div>
+        <div class="kpi-card" style="--kpi-color:#64748b"><div class="kpi-label">Total ARTs</div><div class="kpi-value">${arts.length}</div></div>
+        <div class="kpi-card" style="--kpi-color:#10b981"><div class="kpi-label">Registradas</div><div class="kpi-value">${porStatus.registrada}</div></div>
+        <div class="kpi-card" style="--kpi-color:#f59e0b"><div class="kpi-label">Pendentes</div><div class="kpi-value">${porStatus.pendente}</div></div>
+        <div class="kpi-card" style="--kpi-color:#3b82f6"><div class="kpi-label">Baixadas</div><div class="kpi-value">${porStatus.baixada}</div></div>
+        <div class="kpi-card" style="--kpi-color:${projSemArt.length > 0 ? '#ef4444' : '#10b981'}"><div class="kpi-label">Proj. sem ART</div><div class="kpi-value">${projSemArt.length}</div></div>
       </div>
 
       ${projSemArt.length > 0 ? `
       <div class="card mb-4" style="border-left:4px solid #ef4444">
-        <div class="card-header"><div class="card-title" style="color:#ef4444">⚠ Projetos em Andamento sem ART (${projSemArt.length})</div></div>
+        <div class="card-header"><div class="card-title" style="color:#ef4444">Projetos em Andamento sem ART (${projSemArt.length})</div></div>
         <div class="card-body" style="padding:0 16px 16px">
           ${projSemArt.map(p => `
             <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
@@ -216,11 +215,11 @@ const Projetos = (() => {
 
       <div class="card">
         <div class="card-header">
-          <div class="card-title">📜 Todas as ARTs</div>
+          <div class="card-title">Todas as ARTs</div>
           <span class="text-sm text-muted">${arts.length} registros</span>
         </div>
         ${arts.length === 0 ? `
-          <div class="card-body"><div class="empty-state"><div class="empty-icon">📜</div><div class="empty-title">Nenhuma ART cadastrada</div><div class="empty-sub">Abra um projeto e registre as ARTs na aba "ARTs"</div></div></div>` : `
+          <div class="card-body"><div class="empty-state"><div class="empty-title">Nenhuma ART cadastrada</div><div class="empty-sub">Abra um projeto e registre as ARTs na aba "ARTs"</div></div></div>` : `
         <div class="table-wrap">
           <table class="tbl">
             <thead><tr><th>Número ART</th><th>Tipo</th><th>Projeto</th><th>Cliente</th><th>Responsável</th><th>Emissão</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead>
@@ -239,10 +238,10 @@ const Projetos = (() => {
                   <td><span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:${cor}20;color:${cor};border:1px solid ${cor}44">${artStatusLabel[a.status]||a.status}</span></td>
                   <td>
                     <div class="tbl-actions">
-                      ${a.link ? `<a href="${Utils.escHtml(a.link)}" target="_blank" class="btn btn-xs btn-secondary">🔗</a>` : ''}
+                      ${a.link ? `<a href="${Utils.escHtml(a.link)}" target="_blank" class="btn btn-xs btn-secondary">Link</a>` : ''}
                       ${proj ? `<button class="btn btn-xs btn-secondary" onclick="Projetos.view('${proj.id}','arts')">Ver Projeto</button>` : ''}
-                      <button class="btn btn-xs btn-secondary" onclick="Projetos.abrirFormART('${a.projetoId}','${a.id}')">✏</button>
-                      <button class="btn btn-xs btn-danger" onclick="Projetos.removerART('${a.projetoId}','${a.id}');Projetos.setTabProjetos('arts')">🗑</button>
+                      <button class="btn btn-xs btn-secondary" onclick="Projetos.abrirFormART('${a.projetoId}','${a.id}')">Editar</button>
+                      <button class="btn btn-xs btn-danger" onclick="Projetos.removerART('${a.projetoId}','${a.id}');Projetos.setTabProjetos('arts')">Excluir</button>
                     </div>
                   </td>
                 </tr>`;
@@ -255,7 +254,7 @@ const Projetos = (() => {
   }
 
   function emptyState() {
-    return `<div class="empty-state"><div class="empty-icon">📋</div><div class="empty-title">Nenhum projeto encontrado</div><button class="btn btn-primary mt-4" onclick="Projetos.openForm()">+ Criar Projeto</button></div>`;
+    return `<div class="empty-state"><div class="empty-title">Nenhum projeto encontrado</div><button class="btn btn-primary mt-4" onclick="Projetos.openForm()">+ Criar Projeto</button></div>`;
   }
 
   function setFilter(k, v) { _filter[k] = v; render(); }
@@ -269,7 +268,7 @@ const Projetos = (() => {
     }).sort((a,b) => b.r.margemPct - a.r.margemPct);
 
     Modal.open({
-      title: '📊 Rentabilidade por Projeto',
+      title: 'Rentabilidade por Projeto',
       size: 'modal-lg',
       body: `
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px">
@@ -302,7 +301,7 @@ const Projetos = (() => {
           </tbody>
         </table>
         <div class="text-xs text-muted mt-3">
-          ⚠ Projetos sem horas ou custos lançados mostram margem zerada. Edite o projeto para registrar os custos reais.
+          Projetos sem horas ou custos lançados mostram margem zerada. Edite o projeto para registrar os custos reais.
         </div>
       `,
       saveLabel: null,
@@ -377,7 +376,7 @@ const Projetos = (() => {
       <div class="checklist-item" style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--border)">
         <input type="checkbox" style="flex-shrink:0">
         <input class="form-control" style="flex:1;padding:4px 8px;height:auto" value="${Utils.escHtml(texto)}" placeholder="Item do checklist">
-        <button type="button" class="btn btn-xs btn-danger" onclick="this.closest('.checklist-item').remove()">✕</button>
+        <button type="button" class="btn btn-xs btn-danger" onclick="this.closest('.checklist-item').remove()"></button>
       </div>`).join('');
     Toast.success(`Template "${tipo}" aplicado — ${itens.length} itens carregados.`);
   }
@@ -470,7 +469,7 @@ const Projetos = (() => {
               <td class="text-sm text-muted">${t.custoHora ? Utils.formatCurrency(t.custoHora) : '—'}</td>
               <td class="font-bold" style="color:#ef4444">${t.custoHora ? Utils.formatCurrency((t.horas||0)*(t.custoHora||0)) : '—'}</td>
               <td class="text-sm text-muted">${Utils.escHtml(t.descricao||'')}</td>
-              <td><button class="btn btn-xs btn-danger" onclick="Projetos.removerTimesheet('${projetoId}','${t.id}')">🗑</button></td>
+              <td><button class="btn btn-xs btn-danger" onclick="Projetos.removerTimesheet('${projetoId}','${t.id}')">Excluir</button></td>
             </tr>`).join('')}
         </tbody>
       </table>`}
@@ -522,19 +521,19 @@ const Projetos = (() => {
     const p = DB.get('projetos', projetoId);
     if (!p) return;
     const arts = DB.getAll('arts').filter(a => a.projetoId === projetoId);
-    const artStatusLabel = { pendente:'⏳ Pendente', registrada:'✅ Registrada', baixada:'🏁 Baixada', cancelada:'❌ Cancelada' };
+    const artStatusLabel = { pendente:'Pendente', registrada:'Registrada', baixada:'Baixada', cancelada:'Cancelada' };
     const artStatusColor = { pendente:'#f59e0b', registrada:'#10b981', baixada:'#3b82f6', cancelada:'#ef4444' };
 
     const el = document.getElementById('viewProjetoTabContent');
     if (!el) return;
     el.innerHTML = `
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-        <div class="font-bold text-sm">📜 ARTs — Anotações de Responsabilidade Técnica</div>
+        <div class="font-bold text-sm">ARTs — Anotações de Responsabilidade Técnica</div>
         <button class="btn btn-primary btn-sm" onclick="Projetos.abrirFormART('${projetoId}')">+ Nova ART</button>
       </div>
       ${arts.length === 0 ? `
         <div style="text-align:center;padding:32px;color:var(--text-muted)">
-          ${p.status === 'em_andamento' ? '<div style="color:#ef4444;font-weight:600;margin-bottom:8px">⚠ Projeto em andamento sem ART registrada!</div>' : ''}
+          ${p.status === 'em_andamento' ? '<div style="color:#ef4444;font-weight:600;margin-bottom:8px">Projeto em andamento sem ART registrada!</div>' : ''}
           <div class="text-sm">Nenhuma ART cadastrada. Clique em "+ Nova ART" para adicionar.</div>
         </div>` : `
       <table class="tbl">
@@ -551,9 +550,9 @@ const Projetos = (() => {
               <td class="text-xs text-muted" style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${Utils.escHtml(a.observacao||'')}">${Utils.escHtml(a.observacao||'—')}</td>
               <td>
                 <div class="tbl-actions">
-                  ${a.link ? `<a href="${Utils.escHtml(a.link)}" target="_blank" class="btn btn-xs btn-secondary" title="Abrir link">🔗</a>` : ''}
-                  <button class="btn btn-xs btn-secondary" onclick="Projetos.abrirFormART('${projetoId}','${a.id}')">✏</button>
-                  <button class="btn btn-xs btn-danger" onclick="Projetos.removerART('${projetoId}','${a.id}')">🗑</button>
+                  ${a.link ? `<a href="${Utils.escHtml(a.link)}" target="_blank" class="btn btn-xs btn-secondary" title="Abrir link">Link</a>` : ''}
+                  <button class="btn btn-xs btn-secondary" onclick="Projetos.abrirFormART('${projetoId}','${a.id}')">Editar</button>
+                  <button class="btn btn-xs btn-danger" onclick="Projetos.removerART('${projetoId}','${a.id}')">Excluir</button>
                 </div>
               </td>
             </tr>`).join('')}
@@ -595,7 +594,7 @@ const Projetos = (() => {
           <div class="form-group">
             <label class="form-label">Status</label>
             <select class="form-control" id="artStatus">
-              ${[['pendente','⏳ Pendente'],['registrada','✅ Registrada'],['baixada','🏁 Baixada'],['cancelada','❌ Cancelada']]
+              ${[['pendente','Pendente'],['registrada','Registrada'],['baixada','Baixada'],['cancelada','Cancelada']]
                 .map(([v,l]) => `<option value="${v}" ${(art?.status||'pendente')===v?'selected':''}>${l}</option>`).join('')}
             </select>
           </div>
@@ -664,7 +663,7 @@ const Projetos = (() => {
 
     // ART display (inline, aba overview)
     const artInline = p.art || {};
-    const artStatusLabel = { pendente:'⏳ Pendente', registrada:'✅ Registrada', baixada:'🏁 Baixada', cancelada:'❌ Cancelada' };
+    const artStatusLabel = { pendente:'Pendente', registrada:'Registrada', baixada:'Baixada', cancelada:'Cancelada' };
     const artsEntity = DB.getAll('arts').filter(a => a.projetoId === id);
     const artColor = artsEntity.length > 0 ? '#10b981' : (artInline.numero ? '#f59e0b' : (p.status === 'em_andamento' ? '#ef4444' : '#94a3b8'));
 
@@ -697,18 +696,18 @@ const Projetos = (() => {
           ${Utils.projBadge(p.status)}
           ${p.nfEmitida ? '<span class="badge badge-green text-xs">NF Emitida</span>' : '<span class="badge badge-gray text-xs">Sem NF</span>'}
           ${p.npsCliente ? `<span title="NPS do Cliente" style="font-size:13px">${npsStars}</span>` : ''}
-          ${artsEntity.length === 0 && !artInline.numero && p.status === 'em_andamento' ? '<span style="background:#fef2f2;color:#ef4444;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid #ef444440">⚠ SEM ART</span>' : ''}
-        </div>
+          ${artsEntity.length === 0 && !artInline.numero && p.status === 'em_andamento' ? '<span style="background:#fef2f2;color:#ef4444;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid #ef444440">SEM ART</span>' : ''}
+        </div>
         ${typeof Trilho !== 'undefined' ? Trilho.faixa(p.id) : ''}
 
         <!-- TABS -->
         <div style="display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:16px">
-          <button ${tabStyle('overview')} onclick="Projetos._switchViewTab('${id}','overview')">📋 Overview</button>
-          <button ${tabStyle('horas')} onclick="Projetos._switchViewTab('${id}','horas')">⏱ Horas ${tsHoras > 0 ? `<span style="background:var(--primary);color:#fff;font-size:10px;padding:1px 6px;border-radius:99px;margin-left:4px">${tsHoras.toFixed(0)}h</span>` : ''}</button>
-          <button ${tabStyle('tarefas')} onclick="Projetos._switchViewTab('${id}','tarefas')">✅ Atividades ${(() => { const at = DB.getAll('atividades').filter(a => a.projetoId === id && a.status === 'pendente').length; return at > 0 ? `<span style="background:#f59e0b;color:#fff;font-size:10px;padding:1px 6px;border-radius:99px;margin-left:4px">${at}</span>` : ''; })()}</button>
-          <button ${tabStyle('arts')} onclick="Projetos._switchViewTab('${id}','arts')">📜 ARTs ${artsEntity.length > 0 ? `<span style="background:#10b981;color:#fff;font-size:10px;padding:1px 6px;border-radius:99px;margin-left:4px">${artsEntity.length}</span>` : ''}</button>
-          <button ${tabStyle('financeiro')} onclick="Projetos._switchViewTab('${id}','financeiro')">💰 Financeiro${rent.custoTotal > 0 ? ` <span style="background:${margemColor};color:#fff;font-size:10px;padding:1px 6px;border-radius:99px;margin-left:4px">${rent.margemPct}%</span>` : ''}</button>
-          <button ${tabStyle('docs')} onclick="Projetos._switchViewTab('${id}','docs')">📎 Arquivos ${(() => { const nd = typeof Anexos !== 'undefined' ? Anexos.contar('projetos', id) : 0; return nd > 0 ? `<span style="background:#8b5cf6;color:#fff;font-size:10px;padding:1px 6px;border-radius:99px;margin-left:4px">${nd}</span>` : ''; })()}</button>
+          <button ${tabStyle('overview')} onclick="Projetos._switchViewTab('${id}','overview')">Overview</button>
+          <button ${tabStyle('horas')} onclick="Projetos._switchViewTab('${id}','horas')">Horas ${tsHoras > 0 ? `<span style="background:var(--primary);color:#fff;font-size:10px;padding:1px 6px;border-radius:99px;margin-left:4px">${tsHoras.toFixed(0)}h</span>` : ''}</button>
+          <button ${tabStyle('tarefas')} onclick="Projetos._switchViewTab('${id}','tarefas')">Atividades ${(() => { const at = DB.getAll('atividades').filter(a => a.projetoId === id && a.status === 'pendente').length; return at > 0 ? `<span style="background:#f59e0b;color:#fff;font-size:10px;padding:1px 6px;border-radius:99px;margin-left:4px">${at}</span>` : ''; })()}</button>
+          <button ${tabStyle('arts')} onclick="Projetos._switchViewTab('${id}','arts')">ARTs ${artsEntity.length > 0 ? `<span style="background:#10b981;color:#fff;font-size:10px;padding:1px 6px;border-radius:99px;margin-left:4px">${artsEntity.length}</span>` : ''}</button>
+          <button ${tabStyle('financeiro')} onclick="Projetos._switchViewTab('${id}','financeiro')">Financeiro${rent.custoTotal > 0 ? ` <span style="background:${margemColor};color:#fff;font-size:10px;padding:1px 6px;border-radius:99px;margin-left:4px">${rent.margemPct}%</span>` : ''}</button>
+          <button ${tabStyle('docs')} onclick="Projetos._switchViewTab('${id}','docs')">Arquivos ${(() => { const nd = typeof Anexos !== 'undefined' ? Anexos.contar('projetos', id) : 0; return nd > 0 ? `<span style="background:#8b5cf6;color:#fff;font-size:10px;padding:1px 6px;border-radius:99px;margin-left:4px">${nd}</span>` : ''; })()}</button>
         </div>
 
         <div id="viewProjetoTabContent">
@@ -716,9 +715,9 @@ const Projetos = (() => {
         </div>
 
         <div class="mt-4 flex gap-2" style="border-top:1px solid var(--border);padding-top:12px">
-          <button class="btn btn-primary btn-sm" onclick="Modal.close();Projetos.openForm('${id}')">✏ Editar</button>
-          <button class="btn btn-secondary btn-sm" onclick="Projetos._switchViewTab('${id}','financeiro')">💰 Financeiro e pagamentos</button>
-          ${p.status !== 'concluido' && p.status !== 'cancelado' ? `<button class="btn btn-sm btn-success" onclick="Projetos.encerrarProjeto('${id}')" title="Concluir, registrar inspeção e pedir indicação">🏁 Encerrar</button>` : ''}
+          <button class="btn btn-primary btn-sm" onclick="Modal.close();Projetos.openForm('${id}')">Editar</button>
+          <button class="btn btn-secondary btn-sm" onclick="Projetos._switchViewTab('${id}','financeiro')">Financeiro e pagamentos</button>
+          ${p.status !== 'concluido' && p.status !== 'cancelado' ? `<button class="btn btn-sm btn-success" onclick="Projetos.encerrarProjeto('${id}')" title="Concluir, registrar inspeção e pedir indicação">Encerrar</button>` : ''}
           ${typeof Anexos !== 'undefined' ? Anexos.botao('projetos', id, p.titulo) : ''}
           <button class="btn btn-ghost btn-sm" onclick="Modal.close()">Fechar</button>
         </div>
@@ -750,7 +749,7 @@ const Projetos = (() => {
       const rent = _calcRentabilidade(p);
       const margemColor = rent.margemPct >= 40 ? 'var(--success)' : rent.margemPct >= 20 ? 'var(--warning)' : rent.custoTotal > 0 ? 'var(--danger)' : 'var(--text-muted)';
       const artInline = p?.art || {};
-      const artStatusLabel = { pendente:'⏳ Pendente', registrada:'✅ Registrada', baixada:'🏁 Baixada', cancelada:'❌ Cancelada' };
+      const artStatusLabel = { pendente:'Pendente', registrada:'Registrada', baixada:'Baixada', cancelada:'Cancelada' };
       const artsEntity = DB.getAll('arts').filter(a => a.projetoId === projetoId);
       const artColor = artsEntity.length > 0 ? '#10b981' : (artInline.numero ? '#f59e0b' : (p?.status === 'em_andamento' ? '#ef4444' : '#94a3b8'));
       const checklist = p?.checklist || [];
@@ -803,7 +802,7 @@ const Projetos = (() => {
         <button class="btn btn-sm btn-primary" onclick="Projetos.novaTarefa('${projetoId}')">+ Nova atividade</button>
       </div>
       ${lista.length ? lista.map(a => {
-        const t = Utils.ATIV_TIPO[a.tipo] || { icon: '✅', label: a.tipo || '' };
+        const t = Utils.ATIV_TIPO[a.tipo] || { icon: '', label: a.tipo || '' };
         const feito = a.status !== 'pendente';
         return `<div class="anx-item"><div class="anx-linha">
           <div class="anx-icone">${t.icon}</div>
@@ -812,8 +811,8 @@ const Projetos = (() => {
             <div class="anx-sub">${Utils.escHtml(t.label)} · ${a.data ? Utils.formatDate(a.data) : 'sem data'}${a.hora ? ' ' + a.hora : ''}${a.responsavel ? ' · ' + Utils.escHtml(a.responsavel) : ''} ${Utils.dateAlert(a.data, a.status)}</div>
           </div>
           <div class="anx-acts">
-            ${feito ? '' : `<button class="btn btn-xs btn-success" onclick="Projetos.concluirTarefa('${a.id}','${projetoId}')" title="Marcar como concluída">✓</button>`}
-            <button class="btn btn-xs btn-secondary" onclick="Modal.close();Atividades.openForm('${a.id}')" title="Abrir a atividade">✏</button>
+            ${feito ? '' : `<button class="btn btn-xs btn-success" onclick="Projetos.concluirTarefa('${a.id}','${projetoId}')" title="Marcar como concluída">Concluir</button>`}
+            <button class="btn btn-xs btn-secondary" onclick="Modal.close();Atividades.openForm('${a.id}')" title="Abrir a atividade">Abrir</button>
           </div>
         </div></div>`;
       }).join('') : `<div class="text-sm text-muted p-3">
@@ -943,7 +942,7 @@ const Projetos = (() => {
     const hoje = Utils.todayStr();
 
     Modal.open({
-      title: '🏁 Encerrar serviço — ' + Utils.truncate(p.titulo || '', 40),
+      title: 'Encerrar serviço — ' + Utils.truncate(p.titulo || '', 40),
       size: 'modal-lg',
       body: `
         <div class="form-row">
@@ -974,7 +973,7 @@ const Projetos = (() => {
             Pedido de indicação na entrega é o canal 5 do plano, hoje com zero contratos.
           </div>
         </div>`,
-      saveLabel: '🏁 Encerrar serviço',
+      saveLabel: 'Encerrar serviço',
       saveCb: () => _salvarEncerramento(id),
     });
   }
@@ -1064,7 +1063,7 @@ const Projetos = (() => {
         <!-- ART (inline resumo) -->
         <div style="background:var(--bg);border-radius:var(--radius);padding:14px;margin-bottom:14px;border-left:4px solid ${artColor}">
           <div style="display:flex;align-items:center;justify-content:space-between">
-            <div class="font-bold text-sm" style="color:${artColor}">📜 ART — Anotação de Responsabilidade Técnica</div>
+            <div class="font-bold text-sm" style="color:${artColor}">ART — Anotação de Responsabilidade Técnica</div>
             <button class="btn btn-xs btn-secondary" onclick="Projetos._switchViewTab('${id}','arts')">Ver ARTs →</button>
           </div>
           ${artInline.numero ? `
@@ -1073,12 +1072,12 @@ const Projetos = (() => {
               <div><div class="text-xs text-muted">Status</div><div class="font-bold text-sm">${artStatusLabel[artInline.status]||artInline.status}</div></div>
               <div><div class="text-xs text-muted">Engenheiro</div><div class="text-sm">${Utils.escHtml(artInline.engResponsavel||'—')}</div></div>
             </div>
-          ` : `<div class="text-sm mt-2" style="color:${artColor}">${p.status === 'em_andamento' ? '⚠ Nenhuma ART registrada. Clique em "Ver ARTs" para adicionar.' : 'Nenhuma ART registrada.'}</div>`}
+          ` : `<div class="text-sm mt-2" style="color:${artColor}">${p.status === 'em_andamento' ? 'Nenhuma ART registrada. Clique em "Ver ARTs" para adicionar.' : 'Nenhuma ART registrada.'}</div>`}
         </div>
 
         <!-- RENTABILIDADE -->
         <div style="background:var(--bg);border-radius:var(--radius);padding:14px;margin-bottom:14px;border-left:4px solid ${margemColor}">
-          <div class="font-bold text-sm mb-2">📊 Rentabilidade</div>
+          <div class="font-bold text-sm mb-2">Rentabilidade</div>
           <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
             <div style="text-align:center"><div class="text-xs text-muted">Receita</div><div class="font-bold" style="color:var(--primary)">${Utils.formatCurrency(rent.receita)}</div></div>
             <div style="text-align:center">
@@ -1093,7 +1092,7 @@ const Projetos = (() => {
               <div class="text-xs" style="color:${margemColor}">${Utils.formatCurrency(rent.margem)}</div>
             </div>
           </div>
-          ${rent.custoTotal === 0 ? `<div class="text-xs text-muted mt-2">ℹ Registre horas e custos para ver a margem real. Use a aba ⏱ Horas.</div>` : ''}
+          ${rent.custoTotal === 0 ? `<div class="text-xs text-muted mt-2">Registre horas e custos para ver a margem real. Use a aba Horas.</div>` : ''}
         </div>
 
         <!-- PROGRESSO ETAPAS -->
@@ -1109,7 +1108,7 @@ const Projetos = (() => {
         <div class="etapas-list">
           ${etapas.map((e, i) => {
             const statColors = { concluida: '#10b981', em_andamento: '#3b82f6', pendente: '#94a3b8' };
-            const vincBadge = e.vincPagamento ? `<span class="badge badge-yellow text-xs" title="Vinculado a pagamento">💳</span>` : '';
+            const vincBadge = e.vincPagamento ? `<span class="badge badge-yellow text-xs" title="Vinculado a pagamento">Pgto</span>` : '';
             return `<div class="etapa-item">
               <div class="etapa-num" style="background:${statColors[e.status]||'#94a3b8'}">${i+1}</div>
               <div class="etapa-info">
@@ -1126,7 +1125,7 @@ const Projetos = (() => {
         ${checklist.length ? `
         <div style="background:var(--bg);border-radius:var(--radius);padding:14px;margin-top:14px">
           <div class="flex items-center justify-between mb-2">
-            <div class="font-bold text-sm">📦 Checklist de Entrega</div>
+            <div class="font-bold text-sm">Checklist de Entrega</div>
             <span class="text-sm font-bold" style="color:${checkPct===100?'#10b981':'var(--primary)'}">${checkDone}/${checklist.length} (${checkPct}%)</span>
           </div>
           <div style="height:6px;background:var(--border);border-radius:99px;margin-bottom:10px">
@@ -1134,7 +1133,7 @@ const Projetos = (() => {
           </div>
           ${checklist.map(item => `
             <div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border)">
-              <span style="font-size:16px">${item.concluido ? '✅' : '⬜'}</span>
+              <input type="checkbox" disabled ${item.concluido ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--primary)">
               <span class="text-sm" style="${item.concluido ? 'text-decoration:line-through;color:var(--text-muted)' : ''}">${Utils.escHtml(item.texto)}</span>
             </div>`).join('')}
         </div>` : ''}
@@ -1149,7 +1148,7 @@ const Projetos = (() => {
           const cvS = cvStatusMap[cvStatus] || { label: cvStatus, color: '#94a3b8' };
           const cvBadge = `<span style="font-size:11px;font-weight:600;background:${cvS.color}20;color:${cvS.color};padding:2px 8px;border-radius:99px;border:1px solid ${cvS.color}44">${cvS.label}</span>`;
           return `<div style="background:#f5f3ff;border:1px solid #8b5cf6;border-radius:8px;padding:12px;margin-top:8px">
-            <div style="font-size:11px;color:#8b5cf6;font-weight:700;margin-bottom:4px">📋 CONTRATO VINCULADO</div>
+            <div style="font-size:11px;color:#8b5cf6;font-weight:700;margin-bottom:4px">CONTRATO VINCULADO</div>
             <div style="font-weight:600">${Utils.escHtml(contratoVinculado.numero || 'Sem número')}</div>
             <div style="font-size:12px">${cvBadge} · ${Utils.formatCurrency(contratoVinculado.valor)}</div>
             <button onclick="Modal.close();App.navigate('contratos');setTimeout(()=>Contratos.view('${contratoVinculado.id}'),300)" class="btn btn-xs btn-secondary" style="margin-top:8px">Ver contrato →</button>
@@ -1226,7 +1225,7 @@ const Projetos = (() => {
         ${Utils.maisDetalhes(`
         <!-- CUSTOS PARA RENTABILIDADE -->
         <div style="background:var(--bg);border-radius:var(--radius);padding:12px;margin-bottom:16px">
-          <div class="font-bold text-sm mb-2">📊 Custos para Rentabilidade</div>
+          <div class="font-bold text-sm mb-2">Custos para Rentabilidade</div>
           <div class="form-row" style="margin:0">
             <div class="form-group" style="margin-bottom:0">
               <label class="form-label">Horas Trabalhadas</label>
@@ -1245,7 +1244,7 @@ const Projetos = (() => {
 
         <!-- ART -->
         <div style="background:var(--bg);border-radius:var(--radius);padding:12px;margin-bottom:16px;border-left:3px solid ${p?.art?.numero ? '#10b981' : '#ef4444'}">
-          <div class="font-bold text-sm mb-2">📜 ART — Anotação de Responsabilidade Técnica</div>
+          <div class="font-bold text-sm mb-2">ART — Anotação de Responsabilidade Técnica</div>
           <div class="form-row" style="margin:0">
             <div class="form-group" style="margin-bottom:0">
               <label class="form-label">Número da ART</label>
@@ -1262,7 +1261,7 @@ const Projetos = (() => {
             <div class="form-group" style="margin-bottom:0">
               <label class="form-label">Status da ART</label>
               <select class="form-control" id="fpArtStatus">
-                ${[['pendente','⏳ Pendente'],['registrada','✅ Registrada'],['baixada','🏁 Baixada'],['cancelada','❌ Cancelada']]
+                ${[['pendente','Pendente'],['registrada','Registrada'],['baixada','Baixada'],['cancelada','Cancelada']]
                   .map(([v,l]) => `<option value="${v}" ${(p?.art?.status||'pendente')===v?'selected':''}>${l}</option>`).join('')}
               </select>
             </div>
@@ -1282,10 +1281,10 @@ const Projetos = (() => {
         <!-- Checklist de Entrega -->
         <div style="background:var(--bg);border-radius:var(--radius);padding:12px;margin-bottom:16px">
           <div class="flex items-center justify-between mb-2">
-            <div class="font-bold text-sm">📦 Checklist de Entrega</div>
+            <div class="font-bold text-sm">Checklist de Entrega</div>
             <div style="display:flex;gap:6px;align-items:center">
               <select class="form-control" style="height:28px;padding:2px 8px;font-size:12px" onchange="if(this.value){Projetos.aplicarTemplateChecklist(this.value);this.value=''}">
-                <option value="">📋 Usar template...</option>
+                <option value="">Usar template...</option>
                 ${Object.keys(_CHECKLIST_TEMPLATES).map(t => `<option value="${t}">${t}</option>`).join('')}
               </select>
               <button type="button" class="btn btn-xs btn-secondary" onclick="Projetos.addChecklistItem()">+ Item</button>
@@ -1296,7 +1295,7 @@ const Projetos = (() => {
               <div class="checklist-item" style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--border)">
                 <input type="checkbox" ${item.concluido?'checked':''} onchange="Projetos.toggleChecklistItem(${i},this.checked)" style="flex-shrink:0">
                 <input class="form-control" style="flex:1;padding:4px 8px;height:auto" value="${Utils.escHtml(item.texto)}" placeholder="Ex: Laudo técnico, Relatório fotográfico...">
-                <button type="button" class="btn btn-xs btn-danger" onclick="this.closest('.checklist-item').remove()">✕</button>
+                <button type="button" class="btn btn-xs btn-danger" onclick="this.closest('.checklist-item').remove()"></button>
               </div>`).join('')}
             ${(p?.checklist||[]).length===0 ? `<div class="text-xs text-muted">Selecione um template acima ou adicione itens manualmente.</div>` : ''}
           </div>
@@ -1363,7 +1362,7 @@ const Projetos = (() => {
         <label class="form-label">Status</label>
         <select class="form-control etapa-status">${statOpts}</select>
       </div>
-      <button type="button" class="btn btn-xs btn-danger" onclick="this.closest('.etapa-row').remove()" style="margin-bottom:1px">✕</button>
+      <button type="button" class="btn btn-xs btn-danger" onclick="this.closest('.etapa-row').remove()" style="margin-bottom:1px"></button>
     </div>`;
   }
 
@@ -1498,7 +1497,7 @@ const Projetos = (() => {
 
     // Alerta: projeto em andamento sem ART
     if (data.status === 'em_andamento' && !data.art.numero) {
-      Toast.warning('⚠ Projeto em andamento sem ART registrada! Lembre-se de registrar a ART.', 6000);
+      Toast.warning('Projeto em andamento sem ART registrada! Lembre-se de registrar a ART.', 6000);
     }
     let _idSalvo = id;
     const statusAnterior = id ? (DB.get('projetos', id) || {}).status : null;
@@ -1620,7 +1619,7 @@ const Projetos = (() => {
       ],
       origem: 'projeto_criado',
     });
-    Toast.show('💰 Recebível criado automaticamente em 3 parcelas. Ajuste em Financeiro › Contas a Receber se necessário.', 'default', 7000);
+    Toast.show('Recebível criado automaticamente em 3 parcelas. Ajuste em Financeiro › Contas a Receber se necessário.', 'default', 7000);
   }
 
   /* ====================================================
@@ -1642,11 +1641,11 @@ const Projetos = (() => {
 
       setTimeout(() => {
         Modal.open({
-          title: '💰 Etapa Concluída — Confirmar Recebimento',
+          title: 'Etapa Concluída — Confirmar Recebimento',
           size: 'modal-sm',
           body: `
             <div style="background:#f0fdf4;border-radius:var(--radius);padding:12px;margin-bottom:14px">
-              <div class="font-bold">✅ Etapa concluída: ${Utils.escHtml(etapa.nome)}</div>
+              <div class="font-bold">Etapa concluída: ${Utils.escHtml(etapa.nome)}</div>
               <div class="text-sm text-muted">Projeto: ${Utils.escHtml(p.titulo)}</div>
             </div>
             <p class="text-sm mb-3">
@@ -1669,7 +1668,7 @@ const Projetos = (() => {
               </div>
             </div>
           `,
-          saveLabel: '✅ Sim, confirmar recebimento',
+          saveLabel: 'Sim, confirmar recebimento',
           cancelLabel: 'Ainda não recebi',
           saveCb: () => {
             if (typeof ProjetoFinanceiro !== 'undefined') {
@@ -1712,7 +1711,7 @@ const Projetos = (() => {
 
     setTimeout(() => {
       Toast.warning(
-        `📋 Projeto <strong>${Utils.escHtml(p.titulo)}</strong> concluído com ` +
+        `Projeto <strong>${Utils.escHtml(p.titulo)}</strong> concluído com ` +
         `<strong>${recs.length}</strong> recebimento(s) pendente(s). ` +
         `<a href="#" onclick="ProjetoFinanceiro.open('${projetoId}');return false;" style="color:var(--primary);font-weight:600">` +
         `Acesse o Financeiro do Projeto →</a>`,
@@ -1731,7 +1730,7 @@ const Projetos = (() => {
     div.innerHTML = `
       <input type="checkbox" style="flex-shrink:0">
       <input class="form-control" style="flex:1;padding:4px 8px;height:auto" placeholder="Ex: Laudo técnico, Relatório...">
-      <button type="button" class="btn btn-xs btn-danger" onclick="this.closest('.checklist-item').remove()">✕</button>`;
+      <button type="button" class="btn btn-xs btn-danger" onclick="this.closest('.checklist-item').remove()"></button>`;
     container.appendChild(div);
   }
 
@@ -1833,7 +1832,7 @@ const Projetos = (() => {
   /* ---- Gantt ---- */
   function _renderGantt() {
     const projetos = DB.getAll('projetos').filter(function(p){return p.dataInicio||p.prazo;});
-    if (!projetos.length) return '<div class="empty-state"><div class="empty-icon">📊</div><div class="empty-title">Nenhum projeto com datas</div><div class="empty-sub">Adicione data de início e prazo nos projetos para visualizar o Gantt</div></div>';
+    if (!projetos.length) return '<div class="empty-state"><div class="empty-icon"></div><div class="empty-title">Nenhum projeto com datas</div><div class="empty-sub">Adicione data de início e prazo nos projetos para visualizar o Gantt</div></div>';
     const hoje = new Date();
     const inicioRange = new Date(hoje.getFullYear(), hoje.getMonth() - 2, 1);
     const fimRange = new Date(hoje.getFullYear(), hoje.getMonth() + 3, 0);
@@ -1865,11 +1864,11 @@ const Projetos = (() => {
       const pctEtapas = etapas.length ? Math.round(etapas.filter(function(e){return e.status==='concluida'||e.concluida;}).length / etapas.length * 100) : null;
       return '<div style="display:flex;align-items:center;gap:0;border-bottom:1px solid var(--border);min-height:40px" onmouseover="this.style.background=\'var(--surface-2)\'" onmouseout="this.style.background=\'\'"><div style="width:220px;flex-shrink:0;padding:8px 12px;font-size:12px;border-right:1px solid var(--border)"><div class="font-bold" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px" title="'+Utils.escHtml(p.titulo)+'">'+Utils.escHtml(Utils.truncate(p.titulo, 28))+'</div><div style="font-size:10px;color:var(--text-muted)">'+Utils.escHtml(Utils.truncate(clienteNome, 28))+'</div>'+(pctEtapas!==null?'<div style="font-size:10px;color:var(--text-muted)">'+pctEtapas+'% etapas</div>':'')+'</div><div style="flex:1;position:relative;height:40px;cursor:pointer" onclick="Projetos.view(\''+p.id+'\')"><div style="position:absolute;left:'+left.toFixed(1)+'%;width:'+width.toFixed(1)+'%;height:24px;top:50%;transform:translateY(-50%);background:'+cor+';border-radius:4px;display:flex;align-items:center;padding:0 6px;min-width:4px;opacity:'+(p.status==='cancelado'?'0.5':'1')+'" title="'+Utils.escHtml(p.titulo)+' — '+Utils.formatDate(p.dataInicio)+' → '+Utils.formatDate(p.prazo)+'"><span style="font-size:10px;color:#fff;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(width > 8 ? Utils.escHtml(Utils.truncate(p.titulo, 20)) : '')+'</span></div><div style="position:absolute;left:'+hojePct+'%;top:0;bottom:0;width:2px;background:#dc2626;opacity:.5;pointer-events:none"></div></div></div>';
     }).filter(Boolean).join('');
-    return '<div class="card" style="overflow:hidden"><div class="card-header" style="border-bottom:1px solid var(--border)"><div class="card-title">📊 Gantt — Linha do Tempo dos Projetos</div><div class="text-xs text-muted">Linha vermelha = hoje · Clique na barra para abrir o projeto</div></div><div style="overflow-x:auto"><div style="min-width:700px"><div style="display:flex;border-bottom:2px solid var(--border)"><div style="width:220px;flex-shrink:0;background:var(--surface-2);padding:6px 12px;font-size:11px;font-weight:700;color:var(--text-muted);border-right:1px solid var(--border)">PROJETO</div><div style="flex:1;display:flex;background:var(--surface-2)">'+mesesHeader.join('')+'</div></div>'+(linhas || '<div style="padding:32px;text-align:center;color:var(--text-muted)">Nenhum projeto com datas definidas</div>')+'</div></div><div style="padding:8px 12px;display:flex;gap:16px;flex-wrap:wrap;border-top:1px solid var(--border)"><span style="font-size:11px;display:flex;align-items:center;gap:4px"><span style="width:12px;height:12px;background:#2563eb;border-radius:2px;display:inline-block"></span>Em andamento</span><span style="font-size:11px;display:flex;align-items:center;gap:4px"><span style="width:12px;height:12px;background:#dc2626;border-radius:2px;display:inline-block"></span>Atrasado</span><span style="font-size:11px;display:flex;align-items:center;gap:4px"><span style="width:12px;height:12px;background:#10b981;border-radius:2px;display:inline-block"></span>Concluído</span><span style="font-size:11px;display:flex;align-items:center;gap:4px"><span style="width:12px;height:12px;background:#f59e0b;border-radius:2px;display:inline-block"></span>Planejado</span><span style="font-size:11px;display:flex;align-items:center;gap:4px"><span style="width:12px;height:12px;background:#94a3b8;border-radius:2px;display:inline-block"></span>Cancelado</span></div></div>';
+    return '<div class="card" style="overflow:hidden"><div class="card-header" style="border-bottom:1px solid var(--border)"><div class="card-title">Gantt — Linha do Tempo dos Projetos</div><div class="text-xs text-muted">Linha vermelha = hoje · Clique na barra para abrir o projeto</div></div><div style="overflow-x:auto"><div style="min-width:700px"><div style="display:flex;border-bottom:2px solid var(--border)"><div style="width:220px;flex-shrink:0;background:var(--surface-2);padding:6px 12px;font-size:11px;font-weight:700;color:var(--text-muted);border-right:1px solid var(--border)">PROJETO</div><div style="flex:1;display:flex;background:var(--surface-2)">'+mesesHeader.join('')+'</div></div>'+(linhas || '<div style="padding:32px;text-align:center;color:var(--text-muted)">Nenhum projeto com datas definidas</div>')+'</div></div><div style="padding:8px 12px;display:flex;gap:16px;flex-wrap:wrap;border-top:1px solid var(--border)"><span style="font-size:11px;display:flex;align-items:center;gap:4px"><span style="width:12px;height:12px;background:#2563eb;border-radius:2px;display:inline-block"></span>Em andamento</span><span style="font-size:11px;display:flex;align-items:center;gap:4px"><span style="width:12px;height:12px;background:#dc2626;border-radius:2px;display:inline-block"></span>Atrasado</span><span style="font-size:11px;display:flex;align-items:center;gap:4px"><span style="width:12px;height:12px;background:#10b981;border-radius:2px;display:inline-block"></span>Concluído</span><span style="font-size:11px;display:flex;align-items:center;gap:4px"><span style="width:12px;height:12px;background:#f59e0b;border-radius:2px;display:inline-block"></span>Planejado</span><span style="font-size:11px;display:flex;align-items:center;gap:4px"><span style="width:12px;height:12px;background:#94a3b8;border-radius:2px;display:inline-block"></span>Cancelado</span></div></div>';
   }
 
   function _etapaRowHtml(e, i) {
-    return '<div class="etapa-row" data-i="'+i+'" style="display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:8px;background:var(--surface-2,#f8fafc);border-radius:6px"><input type="checkbox" class="etapa-concluida" '+(e.concluida?'checked':'')+' style="width:16px;height:16px;accent-color:var(--success)"><input class="form-control etapa-nome" value="'+Utils.escHtml(e.nome||'')+'" placeholder="Nome da etapa" style="flex:2;margin:0"><input class="form-control etapa-prazo" type="date" value="'+(e.prazo||'')+'" style="flex:1;margin:0"><button type="button" class="btn btn-xs btn-danger" onclick="this.closest(\'.etapa-row\').remove()">✕</button></div>';
+    return '<div class="etapa-row" data-i="'+i+'" style="display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:8px;background:var(--surface-2,#f8fafc);border-radius:6px"><input type="checkbox" class="etapa-concluida" '+(e.concluida?'checked':'')+' style="width:16px;height:16px;accent-color:var(--success)"><input class="form-control etapa-nome" value="'+Utils.escHtml(e.nome||'')+'" placeholder="Nome da etapa" style="flex:2;margin:0"><input class="form-control etapa-prazo" type="date" value="'+(e.prazo||'')+'" style="flex:1;margin:0"><button type="button" class="btn btn-xs btn-danger" onclick="this.closest(\'.etapa-row\').remove()"></button></div>';
   }
 
   function _addEtapaRow() {
@@ -1888,7 +1887,7 @@ const Projetos = (() => {
     const total = etapas.length;
     const concluidas = etapas.filter(function(e){return e.concluida || e.status==='concluida';}).length;
     const pct = Math.round((concluidas / total) * 100);
-    return '<div style="margin:8px 0 4px"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-bottom:4px"><span>📋 Etapas: '+concluidas+'/'+total+' concluídas</span><span>'+pct+'%</span></div><div style="height:6px;background:var(--border);border-radius:4px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:'+(pct===100?'#10b981':'#2563eb')+';border-radius:4px;transition:width .3s"></div></div></div>';
+    return '<div style="margin:8px 0 4px"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-bottom:4px"><span>Etapas: '+concluidas+'/'+total+' concluídas</span><span>'+pct+'%</span></div><div style="height:6px;background:var(--border);border-radius:4px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:'+(pct===100?'#10b981':'#2563eb')+';border-radius:4px;transition:width .3s"></div></div></div>';
   }
 
   function addNew() { openForm(); }

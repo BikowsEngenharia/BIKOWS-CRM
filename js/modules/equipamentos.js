@@ -9,16 +9,16 @@
 const Equipamentos = (() => {
 
   const TIPOS = {
-    caldeira:      { label: 'Caldeira',                   icon: '🔥', norma: 'NR-13', meses: 12 },
-    vaso:          { label: 'Vaso de pressão',            icon: '🛢', norma: 'NR-13', meses: 12 },
-    tubulacao:     { label: 'Tubulação',                  icon: '🔩', norma: 'NR-13', meses: 12 },
-    tanque:        { label: 'Tanque de armazenamento',    icon: '🛢', norma: 'NR-13', meses: 12 },
-    maquina:       { label: 'Máquina / Equipamento',      icon: '⚙️', norma: 'NR-12', meses: 12 },
-    prensa:        { label: 'Prensa',                     icon: '🏗', norma: 'NR-12', meses: 12 },
-    linha_vida:    { label: 'Linha de vida / Ancoragem',  icon: '🧗', norma: 'NR-35', meses: 12 },
-    spda:          { label: 'SPDA (para-raios)',          icon: '⚡', norma: 'NBR 5419', meses: 12 },
-    eletrica:      { label: 'Instalação elétrica',        icon: '🔌', norma: 'NR-10', meses: 24 },
-    outro:         { label: 'Outro',                      icon: '📦', norma: '', meses: 12 },
+    caldeira:      { label: 'Caldeira',                   icon: '', norma: 'NR-13', meses: 12 },
+    vaso:          { label: 'Vaso de pressão',            icon: '', norma: 'NR-13', meses: 12 },
+    tubulacao:     { label: 'Tubulação',                  icon: '', norma: 'NR-13', meses: 12 },
+    tanque:        { label: 'Tanque de armazenamento',    icon: '', norma: 'NR-13', meses: 12 },
+    maquina:       { label: 'Máquina / Equipamento',      icon: '', norma: 'NR-12', meses: 12 },
+    prensa:        { label: 'Prensa',                     icon: '', norma: 'NR-12', meses: 12 },
+    linha_vida:    { label: 'Linha de vida / Ancoragem',  icon: '', norma: 'NR-35', meses: 12 },
+    spda:          { label: 'SPDA (para-raios)',          icon: '', norma: 'NBR 5419', meses: 12 },
+    eletrica:      { label: 'Instalação elétrica',        icon: '', norma: 'NR-10', meses: 24 },
+    outro:         { label: 'Outro',                      icon: '', norma: '', meses: 12 },
   };
   const NORMAS = ['NR-13', 'NR-12', 'NR-35', 'NR-10', 'NR-33', 'NBR 5419', 'NBR 16636', 'Outra'];
   const CATEGORIAS_NR13 = ['', 'A', 'B', 'C', 'D', 'E', 'I', 'II', 'III', 'IV', 'V'];
@@ -93,9 +93,9 @@ const Equipamentos = (() => {
       <div class="sec-header">
         <h2 class="sec-title">Equipamentos & Inspeções</h2>
         <div class="sec-actions">
-          <button class="btn btn-secondary" onclick="Equipamentos.gerarOportunidades()" title="Cria no Pipeline uma oportunidade de renovação para cada inspeção vencida ou vencendo em 90 dias que ainda não tenha lead">♻️ Gerar renovações</button>
-          <button class="btn btn-secondary" onclick="Equipamentos.semearDeProjetos()" title="Lê os projetos já entregues e monta a lista de equipamentos para você conferir e criar de uma vez">🌱 Trazer dos projetos</button>
-          <button class="btn btn-secondary" onclick="Equipamentos.exportCSV()">📥 CSV</button>
+          <button class="btn btn-secondary" onclick="Equipamentos.gerarOportunidades()" title="Cria no Pipeline uma oportunidade de renovação para cada inspeção vencida ou vencendo em 90 dias que ainda não tenha lead">Gerar renovações</button>
+          <button class="btn btn-secondary" onclick="Equipamentos.semearDeProjetos()" title="Lê os projetos já entregues e monta a lista de equipamentos para você conferir e criar de uma vez">Trazer dos projetos</button>
+          <button class="btn btn-secondary" onclick="Equipamentos.exportCSV()">CSV</button>
           <button class="btn btn-primary" onclick="Equipamentos.openForm()">+ Novo Equipamento</button>
         </div>
       </div>
@@ -105,39 +105,39 @@ const Equipamentos = (() => {
           <div class="kpi-label">Equipamentos ativos</div>
           <div class="kpi-value">${ativos.length}</div>
           <div class="kpi-sub">${clientesComEq} cliente(s) · ${todos.length - ativos.length} inativo(s)</div>
-          <div class="kpi-icon">⚙️</div>
+          <div class="kpi-icon"></div>
         </div>
         <div class="kpi-card" style="--kpi-color:#C42B2B;cursor:pointer" onclick="Equipamentos.setFilter('situacao','vencida')" title="Ver vencidas">
           <div class="kpi-label">Inspeções vencidas</div>
           <div class="kpi-value" style="color:${vencidas.length ? 'var(--danger)' : 'inherit'}">${vencidas.length}</div>
           <div class="kpi-sub">${vencidas.length ? 'cliente em não conformidade' : 'nenhuma vencida'}</div>
-          <div class="kpi-icon">🚨</div>
+          <div class="kpi-icon"></div>
         </div>
         <div class="kpi-card" style="--kpi-color:#ea580c;cursor:pointer" onclick="Equipamentos.setFilter('situacao','critica')" title="Ver ≤30 dias">
           <div class="kpi-label">Vencem em 30 dias</div>
           <div class="kpi-value">${criticas.length}</div>
           <div class="kpi-sub">${atencao.length} em até 90 dias</div>
-          <div class="kpi-icon">⏰</div>
+          <div class="kpi-icon"></div>
         </div>
         <div class="kpi-card" style="--kpi-color:#059669;cursor:pointer" onclick="Equipamentos.setFilter('situacao','em_dia')" title="Ver em dia">
           <div class="kpi-label">Em dia</div>
           <div class="kpi-value">${emDia.length}</div>
           <div class="kpi-sub">${porSit('sem_data').length} sem data de inspeção</div>
-          <div class="kpi-icon">✅</div>
+          <div class="kpi-icon"></div>
         </div>
         <div class="kpi-card" style="--kpi-color:#7c3aed">
           <div class="kpi-label">Receita recorrente/ano</div>
           <div class="kpi-value" style="font-size:19px">${Utils.formatCurrency(receitaPrevista)}</div>
           <div class="kpi-sub">soma do valor de inspeção cadastrado</div>
-          <div class="kpi-icon">💰</div>
+          <div class="kpi-icon"></div>
         </div>
       </div>
 
       ${(vencidas.length || criticas.length) ? `
       <div class="card mb-4" style="border-left:4px solid var(--danger)">
         <div class="card-body" style="padding:12px 16px">
-          <div class="font-bold text-sm mb-2">🚨 Ação comercial: ${vencidas.length + criticas.length} inspeção(ões) vencida(s) ou vencendo em 30 dias</div>
-          <div class="text-xs text-muted">Cada uma é uma renovação de contrato. Use <strong>♻️ Gerar renovações</strong> para criar as oportunidades no Pipeline de uma vez, ou clique em ↗ na linha do equipamento.</div>
+          <div class="font-bold text-sm mb-2">Ação comercial: ${vencidas.length + criticas.length} inspeção(ões) vencida(s) ou vencendo em 30 dias</div>
+          <div class="text-xs text-muted">Cada uma é uma renovação de contrato. Use <strong>Gerar renovações</strong> para criar as oportunidades no Pipeline de uma vez, ou clique em ↗ na linha do equipamento.</div>
         </div>
       </div>` : ''}
 
@@ -163,11 +163,11 @@ const Equipamentos = (() => {
         <div class="table-wrap">
           ${list.length === 0 ? `
             <div class="empty-state">
-              <div class="empty-icon">⚙️</div>
+              <div class="empty-icon"></div>
               <div class="empty-title">Nenhum equipamento ${todos.length ? 'neste filtro' : 'cadastrado ainda'}</div>
               <div class="empty-sub">Cadastre caldeiras, vasos de pressão, prensas e linhas de vida dos seus clientes com a data do último laudo. O CRM avisa quando a próxima inspeção estiver chegando e cria a oportunidade de renovação.</div>
               <div class="mt-4" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-                <button class="btn btn-primary" onclick="Equipamentos.semearDeProjetos()">🌱 Trazer dos projetos</button>
+                <button class="btn btn-primary" onclick="Equipamentos.semearDeProjetos()">Trazer dos projetos</button>
                 <button class="btn btn-secondary" onclick="Equipamentos.openForm()">+ Cadastrar um por um</button>
               </div>
             </div>` : `
@@ -193,10 +193,10 @@ const Equipamentos = (() => {
                   <td>${leadAberto ? `<span class="badge badge-teal" title="Oportunidade de renovação aberta">↗ No pipeline</span>` : (['vencida', 'critica', 'atencao'].includes(sit) ? `<button class="btn btn-xs btn-secondary" onclick="Equipamentos.gerarOportunidade('${eq.id}')" title="Criar oportunidade de renovação no Pipeline">↗ Gerar</button>` : '<span class="text-xs text-muted">—</span>')}</td>
                   <td>
                     <div class="tbl-actions">
-                      <button class="btn btn-xs btn-success" onclick="Equipamentos.registrarInspecao('${eq.id}')" title="Registrar inspeção realizada">📋</button>
-                      <button class="btn btn-xs btn-secondary" onclick="Equipamentos.agendarVisita('${eq.id}')" title="Agendar visita técnica">🏭</button>
-                      <button class="btn btn-xs btn-secondary" onclick="Equipamentos.openForm('${eq.id}')" title="Editar">✏</button>
-                      <button class="btn btn-xs btn-danger" onclick="Equipamentos.deleteEq('${eq.id}')" title="Excluir">🗑</button>
+                      <button class="btn btn-xs btn-success" onclick="Equipamentos.registrarInspecao('${eq.id}')" title="Registrar inspeção realizada">Inspeção</button>
+                      <button class="btn btn-xs btn-secondary" onclick="Equipamentos.agendarVisita('${eq.id}')" title="Agendar visita técnica">Agendar</button>
+                      <button class="btn btn-xs btn-secondary" onclick="Equipamentos.openForm('${eq.id}')" title="Editar">Editar</button>
+                      <button class="btn btn-xs btn-danger" onclick="Equipamentos.deleteEq('${eq.id}')" title="Excluir">Excluir</button>
                     </div>
                   </td>
                 </tr>`;
@@ -363,7 +363,7 @@ const Equipamentos = (() => {
   function registrarInspecao(id) {
     const eq = DB.get('equipamentos', id); if (!eq) return;
     Modal.open({
-      title: `📋 Registrar inspeção — ${eq.tag}`,
+      title: `Registrar inspeção — ${eq.tag}`,
       body: `
         <div class="text-sm text-muted mb-3">Atualiza a data da última inspeção e recalcula a próxima pela periodicidade (${eq.periodicidadeMeses} meses). O histórico anterior fica guardado.</div>
         <div class="form-row">

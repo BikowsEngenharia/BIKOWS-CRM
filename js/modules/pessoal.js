@@ -48,8 +48,8 @@ const Pessoal = (() => {
       </div>
 
       <div class="grid-2 mb-4">
-        <div class="card"><div class="card-header"><div class="card-title">📊 Sobra Mensal — 6 meses</div></div><div class="card-body"><div id="chartPessoal6m" style="height:170px"></div></div></div>
-        <div class="card"><div class="card-header"><div class="card-title">🍩 Despesas por Categoria — ${_mesLabel(_mes)}</div></div><div class="card-body"><div id="chartPessoalCat"></div></div></div>
+        <div class="card"><div class="card-header"><div class="card-title">Sobra Mensal — 6 meses</div></div><div class="card-body"><div id="chartPessoal6m" style="height:170px"></div></div></div>
+        <div class="card"><div class="card-header"><div class="card-title">Despesas por Categoria — ${_mesLabel(_mes)}</div></div><div class="card-body"><div id="chartPessoalCat"></div></div></div>
       </div>
 
       ${_buildImportar()}
@@ -58,11 +58,11 @@ const Pessoal = (() => {
 
       <div class="card">
         <div class="card-header">
-          <div class="card-title">📋 Lançamentos de ${_mesLabel(_mes)}</div>
+          <div class="card-title">Lançamentos de ${_mesLabel(_mes)}</div>
           <span class="text-sm text-muted">${doMes.length} lançamento(s)</span>
         </div>
         <div class="table-wrap">
-          ${doMes.length === 0 ? '<div class="empty-state"><div class="empty-icon">💼</div><div class="empty-title">Nenhum lançamento neste mês</div><div class="empty-sub">Puxe seu salário/retiradas acima ou adicione manualmente.</div></div>' : `
+          ${doMes.length === 0 ? '<div class="empty-state"><div class="empty-icon"></div><div class="empty-title">Nenhum lançamento neste mês</div><div class="empty-sub">Puxe seu salário/retiradas acima ou adicione manualmente.</div></div>' : `
           <table class="tbl"><thead><tr><th>Tipo</th><th>Descrição</th><th>Categoria</th><th>Data</th><th>Valor</th><th>Ações</th></tr></thead>
           <tbody>${[...doMes].sort((a,b)=>(b.data||'').localeCompare(a.data||'')).map(l => {
             const iR = l.tipo === 'receita';
@@ -76,8 +76,8 @@ const Pessoal = (() => {
               <td class="text-sm">${Utils.formatDate(l.data)}</td>
               <td class="font-bold ${iR?'text-success':'text-danger'}">${Utils.formatCurrency(l.valor)}</td>
               <td><div class="tbl-actions">
-                ${l.origem === 'manual' || !l.origem ? `<button class="btn btn-xs btn-secondary" onclick="Pessoal.editar('${l.id}')">✏</button>` : ''}
-                <button class="btn btn-xs btn-danger" onclick="Pessoal.excluir('${l.id}')">🗑</button>
+                ${l.origem === 'manual' || !l.origem ? `<button class="btn btn-xs btn-secondary" onclick="Pessoal.editar('${l.id}')"></button>` : ''}
+                <button class="btn btn-xs btn-danger" onclick="Pessoal.excluir('${l.id}')"></button>
               </div></td>
             </tr>`;
           }).join('')}</tbody></table>`}
@@ -132,7 +132,7 @@ const Pessoal = (() => {
         }
 
         folhaHtml = linhas.length === 0
-          ? `<div class="text-xs text-muted">✓ ${rotulo}s dos últimos 6 meses já lançados.</div>`
+          ? `<div class="text-xs text-muted">${rotulo}s dos últimos 6 meses já lançados.</div>`
           : `${ehSocio ? '<div class="text-xs text-muted mb-2">Retirada de sócio — valor cheio, sem INSS/IRRF.</div>' : ''}` +
             linhas.map(l => `
               <div class="parcela-row">
@@ -165,7 +165,7 @@ const Pessoal = (() => {
     return `
       <div class="card mb-4">
         <div class="card-header" style="flex-wrap:wrap;gap:8px">
-          <div class="card-title">📥 Puxar do CRM da Empresa</div>
+          <div class="card-title">Puxar do CRM da Empresa</div>
           <select class="filter-select" onchange="Pessoal.setFuncionario(this.value)" title="Seu cadastro de funcionário">
             <option value="">— Vincular meu nome (funcionário) —</option>
             ${funcionarios.map(f => `<option value="${f.id}" ${meuFuncId === f.id ? 'selected' : ''}>${Utils.escHtml(f.nome)}</option>`).join('')}
@@ -174,11 +174,11 @@ const Pessoal = (() => {
         <div class="card-body">
           <div class="grid-2" style="gap:16px">
             <div>
-              <div class="form-label mb-2">💵 Salários da Folha</div>
+              <div class="form-label mb-2">Salários da Folha</div>
               ${folhaHtml}
             </div>
             <div>
-              <div class="form-label mb-2">🏢 Retiradas (lançamentos da empresa)</div>
+              <div class="form-label mb-2">Retiradas (lançamentos da empresa)</div>
               ${retiradasHtml}
             </div>
           </div>
@@ -198,13 +198,13 @@ const Pessoal = (() => {
     return `
       <div class="card mb-4">
         <div class="card-header" style="flex-wrap:wrap;gap:8px">
-          <div class="card-title">📌 Despesas Fixas Recorrentes <span class="text-xs text-muted font-normal">— total mensal ${Utils.formatCurrency(totalMensal)}</span></div>
+          <div class="card-title">Despesas Fixas Recorrentes <span class="text-xs text-muted font-normal">— total mensal ${Utils.formatCurrency(totalMensal)}</span></div>
           <div style="display:flex;gap:8px">
-            <button class="btn btn-sm btn-success" onclick="Pessoal.gerarLancamentosDoMes()" title="Cria os lançamentos deste mês a partir das despesas fixas ativas">⚡ Gerar Lançamentos do Mês</button>
+            <button class="btn btn-sm btn-success" onclick="Pessoal.gerarLancamentosDoMes()" title="Cria os lançamentos deste mês a partir das despesas fixas ativas">Gerar Lançamentos do Mês</button>
             <button class="btn btn-sm btn-primary" onclick="Pessoal.openFormDespFixa(null)">+ Despesa Fixa</button>
           </div>
         </div>
-        ${list.length === 0 ? '<div class="card-body"><div class="empty-state"><div class="empty-icon">📌</div><div class="empty-title">Nenhuma despesa fixa cadastrada</div><div class="empty-sub">Ex: aluguel, plano de saúde, escola, assinaturas...</div></div></div>' : `
+        ${list.length === 0 ? '<div class="card-body"><div class="empty-state"><div class="empty-icon"></div><div class="empty-title">Nenhuma despesa fixa cadastrada</div><div class="empty-sub">Ex: aluguel, plano de saúde, escola, assinaturas...</div></div></div>' : `
         <div class="table-wrap"><table class="tbl"><thead><tr><th>Nome</th><th>Categoria</th><th>Valor</th><th>Dia Venc.</th><th>Status</th><th>Ações</th></tr></thead>
         <tbody>${list.map(d => `<tr>
           <td class="font-semibold text-sm">${Utils.escHtml(d.nome || '—')}</td>
@@ -213,9 +213,9 @@ const Pessoal = (() => {
           <td class="text-sm">${d.diaVencimento || '—'}</td>
           <td><span class="badge ${d.ativo !== false ? 'badge-green' : 'badge-gray'}">${d.ativo !== false ? 'Ativa' : 'Inativa'}</span></td>
           <td><div class="tbl-actions">
-            <button class="btn btn-xs btn-secondary" onclick="Pessoal.openFormDespFixa('${d.id}')">✏</button>
+            <button class="btn btn-xs btn-secondary" onclick="Pessoal.openFormDespFixa('${d.id}')"></button>
             <button class="btn btn-xs ${d.ativo !== false ? 'btn-ghost' : 'btn-success'}" onclick="Pessoal.toggleDespFixa('${d.id}')">${d.ativo !== false ? 'Desativar' : 'Ativar'}</button>
-            <button class="btn btn-xs btn-danger" onclick="Pessoal.deleteDespFixa('${d.id}')">🗑</button>
+            <button class="btn btn-xs btn-danger" onclick="Pessoal.deleteDespFixa('${d.id}')"></button>
           </div></td>
         </tr>`).join('')}</tbody></table></div>`}
       </div>`;
@@ -271,7 +271,7 @@ const Pessoal = (() => {
       criadas++;
     });
     if (!silencioso) {
-      if (criadas > 0) Toast.success(`⚡ ${criadas} lançamento(s) do mês gerado(s)`);
+      if (criadas > 0) Toast.success(`${criadas} lançamento(s) do mês gerado(s)`);
       else Toast.warning('Todas as despesas fixas deste mês já foram geradas.');
       render();
     }
@@ -323,7 +323,7 @@ const Pessoal = (() => {
       origem: 'folha', origemId,
     });
     if (!silencioso) {
-      Toast.success(`💵 ${rotulo} de ${_mesLabel(mes)} lançada no seu financeiro`);
+      Toast.success(`${rotulo} de ${_mesLabel(mes)} lançada no seu financeiro`);
       render();
     }
     return true;
@@ -358,7 +358,7 @@ const Pessoal = (() => {
         if (minhaFolha && puxarSalario(mes, true)) partes.push('salário/retirada do mês');
 
         if (partes.length) {
-          Toast.show(`💳 Meu espaço atualizado: ${partes.join(' e ')}.`, 6000);
+          Toast.show(`Meu espaço atualizado: ${partes.join(' e ')}.`, 6000);
           if (typeof App !== 'undefined') App.refreshIfNeeded('pessoal_lancamentos');
         }
       } catch (e) { console.warn('[Pessoal] sincronização automática:', e); }
@@ -382,7 +382,7 @@ const Pessoal = (() => {
       data: l.data || Utils.todayStr(),
       origem: 'retirada', origemId,
     });
-    Toast.success('🏢 Retirada puxada para o seu financeiro');
+    Toast.success('Retirada puxada para o seu financeiro');
     render();
   }
 
@@ -450,7 +450,7 @@ const Pessoal = (() => {
     const cd = Object.entries(cats).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => ({ label: k, value: v }));
     const el = document.getElementById('chartPessoalCat');
     if (cd.length > 0) Charts.donut({ containerId: 'chartPessoalCat', data: cd, size: 120, showLegend: true });
-    else if (el) el.innerHTML = '<div class="empty-state" style="padding:16px"><div class="empty-icon">🍩</div><div class="empty-sub">Sem despesas no mês</div></div>';
+    else if (el) el.innerHTML = '<div class="empty-state" style="padding:16px"><div class="empty-icon"></div><div class="empty-sub">Sem despesas no mês</div></div>';
   }
 
   /* ---- NAVEGAÇÃO ---- */

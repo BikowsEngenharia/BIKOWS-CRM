@@ -92,15 +92,15 @@ const Contratos = (() => {
       </div>
 
       <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)">
-        <div class="kpi-card" style="--kpi-color:#10b981;cursor:pointer" onclick="Contratos.drillDown('ativos')"><div class="kpi-label">Ativos</div><div class="kpi-value">${ativos}</div><div class="kpi-icon">📋</div></div>
-        <div class="kpi-card" style="--kpi-color:#f59e0b;cursor:pointer" onclick="Contratos.drillDown('vencendo')"><div class="kpi-label">Renovando em 30d</div><div class="kpi-value">${renovando}</div><div class="kpi-icon">🔄</div></div>
-        <div class="kpi-card" style="--kpi-color:#ef4444;cursor:pointer" onclick="Contratos.drillDown('vencidos')"><div class="kpi-label">Vencidos</div><div class="kpi-value">${vencidos}</div><div class="kpi-icon">⚠</div></div>
-        <div class="kpi-card" style="--kpi-color:#1a56db;cursor:pointer" onclick="Contratos.drillDown('encerrados')"><div class="kpi-label">Valor em Vigência <span style="font-size:10px;font-weight:400;opacity:.7">(total ativo)</span></div><div class="kpi-value" style="font-size:18px">${Utils.formatCurrency(valorTotal)}</div><div class="kpi-sub">${assinadosPeriodo} assinado(s) em ${periodoLabels[_periodo]}</div><div class="kpi-icon">💰</div></div>
+        <div class="kpi-card" style="--kpi-color:#10b981;cursor:pointer" onclick="Contratos.drillDown('ativos')"><div class="kpi-label">Ativos</div><div class="kpi-value">${ativos}</div><div class="kpi-icon"></div></div>
+        <div class="kpi-card" style="--kpi-color:#f59e0b;cursor:pointer" onclick="Contratos.drillDown('vencendo')"><div class="kpi-label">Renovando em 30d</div><div class="kpi-value">${renovando}</div><div class="kpi-icon"></div></div>
+        <div class="kpi-card" style="--kpi-color:#ef4444;cursor:pointer" onclick="Contratos.drillDown('vencidos')"><div class="kpi-label">Vencidos</div><div class="kpi-value">${vencidos}</div><div class="kpi-icon"></div></div>
+        <div class="kpi-card" style="--kpi-color:#1a56db;cursor:pointer" onclick="Contratos.drillDown('encerrados')"><div class="kpi-label">Valor em Vigência <span style="font-size:10px;font-weight:400;opacity:.7">(total ativo)</span></div><div class="kpi-value" style="font-size:18px">${Utils.formatCurrency(valorTotal)}</div><div class="kpi-sub">${assinadosPeriodo} assinado(s) em ${periodoLabels[_periodo]}</div><div class="kpi-icon"></div></div>
       </div>
 
       ${renovando > 0 || vencidos > 0 ? `
       <div style="background:#fef3c7;border:1px solid #f59e0b;border-radius:var(--radius);padding:12px 16px;margin-bottom:16px;display:flex;gap:12px;align-items:center">
-        <span>⚠</span>
+        <span style="font-weight:700;color:#92400e">!</span>
         <div class="text-sm">
           ${vencidos > 0 ? `<strong>${vencidos} contrato(s) vencido(s)</strong> — renove ou encerre. ` : ''}
           ${renovando > 0 ? `<strong>${renovando} contrato(s) vencendo em 30 dias</strong> — inicie a renovação.` : ''}
@@ -129,15 +129,15 @@ const Contratos = (() => {
               ${list.map(c => {
                 const status = _autoStatus(c);
                 const dias = Utils.daysUntil(c.dataFim);
-                const vencLabel = dias == null ? '—' : dias < 0 ? `⚠ ${Math.abs(dias)}d atraso` : dias === 0 ? 'Hoje' : `${dias}d`;
+                const vencLabel = dias == null ? '—' : dias < 0 ? `${Math.abs(dias)}d atraso` : dias === 0 ? 'Hoje' : `${dias}d`;
                 const vencClass = dias != null && dias < 0 ? 'text-danger' : dias != null && dias <= 30 ? 'text-warning' : 'text-muted';
                 const laudoBadge = (() => {
                   if (!c.validadeLaudo) return '<span class="text-xs text-muted">—</span>';
                   const dl = Utils.daysUntil(c.validadeLaudo);
                   if (dl == null) return '<span class="text-xs text-muted">—</span>';
-                  if (dl < 0) return `<span class="badge badge-red text-xs" title="Laudo vencido">⚠ Vencido</span>`;
-                  if (dl <= 30) return `<span class="badge badge-red text-xs" title="Vence em ${dl}d">🔴 ${dl}d</span>`;
-                  if (dl <= 60) return `<span class="badge badge-yellow text-xs" title="Vence em ${dl}d">⚠ ${dl}d</span>`;
+                  if (dl < 0) return `<span class="badge badge-red text-xs" title="Laudo vencido">Vencido</span>`;
+                  if (dl <= 30) return `<span class="badge badge-red text-xs" title="Vence em ${dl}d">${dl}d</span>`;
+                  if (dl <= 60) return `<span class="badge badge-yellow text-xs" title="Vence em ${dl}d">${dl}d</span>`;
                   return `<span class="badge badge-green text-xs">${dl}d</span>`;
                 })();
                 return `<tr>
@@ -153,8 +153,8 @@ const Contratos = (() => {
                   <td>
                     <div class="tbl-actions">
                       <button class="btn btn-xs btn-secondary" onclick="Contratos.view('${c.id}')">Ver</button>
-                      <button class="btn btn-xs btn-secondary" onclick="Contratos.openForm('${c.id}')">✏</button>
-                      <button class="btn btn-xs btn-danger" onclick="Contratos.deleteContrato('${c.id}')">🗑</button>
+                      <button class="btn btn-xs btn-secondary" onclick="Contratos.openForm('${c.id}')">Editar</button>
+                      <button class="btn btn-xs btn-danger" onclick="Contratos.deleteContrato('${c.id}')">Excluir</button>
                     </div>
                   </td>
                 </tr>`;
@@ -167,7 +167,7 @@ const Contratos = (() => {
   }
 
   function _emptyState() {
-    return `<div class="empty-state"><div class="empty-icon">📋</div><div class="empty-title">Nenhum contrato cadastrado</div><button class="btn btn-primary mt-4" onclick="Contratos.openForm()">+ Novo Contrato</button></div>`;
+    return `<div class="empty-state"><div class="empty-title">Nenhum contrato cadastrado</div><button class="btn btn-primary mt-4" onclick="Contratos.openForm()">+ Novo Contrato</button></div>`;
   }
 
   function setFilter(k, v) { _filter[k] = v; render(); }
@@ -194,7 +194,7 @@ const Contratos = (() => {
           <div class="detail-field"><div class="detail-label">Início</div><div class="detail-value">${Utils.formatDate(c.dataInicio)}</div></div>
           <div class="detail-field"><div class="detail-label">Vencimento</div><div class="detail-value"><span class="${dias!=null&&dias<0?'text-danger':dias!=null&&dias<=30?'text-warning':''}">${Utils.formatDate(c.dataFim)}</span></div></div>
           <div class="detail-field"><div class="detail-label">Prazo</div><div class="detail-value">${diasLabel}</div></div>
-          <div class="detail-field"><div class="detail-label">Renovação</div><div class="detail-value">${c.renovacaoAutomatica ? '🔄 Automática' : '📋 Manual'}</div></div>
+          <div class="detail-field"><div class="detail-label">Renovação</div><div class="detail-value">${c.renovacaoAutomatica ? 'Automática' : 'Manual'}</div></div>
           <div class="detail-field"><div class="detail-label">Tipo de Serviço</div><div class="detail-value">${Utils.escHtml(c.tipoServico||'—')}</div></div>
         </div>
         ${c.descricao ? `<div class="detail-field mb-3"><div class="detail-label">Descrição / Escopo</div><div class="detail-value" style="white-space:pre-wrap">${Utils.escHtml(c.descricao)}</div></div>` : ''}
@@ -203,11 +203,11 @@ const Contratos = (() => {
           if (!c.validadeLaudo) return '';
           const dl = Utils.daysUntil(c.validadeLaudo);
           const cor = dl == null ? '#94a3b8' : dl < 0 ? '#ef4444' : dl <= 30 ? '#ef4444' : dl <= 60 ? '#f59e0b' : '#10b981';
-          const msg = dl == null ? '—' : dl < 0 ? `⚠ Vencido há ${Math.abs(dl)} dias` : dl === 0 ? '⚠ Vence HOJE' : `Vence em ${dl} dias`;
+          const msg = dl == null ? '—' : dl < 0 ? `Vencido há ${Math.abs(dl)} dias` : dl === 0 ? 'Vence HOJE' : `Vence em ${dl} dias`;
           return `<div style="background:${cor}15;border:1px solid ${cor}44;border-radius:var(--radius);padding:12px;margin-bottom:12px">
-            <div class="font-bold text-sm mb-1" style="color:${cor}">📋 Laudo / Certificado${c.tipoLaudo ? ' — ' + Utils.escHtml(c.tipoLaudo) : ''}</div>
+            <div class="font-bold text-sm mb-1" style="color:${cor}">Laudo / Certificado${c.tipoLaudo ? ' — ' + Utils.escHtml(c.tipoLaudo) : ''}</div>
             <div class="text-sm">Validade: <strong>${Utils.formatDate(c.validadeLaudo)}</strong> · <span style="color:${cor};font-weight:700">${msg}</span></div>
-            ${(dl != null && dl <= 60) ? `<button class="btn btn-xs btn-warning mt-2" onclick="Contratos.criarLeadRenovacaoLaudo('${id}')">📋 Criar lead de renovação</button>` : ''}
+            ${(dl != null && dl <= 60) ? `<button class="btn btn-xs btn-warning mt-2" onclick="Contratos.criarLeadRenovacaoLaudo('${id}')">Criar lead de renovação</button>` : ''}
           </div>`;
         })()}
         ${(() => {
@@ -226,7 +226,7 @@ const Contratos = (() => {
         })()}
         <!-- ASSINATURA DIGITAL -->
         ${c.assinatura ? `<div style="background:#f0fdf4;border:1px solid #10b981;border-radius:var(--radius);padding:12px;margin-top:12px">
-          <div class="font-bold text-sm mb-1" style="color:#10b981">✅ Contrato Assinado Digitalmente</div>
+          <div class="font-bold text-sm mb-1" style="color:#10b981">Contrato Assinado Digitalmente</div>
           <div class="text-sm"><strong>${Utils.escHtml(c.assinatura.nome)}</strong> · CPF: ${Utils.escHtml(c.assinatura.cpf)} · ${Utils.escHtml(c.assinatura.cargo)}</div>
           <div class="text-xs text-muted">Em ${Utils.formatDate(c.assinatura.data)}</div>
           ${c.assinatura.imagem ? `<img src="${c.assinatura.imagem}" style="max-width:200px;margin-top:8px;border:1px solid var(--border);border-radius:4px" alt="Assinatura">` : ''}
@@ -236,9 +236,9 @@ const Contratos = (() => {
         ${(() => {
           const logs = DB.getAuditLog ? DB.getAuditLog().filter(l => l.recordId === id).slice(0, 20) : [];
           if (!logs.length) return '';
-          const actionLabel = { create: '➕ Contrato criado', update: '✏ Atualizado', delete: '🗑 Removido' };
+          const actionLabel = { create: 'Contrato criado', update: 'Atualizado', delete: 'Removido' };
           return `<div style="background:var(--bg);border-radius:var(--radius);padding:12px;margin-top:12px">
-            <div class="font-bold text-sm mb-2">📜 Histórico de Alterações</div>
+            <div class="font-bold text-sm mb-2">Histórico de Alterações</div>
             <div style="max-height:180px;overflow-y:auto">
               ${logs.map(l => `
                 <div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);align-items:flex-start;font-size:12px">
@@ -254,10 +254,10 @@ const Contratos = (() => {
         })()}
 
         <div class="mt-4 flex gap-2" style="flex-wrap:wrap">
-          ${status === 'vencido' || status === 'renovando' ? `<button class="btn btn-success btn-sm" onclick="Contratos.renovar('${id}')">🔄 Renovar Contrato</button>` : ''}
-          ${!c.assinatura ? `<button class="btn btn-secondary btn-sm" onclick="Contratos.abrirAssinatura('${id}')">✍️ Assinar Contrato</button>` : ''}
-          <button class="btn btn-secondary btn-sm" onclick="Modal.close();Contratos.exportarPDF('${id}')">📄 Exportar PDF</button>
-          <button class="btn btn-primary btn-sm" onclick="Modal.close();Contratos.openForm('${id}')">✏ Editar</button>
+          ${status === 'vencido' || status === 'renovando' ? `<button class="btn btn-success btn-sm" onclick="Contratos.renovar('${id}')">Renovar Contrato</button>` : ''}
+          ${!c.assinatura ? `<button class="btn btn-secondary btn-sm" onclick="Contratos.abrirAssinatura('${id}')">Assinar Contrato</button>` : ''}
+          <button class="btn btn-secondary btn-sm" onclick="Modal.close();Contratos.exportarPDF('${id}')">Exportar PDF</button>
+          <button class="btn btn-primary btn-sm" onclick="Modal.close();Contratos.openForm('${id}')">Editar</button>
           <button class="btn btn-ghost btn-sm" onclick="Modal.close()">Fechar</button>
         </div>
       `,
@@ -272,7 +272,7 @@ const Contratos = (() => {
     if (!c) return;
 
     Modal.open({
-      title: '✍️ Assinar Contrato Digitalmente',
+      title: 'Assinar Contrato Digitalmente',
       size: 'modal-lg',
       body: `
         <div style="background:var(--primary-light);border-radius:var(--radius);padding:12px;margin-bottom:16px">
@@ -302,7 +302,7 @@ const Contratos = (() => {
           <div class="text-xs text-muted mt-1">Use o mouse ou toque para desenhar a assinatura</div>
         </div>
       `,
-      saveLabel: '✅ Confirmar Assinatura',
+      saveLabel: 'Confirmar Assinatura',
       saveCb: () => _confirmarAssinatura(contratoId),
     });
 
@@ -386,7 +386,7 @@ const Contratos = (() => {
       novoFim = Utils.localDateStr(novaFimDate);
     }
     Modal.open({
-      title: '🔄 Renovar Contrato',
+      title: 'Renovar Contrato',
       body: `
         <div style="background:var(--primary-light);padding:12px;border-radius:var(--radius);margin-bottom:16px">
           <div class="font-bold">${Utils.escHtml(c.objeto||'')}</div>
@@ -496,7 +496,7 @@ const Contratos = (() => {
         <div class="form-group">
           <label style="display:flex;gap:8px;align-items:center;cursor:pointer">
             <input type="checkbox" id="fcRenovacao" ${c?.renovacaoAutomatica?'checked':''}>
-            <span class="form-label" style="margin:0">🔄 Renovação automática — renovar ao vencer</span>
+            <span class="form-label" style="margin:0">Renovação automática — renovar ao vencer</span>
           </label>
         </div>
         <div class="form-group">
@@ -524,7 +524,7 @@ const Contratos = (() => {
 
         <!-- VALIDADE DE LAUDO -->
         <div style="background:#fef9c3;border:1px solid #f59e0b44;border-radius:var(--radius);padding:12px;margin-top:8px">
-          <div class="font-bold text-sm mb-2">📋 Validade do Laudo / Certificado</div>
+          <div class="font-bold text-sm mb-2">Validade do Laudo / Certificado</div>
           <div class="form-row" style="margin:0">
             <div class="form-group" style="margin-bottom:0">
               <label class="form-label">Data de Validade do Laudo</label>
@@ -622,7 +622,7 @@ const Contratos = (() => {
           parcelas,
           origem: 'contrato_criado',
         });
-        Toast.show(`💰 Recebível criado automaticamente em ${numParcelas} parcela(s). Ajuste em Financeiro › Contas a Receber se necessário.`, 'default', 7000);
+        Toast.show(`Recebível criado automaticamente em ${numParcelas} parcela(s). Ajuste em Financeiro › Contas a Receber se necessário.`, 'default', 7000);
       }
     }
     Modal.close();
@@ -742,11 +742,11 @@ const Contratos = (() => {
     const hoje = Utils.todayStr();
 
     Modal.open({
-      title: `📝 Criar Contrato — ${Utils.escHtml(p.numero||p.titulo||'')}`,
+      title: `Criar Contrato — ${Utils.escHtml(p.numero||p.titulo||'')}`,
       size: 'modal-lg',
       body: `
         <div style="background:var(--success-light);border:1px solid var(--success-border);border-radius:var(--radius);padding:10px 14px;margin-bottom:16px;font-size:13px">
-          ✅ Criando contrato vinculado à proposta <strong>${Utils.escHtml(p.numero||p.titulo||'')}</strong> · ${Utils.formatCurrency(p.valor)}
+          Criando contrato vinculado à proposta <strong>${Utils.escHtml(p.numero||p.titulo||'')}</strong> · ${Utils.formatCurrency(p.valor)}
         </div>
         <div class="form-group">
           <label class="form-label">Número do Contrato</label>
@@ -806,7 +806,7 @@ const Contratos = (() => {
         <div class="form-group">
           <label style="display:flex;gap:8px;align-items:center;cursor:pointer">
             <input type="checkbox" id="fcRenovacao">
-            <span class="form-label" style="margin:0">🔄 Renovação automática</span>
+            <span class="form-label" style="margin:0">Renovação automática</span>
           </label>
         </div>
         <div class="form-group">
@@ -884,7 +884,7 @@ const Contratos = (() => {
             parcelas,
             origem: 'contrato_proposta',
           });
-          Toast.show(`💰 Recebível criado em ${numParcelas} parcela(s). Ajuste em Financeiro › Contas a Receber.`, 'default', 7000);
+          Toast.show(`Recebível criado em ${numParcelas} parcela(s). Ajuste em Financeiro › Contas a Receber.`, 'default', 7000);
         }
 
         Modal.close();

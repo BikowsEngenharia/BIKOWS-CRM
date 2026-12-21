@@ -116,7 +116,7 @@ const Charts = (() => {
     const el = document.getElementById(containerId);
     if (!el || !data.length) return;
     const total = data.reduce((s, d) => s + d.value, 0);
-    if (total === 0) { el.innerHTML = '<div class="empty-state"><div class="empty-icon">📊</div><div class="empty-sub">Sem dados</div></div>'; return; }
+    if (total === 0) { el.innerHTML = '<div class="empty-state"><div class="empty-icon"></div><div class="empty-sub">Sem dados</div></div>'; return; }
 
     // Tamanho responsivo: usa largura do container, respeitando o hint como máximo
     const containerW = el.clientWidth || _sizeHint * 2;
@@ -252,7 +252,7 @@ const Charts = (() => {
           const cid = args[0]?.containerId;
           if (cid) {
             const el = document.getElementById(cid);
-            if (el) el.innerHTML = '<div style="padding:24px;text-align:center;color:#94a3b8;font-size:12px">📊 Gráfico indisponível</div>';
+            if (el) el.innerHTML = '<div style="padding:24px;text-align:center;color:#94a3b8;font-size:12px">Gráfico indisponível</div>';
           }
         } catch {}
         return null;

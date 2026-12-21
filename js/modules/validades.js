@@ -28,11 +28,11 @@ const Validades = (() => {
   const DIAS_MOTOR = 60;
 
   const TIPOS = {
-    inspecao:  { label: 'Inspeção de equipamento', icone: '⚙️', cor: '#0ea5e9' },
-    laudo:     { label: 'Laudo / certificado',     icone: '📑', cor: '#10b981' },
-    contrato:  { label: 'Contrato',                icone: '📋', cor: '#3b82f6' },
-    art:       { label: 'ART',                     icone: '📜', cor: '#f59e0b' },
-    arquivo:   { label: 'Arquivo com validade',    icone: '📎', cor: '#8b5cf6' },
+    inspecao:  { label: 'Inspeção de equipamento', icone: '', cor: '#0ea5e9' },
+    laudo:     { label: 'Laudo / certificado',     icone: '', cor: '#10b981' },
+    contrato:  { label: 'Contrato',                icone: '', cor: '#3b82f6' },
+    art:       { label: 'ART',                     icone: '', cor: '#f59e0b' },
+    arquivo:   { label: 'Arquivo com validade',    icone: '', cor: '#8b5cf6' },
   };
 
   const FAIXAS = [
@@ -223,7 +223,7 @@ const Validades = (() => {
       const alvo = pendentesDeRenovacao();
       if (!alvo.length) return;
       const valor = alvo.reduce((s, i) => s + (i.valor || 0), 0);
-      Toast.show(`♻️ ${alvo.length} renovação(ões) esperando virar oportunidade`
+      Toast.show(`${alvo.length} renovação(ões) esperando virar oportunidade`
         + (valor ? ` · ${Utils.formatCurrency(valor)}` : '')
         + '. Abra Projetos › Validades para gerar.', 'warning', 8000);
     }, 1800);
@@ -287,10 +287,10 @@ const Validades = (() => {
       <div class="sec-header">
         <h2 class="sec-title">Validades e renovações</h2>
         <div class="sec-actions">
-          <button class="btn btn-secondary" onclick="Validades.exportCSV()" title="Baixar a lista em planilha">📥 CSV</button>
+          <button class="btn btn-secondary" onclick="Validades.exportCSV()" title="Baixar a lista em planilha">CSV</button>
           <button class="btn btn-primary" onclick="Validades.gerarTodas()"
             title="Cria no funil uma oportunidade para cada validade vencendo que ainda não tem negócio aberto">
-            ♻️ Gerar renovações${pendentes.length ? ` (${pendentes.length})` : ''}</button>
+            Gerar renovações${pendentes.length ? ` (${pendentes.length})` : ''}</button>
         </div>
       </div>
 
@@ -307,15 +307,15 @@ const Validades = (() => {
           <div class="kpi-label">Receita em risco</div>
           <div class="kpi-value" style="font-size:19px">${Utils.formatCurrency(r.valor)}</div>
           <div class="kpi-sub">valor das validades até 60 dias</div>
-          <div class="kpi-icon">💰</div>
+          <div class="kpi-icon"></div>
         </div>
       </div>
 
       ${pendentes.length ? `
       <div class="card mb-4" style="border-left:4px solid var(--danger)">
         <div class="card-body" style="padding:12px 16px">
-          <div class="font-bold text-sm mb-2">♻️ ${pendentes.length} renovação(ões) sem oportunidade no funil</div>
-          <div class="text-xs text-muted">Cada laudo, inspeção ou contrato vencendo é uma venda que já está combinada com o cliente. Use <strong>Gerar renovações</strong> para criar todas de uma vez, ou o botão ♻️ na linha.</div>
+          <div class="font-bold text-sm mb-2">${pendentes.length} renovação(ões) sem oportunidade no funil</div>
+          <div class="text-xs text-muted">Cada laudo, inspeção ou contrato vencendo é uma venda que já está combinada com o cliente. Use <strong>Gerar renovações</strong> para criar todas de uma vez, ou o botão na linha.</div>
         </div>
       </div>` : ''}
 
@@ -340,7 +340,7 @@ const Validades = (() => {
         <div class="table-wrap">
           ${lista.length === 0 ? `
             <div class="empty-state">
-              <div class="empty-icon">📅</div>
+              <div class="empty-icon"></div>
               <div class="empty-title">Nada vencendo ${_filtro.tipo || _filtro.clienteId || _filtro.faixa ? 'neste filtro' : 'nos próximos ' + _horizonte + ' dias'}</div>
               <div class="empty-sub">Esta tela junta inspeção de equipamento, fim de contrato, validade de laudo e arquivo com data. Cadastre a data de validade nos anexos e a periodicidade nos equipamentos para o CRM avisar antes de vencer.</div>
             </div>` : `
@@ -366,7 +366,7 @@ const Validades = (() => {
                       <button class="btn btn-xs btn-secondary" onclick="Validades.abrirOrigem('${Utils.escJs(i.chave)}')" title="Abrir o registro de origem">↗</button>
                       ${i.tipo === 'arquivo' ? '' : (temLead
                         ? `<span class="badge badge-teal" title="Já existe oportunidade de renovação no funil">no funil</span>`
-                        : `<button class="btn btn-xs btn-primary" onclick="Validades.gerarUma('${Utils.escJs(i.chave)}')" title="Criar oportunidade de renovação no funil">♻️</button>`)}
+                        : `<button class="btn btn-xs btn-primary" onclick="Validades.gerarUma('${Utils.escJs(i.chave)}')" title="Criar oportunidade de renovação no funil">Renovar</button>`)}
                     </div>
                   </td>
                 </tr>`;

@@ -191,7 +191,7 @@ const Notifications = (() => {
         novos.forEach(i => { const k = (i.tag || '').split('_')[0]; porTipo[k] = (porTipo[k] || 0) + 1; });
         const NOMES = { atv: 'atividade(s)', lead: 'follow-up(s)', parc: 'parcela(s)', lic: 'licitação(ões)', cp: 'conta(s) a pagar', eqp: 'inspeção(ões)', art: 'projeto(s) sem ART', mkt: 'post(s) agendado(s)', cpl: 'alerta(s) de tráfego' };
         const resumo = Object.entries(porTipo).map(([k, n]) => `${n} ${NOMES[k] || 'pendência(s)'}`).join(' · ');
-        _notifyBrowser({ tag: 'resumo_' + Utils.todayStr(), title: `🔔 ${novos.length} pendências no CRM`, body: resumo });
+        _notifyBrowser({ tag: 'resumo_' + Utils.todayStr(), title: `${novos.length} pendências no CRM`, body: resumo });
       } else {
         novos.forEach(item => _notifyBrowser(item));
       }
@@ -202,8 +202,8 @@ const Notifications = (() => {
       setTimeout(() => {
         const msg = novos.length === 1
           ? novos[0].body
-          : `${novos.length} lembretes pendentes — clique em 🔔 para ver`;
-        Toast.warning('🔔 ' + msg, 6000);
+          : `${novos.length} lembretes pendentes`;
+        Toast.warning(msg, 6000);
       }, 1500);
     }
 
@@ -282,7 +282,7 @@ const Notifications = (() => {
         const label = d < 0 ? `${Math.abs(d)}d atrasada` : d === 0 ? 'hoje' : `em ${d}d`;
         return {
           tag: 'atv_' + a.id,
-          title: '📋 Atividade — ' + label,
+          title: 'Atividade — ' + label,
           body: a.titulo + (a.responsavel ? ' · ' + a.responsavel : ''),
         };
       });
@@ -302,7 +302,7 @@ const Notifications = (() => {
         const label = d < 0 ? `${Math.abs(d)}d atrasado` : d === 0 ? 'hoje' : `em ${d}d`;
         return {
           tag: 'lead_' + l.id,
-          title: '💼 Follow-up — ' + label,
+          title: 'Follow-up — ' + label,
           body: l.titulo + ' · ' + (l.proximaAcao || 'Verificar pipeline'),
         };
       });
@@ -321,7 +321,7 @@ const Notifications = (() => {
           const cli = DB.get('clientes', r.clienteId);
           items.push({
             tag: 'parc_' + p.id,
-            title: '💰 Parcela — ' + label,
+            title: 'Parcela — ' + label,
             body: (cli?.nome || 'Cliente') + ' · ' + Utils.formatCurrency(p.valor),
           });
         }
@@ -344,7 +344,7 @@ const Notifications = (() => {
         const label = d === 0 ? 'HOJE' : `em ${d}d`;
         return {
           tag: 'lic_' + l.id,
-          title: '🏛 Licitação abre ' + label,
+          title: 'Licitação abre ' + label,
           body: (l.numero || '—') + ' · ' + Utils.truncate(l.orgao || '', 40),
         };
       });
@@ -358,7 +358,7 @@ const Notifications = (() => {
       const label = d < 0 ? `vencida há ${Math.abs(d)}d` : d === 0 ? 'vence hoje' : `vence em ${d}d`;
       return {
         tag: 'eqp_' + e.id,
-        title: '⚙️ Inspeção ' + (e.norma || '') + ' — ' + label,
+        title: 'Inspeção ' + (e.norma || '') + ' — ' + label,
         body: (e.tag || '—') + ' · ' + Utils.truncate(Utils.getClientName(e.clienteId), 40),
       };
     });
@@ -378,7 +378,7 @@ const Notifications = (() => {
         const label = d < 0 ? `${Math.abs(d)}d vencida` : d === 0 ? 'vence hoje' : `vence em ${d}d`;
         return {
           tag: 'cp_' + c.id,
-          title: '💸 Conta a pagar — ' + label,
+          title: 'Conta a pagar — ' + label,
           body: c.fornecedor + ' · ' + Utils.formatCurrency(c.valor),
         };
       });
@@ -390,7 +390,7 @@ const Notifications = (() => {
       .filter(p => p.status === 'em_andamento' && (!p.art?.numero))
       .map(p => ({
         tag: 'art_' + p.id,
-        title: '📜 Projeto sem ART registrada',
+        title: 'Projeto sem ART registrada',
         body: (p.ordemServico ? p.ordemServico + ' — ' : '') + p.titulo + ' · ' + (Utils.getClientName(p.clienteId) || ''),
       }));
   }
@@ -433,8 +433,8 @@ const Notifications = (() => {
         const acelerado = c.alerta === 'atencao';
         if (!estourou && !acelerado && c.consumidoPct < limite) return null;
         const titulo = estourou
-          ? '🔴 Orçamento estourado — ' + c.consumidoPct + '% do previsto'
-          : '🟠 Orçamento em ' + c.consumidoPct + '% do previsto';
+          ? 'Orçamento estourado — ' + c.consumidoPct + '% do previsto'
+          : 'Orçamento em ' + c.consumidoPct + '% do previsto';
         return {
           tag: 'orc_' + p.id + '_' + Math.floor(c.consumidoPct / 10),
           title: titulo,
@@ -480,7 +480,7 @@ const Notifications = (() => {
         if (l.dataProximaAcao && _daysUntil(l.dataProximaAcao) > 0) return null;
         return {
           tag: 'frio_' + l.id + '_' + Math.floor(parado / 7),
-          title: '🧊 Negócio parado há ' + parado + ' dias',
+          title: 'Negócio parado há ' + parado + ' dias',
           body: Utils.truncate(l.titulo || 'sem título', 46)
             + (l.clienteId ? ' · ' + Utils.truncate(Utils.getClientName(l.clienteId), 30) : ''),
         };
@@ -511,7 +511,7 @@ const Notifications = (() => {
         const label = d === 0 ? 'hoje' : `em ${d}d`;
         return {
           tag: 'mkt_' + p.id,
-          title: '📢 Post agendado — ' + label,
+          title: 'Post agendado — ' + label,
           body: (p.canal || '') + ' · ' + Utils.truncate(p.titulo || '', 50),
         };
       });
@@ -552,7 +552,7 @@ const Notifications = (() => {
       const pct = Math.round((cplAtual / metaCPL - 1) * 100);
       return [{
         tag: 'cpl_' + mesAtual,
-        title: '⚠ CPL acima da meta — Google Ads',
+        title: 'CPL acima da meta — Google Ads',
         body: `CPL atual: ${Utils.formatCurrency(cplAtual)} · Meta: ${Utils.formatCurrency(metaCPL)} · ${pct}% acima`,
       }];
     } catch (e) { return []; }
@@ -634,27 +634,27 @@ const Notifications = (() => {
     const totalPipeline = Utils.sum(ativos, 'valorEstimado');
 
     const linhas = [
-      ativsAtrasadas.length > 0 ? `⚠ **${ativsAtrasadas.length}** atividade(s) atrasada(s)` : null,
-      followupsAtrasados.length > 0 ? `⚠ **${followupsAtrasados.length}** follow-up(s) em atraso` : null,
-      parcelasVencidas > 0 ? `💸 **${parcelasVencidas}** parcela(s) vencida(s) a receber` : null,
-      ativsHojeOuMais.length > 0 ? `📋 **${ativsHojeOuMais.length}** atividade(s) para essa semana` : null,
-      followupsSemana.length > 0 ? `💼 **${followupsSemana.length}** follow-up(s) essa semana` : null,
-      parcelasVencendoSemana > 0 ? `💰 **${parcelasVencendoSemana}** parcela(s) vencendo essa semana` : null,
-      contasVencendoSemana > 0 ? `💸 **${contasVencendoSemana}** conta(s) a pagar essa semana` : null,
-      projetosAtrasados.length > 0 ? `🔴 **${projetosAtrasados.length}** projeto(s) atrasado(s)` : null,
-      `💼 Pipeline total: **${Utils.formatCurrency(totalPipeline)}** (${ativos.length} leads)`,
+      ativsAtrasadas.length > 0 ? `**${ativsAtrasadas.length}** atividade(s) atrasada(s)` : null,
+      followupsAtrasados.length > 0 ? `**${followupsAtrasados.length}** follow-up(s) em atraso` : null,
+      parcelasVencidas > 0 ? `**${parcelasVencidas}** parcela(s) vencida(s) a receber` : null,
+      ativsHojeOuMais.length > 0 ? `**${ativsHojeOuMais.length}** atividade(s) para essa semana` : null,
+      followupsSemana.length > 0 ? `**${followupsSemana.length}** follow-up(s) essa semana` : null,
+      parcelasVencendoSemana > 0 ? `**${parcelasVencendoSemana}** parcela(s) vencendo essa semana` : null,
+      contasVencendoSemana > 0 ? `**${contasVencendoSemana}** conta(s) a pagar essa semana` : null,
+      projetosAtrasados.length > 0 ? `**${projetosAtrasados.length}** projeto(s) atrasado(s)` : null,
+      `Pipeline total: **${Utils.formatCurrency(totalPipeline)}** (${ativos.length} leads)`,
     ].filter(Boolean);
 
     if (linhas.length === 0) return;
 
-    Toast.show(`📅 <strong>Bom começo de semana!</strong><br>${linhas.slice(0,4).map(l => l.replace(/\*\*/g, '')).join(' · ')}`, 10000);
+    Toast.show(`<strong>Bom começo de semana!</strong><br>${linhas.slice(0,4).map(l => l.replace(/\*\*/g, '')).join(' · ')}`, 10000);
 
     // Browser notification
     const prefs = getPrefs();
     if (prefs.browser) {
       _notifyBrowser({
         tag: 'weekly_summary',
-        title: '📅 Resumo da Semana — Bikows CRM',
+        title: 'Resumo da Semana — Bikows CRM',
         body: linhas.slice(0,3).map(l => l.replace(/\*\*/g, '')).join(' | '),
       });
     }
@@ -663,7 +663,7 @@ const Notifications = (() => {
     if (prefs.email && prefs.emailDest) {
       _sendEmailDigest(linhas.map((l, i) => ({
         tag: 'weekly_' + i,
-        title: '📅 Resumo Semanal',
+        title: 'Resumo Semanal',
         body: l.replace(/\*\*/g, ''),
       })), prefs);
     }
@@ -690,14 +690,14 @@ const Notifications = (() => {
       });
       if (error) throw error;
       if (data?.ok === false && data?.reason === 'sem_alertas') {
-        Toast.success('✅ E-mail de teste enviado! (sem alertas hoje, chegará vazio)');
+        Toast.success('E-mail de teste enviado! (sem alertas hoje, chegará vazio)');
       } else if (data?.ok) {
-        Toast.success('✅ E-mail enviado com sucesso para ' + (data.to || 'destinatário'));
+        Toast.success('E-mail enviado com sucesso para ' + (data.to || 'destinatário'));
       } else {
-        Toast.error('❌ Erro ao enviar: ' + (data?.resend?.message || 'verifique a API key'));
+        Toast.error('Erro ao enviar: ' + (data?.resend?.message || 'verifique a API key'));
       }
     } catch (e) {
-      Toast.error('❌ Erro: ' + e.message);
+      Toast.error('Erro: ' + e.message);
     }
   }
 

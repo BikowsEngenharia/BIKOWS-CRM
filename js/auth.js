@@ -45,7 +45,7 @@ const Auth = (() => {
       if (overlay && overlay.style.display !== 'none') {
         const textEl = document.getElementById('loadingText');
         if (textEl) {
-          textEl.innerHTML = 'Tempo de carregamento excedido.<br><button onclick="location.reload()" style="margin-top:12px;padding:8px 20px;background:#2563eb;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:14px">🔄 Recarregar</button>';
+          textEl.innerHTML = 'Tempo de carregamento excedido.<br><button onclick="location.reload()" style="margin-top:12px;padding:8px 20px;background:#2563eb;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:14px">Recarregar</button>';
         }
       }
     }, 15000);

@@ -249,7 +249,7 @@ const Fechamento = (() => {
     const numeros = snapshot(mes);
 
     Modal.open({
-      title: '🔒 Fechar ' + _label(mes),
+      title: 'Fechar ' + _label(mes),
       size: 'modal-lg',
       saveLabel: 'Fechar o mês',
       body: `
@@ -317,7 +317,7 @@ const Fechamento = (() => {
     if (!f) { Toast.error('Este mês não está fechado.'); return; }
 
     Modal.open({
-      title: '🔓 Reabrir ' + _label(mes),
+      title: 'Reabrir ' + _label(mes),
       size: 'modal-md',
       saveLabel: 'Reabrir o mês',
       body: `
@@ -366,7 +366,7 @@ const Fechamento = (() => {
     const mudou = div ? div.mudou : [];
 
     Modal.open({
-      title: '🔒 Fechar de novo ' + _label(mes),
+      title: 'Fechar de novo ' + _label(mes),
       size: 'modal-lg',
       saveLabel: 'Confirmar',
       body: `
@@ -484,9 +484,9 @@ const Fechamento = (() => {
     const situacao = futuro
       ? '<span class="badge badge-gray">Ainda não aconteceu</span>'
       : fechado
-        ? '<span class="badge badge-green">🔒 Fechado</span>'
+        ? '<span class="badge badge-green">Fechado</span>'
         : f
-          ? '<span class="badge badge-yellow">🔓 Reaberto</span>'
+          ? '<span class="badge badge-yellow">Reaberto</span>'
           : (mes === mesAtual
               ? '<span class="badge badge-blue">Em andamento</span>'
               : semMovimento
@@ -525,7 +525,7 @@ const Fechamento = (() => {
     if (!f) return;
     const div = divergencia(mes);
     Modal.open({
-      title: '🔒 ' + _label(mes),
+      title: '' + _label(mes),
       size: 'modal-lg',
       saveLabel: null,
       cancelLabel: 'Fechar',
@@ -561,7 +561,7 @@ const Fechamento = (() => {
     const div = divergencia(mes);
     if (!div || !div.mudou.length) { Toast.success('Este mês continua batendo.'); return; }
     Modal.open({
-      title: '⚠ O que mudou depois do fechamento — ' + _label(mes),
+      title: 'O que mudou depois do fechamento — ' + _label(mes),
       size: 'modal-lg',
       saveLabel: null,
       cancelLabel: 'Fechar',

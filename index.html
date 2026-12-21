@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="css/styles.css?v=20261203f">
   <!-- Supabase JS SDK — versão fixada para evitar breaking changes -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"
-    onerror="document.getElementById('loadingText').innerHTML='Erro ao carregar dependências.<br><button onclick=\'location.reload()\' style=\'margin-top:12px;padding:8px 20px;background:#2563eb;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:14px\'>🔄 Recarregar</button>'"></script>
+    onerror="document.getElementById('loadingText').innerHTML='Erro ao carregar dependências.<br><button onclick=\'location.reload()\' style=\'margin-top:12px;padding:8px 20px;background:#2563eb;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:14px\'>Recarregar</button>'"></script>
 </head>
 <body>
 
@@ -134,7 +134,7 @@
     <div class="sidebar-bottom">
       <button id="darkModeBtn" onclick="App.toggleDarkMode()" title="Alternar modo escuro"
         style="display:flex;align-items:center;gap:8px;width:100%;padding:8px 16px;background:none;border:none;cursor:pointer;color:var(--sb-text);font-size:13px;border-radius:var(--radius);margin-bottom:4px;transition:var(--t)">
-        <span id="darkModeIcon">🌙</span>
+        <span id="darkModeIcon"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
         <span class="sidebar-label">Modo Escuro</span>
       </button>
       <a class="nav-link" data-page="config" href="#">
@@ -147,7 +147,7 @@
           <div class="user-name-sm" id="sidebarName">Usuário</div>
           <div class="user-role-sm" id="sidebarRole">Admin</div>
         </div>
-        <button onclick="Auth.logout()" title="Sair" style="background:none;border:none;cursor:pointer;color:var(--text-muted);font-size:16px;padding:4px;line-height:1;" title="Sair">⏻</button>
+        <button onclick="Auth.logout()" title="Sair" style="background:none;border:none;cursor:pointer;color:var(--sb-text);padding:4px;line-height:1;"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
       </div>
     </div>
   </aside>
@@ -156,24 +156,25 @@
   <div class="main-area">
     <header class="top-bar">
       <div class="top-left">
-        <button class="toggle-btn" onclick="App.toggleSidebar()">☰</button>
+        <button class="toggle-btn" onclick="App.toggleSidebar()"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
         <h1 class="page-title" id="pageTitle">Dashboard</h1>
       </div>
       <div class="top-right">
-        <button class="notif-btn search-mobile-btn" onclick="App.toggleMobileSearch()" title="Buscar">🔍</button>
+        <button class="notif-btn search-mobile-btn" onclick="App.toggleMobileSearch()" title="Buscar"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
         <div class="search-wrap">
           <button class="search-mobile-close" onclick="App.toggleMobileSearch(false)">✕ Fechar</button>
           <div class="search-box">
-            <span class="search-icon">🔍</span>
+            <span class="search-icon"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
             <input type="search" class="search-input" placeholder="Buscar..." id="globalSearch" oninput="App.search(this.value)">
           </div>
           <div id="searchPanel" class="search-panel"></div>
         </div>
         <button class="btn btn-primary" id="btnAddNew">+ Novo</button>
         <button class="notif-btn" id="notifBtn" title="Ver pendências" onclick="App.showPendencias()">
-          🔔 <span class="notif-badge" id="notifBadge">0</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span class="notif-badge" id="notifBadge">0</span>
         </button>
-        <button class="dark-toggle" id="darkToggle" onclick="App.toggleDark()" title="Alternar modo escuro">🌙</button>
+        <button class="dark-toggle" id="darkToggle" onclick="App.toggleDark()" title="Alternar modo escuro"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></button>
       </div>
     </header>
     <div id="statusRede" class="status-rede" style="display:none"></div>
@@ -210,7 +211,7 @@
 
 <!-- CAPTURA RÁPIDA — botão flutuante -->
 <button class="quick-capture-btn" onclick="App.quickCapture()" title="Captura Rápida (Q)">
-  <span style="font-size:22px;line-height:1">⚡</span>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
 </button>
 
 <!-- MODAL -->

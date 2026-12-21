@@ -56,66 +56,66 @@ const App = (() => {
     relacionamento: {
       titulo: 'Clientes',
       itens: [
-        { page: 'clientes', label: '🏢 Clientes' },
-        { page: 'contatos', label: '📇 Contatos' },
+        { page: 'clientes', label: 'Clientes' },
+        { page: 'contatos', label: 'Contatos' },
       ],
     },
     vendas: {
       titulo: 'Vendas',
       itens: [
-        { page: 'pipeline',   label: '🎯 Funil' },
-        { page: 'propostas',  label: '📄 Propostas' },
-        { page: 'orcamento',  label: '⚡ Nova proposta' },
-        { page: 'licitacoes', label: '🏛 Licitações' },
-        { page: 'prospeccao', label: '🔍 Prospecção' },
+        { page: 'pipeline',   label: 'Funil' },
+        { page: 'propostas',  label: 'Propostas' },
+        { page: 'orcamento',  label: 'Nova proposta' },
+        { page: 'licitacoes', label: 'Licitações' },
+        { page: 'prospeccao', label: 'Prospecção' },
       ],
     },
     execucao: {
       titulo: 'Projetos',
       itens: [
-        { page: 'projetos',     label: '🏗 Projetos' },
-        { page: 'capacidade',   label: '⏱ Capacidade' },
-        { page: 'contratos',    label: '📋 Contratos' },
-        { page: 'equipamentos', label: '⚙️ Equipamentos' },
-        { page: 'validades',    label: '📅 Validades' },
-        { page: 'visitas',      label: '🚐 Visitas' },
-        { page: 'documentos',   label: '📁 Documentos' },
+        { page: 'projetos',     label: 'Projetos' },
+        { page: 'capacidade',   label: 'Capacidade' },
+        { page: 'contratos',    label: 'Contratos' },
+        { page: 'equipamentos', label: 'Equipamentos' },
+        { page: 'validades',    label: 'Validades' },
+        { page: 'visitas',      label: 'Visitas' },
+        { page: 'documentos',   label: 'Documentos' },
       ],
     },
     compromissos: {
       titulo: 'Agenda',
       itens: [
-        { page: 'calendario', label: '📅 Calendário' },
-        { page: 'atividades', label: '✅ Atividades' },
+        { page: 'calendario', label: 'Calendário' },
+        { page: 'atividades', label: 'Atividades' },
       ],
     },
     dinheiro: {
       titulo: 'Financeiro',
       itens: [
-        { page: 'financeiro', label: '💰 Caixa e resultado' },
-        { page: 'rh',         label: '👥 Equipe e folha' },
+        { page: 'financeiro', label: 'Caixa e resultado' },
+        { page: 'rh',         label: 'Equipe e folha' },
       ],
     },
     mkt: {
       titulo: 'Marketing',
       itens: [
-        { page: 'marketing', label: '📣 Conteúdo e campanhas' },
-        { page: 'trafego',   label: '🎯 Tráfego pago' },
+        { page: 'marketing', label: 'Conteúdo e campanhas' },
+        { page: 'trafego',   label: 'Tráfego pago' },
       ],
     },
     planejamento: {
       titulo: 'Planejamento',
       itens: [
-        { page: 'relatorios', label: '📊 Relatórios' },
-        { page: 'metas',      label: '📈 Metas da empresa' },
-        { page: 'plano',      label: '📘 Plano de negócios' },
+        { page: 'relatorios', label: 'Relatórios' },
+        { page: 'metas',      label: 'Metas da empresa' },
+        { page: 'plano',      label: 'Plano de negócios' },
       ],
     },
     meu_espaco: {
       titulo: 'Meu espaço',
       itens: [
-        { page: 'pessoal', label: '💳 Financeiro pessoal' },
-        { page: 'agenda',  label: '🕐 Agenda pessoal' },
+        { page: 'pessoal', label: 'Financeiro pessoal' },
+        { page: 'agenda',  label: 'Agenda pessoal' },
       ],
     },
   };
@@ -303,7 +303,7 @@ const App = (() => {
         const div = (typeof DB !== 'undefined' && DB.divergenciasDeCarga) ? DB.divergenciasDeCarga() : [];
         if (!div.length) return;
         const quais = div.map(d => `${d.entidade} (${d.locais})`).join(', ');
-        Toast.warning('⚠ Diferença entre este aparelho e a nuvem em: ' + quais
+        Toast.warning('Diferença entre este aparelho e a nuvem em: ' + quais
           + '. A tela mostra o que está salvo aqui. Confira antes de confiar nesses números.', 10000);
       } catch (e) { /* silencioso */ }
     }, 2200);
@@ -486,7 +486,7 @@ const App = (() => {
         Carregador.avisarFalha(cfg.mod);
         if (area) area.innerHTML = `
           <div class="empty-state" style="padding:48px 20px">
-            <div class="empty-icon">📡</div>
+            <div class="empty-icon"></div>
             <div class="empty-title">Esta tela não carregou</div>
             <div class="empty-sub">Verifique a conexão e clique para tentar de novo.</div>
             <div class="mt-4"><button class="btn btn-primary" onclick="App.navigate('${page}')">Tentar de novo</button></div>
@@ -514,11 +514,11 @@ const App = (() => {
     el.style.display = '';
     if (offline) {
       el.className = 'status-rede offline';
-      el.innerHTML = `📡 Sem conexão — o que você salvar fica neste aparelho`
+      el.innerHTML = `Sem conexão — o que você salvar fica neste aparelho`
         + (pendentes ? ` · <strong>${pendentes}</strong> aguardando envio` : '');
     } else {
       el.className = 'status-rede sincronizando';
-      el.innerHTML = `☁ Enviando <strong>${pendentes}</strong> alteração(ões) para a nuvem…`;
+      el.innerHTML = `Enviando <strong>${pendentes}</strong> alteração(ões) para a nuvem…`;
     }
   }
 
@@ -627,10 +627,10 @@ const App = (() => {
   }
 
   function _notifActions(tag) {
-    return `<button class="btn btn-xs btn-ghost" onclick="App.adiarNotif('${tag}',1)" title="Lembrar amanhã">⏰ 1d</button>
-      <button class="btn btn-xs btn-ghost" onclick="App.adiarNotif('${tag}',7)" title="Lembrar daqui a 7 dias">⏰ 7d</button>
-      <button class="btn btn-xs btn-ghost" onclick="App.dismissNotif('${tag}','lida')" title="Marcar como lida">✓ Lida</button>
-      <button class="btn btn-xs btn-ghost" onclick="App.dismissNotif('${tag}','excluida')" title="Excluir notificação">🗑</button>`;
+    return `<button class="btn btn-xs btn-ghost" onclick="App.adiarNotif('${tag}',1)" title="Lembrar amanhã">1d</button>
+      <button class="btn btn-xs btn-ghost" onclick="App.adiarNotif('${tag}',7)" title="Lembrar daqui a 7 dias">7d</button>
+      <button class="btn btn-xs btn-ghost" onclick="App.dismissNotif('${tag}','lida')" title="Marcar como lida">Lida</button>
+      <button class="btn btn-xs btn-ghost" onclick="App.dismissNotif('${tag}','excluida')" title="Excluir notificação">Excluir</button>`;
   }
 
   /* Recalcula as mesmas listas usadas no sino/Pendências — centralizado
@@ -766,19 +766,19 @@ const App = (() => {
         </div>` : '';
 
     Modal.open({
-      title: '⚠ Pendências',
+      title: 'Pendências',
       size: 'modal-lg',
       body: `
         ${totalPendencias > 0 ? `
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-            ${_resumoChip('danger', '💸', criticas, 'Dinheiro / vencido')}
-            ${_resumoChip('warning', '⏰', atrasos, 'Em atraso')}
-            ${_resumoChip('info', 'ℹ️', avisos, 'A vencer')}
+            ${_resumoChip('danger', '', criticas, 'Dinheiro / vencido')}
+            ${_resumoChip('warning', '', atrasos, 'Em atraso')}
+            ${_resumoChip('info', '', avisos, 'A vencer')}
           </div>
           <div class="mb-3" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
-            <span class="text-xs text-muted" style="margin-right:auto;align-self:center">⏰ adia o lembrete · ✓ marca como lida · 🗑 remove do sino (o registro continua intacto)</span>
-            <button class="btn btn-xs btn-secondary" onclick="App.adiarTodasNotifs(7)" title="Adiar todas por 7 dias">⏰ Adiar todas (7d)</button>
-            <button class="btn btn-xs btn-danger" onclick="App.dismissAllNotifs()">🗑 Excluir Todas (${totalPendencias})</button>
+            <span class="text-xs text-muted" style="margin-right:auto;align-self:center">Adia o lembrete · Marca como lida · Remove do sino (o registro continua intacto)</span>
+            <button class="btn btn-xs btn-secondary" onclick="App.adiarTodasNotifs(7)" title="Adiar todas por 7 dias">Adiar todas (7d)</button>
+            <button class="btn btn-xs btn-danger" onclick="App.dismissAllNotifs()">Excluir Todas (${totalPendencias})</button>
           </div>` : ''}
         ${followups.length > 0 ? `
           <div class="detail-label mb-2">Follow-ups Vencidos (${followups.length})</div>
@@ -791,7 +791,7 @@ const App = (() => {
             const clienteNome = Utils.getClientName(l.clienteId) || l.clienteNome || '';
             const msgWpp = `Olá ${clienteNome}, tudo bem? Passando para verificar o andamento da proposta de ${l.titulo}. Podemos conversar?`.replace(/['"]/g, '');
             const wppBtn = telefone
-              ? `<button class="btn btn-xs btn-success ml-2" onclick="Utils.openWhatsApp('${Utils.escJs(telefone)}', '${Utils.escJs(msgWpp)}')" title="WhatsApp">📱 WhatsApp</button>`
+              ? `<button class="btn btn-xs btn-success ml-2" onclick="Utils.openWhatsApp('${Utils.escJs(telefone)}', '${Utils.escJs(msgWpp)}')" title="WhatsApp">WhatsApp</button>`
               : '';
             return `<div class="followup-item urgent mb-2" style="flex-wrap:wrap;gap:6px">
               <div style="flex:1"><div class="font-bold text-sm">${Utils.escHtml(clienteNome)}</div>
@@ -806,7 +806,7 @@ const App = (() => {
         ${atrasadas.length > 0 ? `
           <div class="detail-label mb-2 mt-3">Atividades Atrasadas (${atrasadas.length})</div>
           ${atrasadas.map(a => {
-            const tipo = Utils.ATIV_TIPO[a.tipo] || { icon:'📌', bg:'#f1f5f9' };
+            const tipo = Utils.ATIV_TIPO[a.tipo] || { icon:'', bg:'#f1f5f9' };
             return `<div class="followup-item urgent mb-2">
               <div class="activity-icon" style="background:${tipo.bg};width:28px;height:28px;font-size:13px">${tipo.icon}</div>
               <div style="flex:1"><div class="font-bold text-sm">${Utils.escHtml(a.titulo)}</div>
@@ -832,7 +832,7 @@ const App = (() => {
           ${licitacoes.map(l => {
             const dias = Utils.daysUntil(l.dataAbertura);
             return `<div class="followup-item urgent mb-2">
-              <div style="flex:1"><div class="font-bold text-sm">🏛 ${Utils.escHtml(l.numero||'—')}</div>
+              <div style="flex:1"><div class="font-bold text-sm">${Utils.escHtml(l.numero||'—')}</div>
               <div class="text-xs">${Utils.escHtml(Utils.truncate(l.orgao||'',40))}</div></div>
               <span class="badge ${dias===0?'badge-red':dias<=3?'badge-red':'badge-yellow'}">Abertura em ${dias}d</span>
               ${_notifActions('lic_'+l.id)}
@@ -844,7 +844,7 @@ const App = (() => {
             <div class="detail-label mb-2 mt-3">Projetos Atrasados (${projetosAtrasados.length})</div>
             ${projetosAtrasados.map(p => `<div class="followup-item urgent mb-2">
               <div style="flex:1">
-                <div class="font-bold text-sm">🔧 ${Utils.escHtml(p.titulo)}</div>
+                <div class="font-bold text-sm">${Utils.escHtml(p.titulo)}</div>
                 <div class="text-xs">${Utils.escHtml(Utils.getClientName(p.clienteId))} · Prazo: ${Utils.formatDate(p.prazo)}</div>
               </div>
               <span class="badge badge-red">${Math.abs(Utils.daysUntil(p.prazo))}d atraso</span>
@@ -856,7 +856,7 @@ const App = (() => {
             <div class="detail-label mb-2 mt-3">Projetos sem ART Registrada (${projSemArt.length})</div>
             ${projSemArt.map(p => `<div class="followup-item urgent mb-2">
               <div style="flex:1">
-                <div class="font-bold text-sm">📜 ${Utils.escHtml(p.titulo)}</div>
+                <div class="font-bold text-sm">${Utils.escHtml(p.titulo)}</div>
                 <div class="text-xs">${Utils.escHtml(Utils.getClientName(p.clienteId))}</div>
               </div>
               <span class="badge badge-yellow">Sem ART</span>
@@ -877,7 +877,7 @@ const App = (() => {
               const badge = venceu
                 ? '<span class="badge badge-red">Vencido há ' + Math.abs(dias) + 'd</span>'
                 : '<span class="badge badge-yellow">' + (dias === 0 ? 'Hoje' : dias + 'd') + '</span>';
-              return '<div class="followup-item urgent mb-2"><div style="flex:1"><div class="font-bold text-sm">📋 ' + Utils.escHtml(c.objeto||c.numero||'—') + '</div><div class="text-xs">' + Utils.escHtml(Utils.getClientName(c.clienteId)) + ' · ' + (venceu ? 'Venceu' : 'Vence') + ': ' + Utils.formatDate(c.dataFim) + '</div></div>' + badge + '<button class="btn btn-xs btn-secondary" onclick="App.navigate(\'contratos\');Modal.close()">Ver</button>' + _notifActions('contrato_'+c.id) + '</div>';
+              return '<div class="followup-item urgent mb-2"><div style="flex:1"><div class="font-bold text-sm">' + Utils.escHtml(c.objeto||c.numero||'—') + '</div><div class="text-xs">' + Utils.escHtml(Utils.getClientName(c.clienteId)) + ' · ' + (venceu ? 'Venceu' : 'Vence') + ': ' + Utils.formatDate(c.dataFim) + '</div></div>' + badge + '<button class="btn btn-xs btn-secondary" onclick="App.navigate(\'contratos\');Modal.close()">Ver</button>' + _notifActions('contrato_'+c.id) + '</div>';
             }).join('');
         })()}
 
@@ -887,7 +887,7 @@ const App = (() => {
             const dias = Utils.daysUntil(c.vencimento);
             const venceu = dias < 0;
             return `<div class="followup-item urgent mb-2">
-              <div style="flex:1"><div class="font-bold text-sm">💸 ${Utils.escHtml(c.fornecedor||'—')}</div>
+              <div style="flex:1"><div class="font-bold text-sm">${Utils.escHtml(c.fornecedor||'—')}</div>
               <div class="text-xs">${Utils.escHtml(c.categoria||'')} · ${venceu ? 'Venceu' : 'Vence'}: ${Utils.formatDate(c.vencimento)}</div></div>
               <span class="badge ${venceu?'badge-red':'badge-yellow'}">${venceu ? 'Vencida há '+Math.abs(dias)+'d' : (dias===0?'Hoje':dias+'d')}</span>
               <span class="font-bold">${Utils.formatCurrency(c.valor)}</span>
@@ -901,7 +901,7 @@ const App = (() => {
           ${marketingProximos.map(m => {
             const dias = Utils.daysUntil(m.dataPublicacao);
             return `<div class="followup-item urgent mb-2">
-              <div style="flex:1"><div class="font-bold text-sm">📢 ${Utils.escHtml(Utils.truncate(m.titulo||'',50))}</div>
+              <div style="flex:1"><div class="font-bold text-sm">${Utils.escHtml(Utils.truncate(m.titulo||'',50))}</div>
               <div class="text-xs">${Utils.escHtml(m.canal||'')} · Publica: ${Utils.formatDate(m.dataPublicacao)}</div></div>
               <span class="badge badge-blue">${dias===0?'Hoje':`em ${dias}d`}</span>
               ${_notifActions('mkt_'+m.id)}
@@ -915,7 +915,7 @@ const App = (() => {
             const dias = Utils.daysUntil(e.proximaInspecao);
             const venceu = dias < 0;
             return `<div class="followup-item urgent mb-2">
-              <div style="flex:1"><div class="font-bold text-sm">⚙️ ${Utils.escHtml(e.tag || e.descricao || '—')} · ${Utils.escHtml(e.norma || '')}</div>
+              <div style="flex:1"><div class="font-bold text-sm">${Utils.escHtml(e.tag || e.descricao || '—')} · ${Utils.escHtml(e.norma || '')}</div>
               <div class="text-xs">${Utils.escHtml(Utils.getClientName(e.clienteId))} · ${venceu ? 'Venceu' : 'Vence'}: ${Utils.formatDate(e.proximaInspecao)}</div></div>
               <span class="badge ${venceu ? 'badge-red' : 'badge-yellow'}">${venceu ? 'Vencida há ' + Math.abs(dias) + 'd' : (dias === 0 ? 'Hoje' : dias + 'd')}</span>
               <button class="btn btn-xs btn-secondary" onclick="App.navigate('equipamentos');Modal.close()">Ver</button>
@@ -927,7 +927,7 @@ const App = (() => {
         ${followups.length === 0 && atrasadas.length === 0 && parcelasVencidas.length === 0 && licitacoes.length === 0 &&
           projetosAtrasados.length === 0 && projSemArt.length === 0 && contratosVencendoLista.length === 0 &&
           contasPagarVencendo.length === 0 && marketingProximos.length === 0 && inspecoesVencendo.length === 0 ?
-          '<div class="empty-state"><div class="empty-icon">✅</div><div class="empty-title">Tudo em dia!</div><div class="empty-sub">Nenhuma pendência no momento.</div></div>' : ''}
+          '<div class="empty-state"><div class="empty-title">Tudo em dia!</div><div class="empty-sub">Nenhuma pendência no momento.</div></div>' : ''}
       `,
     });
   }
@@ -986,7 +986,7 @@ const App = (() => {
     ).slice(0, 4);
     if (clientes.length) {
       groups.push({
-        icon: '🏢', category: 'Clientes', items: clientes.map(c => ({
+        icon: '', category: 'Clientes', items: clientes.map(c => ({
           title: c.nome,
           sub: (c.segmento || '') + (c.cidade ? ' · ' + c.cidade : ''),
           action: () => { try { App.navigate('clientes'); setTimeout(() => Clientes.view(c.id), 300); } catch(e) { App.navigate('clientes'); } }
@@ -1002,7 +1002,7 @@ const App = (() => {
     ).slice(0, 4);
     if (leads.length) {
       groups.push({
-        icon: '💼', category: 'Leads', items: leads.map(l => ({
+        icon: '', category: 'Leads', items: leads.map(l => ({
           title: l.titulo,
           sub: Utils.getClientName(l.clienteId),
           action: () => { try { App.navigate('pipeline'); setTimeout(() => Pipeline.viewLead(l.id), 300); } catch(e) { App.navigate('pipeline'); } }
@@ -1018,7 +1018,7 @@ const App = (() => {
     ).slice(0, 3);
     if (projetos.length) {
       groups.push({
-        icon: '📋', category: 'Projetos', items: projetos.map(p => ({
+        icon: '', category: 'Projetos', items: projetos.map(p => ({
           title: p.titulo,
           sub: Utils.getClientName(p.clienteId) + (p.prazo ? ' · ' + Utils.formatDate(p.prazo) : ''),
           action: () => { try { App.navigate('projetos'); setTimeout(() => Projetos.view(p.id), 300); } catch(e) { App.navigate('projetos'); } }
@@ -1034,7 +1034,7 @@ const App = (() => {
     ).slice(0, 3);
     if (propostas.length) {
       groups.push({
-        icon: '📄', category: 'Propostas', items: propostas.map(p => ({
+        icon: '', category: 'Propostas', items: propostas.map(p => ({
           title: (p.numero ? p.numero + ' · ' : '') + p.titulo,
           sub: Utils.getClientName(p.clienteId),
           action: () => { try { App.navigate('propostas'); setTimeout(() => Propostas.view(p.id), 300); } catch(e) { App.navigate('propostas'); } }
@@ -1050,7 +1050,7 @@ const App = (() => {
     ).slice(0, 2);
     if (contratos.length) {
       groups.push({
-        icon: '📝', category: 'Contratos', items: contratos.map(ct => ({
+        icon: '', category: 'Contratos', items: contratos.map(ct => ({
           title: (ct.numero ? ct.numero + ' · ' : '') + (ct.titulo || ''),
           sub: Utils.getClientName(ct.clienteId),
           action: () => { try { App.navigate('contratos'); setTimeout(() => Contratos.view(ct.id), 300); } catch(e) { App.navigate('contratos'); } }
@@ -1066,7 +1066,7 @@ const App = (() => {
     ).slice(0, 2);
     if (licitacoes.length) {
       groups.push({
-        icon: '🏛', category: 'Licitações', items: licitacoes.map(l => ({
+        icon: '', category: 'Licitações', items: licitacoes.map(l => ({
           title: (l.numero ? l.numero + ' · ' : '') + (l.orgao || ''),
           sub: l.objeto ? Utils.truncate(l.objeto, 60) : '',
           action: () => { try { App.navigate('licitacoes'); setTimeout(() => Licitacoes.view(l.id), 300); } catch(e) { App.navigate('licitacoes'); } }
@@ -1082,7 +1082,7 @@ const App = (() => {
     ).slice(0, 2);
     if (contatos.length) {
       groups.push({
-        icon: '👤', category: 'Contatos', items: contatos.map(c => ({
+        icon: '', category: 'Contatos', items: contatos.map(c => ({
           title: c.nome,
           sub: (c.cargo || '') + (c.empresa ? ' · ' + c.empresa : ''),
           action: () => { App.navigate('contatos'); }
@@ -1099,7 +1099,7 @@ const App = (() => {
     ).slice(0, 3);
     if (equipamentos.length) {
       groups.push({
-        icon: '⚙️', category: 'Equipamentos', items: equipamentos.map(e => ({
+        icon: '', category: 'Equipamentos', items: equipamentos.map(e => ({
           title: (e.tag || '') + (e.descricao ? ' · ' + e.descricao : ''),
           sub: Utils.getClientName(e.clienteId) + (e.numeroSerie ? ' · s/n ' + e.numeroSerie : '') + (e.proximaInspecao ? ' · próx. ' + Utils.formatDate(e.proximaInspecao) : ''),
           action: () => { App.navigate('equipamentos'); setTimeout(() => Equipamentos.openForm(e.id), 300); }
@@ -1112,7 +1112,7 @@ const App = (() => {
     ).slice(0, 2);
     if (visitas.length) {
       groups.push({
-        icon: '🏭', category: 'Visitas Técnicas', items: visitas.map(v => ({
+        icon: '', category: 'Visitas Técnicas', items: visitas.map(v => ({
           title: (v.numero ? v.numero + ' · ' : '') + (v.objetivo || ''),
           sub: Utils.getClientName(v.clienteId) + (v.data ? ' · ' + Utils.formatDate(v.data) : ''),
           action: () => { App.navigate('visitas'); setTimeout(() => Visitas.view(v.id), 300); }
@@ -1130,7 +1130,7 @@ const App = (() => {
     ).slice(0, 3);
     if (anexos.length) {
       groups.push({
-        icon: '📎', category: 'Arquivos', items: anexos.map(a => ({
+        icon: '', category: 'Arquivos', items: anexos.map(a => ({
           title: a.nome || '(sem nome)',
           sub: Anexos.ondeEsta(a) + (a.validade ? ' · validade ' + Utils.formatDate(a.validade) : ''),
           action: () => { try { Anexos.abrir(a.entidade, a.registroId, ''); } catch (e) { App.navigate('documentos'); } }
@@ -1145,7 +1145,7 @@ const App = (() => {
     ).slice(0, 2);
     if (recebiveis.length) {
       groups.push({
-        icon: '💰', category: 'Recebíveis', items: recebiveis.map(r => ({
+        icon: '', category: 'Recebíveis', items: recebiveis.map(r => ({
           title: r.descricao || '(sem descrição)',
           sub: Utils.getClientName(r.clienteId),
           action: () => { App.navigate('financeiro'); }
@@ -1228,9 +1228,9 @@ const App = (() => {
     localStorage.setItem('crm_theme', dark ? 'dark' : 'light');
     localStorage.removeItem('crm_dark');
     const btn = document.getElementById('darkToggle');
-    if (btn) btn.textContent = dark ? '☀️' : '🌙';
+    if (btn) btn.textContent = '';
     const icon = document.getElementById('darkModeIcon');
-    if (icon) icon.textContent = dark ? '☀️' : '🌙';
+    if (icon) icon.textContent = '';
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', dark ? '#071120' : '#0B1B33');
   }
@@ -1251,7 +1251,7 @@ const App = (() => {
     const hoje = Utils.todayStr();
 
     Modal.open({
-      title: '⚡ Captura Rápida',
+      title: 'Captura Rápida',
       body: `
         ${typeof Captura !== 'undefined' ? Captura.campoHtml() : ''}
         <div style="display:flex;align-items:center;gap:8px;margin:14px 0 12px">
@@ -1261,10 +1261,10 @@ const App = (() => {
         </div>
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px">
           ${[
-            { id:'qc-lead',   icon:'💼', label:'Lead',       color:'#1a56db' },
-            { id:'qc-atv',    icon:'📋', label:'Atividade',  color:'#10b981' },
-            { id:'qc-nota',   icon:'📝', label:'Nota',       color:'#8b5cf6' },
-            { id:'qc-conta',  icon:'💸', label:'Conta a Pagar', color:'#ef4444' },
+            { id:'qc-lead',   icon:'', label:'Lead',       color:'#1a56db' },
+            { id:'qc-atv',    icon:'', label:'Atividade',  color:'#10b981' },
+            { id:'qc-nota',   icon:'', label:'Nota',       color:'#8b5cf6' },
+            { id:'qc-conta',  icon:'', label:'Conta a Pagar', color:'#ef4444' },
           ].map(t => `
             <div class="qc-tipo ${t.id === 'qc-lead' ? 'active' : ''}" data-tipo="${t.id}"
               style="cursor:pointer;text-align:center;padding:12px 8px;border-radius:var(--radius);border:2px solid ${t.id==='qc-lead'?t.color:'var(--border)'};background:${t.id==='qc-lead'?t.color+'15':'var(--bg)'};transition:all .15s"
@@ -1275,7 +1275,7 @@ const App = (() => {
         </div>
         <div id="qcFormArea"></div>
       `,
-      saveLabel: '⚡ Salvar rápido',
+      saveLabel: 'Salvar rápido',
       saveCb: () => _saveQuickCapture(),
     });
     setTimeout(() => {

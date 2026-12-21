@@ -357,7 +357,7 @@ const Capacidade = (() => {
 
     document.getElementById('pageContent').innerHTML = `
       <div class="page-header">
-        <h2 class="page-title">⏱ Capacidade</h2>
+        <h2 class="page-title">Capacidade</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           ${[3, 6, 12].map(n => `<button class="btn btn-sm ${_horizonte === n ? 'btn-primary' : 'btn-secondary'}" onclick="Capacidade.setHorizonte(${n})">${n} meses</button>`).join('')}
         </div>

@@ -26,12 +26,12 @@ const ClienteFicha = (() => {
   let _aba = 'servicos';
 
   const ABAS = [
-    { id: 'servicos',       label: 'Serviços',       icon: '🏗' },
-    { id: 'financeiro',     label: 'Financeiro',     icon: '💰' },
-    { id: 'recorrencia',    label: 'Recorrência',    icon: '🔁' },
-    { id: 'oportunidades',  label: 'Oportunidades',  icon: '💡' },
-    { id: 'relacionamento', label: 'Relacionamento', icon: '🤝' },
-    { id: 'arquivos',       label: 'Arquivos',       icon: '📎' },
+    { id: 'servicos',       label: 'Serviços',       icon: '' },
+    { id: 'financeiro',     label: 'Financeiro',     icon: '' },
+    { id: 'recorrencia',    label: 'Recorrência',    icon: '' },
+    { id: 'oportunidades',  label: 'Oportunidades',  icon: '' },
+    { id: 'relacionamento', label: 'Relacionamento', icon: '' },
+    { id: 'arquivos',       label: 'Arquivos',       icon: '' },
   ];
 
   /* Origem sem custo de midia: trazer esse cliente nao consumiu anuncio.
@@ -40,10 +40,10 @@ const ClienteFicha = (() => {
   const ORIGENS_SEM_MIDIA = ['Recorrência', 'Indicação', 'Parceria'];
 
   const ICONE_ORIGEM = {
-    'Tráfego Pago': '🎯', 'Indicação': '🤝', 'Recorrência': '🔁',
-    'Prospecção Ativa': '📞', 'Site / SEO': '🌐', 'LinkedIn': '💼',
-    'Evento / Feira': '📅', 'Parceria': '🔗', 'Licitação Pública': '🏛',
-    'Produto / Loja': '🏭', 'Outro': '❓',
+    'Tráfego Pago': '', 'Indicação': '', 'Recorrência': '',
+    'Prospecção Ativa': '', 'Site / SEO': '', 'LinkedIn': '',
+    'Evento / Feira': '', 'Parceria': '', 'Licitação Pública': '',
+    'Produto / Loja': '', 'Outro': '',
   };
 
   const VAZIO = '—';
@@ -469,7 +469,7 @@ const ClienteFicha = (() => {
     const logs = DB.getAuditLog
       ? DB.getAuditLog().filter(l => l.recordId === _id).slice(0, 30) : [];
     if (!logs.length) return '';
-    const icone = { create: '➕', update: '✏', delete: '🗑' };
+    const icone = { create: '', update: '', delete: '' };
     const rotulo = { create: 'Registro criado', update: 'Registro atualizado', delete: 'Registro removido' };
     return '<div class="card mt-4"><div class="card-header"><div class="font-bold">Alterações no cadastro</div>'
       + '<div class="text-sm text-muted">' + logs.length + '</div></div>'
@@ -480,7 +480,7 @@ const ClienteFicha = (() => {
             + String(String(l.timestamp).split('T')[1] || '').substring(0, 5)
           : VAZIO;
         return '<div class="tl-item"><span class="tl-data">' + hora + '</span>'
-          + '<span class="tl-txt">' + (icone[l.action] || '📌') + ' '
+          + '<span class="tl-txt">' + (icone[l.action] || '') + ' '
           + Utils.escHtml(rotulo[l.action] || l.action || '') + '</span>'
           + '<span class="text-xs text-muted">' + Utils.escHtml(l.user || 'Sistema') + '</span></div>';
       }).join('')
@@ -511,9 +511,9 @@ const ClienteFicha = (() => {
     ].filter(Boolean).join(' · ');
 
     const contato = [
-      c.telefone ? '📞 ' + Utils.escHtml(c.telefone) : '',
-      c.email ? '✉ ' + Utils.escHtml(c.email) : '',
-      c.engResponsavel ? '👷 ' + Utils.escHtml(c.engResponsavel) : '',
+      c.telefone ? '' + Utils.escHtml(c.telefone) : '',
+      c.email ? '' + Utils.escHtml(c.email) : '',
+      c.engResponsavel ? '' + Utils.escHtml(c.engResponsavel) : '',
     ].filter(Boolean).join(' · ');
 
     return '<div class="ficha-topo">'
@@ -533,11 +533,11 @@ const ClienteFicha = (() => {
       + '<div class="sec-actions ficha-acoes">'
         + '<button class="btn btn-primary btn-sm" onclick="ClienteFicha.novoServico()">+ Novo serviço</button>'
         + (typeof Dossie !== 'undefined'
-            ? '<button class="btn btn-secondary btn-sm" title="Tudo deste cliente numa folha, pronta para levar na reunião" onclick="Dossie.abrir(\'' + Utils.escJs(_id) + '\')">📄 Dossiê</button>' : '')
-        + '<button class="btn btn-secondary btn-sm" onclick="ClienteFicha.editar()">✏ Editar cadastro</button>'
-        + '<button class="btn btn-secondary btn-sm" onclick="ClienteFicha.definirAquisicao()">🎯 Aquisição</button>'
+            ? '<button class="btn btn-secondary btn-sm" title="Tudo deste cliente numa folha, pronta para levar na reunião" onclick="Dossie.abrir(\'' + Utils.escJs(_id) + '\')">Dossiê</button>' : '')
+        + '<button class="btn btn-secondary btn-sm" onclick="ClienteFicha.editar()">Editar cadastro</button>'
+        + '<button class="btn btn-secondary btn-sm" onclick="ClienteFicha.definirAquisicao()">Aquisição</button>'
         + (typeof Clientes !== 'undefined' && Clientes.gerarLinkPortal
-            ? '<button class="btn btn-secondary btn-sm" onclick="Clientes.gerarLinkPortal(\'' + Utils.escJs(_id) + '\')">🔗 Portal</button>' : '')
+            ? '<button class="btn btn-secondary btn-sm" onclick="Clientes.gerarLinkPortal(\'' + Utils.escJs(_id) + '\')">Portal</button>' : '')
       + '</div>'
       + '</div>';
   }
@@ -662,7 +662,7 @@ const ClienteFicha = (() => {
   function _abaServicos(c, m) {
     if (!m.servicos.length) {
       return '<div class="card"><div class="empty-state">'
-        + '<div class="empty-icon">🏗</div>'
+        + '<div class="empty-icon"></div>'
         + '<div class="empty-title">Nenhum serviço lançado para este cliente</div>'
         + '<div class="empty-sub">Cada serviço prestado vira um lançamento com valor, custo, '
         + 'pagamentos e margem próprios. É a partir deles que a ficha calcula tudo.</div>'
@@ -709,17 +709,17 @@ const ClienteFicha = (() => {
         + '<td><div class="tbl-actions">'
           + '<button class="btn btn-xs btn-secondary" onclick="Projetos.view(\'' + Utils.escJs(p.id) + '\')">Abrir</button>'
           + '<button class="btn btn-xs btn-secondary" title="Financeiro e pagamentos deste serviço" '
-          + 'onclick="Projetos.view(\'' + Utils.escJs(p.id) + '\',\'financeiro\')">💰</button>'
+          + 'onclick="Projetos.view(\'' + Utils.escJs(p.id) + '\',\'financeiro\')"></button>'
         + '</div></td>'
         + '</tr>';
     }).join('');
 
     const aviso = !m.temCusto
-      ? '<div class="ficha-aviso">⚠ Nenhum serviço tem custo ou horas lançados. '
+      ? '<div class="ficha-aviso">Nenhum serviço tem custo ou horas lançados. '
         + 'Sem isso a margem do cliente não existe: a conta mostraria 100% de lucro em tudo. '
-        + 'O custo entra no financeiro de cada serviço, no botão 💰 da linha.</div>'
+        + 'O custo entra no financeiro de cada serviço, no botão da linha.</div>'
       : (m.comCusto < m.servicos.length
-        ? '<div class="ficha-aviso">⚠ ' + m.comCusto + ' de ' + m.servicos.length
+        ? '<div class="ficha-aviso">' + m.comCusto + ' de ' + m.servicos.length
           + ' serviços têm custo lançado. A margem acima é parcial.</div>'
         : '');
 
@@ -805,7 +805,7 @@ const ClienteFicha = (() => {
 
     const blocoEq = !eqs.length
       ? '<div class="card"><div class="empty-state">'
-        + '<div class="empty-icon">⚙️</div>'
+        + '<div class="empty-icon"></div>'
         + '<div class="empty-title">Sem parque cadastrado</div>'
         + '<div class="empty-sub">A renovação automática parte do equipamento: sessenta dias antes '
         + 'da próxima inspeção a oportunidade entra no funil sozinha. Sem equipamento cadastrado '
@@ -830,8 +830,8 @@ const ClienteFicha = (() => {
             + '<td class="text-sm">' + (prox ? Utils.formatDate(prox) : VAZIO) + '</td>'
             + '<td><span class="badge ' + info.badge + '">' + Utils.escHtml(info.label) + '</span></td>'
             + '<td><div class="tbl-actions">'
-              + (temEq ? '<button class="btn btn-xs btn-secondary" onclick="Equipamentos.openForm(\'' + Utils.escJs(e.id) + '\')">✏</button>' : '')
-              + (temEq ? '<button class="btn btn-xs btn-secondary" title="Gerar oportunidade de renovação no funil" onclick="Equipamentos.gerarOportunidade(\'' + Utils.escJs(e.id) + '\')">🎯</button>' : '')
+              + (temEq ? '<button class="btn btn-xs btn-secondary" onclick="Equipamentos.openForm(\'' + Utils.escJs(e.id) + '\')"></button>' : '')
+              + (temEq ? '<button class="btn btn-xs btn-secondary" title="Gerar oportunidade de renovação no funil" onclick="Equipamentos.gerarOportunidade(\'' + Utils.escJs(e.id) + '\')"></button>' : '')
             + '</div></td>'
             + '</tr>';
         }).join('')
@@ -852,7 +852,7 @@ const ClienteFicha = (() => {
             + '<td class="font-bold text-sm">' + Utils.formatCurrency(ct.valor) + '</td>'
             + '<td class="text-xs text-muted">' + (ct.dataInicio ? Utils.formatDate(ct.dataInicio) : VAZIO) + '</td>'
             + '<td class="text-xs text-muted">' + (ct.dataFim ? Utils.formatDate(ct.dataFim) : VAZIO) + '</td>'
-            + '<td class="text-xs">' + (ct.renovacaoAutomatica ? '🔁 automática' : 'manual') + '</td>'
+            + '<td class="text-xs">' + (ct.renovacaoAutomatica ? 'automática' : 'manual') + '</td>'
             + '<td class="text-xs">' + Utils.escHtml(ct.status || VAZIO) + '</td>'
             + '</tr>').join('')
           + '</tbody></table></div>')
@@ -947,7 +947,7 @@ const ClienteFicha = (() => {
             + '<td class="text-sm">' + Utils.escHtml(ct.telefone || VAZIO) + '</td>'
             + '<td class="text-sm">' + Utils.escHtml(ct.email || VAZIO) + '</td>'
             + '<td>' + (ct.decisor ? '<span class="badge badge-blue">decisor</span>' : '') + '</td>'
-            + '<td>' + (temContatos ? '<button class="btn btn-xs btn-secondary" onclick="Contatos.openForm(\'' + Utils.escJs(ct.id) + '\')">✏</button>' : '') + '</td>'
+            + '<td>' + (temContatos ? '<button class="btn btn-xs btn-secondary" onclick="Contatos.openForm(\'' + Utils.escJs(ct.id) + '\')"></button>' : '') + '</td>'
             + '</tr>').join('')
           + '</tbody></table></div>')
       + '</div>';
@@ -1044,7 +1044,7 @@ const ClienteFicha = (() => {
     const origens = Object.keys(ICONE_ORIGEM);
 
     Modal.open({
-      title: '🎯 Aquisição de ' + (c.nome || 'cliente'),
+      title: 'Aquisição de ' + (c.nome || 'cliente'),
       size: 'modal-lg',
       saveLabel: 'Salvar',
       body: '<div class="text-sm text-muted" style="margin-bottom:14px">'
@@ -1069,7 +1069,7 @@ const ClienteFicha = (() => {
         + 'pela campanha de origem.</div></div>'
         + '<div class="ficha-aviso" style="margin:0">'
         + (k.valor === null
-            ? '⚠ Hoje o custo de aquisição não pode ser calculado: ' + Utils.escHtml(k.motivo || '') + '.'
+            ? 'Hoje o custo de aquisição não pode ser calculado: ' + Utils.escHtml(k.motivo || '') + '.'
             : 'Hoje o sistema usa ' + (k.semMidia ? 'custo de mídia zero' : Utils.formatCurrency(k.valor))
               + ', base: ' + Utils.escHtml(k.base || '') + '.')
         + '</div>',

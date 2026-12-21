@@ -267,7 +267,7 @@ const Faxina = (() => {
     setTimeout(() => {
       const r = resumo();
       if (!r.alta) return;
-      Toast.show(`🧹 A faxina encontrou ${r.alta} ponto(s) que atrapalham o número do mês. `
+      Toast.show(`A faxina encontrou ${r.alta} ponto(s) que atrapalham o número do mês. `
         + 'Abra Configurações › Faxina do sistema para ver.', 'warning', 8000);
     }, 2600);
   }
@@ -313,14 +313,14 @@ const Faxina = (() => {
       <div class="sec-header">
         <h2 class="sec-title">Faxina do sistema</h2>
         <div class="sec-actions">
-          <button class="btn btn-secondary" onclick="Faxina.render()">🔄 Varrer de novo</button>
-          ${r.corrigiveis ? `<button class="btn btn-primary" onclick="Faxina.corrigirTudoSeguro()">🧹 Arrumar o que dá (${r.corrigiveis})</button>` : ''}
+          <button class="btn btn-secondary" onclick="Faxina.render()">Varrer de novo</button>
+          ${r.corrigiveis ? `<button class="btn btn-primary" onclick="Faxina.corrigirTudoSeguro()">Arrumar o que dá (${r.corrigiveis})</button>` : ''}
         </div>
       </div>
 
       ${!achados.length ? `
         <div class="card"><div class="empty-state">
-          <div class="empty-icon">✨</div>
+          <div class="empty-icon"></div>
           <div class="empty-title">Nada sujo por aqui</div>
           <div class="empty-sub">Nenhum vínculo quebrado, nenhuma proposta vencida contando como aberta, nenhum negócio ganho sem serviço. A varredura olha nove pontos e todos passaram.</div>
         </div></div>` : `

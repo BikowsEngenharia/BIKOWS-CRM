@@ -163,7 +163,7 @@ const Trilho = (() => {
 
   /* ---------- a faixa ---------- */
 
-  const _ICONE = { feito: '✓', falta: '!', andamento: '•', opcional: '–' };
+  const _ICONE = { feito: '', falta: '!', andamento: '•', opcional: '–' };
 
   function faixa(projetoId, opcoes = {}) {
     const E = etapas(projetoId);

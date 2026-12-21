@@ -27,6 +27,7 @@ const App = (() => {
     plano:      { title: 'Plano de Negócios', mod: 'Plano',     addLabel: '+ Nova Ação' },
     marketing:  { title: 'Marketing',       mod: 'Marketing',   addLabel: '+ Novo Conteúdo' },
     trafego:    { title: 'Tráfego Pago',    mod: 'Trafego',     addLabel: '+ Nova Campanha' },
+    timesheet:  { title: 'Timesheet',        mod: 'Timesheet',   addLabel: '+ Novo Apontamento' },
     config:     { title: 'Configurações',   module: Config,      addLabel: null },
     prospeccao: { title: 'Prospecção',      mod: 'Prospeccao',  addLabel: null },
     validades:  { title: 'Validades e renovações', module: Validades, addLabel: null },
@@ -78,6 +79,7 @@ const App = (() => {
         { page: 'equipamentos', label: 'Equipamentos' },
         { page: 'validades',    label: 'Validades' },
         { page: 'visitas',      label: 'Visitas' },
+        { page: 'timesheet',   label: 'Timesheet' },
       ],
     },
     compromissos: {

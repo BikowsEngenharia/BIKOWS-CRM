@@ -34,6 +34,7 @@ const Carregador = (() => {
     Prospeccao: 'js/modules/prospeccao.js?v=20261203',
     Relatorios: 'js/modules/relatorios.js?v=20261203',
     Trafego:    'js/modules/trafego.js?v=20261203',
+    Timesheet:  'js/modules/timesheet.js?v=20261221',
   };
 
   const _emVoo = {};        // nome → Promise, para dois cliques não baixarem duas vezes

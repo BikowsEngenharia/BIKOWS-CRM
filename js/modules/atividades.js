@@ -123,7 +123,7 @@ const Atividades = (() => {
                       <span class="text-xs text-muted">${tipo.label}</span>
                     </div>
                   </td>
-                  <td><div class="font-bold" style="max-width:200px">${Utils.escHtml(a.titulo)}</div>${a.descricao ? `<div class="text-xs text-muted">${Utils.escHtml(Utils.truncate(a.descricao,60))}</div>` : ''}</td>
+                  <td><div class="font-bold" style="max-width:200px">${Utils.escHtml(a.titulo)}${a.recorrencia?` <span style="font-size:10px;background:#7c3aed20;color:#7c3aed;padding:1px 6px;border-radius:3px;font-weight:600">${{diaria:'Diária',semanal:'Semanal',quinzenal:'Quinzenal',mensal:'Mensal'}[a.recorrencia]||''}</span>`:''}</div>${a.descricao ? `<div class="text-xs text-muted">${Utils.escHtml(Utils.truncate(a.descricao,60))}</div>` : ''}</td>
                   <td class="text-sm">${Utils.escHtml(client)}</td>
                   <td class="text-sm">
                     ${a.diaInteiro
@@ -374,9 +374,33 @@ const Atividades = (() => {
     App.updateNotifBadge();
   }
 
+  function _proximaData(dataStr, recorrencia) {
+    const d = new Date(dataStr + 'T00:00:00');
+    if (recorrencia === 'diaria')    d.setDate(d.getDate() + 1);
+    else if (recorrencia === 'semanal')   d.setDate(d.getDate() + 7);
+    else if (recorrencia === 'quinzenal') d.setDate(d.getDate() + 14);
+    else if (recorrencia === 'mensal')    d.setMonth(d.getMonth() + 1);
+    else return null;
+    return d.toISOString().substring(0, 10);
+  }
+
   function concluir(id) {
+    const a = DB.get('atividades', id);
     DB.update('atividades', id, { status: 'concluida' });
-    Toast.success('Atividade concluída!');
+    if (a?.recorrencia) {
+      const novaData = _proximaData(a.data || Utils.todayStr(), a.recorrencia);
+      if (novaData) {
+        const clone = { ...a, id: undefined, status: 'pendente', data: novaData };
+        if (a.dataFim && a.diaInteiro) clone.dataFim = _proximaData(a.dataFim, a.recorrencia);
+        delete clone.id; delete clone.created_at; delete clone.updated_at;
+        DB.create('atividades', clone);
+        Toast.success('Concluída! Próxima gerada para ' + Utils.formatDate(novaData));
+      } else {
+        Toast.success('Atividade concluída!');
+      }
+    } else {
+      Toast.success('Atividade concluída!');
+    }
     render();
     App.updateNotifBadge();
   }

@@ -81,9 +81,9 @@ const Plano = (() => {
       <div class="card mb-4" style="background:linear-gradient(135deg,#0B1B33 0%,#1D4F8C 100%);border:none">
         <div class="card-body" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
           <div>
-            <div style="color:#8FA0B5;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px">Plano 90 Dias · ago–nov/2026</div>
+            <div style="color:#8FA0B5;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px">Plano Operacional 2027</div>
             <div style="color:#fff;font-size:26px;font-weight:800;line-height:1.1;margin-top:4px">${feitas} de ${total} ações concluídas</div>
-            <div style="color:#8FA0B5;font-size:12.5px;margin-top:4px">Execução do Plano de Negócios 2026–2029 v3.0</div>
+            <div style="color:#8FA0B5;font-size:12.5px;margin-top:4px">Plano de Negócios Bikows 2026–2029 v4.0</div>
           </div>
           <div style="text-align:right">
             <div style="color:#fff;font-size:32px;font-weight:800">${pct}%</div>
@@ -259,7 +259,7 @@ const Plano = (() => {
             ${_plano().margemTexto || '<span class="text-muted">Texto não configurado.</span>'}
           </div>
           <div class="text-xs text-muted" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
-            Documento completo: Plano de Negócios v3.0 (Word), Manual de Execução Setorial, apresentação e dashboard navegável,
+            Documento completo: Plano de Negócios v4.0 (Word), Manual de Execução Setorial, apresentação e dashboard navegável,
             em <code style="font-size:11px">01 - Plano de Negocios</code>.
           </div>
         </div>
@@ -277,7 +277,7 @@ const Plano = (() => {
         <div class="empty-state">
           <div class="empty-icon"></div>
           <div class="empty-title">Plano 90 Dias ainda não carregado</div>
-          <div class="empty-sub">Carregue as 20 ações das 3 fases do Plano de Negócios 2026–2029 v3.0 e acompanhe a execução aqui.</div>
+          <div class="empty-sub">Carregue as ações do Plano de Negócios 2026–2029 v4.0 e acompanhe a execução aqui.</div>
           <button class="btn btn-primary mt-4" onclick="Plano.carregarPlano90()">Carregar Plano 90 Dias</button>
         </div>
       </div></div>`;
@@ -467,7 +467,7 @@ const Plano = (() => {
   }
 
   /* ====================================================
-     CARGA INICIAL — 20 ações do Plano 90 Dias v3.0
+     CARGA INICIAL — ações do Plano de Negócios v4.0
      ==================================================== */
   function carregarPlano90() {
     if (DB.getAll('plano_acoes').length > 0) {

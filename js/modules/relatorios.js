@@ -816,7 +816,7 @@ const Relatorios = (() => {
     }
 
     if (rows.length <= 1) {
-      alert('Nenhum dado para exportar nesta aba.');
+      Toast.error('Nenhum dado para exportar nesta aba.');
       return;
     }
 

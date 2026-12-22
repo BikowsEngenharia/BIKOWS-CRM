@@ -654,7 +654,7 @@ const Config = (() => {
     const file = event.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = e => {
+    reader.onload = async e => {
       try {
         const backup = JSON.parse(e.target.result);
 
@@ -677,7 +677,7 @@ const Config = (() => {
           .filter(Array.isArray)
           .reduce((s, arr) => s + arr.length, 0);
 
-        if (!confirm(`Restaurar backup de ${dataLabel}?\n\n${totalRegistros} registros serão importados (MERGE).\n\nObs: itens com IDs iguais aos do backup serão sobrescritos no Supabase. Itens novos adicionados após o backup serão mantidos. Para substituição total, use "Limpar Todos os Dados" antes.\n\nDeseja continuar?`)) {
+        if (!(await Utils.confirmDelete(`Restaurar backup de ${dataLabel}?\n\n${totalRegistros} registros serão importados (MERGE).\n\nObs: itens com IDs iguais aos do backup serão sobrescritos no Supabase. Itens novos adicionados após o backup serão mantidos. Para substituição total, use "Limpar Todos os Dados" antes.\n\nDeseja continuar?`))) {
           event.target.value = '';
           return;
         }
@@ -762,8 +762,8 @@ const Config = (() => {
     if (el) el.innerHTML = _renderAuditLog(val);
   }
 
-  function clearAudit() {
-    if (!confirm('Limpar todo o log de auditoria?')) return;
+  async function clearAudit() {
+    if (!(await Utils.confirmDelete('Limpar todo o log de auditoria?'))) return;
     DB.clearAuditLog();
     const el = document.getElementById('auditLogContainer');
     if (el) el.innerHTML = _renderAuditLog('');

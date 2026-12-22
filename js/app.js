@@ -31,6 +31,7 @@ const App = (() => {
     config:     { title: 'Configurações',   module: Config,      addLabel: null },
     prospeccao: { title: 'Prospecção',      mod: 'Prospeccao',  addLabel: null },
     validades:  { title: 'Validades e renovações', module: Validades, addLabel: null },
+    documentos: { title: 'Documentos',       module: Documentos,  addLabel: '+ Novo Documento' },
     faxina:     { title: 'Faxina do sistema', module: Faxina,    addLabel: null },
     capacidade: { title: 'Capacidade',        mod: 'Capacidade', addLabel: null },
   };
@@ -79,6 +80,7 @@ const App = (() => {
         { page: 'equipamentos', label: 'Equipamentos' },
         { page: 'validades',    label: 'Validades' },
         { page: 'visitas',      label: 'Visitas' },
+        { page: 'documentos',  label: 'Documentos' },
         { page: 'timesheet',   label: 'Timesheet' },
       ],
     },
@@ -229,7 +231,7 @@ const App = (() => {
     marketing_ideias: 'marketing', marketing_kpis: 'marketing',
     trafego_campanhas: 'trafego', trafego_metas: 'trafego',
     visitas: 'visitas', equipamentos: 'equipamentos', catalogo_servicos: 'orcamento',
-    // anexos nao tem pagina propria: aparece dentro da ficha de cada registro
+    documentos: 'documentos',
   };
 
   function refreshIfNeeded(entity) {

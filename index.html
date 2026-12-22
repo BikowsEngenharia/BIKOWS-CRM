@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="img/simbolo-bikows.png">
   <link rel="apple-touch-icon" href="img/simbolo-bikows.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="css/styles.css?v=20261221b">
+  <link rel="stylesheet" href="css/styles.css?v=20261222a">
   <!-- Supabase JS SDK — versão fixada para evitar breaking changes -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"
     onerror="document.getElementById('loadingText').innerHTML='Erro ao carregar dependências.<br><button onclick=\'location.reload()\' style=\'margin-top:12px;padding:8px 20px;background:#2563eb;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:14px\'>Recarregar</button>'"></script>
@@ -23,38 +23,37 @@
 <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
 
 <!-- ===== TELA DE LOGIN ===== -->
-<div id="loginOverlay" style="display:none;position:fixed;inset:0;z-index:9998;background:linear-gradient(160deg,#0B1B33 0%,#163A68 55%,#1D4F8C 100%);align-items:center;justify-content:center;">
-  <div style="background:var(--surface,#fff);border:1px solid var(--border,#e2e8f0);border-radius:16px;padding:40px;width:100%;max-width:400px;box-shadow:0 8px 32px rgba(0,0,0,.12);">
-    <div style="text-align:center;margin-bottom:32px;">
-      <div style="margin-bottom:12px;"><img src="img/logo-bikows.png" alt="Bikows" style="height:90px;width:auto;"></div>
-      <h2 style="font-size:22px;font-weight:700;color:var(--text,#0f172a);margin:0 0 4px">Bikows CRM</h2>
-      <p style="color:var(--text-muted,#64748b);font-size:13px;margin:0">Acesse com seu e-mail e senha</p>
+<div id="loginOverlay" style="display:none;position:fixed;inset:0;z-index:9998;background:#0B1B33;align-items:center;justify-content:center;">
+  <div style="background:#fff;border:1px solid #d1d9e6;border-radius:6px;padding:32px;width:100%;max-width:360px;">
+    <div style="text-align:center;margin-bottom:24px;">
+      <div style="margin-bottom:10px;"><img src="img/logo-bikows.png" alt="Bikows" style="height:72px;width:auto;"></div>
+      <p style="color:#94a3b8;font-size:12px;margin:0;font-family:'IBM Plex Mono',monospace;letter-spacing:.3px;text-transform:uppercase">Sistema de Gestao</p>
     </div>
 
-    <div style="display:flex;flex-direction:column;gap:14px;">
+    <div style="display:flex;flex-direction:column;gap:12px;">
       <div>
-        <label style="display:block;font-size:12px;font-weight:600;color:var(--text,#0f172a);margin-bottom:6px;">E-mail</label>
+        <label style="display:block;font-size:11px;font-weight:500;color:#64748b;margin-bottom:4px;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.4px">E-mail</label>
         <input id="loginEmail" type="email" placeholder="seu@email.com.br"
-          style="width:100%;box-sizing:border-box;padding:10px 14px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:14px;background:var(--bg,#f8fafc);color:var(--text,#0f172a);"
+          style="width:100%;box-sizing:border-box;padding:7px 10px;border:1px solid #d1d9e6;border-radius:3px;font-size:13px;background:#f8fafc;color:#0f172a;"
           onkeydown="Auth.handleKeydown(event)">
       </div>
       <div>
-        <label style="display:block;font-size:12px;font-weight:600;color:var(--text,#0f172a);margin-bottom:6px;">Senha</label>
+        <label style="display:block;font-size:11px;font-weight:500;color:#64748b;margin-bottom:4px;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.4px">Senha</label>
         <input id="loginPassword" type="password" placeholder="••••••••"
-          style="width:100%;box-sizing:border-box;padding:10px 14px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:14px;background:var(--bg,#f8fafc);color:var(--text,#0f172a);"
+          style="width:100%;box-sizing:border-box;padding:7px 10px;border:1px solid #d1d9e6;border-radius:3px;font-size:13px;background:#f8fafc;color:#0f172a;"
           onkeydown="Auth.handleKeydown(event)">
       </div>
 
-      <div id="loginError" style="display:none;font-size:13px;color:var(--danger,#dc2626);padding:8px 12px;background:#fef2f2;border-radius:8px;border:1px solid #fecaca;"></div>
+      <div id="loginError" style="display:none;font-size:12px;color:#dc2626;padding:6px 10px;background:#fef2f2;border-radius:3px;border:1px solid #fecaca;"></div>
 
       <button id="loginBtn" onclick="Auth.login()"
-        style="width:100%;padding:12px;background:var(--primary,#2563eb);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;margin-top:4px;">
+        style="width:100%;padding:8px;background:#1D4F8C;color:#fff;border:none;border-radius:3px;font-size:13px;font-weight:500;cursor:pointer;margin-top:2px;">
         Entrar
       </button>
 
       <div style="text-align:center;">
         <button onclick="Auth.resetPassword()"
-          style="background:none;border:none;color:var(--primary,#2563eb);font-size:12px;cursor:pointer;text-decoration:underline;">
+          style="background:none;border:none;color:#1D4F8C;font-size:11px;cursor:pointer;">
           Esqueci minha senha
         </button>
       </div>

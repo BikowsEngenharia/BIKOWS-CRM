@@ -379,9 +379,9 @@ const Atividades = (() => {
     if (recorrencia === 'diaria')    d.setDate(d.getDate() + 1);
     else if (recorrencia === 'semanal')   d.setDate(d.getDate() + 7);
     else if (recorrencia === 'quinzenal') d.setDate(d.getDate() + 14);
-    else if (recorrencia === 'mensal')    d.setMonth(d.getMonth() + 1);
+    else if (recorrencia === 'mensal')    return Utils.addMonths(dataStr, 1);
     else return null;
-    return d.toISOString().substring(0, 10);
+    return Utils.localDateStr(d);
   }
 
   function concluir(id) {

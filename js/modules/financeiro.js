@@ -1729,7 +1729,7 @@ const Financeiro = (() => {
 
   /* ---- DISTRIBUIÇÃO DE LUCRO ---- */
   function buildLucros(){
-    const list=DB.getAll('distribuicoes_lucro').sort((a,b)=>(b.data_distribuicao||'').localeCompare(a.data_distribuicao||''));
+    const list=[...DB.getAll('distribuicoes_lucro')].sort((a,b)=>(b.data_distribuicao||'').localeCompare(a.data_distribuicao||''));
     const mesAtual=Utils.todayStr().substring(0,7);
     let resultadoAtual=null;
     if(typeof FinNucleo!=='undefined'){

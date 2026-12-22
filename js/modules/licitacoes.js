@@ -326,15 +326,16 @@ const Licitacoes = (() => {
   async function limparDescartadasPncp() {
     const descartadas = _pncpData.filter(l => (l.data?.kanban || 'nova') === 'descartada');
     if (!descartadas.length) { Toast.success('Nenhuma licitação descartada para excluir.'); return; }
-    if (!confirm(`Excluir permanentemente ${descartadas.length} licitação(ões) descartada(s) do monitor PNCP?\n\nEsta ação não pode ser desfeita.`)) return;
-    const ids = descartadas.map(l => l.id);
-    const { error } = await _supabase.from('crm_licitacoes').delete().in('id', ids);
-    if (error) { Toast.error('Erro ao excluir: ' + error.message); return; }
-    _pncpData = _pncpData.filter(l => !ids.includes(l.id));
-    Toast.success(`${descartadas.length} licitação(ões) descartada(s) removida(s) permanentemente.`);
-    _loadPncpBadge();
-    const el = document.getElementById('licTabContent');
-    if (el && _tab === 'pncp') el.innerHTML = renderPNCPTab();
+    Utils.confirmDelete(`Excluir permanentemente ${descartadas.length} licitação(ões) descartada(s) do monitor PNCP?\n\nEsta ação não pode ser desfeita.`, async () => {
+      const ids = descartadas.map(l => l.id);
+      const { error } = await _supabase.from('crm_licitacoes').delete().in('id', ids);
+      if (error) { Toast.error('Erro ao excluir: ' + error.message); return; }
+      _pncpData = _pncpData.filter(l => !ids.includes(l.id));
+      Toast.success(`${descartadas.length} licitação(ões) descartada(s) removida(s) permanentemente.`);
+      _loadPncpBadge();
+      const el = document.getElementById('licTabContent');
+      if (el && _tab === 'pncp') el.innerHTML = renderPNCPTab();
+    });
   }
 
   async function _loadPncpBadge() {
@@ -1502,10 +1503,11 @@ const Licitacoes = (() => {
   function limparEncerradas() {
     const encerradas = DB.getAll('licitacoes').filter(l => ['perdeu','deserta','cancelada','expirada'].includes(l.status));
     if (!encerradas.length) { Toast.success('Nenhuma licitação encerrada para excluir.'); return; }
-    if (!confirm(`Excluir permanentemente ${encerradas.length} licitação(ões) encerrada(s) (perdida, deserta ou cancelada)?\n\nEsta ação não pode ser desfeita.`)) return;
-    encerradas.forEach(l => DB.remove('licitacoes', l.id));
-    Toast.success(`${encerradas.length} licitação(ões) removida(s) permanentemente.`);
-    render();
+    Utils.confirmDelete(`Excluir permanentemente ${encerradas.length} licitação(ões) encerrada(s) (perdida, deserta ou cancelada)?\n\nEsta ação não pode ser desfeita.`, () => {
+      encerradas.forEach(l => DB.remove('licitacoes', l.id));
+      Toast.success(`${encerradas.length} licitação(ões) removida(s) permanentemente.`);
+      render();
+    });
   }
 
   return { togglePncpDescartadas,

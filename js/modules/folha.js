@@ -1388,10 +1388,11 @@ const Folha = (() => {
   function deleteSocio(id) {
     const s = DB.get('socios', id);
     if (!s) return;
-    if (!confirm(`Excluir o sócio "${s.nome}"? Esta ação não pode ser desfeita.`)) return;
-    DB.remove('socios', id);
-    Toast.success('Sócio removido.');
-    setTab('socios');
+    Utils.confirmDelete(`Excluir o sócio "${Utils.escHtml(s.nome)}"? Esta ação não pode ser desfeita.`, () => {
+      DB.remove('socios', id);
+      Toast.success('Sócio removido.');
+      setTab('socios');
+    });
   }
 
   function verHolerite(funcId, mes) {

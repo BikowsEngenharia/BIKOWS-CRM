@@ -598,10 +598,12 @@ const Trafego = (() => {
   }
 
   function deleteCampanha(id) {
-    if (!confirm('Excluir esta campanha? Esta ação não pode ser desfeita.')) return;
-    DB.remove('trafego_campanhas', id);
-    Toast.success('Campanha excluída.');
-    _renderCampanhas();
+    const c = DB.get('trafego_campanhas', id);
+    Utils.confirmDelete(c?.nome || 'esta campanha', () => {
+      DB.remove('trafego_campanhas', id);
+      Toast.success('Campanha excluída.');
+      _renderCampanhas();
+    });
   }
 
   /* ====================================================

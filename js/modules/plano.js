@@ -1,16 +1,17 @@
 /* ==========================================
    PLANO DE NEGÓCIOS — execução do plano estratégico
-   Resumo, ações do Plano 90 Dias, OKRs e saúde de caixa.
-   Fonte: Plano de Negócios Bikows 2026–2029 v4.0 (dezembro/2026)
+   Resumo, ações trimestrais 2027, OKRs e saúde de caixa.
+   Fonte: Plano Estratégico Bikows 2027 v4.0 (dezembro/2026)
    ========================================== */
 const Plano = (() => {
 
   let _tab = 'resumo'; // resumo | acoes | okrs | caixa
 
   const FASES = {
-    1: { label: 'Fase 1 · Dias 1–30',  sub: 'Estancar o risco',    per: 'ago–set/26', cor: '#C42B2B' },
-    2: { label: 'Fase 2 · Dias 31–60', sub: 'Construir os canais', per: 'out/26',     cor: '#1D4F8C' },
-    3: { label: 'Fase 3 · Dias 61–90', sub: 'Acelerar e medir',    per: 'nov/26',     cor: '#1E7A34' },
+    1: { label: 'Q1 · Jan–Mar',  sub: 'Base e ativacao',      per: 'jan–mar/27', cor: '#1D4F8C' },
+    2: { label: 'Q2 · Abr–Jun',  sub: 'Escalar canais',       per: 'abr–jun/27', cor: '#1E7A34' },
+    3: { label: 'Q3 · Jul–Set',  sub: 'Diversificar receita',  per: 'jul–set/27', cor: '#f59e0b' },
+    4: { label: 'Q4 · Out–Dez',  sub: 'Consolidar meta anual', per: 'out–dez/27', cor: '#C42B2B' },
   };
 
   const STATUS = {
@@ -72,7 +73,7 @@ const Plano = (() => {
         <h2 class="sec-title">Plano de Negócios</h2>
         <div class="sec-actions">
           ${total === 0
-            ? `<button class="btn btn-primary btn-sm" onclick="Plano.carregarPlano90()">Carregar Plano 90 Dias</button>`
+            ? `<button class="btn btn-primary btn-sm" onclick="Plano.carregarPlano2027()">Carregar Plano 2027</button>`
             : `<button class="btn btn-secondary btn-sm" onclick="Plano.novaAcao()">+ Nova Ação</button>`}
         </div>
       </div>
@@ -95,7 +96,7 @@ const Plano = (() => {
       </div>` : ''}
 
       <div class="tabs mb-4">
-        ${[['resumo','Resumo do Plano'],['acoes','Plano 90 Dias'],['okrs','OKRs set–dez/2026'],['caixa','Saúde de Caixa']]
+        ${[['resumo','Resumo do Plano'],['acoes','Plano Trimestral 2027'],['okrs','OKRs 2027'],['caixa','Saúde de Caixa']]
           .map(([id,lb]) => `<button class="tab-btn ${_tab===id?'active':''}" onclick="Plano.setTab('${id}')">${lb}</button>`).join('')}
       </div>
       <div id="planoContent"></div>`;
@@ -267,7 +268,7 @@ const Plano = (() => {
   }
 
   /* ====================================================
-     ABA: AÇÕES DO PLANO 90 DIAS
+     ABA: AÇÕES DO PLANO TRIMESTRAL 2027
      ==================================================== */
   function _renderAcoes() {
     const acoes = DB.getAll('plano_acoes');
@@ -276,9 +277,9 @@ const Plano = (() => {
       return `<div class="card"><div class="card-body">
         <div class="empty-state">
           <div class="empty-icon"></div>
-          <div class="empty-title">Plano 90 Dias ainda não carregado</div>
-          <div class="empty-sub">Carregue as ações do Plano de Negócios 2026–2029 v4.0 e acompanhe a execução aqui.</div>
-          <button class="btn btn-primary mt-4" onclick="Plano.carregarPlano90()">Carregar Plano 90 Dias</button>
+          <div class="empty-title">Plano 2027 ainda nao carregado</div>
+          <div class="empty-sub">Carregue as acoes do Plano Estrategico Bikows 2027 v4.0 e acompanhe a execucao aqui.</div>
+          <button class="btn btn-primary mt-4" onclick="Plano.carregarPlano2027()">Carregar Plano 2027</button>
         </div>
       </div></div>`;
     }
@@ -469,30 +470,32 @@ const Plano = (() => {
   /* ====================================================
      CARGA INICIAL — ações do Plano de Negócios v4.0
      ==================================================== */
-  function carregarPlano90() {
+  function carregarPlano2027() {
     if (DB.getAll('plano_acoes').length > 0) {
-      Toast.warning('O plano já foi carregado.');
+      Toast.warning('O plano ja foi carregado.');
       return;
     }
 
-    // Prazos: fase 1 = +30d, fase 2 = +60d, fase 3 = +90d a partir de hoje
-    const prazoDe = (dias) => { const d = new Date(); d.setDate(d.getDate() + dias); return Utils.localDateStr(d); };
-
-    // [fase, área, ação, responsável, criticidade, resultado esperado]
     const ACOES = _plano().acoes;
+    if (!ACOES || !ACOES.length) {
+      Toast.error('Configure as acoes do plano em Configuracoes antes de carregar.');
+      return;
+    }
 
+    const prazoMap = { 1: '2027-03-31', 2: '2027-06-30', 3: '2027-09-30', 4: '2027-12-31' };
     ACOES.forEach(([fase, area, acao, apoio, criticidade, resultado], i) => {
       DB.create('plano_acoes', {
         fase, area, acao, apoio, criticidade, resultado,
-        status: 'pendente',
-        ordem: i,
-        prazo: prazoDe(fase * 30),
+        status: 'pendente', ordem: i,
+        prazo: prazoMap[fase] || '2027-12-31',
       });
     });
 
-    Toast.success(`${ACOES.length} ações do Plano 90 Dias carregadas!`);
+    Toast.success(`${ACOES.length} acoes do Plano 2027 carregadas!`);
     render();
   }
+
+  function carregarPlano90() { carregarPlano2027(); }
 
   /* ====================================================
      CRUD
@@ -583,5 +586,5 @@ const Plano = (() => {
 
   function addNew() { novaAcao(); }
 
-  return { render, setTab, carregarPlano90, toggleAcao, novaAcao, editarAcao, excluirAcao, viraAtividade, addNew };
+  return { render, setTab, carregarPlano2027, carregarPlano90, toggleAcao, novaAcao, editarAcao, excluirAcao, viraAtividade, addNew };
 })();

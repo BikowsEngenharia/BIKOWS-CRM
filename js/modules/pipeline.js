@@ -69,9 +69,9 @@ const Pipeline = (() => {
     else if (val > 30000) { score += 15; detalhes.push('Porte Médio +15'); }
     else { score += 5; detalhes.push('Porte Pequeno +5'); }
 
-    // Segmento premium
-    const segs = ['Metal-Mecânica','Alimentos','Agro','Energia','Petroquímica'];
-    if (segs.includes(lead.segmento)) { score += 20; detalhes.push('Segmento Premium +20'); }
+    // Segmento premium (prefixo parcial p/ casar com os nomes completos do config)
+    const segsPremium = ['Metalmecânica','Alimentos','Agroindústria','Energia','Química','Automotivo','Fundição','Papel'];
+    if (lead.segmento && segsPremium.some(p => lead.segmento.startsWith(p))) { score += 20; detalhes.push('Segmento Premium +20'); }
 
     // Valor estimado
     if (val > 50000) { score += 20; detalhes.push('Valor >50k +20'); }

@@ -58,7 +58,8 @@ const Prospeccao = (() => {
       for (const [cat, seg] of Object.entries(_CATEGORIA_MAP)) {
         if (key.includes(cat)) {
           // Se o segmento mapeado bate com algum customizado do usuário, prioriza o do usuário
-          const match = segmentosUsuario.find(s => s.lower === seg.toLowerCase());
+          const segL = seg.toLowerCase();
+          const match = segmentosUsuario.find(s => s.lower === segL || s.lower.startsWith(segL) || segL.startsWith(s.lower));
           return match ? match.raw : seg;
         }
       }

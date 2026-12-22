@@ -31,7 +31,7 @@ const Carregador = (() => {
     Metas:      'js/modules/metas.js?v=20261221',
     Orcamento:  'js/modules/orcamento.js?v=20261221',
     Plano:      'js/modules/plano.js?v=20261221',
-    Prospeccao: 'js/modules/prospeccao.js?v=20261221',
+    Prospeccao: 'js/modules/prospeccao.js?v=20261222b',
     Relatorios: 'js/modules/relatorios.js?v=20261221',
     Trafego:    'js/modules/trafego.js?v=20261221',
     Timesheet:  'js/modules/timesheet.js?v=20261221',

@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="img/simbolo-bikows.png">
   <link rel="apple-touch-icon" href="img/simbolo-bikows.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="css/styles.css?v=20261222a">
+  <link rel="stylesheet" href="css/styles.css?v=20261222b">
   <!-- Supabase JS SDK — versão fixada para evitar breaking changes -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"
     onerror="document.getElementById('loadingText').innerHTML='Erro ao carregar dependências.<br><button onclick=\'location.reload()\' style=\'margin-top:12px;padding:8px 20px;background:#2563eb;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:14px\'>Recarregar</button>'"></script>
@@ -69,8 +69,11 @@
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <div class="brand">
-        <img src="img/logo-bikows.png" alt="Bikows" style="height:32px;width:auto;flex-shrink:0;">
-        <div class="brand-text" id="brandName">Bikows CRM</div>
+        <img src="img/simbolo-bikows.png" alt="Bikows" class="brand-logo">
+        <div class="brand-info">
+          <div class="brand-text" id="brandName">Bikows CRM</div>
+          <div class="brand-sub">Gestao</div>
+        </div>
       </div>
       <button class="sidebar-collapse-btn" onclick="App.toggleSidebar()" title="Recolher menu" id="sidebarCollapseBtn">
         <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">

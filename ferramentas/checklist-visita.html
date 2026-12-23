@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Checklist de Visita Tecnica | Bikows Engenharia</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1B33;--blue:#1D4F8C;--blue2:#164070;--red:#C42B2B;--bordo:#8B2222;--green:#8dc53e;--yellow:#f59e0b;--bg:#f0f2f5;--card:#fff;--border:#e2e5ea;--text:#1a1a1a;--text2:#666;--muted:#999}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:50px}
+.top{background:var(--navy);color:#fff;padding:16px 24px;display:flex;align-items:center;gap:16px}
+.top h1{font-family:'Archivo',sans-serif;font-size:20px;font-weight:700}
+.top .logo{font-family:'Archivo',sans-serif;font-size:14px;opacity:.6}
+.container{max-width:900px;margin:24px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:20px}
+.card h2{font-family:'Archivo',sans-serif;font-size:17px;color:var(--blue);margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--blue)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form-row.full{grid-template-columns:1fr}
+label{font-size:13px;font-weight:600;color:var(--text2);display:block;margin-bottom:4px}
+input[type="text"],input[type="date"],textarea,select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-family:'IBM Plex Sans',sans-serif;font-size:14px;background:#fff}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,79,140,.12)}
+textarea{resize:vertical;min-height:60px}
+.section-title{font-family:'Archivo',sans-serif;font-size:15px;font-weight:700;color:var(--navy);margin:20px 0 12px;padding:8px 12px;background:rgba(29,79,140,.06);border-radius:6px;border-left:3px solid var(--blue)}
+.check-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.check-item:last-child{border-bottom:none}
+.check-item input[type="checkbox"]{width:20px;height:20px;margin-top:2px;accent-color:var(--green);flex-shrink:0;cursor:pointer}
+.check-item .check-label{font-size:14px;font-weight:500;min-width:200px;cursor:pointer}
+.check-item .check-obs{flex:1;padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-family:'IBM Plex Sans',sans-serif;font-size:13px}
+.nc-item{background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:12px;margin-bottom:10px}
+.nc-item textarea{background:#fff;margin-top:6px}
+.nc-header{display:flex;justify-content:space-between;align-items:center}
+.nc-header span{font-weight:600;color:var(--red);font-size:14px}
+.nc-remove{background:none;border:none;color:var(--red);cursor:pointer;font-size:18px;padding:4px}
+.foto-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:10px}
+.foto-slot{width:100%;aspect-ratio:4/3;border:2px dashed var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);cursor:pointer;transition:border-color .2s}
+.foto-slot:hover{border-color:var(--blue)}
+.foto-slot.has-foto{border-style:solid;border-color:var(--green);font-size:11px;color:var(--green);font-weight:600}
+.btn{padding:10px 20px;border:none;border-radius:8px;font-family:'IBM Plex Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .2s}
+.btn:hover{opacity:.85}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-outline{background:transparent;border:2px solid var(--blue);color:var(--blue)}
+.btn-sm{padding:6px 14px;font-size:13px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.sidebar{position:fixed;right:0;top:0;width:320px;height:100vh;background:var(--navy);color:#fff;overflow-y:auto;transform:translateX(100%);transition:transform .3s;z-index:1000;padding:20px}
+.sidebar.open{transform:translateX(0)}
+.sidebar h3{font-family:'Archivo',sans-serif;font-size:16px;margin-bottom:16px}
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:999;display:none}
+.sidebar-overlay.open{display:block}
+.saved-item{background:rgba(255,255,255,.08);border-radius:8px;padding:12px;margin-bottom:10px;cursor:pointer;transition:background .2s}
+.saved-item:hover{background:rgba(255,255,255,.15)}
+.saved-item .si-title{font-weight:600;font-size:14px}
+.saved-item .si-date{font-size:12px;opacity:.6;margin-top:4px}
+.resumo{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;margin-top:20px}
+.resumo h2{font-family:'Archivo',sans-serif;color:var(--navy);font-size:18px;margin-bottom:16px}
+.resumo table{width:100%;border-collapse:collapse;font-size:13px}
+.resumo th,.resumo td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--border)}
+.resumo th{background:var(--navy);color:#fff;font-weight:600}
+.resumo .ok{color:var(--green);font-weight:700}
+.resumo .nok{color:var(--red);font-weight:700}
+.toast{position:fixed;bottom:60px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--navy);color:#fff;padding:10px 24px;border-radius:8px;font-size:14px;opacity:0;transition:all .3s;z-index:2000}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.bkp-bar{position:fixed;bottom:0;left:0;right:0;background:var(--navy);padding:8px 16px;display:flex;gap:12px;align-items:center;justify-content:center;z-index:9999;border-top:2px solid var(--blue)}
+.bkp-bar button{background:var(--blue);color:#fff;border:none;padding:6px 16px;border-radius:6px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;cursor:pointer;transition:opacity .2s}
+.bkp-bar button:hover{opacity:.85}
+.bkp-bar .bkp-label{color:#fff;font-size:12px;font-family:'IBM Plex Sans',sans-serif;opacity:.7}
+@media print{
+  .top,.actions,.bkp-bar,.sidebar,.sidebar-overlay,.toast,.foto-grid{display:none!important}
+  body{background:#fff;padding:0}
+  .container{max-width:100%;margin:0;padding:10px}
+  .card{border:1px solid #ccc;break-inside:avoid;page-break-inside:avoid}
+}
+@media(max-width:600px){
+  .form-row{grid-template-columns:1fr}
+  .check-item{flex-wrap:wrap}
+  .check-item .check-obs{width:100%;margin-top:6px}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a href="../" style="color:#fff;opacity:.6;font-size:12px;text-decoration:none;display:flex;align-items:center;gap:4px;margin-right:8px" title="Voltar ao CRM"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><polyline points="15 18 9 12 15 6"/></svg>CRM</a>
+  <div>
+    <h1>Checklist de Visita Tecnica</h1>
+    <div class="logo">Bikows Engenharia Industrial</div>
+  </div>
+  <div style="margin-left:auto;display:flex;gap:8px">
+    <button class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="toggleSidebar()">Visitas salvas</button>
+    <button class="btn btn-green btn-sm" onclick="novaVisita()">+ Nova</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="card" id="infoCard">
+    <h2>Informacoes da Visita</h2>
+    <div class="form-row">
+      <div><label>Cliente / Empresa</label><input type="text" id="f_cliente" oninput="autoSave()"></div>
+      <div><label>CNPJ</label><input type="text" id="f_cnpj" oninput="autoSave()" style="font-family:'IBM Plex Mono',monospace"></div>
+    </div>
+    <div class="form-row">
+      <div><label>Contato</label><input type="text" id="f_contato" oninput="autoSave()"></div>
+      <div><label>Telefone</label><input type="text" id="f_telefone" oninput="autoSave()"></div>
+    </div>
+    <div class="form-row full">
+      <div><label>Endereco</label><input type="text" id="f_endereco" oninput="autoSave()"></div>
+    </div>
+    <div class="form-row">
+      <div><label>Data da visita</label><input type="date" id="f_data" oninput="autoSave()"></div>
+      <div><label>Responsavel tecnico</label><input type="text" id="f_responsavel" oninput="autoSave()" value="Marcos da Silva Israel"></div>
+    </div>
+    <div class="form-row">
+      <div><label>Tipo de visita</label>
+        <select id="f_tipo" onchange="autoSave()">
+          <option value="diagnostico">Diagnostico NR-12</option>
+          <option value="inspecao_nr13">Inspecao NR-13</option>
+          <option value="acompanhamento">Acompanhamento de obra</option>
+          <option value="vistoria">Vistoria final</option>
+          <option value="orcamento">Levantamento para orcamento</option>
+        </select>
+      </div>
+      <div><label>Numero da visita</label><input type="text" id="f_numvisita" oninput="autoSave()" placeholder="VT-2026-001" style="font-family:'IBM Plex Mono',monospace"></div>
+    </div>
+  </div>
+
+  <div class="card" id="checkCard"></div>
+
+  <div class="card">
+    <h2>Nao Conformidades</h2>
+    <div id="ncContainer"></div>
+    <button class="btn btn-red btn-sm" onclick="addNC()" style="margin-top:10px">+ Adicionar NC</button>
+  </div>
+
+  <div class="card">
+    <h2>Registro Fotografico</h2>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:10px">Clique nos slots para marcar fotos tiradas. As fotos reais devem ser anexadas separadamente.</p>
+    <div class="foto-grid" id="fotoGrid"></div>
+    <button class="btn btn-outline btn-sm" onclick="addFotoSlot()" style="margin-top:10px">+ Mais slots</button>
+  </div>
+
+  <div class="card">
+    <h2>Observacoes gerais</h2>
+    <textarea id="f_obs" rows="4" oninput="autoSave()" placeholder="Anotacoes adicionais sobre a visita..."></textarea>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" onclick="salvarVisita()">Salvar visita</button>
+    <button class="btn btn-green" onclick="gerarResumo()">Gerar resumo</button>
+    <button class="btn btn-outline" onclick="window.print()">Imprimir / PDF</button>
+  </div>
+
+  <div id="resumoContainer"></div>
+</div>
+
+<div class="sidebar-overlay" id="sideOverlay" onclick="toggleSidebar()"></div>
+<div class="sidebar" id="sidebar">
+  <h3>Visitas salvas</h3>
+  <div id="sidebarList"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'bikows_checklist_visitas';
+const SEQ_KEY = 'bikows_visita_seq';
+let currentId = null;
+let ncs = [];
+let fotos = [];
+
+const CHECKLIST = [
+  {section:'Condicoes Gerais do Local', items:[
+    'Acesso ao local seguro e sinalizado',
+    'Iluminacao adequada nas areas de trabalho',
+    'Ventilacao e exaustao funcionando',
+    'Piso em bom estado (sem buracos, escorregadio)',
+    'Rotas de fuga desobstruidas',
+    'Extintores dentro da validade e acessiveis',
+    'Mapa de risco atualizado e visivel'
+  ]},
+  {section:'Instalacoes Eletricas', items:[
+    'Quadros eletricos fechados e sinalizados',
+    'Aterramento conforme NBR 5410',
+    'Cabos e fiacoes sem exposicao',
+    'Disjuntores e fusiveis adequados',
+    'Dispositivo DR instalado onde necessario',
+    'Identificacao de circuitos nos quadros'
+  ]},
+  {section:'Maquinas e Equipamentos', items:[
+    'Protecoes fixas instaladas e integras',
+    'Protecoes moveis com intertravamento',
+    'Dispositivos de parada de emergencia visiveis e funcionais',
+    'Cortinas de luz e scanners operacionais',
+    'Reles de seguranca configurados',
+    'Sinalizacao de seguranca nas maquinas',
+    'Manual de operacao disponivel',
+    'Plaqueta de identificacao da maquina',
+    'Inventario de maquinas atualizado'
+  ]},
+  {section:'EPIs e Seguranca Pessoal', items:[
+    'Uso de EPIs adequados pelos funcionarios',
+    'EPIs em bom estado de conservacao',
+    'Ficha de EPI assinada e disponivel',
+    'Treinamento de seguranca registrado',
+    'ASO (Atestado de Saude Ocupacional) em dia'
+  ]},
+  {section:'Documentacao', items:[
+    'ART de servicos anteriores arquivada',
+    'Laudos tecnicos disponiveis',
+    'Prontuario NR-12 atualizado',
+    'Registro de manutencao preventiva',
+    'PPRA / PGR disponivel',
+    'PCMSO disponivel',
+    'Ordem de servico de seguranca emitida'
+  ]}
+];
+
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function getData(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||[]}catch(e){return[]}}
+function setData(d){localStorage.setItem(STORAGE_KEY,JSON.stringify(d))}
+
+function gerarNumVisita(){
+  const ano=new Date().getFullYear();
+  const stored=JSON.parse(localStorage.getItem(SEQ_KEY)||'{}');
+  let max=stored[String(ano)]||0;
+  getData().forEach(function(v){
+    var m=(v.numvisita||'').match(/^VT-(\d{4})-(\d+)$/);
+    if(m&&parseInt(m[1])===ano){var n=parseInt(m[2]);if(n>max)max=n}
+  });
+  return 'VT-'+ano+'-'+String(max+1).padStart(3,'0');
+}
+function registrarSeqVisita(num){
+  var m=(num||'').match(/^VT-(\d{4})-(\d+)$/);
+  if(!m)return;
+  var stored=JSON.parse(localStorage.getItem(SEQ_KEY)||'{}');
+  var n=parseInt(m[2]);
+  if(!stored[m[1]]||n>stored[m[1]]){stored[m[1]]=n;localStorage.setItem(SEQ_KEY,JSON.stringify(stored))}
+}
+
+function renderChecklist(){
+  var html='<h2>Checklist de Inspecao</h2>';
+  CHECKLIST.forEach(function(sec,si){
+    html+='<div class="section-title">'+sec.section+'</div>';
+    sec.items.forEach(function(item,ii){
+      var id='chk_'+si+'_'+ii;
+      html+='<div class="check-item">';
+      html+='<input type="checkbox" id="'+id+'" onchange="autoSave()">';
+      html+='<label class="check-label" for="'+id+'">'+item+'</label>';
+      html+='<input type="text" class="check-obs" id="obs_'+si+'_'+ii+'" placeholder="Obs..." oninput="autoSave()">';
+      html+='</div>';
+    });
+  });
+  document.getElementById('checkCard').innerHTML=html;
+}
+
+function renderNCs(){
+  var html='';
+  ncs.forEach(function(nc,i){
+    html+='<div class="nc-item">';
+    html+='<div class="nc-header"><span>NC #'+(i+1)+'</span><button class="nc-remove" onclick="removeNC('+i+')">&times;</button></div>';
+    html+='<div style="margin-top:8px"><label>Descricao</label><textarea id="nc_desc_'+i+'" oninput="autoSave()" rows="2">'+esc(nc.desc)+'</textarea></div>';
+    html+='<div class="form-row" style="margin-top:8px"><div><label>Gravidade</label><select id="nc_grav_'+i+'" onchange="autoSave()">';
+    ['Alta','Media','Baixa'].forEach(function(g){html+='<option'+(nc.gravidade===g?' selected':'')+'>'+g+'</option>'});
+    html+='</select></div><div><label>Localizacao</label><input type="text" id="nc_loc_'+i+'" value="'+esc(nc.local)+'" oninput="autoSave()"></div></div>';
+    html+='<div style="margin-top:8px"><label>Acao corretiva sugerida</label><textarea id="nc_acao_'+i+'" oninput="autoSave()" rows="2">'+esc(nc.acao)+'</textarea></div>';
+    html+='</div>';
+  });
+  document.getElementById('ncContainer').innerHTML=html;
+}
+function addNC(){ncs.push({desc:'',gravidade:'Alta',local:'',acao:''});renderNCs()}
+function removeNC(i){ncs.splice(i,1);renderNCs();autoSave()}
+
+function renderFotos(){
+  if(!fotos.length)fotos=['','','','','',''];
+  var html='';
+  fotos.forEach(function(f,i){
+    var cls=f?'foto-slot has-foto':'foto-slot';
+    html+='<div class="'+cls+'" onclick="toggleFoto('+i+')">'+(f||'Foto '+(i+1))+'</div>';
+  });
+  document.getElementById('fotoGrid').innerHTML=html;
+}
+function toggleFoto(i){
+  fotos[i]=fotos[i]?'':'Foto '+(i+1)+' registrada';
+  renderFotos();autoSave();
+}
+function addFotoSlot(){fotos.push('');renderFotos()}
+
+function coletarDados(){
+  var d={
+    id:currentId||uid(),
+    cliente:document.getElementById('f_cliente').value,
+    cnpj:document.getElementById('f_cnpj').value,
+    contato:document.getElementById('f_contato').value,
+    telefone:document.getElementById('f_telefone').value,
+    endereco:document.getElementById('f_endereco').value,
+    data:document.getElementById('f_data').value,
+    responsavel:document.getElementById('f_responsavel').value,
+    tipo:document.getElementById('f_tipo').value,
+    numvisita:document.getElementById('f_numvisita').value,
+    obs:document.getElementById('f_obs').value,
+    fotos:fotos,
+    ncs:[],
+    checks:[]
+  };
+  ncs.forEach(function(nc,i){
+    d.ncs.push({
+      desc:document.getElementById('nc_desc_'+i).value,
+      gravidade:document.getElementById('nc_grav_'+i).value,
+      local:document.getElementById('nc_loc_'+i).value,
+      acao:document.getElementById('nc_acao_'+i).value
+    });
+  });
+  CHECKLIST.forEach(function(sec,si){
+    sec.items.forEach(function(item,ii){
+      d.checks.push({
+        section:sec.section,
+        item:item,
+        ok:document.getElementById('chk_'+si+'_'+ii).checked,
+        obs:document.getElementById('obs_'+si+'_'+ii).value
+      });
+    });
+  });
+  return d;
+}
+
+function carregarDados(d){
+  currentId=d.id;
+  document.getElementById('f_cliente').value=d.cliente||'';
+  document.getElementById('f_cnpj').value=d.cnpj||'';
+  document.getElementById('f_contato').value=d.contato||'';
+  document.getElementById('f_telefone').value=d.telefone||'';
+  document.getElementById('f_endereco').value=d.endereco||'';
+  document.getElementById('f_data').value=d.data||'';
+  document.getElementById('f_responsavel').value=d.responsavel||'Marcos da Silva Israel';
+  document.getElementById('f_tipo').value=d.tipo||'diagnostico';
+  document.getElementById('f_numvisita').value=d.numvisita||'';
+  document.getElementById('f_obs').value=d.obs||'';
+  fotos=d.fotos||['','','','','',''];
+  renderFotos();
+  ncs=d.ncs||[];
+  renderNCs();
+  if(d.checks){
+    d.checks.forEach(function(c){
+      CHECKLIST.forEach(function(sec,si){
+        sec.items.forEach(function(item,ii){
+          if(sec.section===c.section&&item===c.item){
+            document.getElementById('chk_'+si+'_'+ii).checked=c.ok;
+            document.getElementById('obs_'+si+'_'+ii).value=c.obs||'';
+          }
+        });
+      });
+    });
+  }
+}
+
+var saveTimer;
+function autoSave(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(function(){
+    var d=coletarDados();
+    var arr=getData();
+    var idx=arr.findIndex(function(v){return v.id===d.id});
+    if(idx>=0)arr[idx]=d;else{arr.unshift(d);currentId=d.id}
+    setData(arr);
+  },1500);
+}
+
+function salvarVisita(){
+  var d=coletarDados();
+  var arr=getData();
+  var idx=arr.findIndex(function(v){return v.id===d.id});
+  if(idx>=0)arr[idx]=d;else arr.unshift(d);
+  setData(arr);
+  registrarSeqVisita(d.numvisita);
+  currentId=d.id;
+  renderSidebar();
+  showToast('Visita salva com sucesso!');
+}
+
+function novaVisita(){
+  currentId=null;
+  document.querySelectorAll('#infoCard input, #infoCard textarea').forEach(function(el){el.value=''});
+  document.getElementById('f_responsavel').value='Marcos da Silva Israel';
+  document.getElementById('f_data').value=new Date().toISOString().split('T')[0];
+  document.getElementById('f_tipo').value='diagnostico';
+  document.getElementById('f_numvisita').value=gerarNumVisita();
+  document.getElementById('f_obs').value='';
+  ncs=[];renderNCs();
+  fotos=['','','','','',''];renderFotos();
+  CHECKLIST.forEach(function(sec,si){
+    sec.items.forEach(function(item,ii){
+      document.getElementById('chk_'+si+'_'+ii).checked=false;
+      document.getElementById('obs_'+si+'_'+ii).value='';
+    });
+  });
+  document.getElementById('resumoContainer').innerHTML='';
+  toggleSidebar();
+  showToast('Nova visita criada');
+}
+
+function renderSidebar(){
+  var arr=getData();
+  var html='';
+  if(!arr.length){html='<p style="opacity:.5;font-size:13px">Nenhuma visita salva.</p>'}
+  arr.forEach(function(v){
+    html+='<div class="saved-item" onclick="loadVisita(\''+v.id+'\')">';
+    html+='<div class="si-title">'+(v.cliente||'Sem cliente')+'</div>';
+    html+='<div class="si-date">'+(v.numvisita||'-')+' | '+(v.data||'-')+'</div>';
+    html+='</div>';
+  });
+  document.getElementById('sidebarList').innerHTML=html;
+}
+
+function loadVisita(id){
+  var arr=getData();
+  var v=arr.find(function(x){return x.id===id});
+  if(v)carregarDados(v);
+  toggleSidebar();
+}
+
+function toggleSidebar(){
+  renderSidebar();
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sideOverlay').classList.toggle('open');
+}
+
+function gerarResumo(){
+  var d=coletarDados();
+  var total=d.checks.length;
+  var ok=d.checks.filter(function(c){return c.ok}).length;
+  var nok=total-ok;
+  var pct=total?Math.round(ok/total*100):0;
+
+  var html='<div class="resumo"><h2>Resumo da Visita</h2>';
+  html+='<p style="margin-bottom:12px"><strong>'+esc(d.cliente)+'</strong> | '+esc(d.numvisita)+' | '+esc(d.data)+'</p>';
+  html+='<p style="margin-bottom:16px">Conformidade: <strong>'+ok+'/'+total+'</strong> itens OK ('+pct+'%)</p>';
+
+  html+='<table><thead><tr><th>Item</th><th style="width:60px">Status</th><th>Observacao</th></tr></thead><tbody>';
+  d.checks.forEach(function(c){
+    if(!c.ok||c.obs){
+      html+='<tr><td>'+esc(c.item)+'</td><td class="'+(c.ok?'ok':'nok')+'">'+(c.ok?'OK':'NOK')+'</td><td>'+esc(c.obs)+'</td></tr>';
+    }
+  });
+  html+='</tbody></table>';
+
+  if(d.ncs.length){
+    html+='<h3 style="margin-top:20px;color:var(--red)">Nao Conformidades ('+d.ncs.length+')</h3>';
+    d.ncs.forEach(function(nc,i){
+      html+='<div style="margin:8px 0;padding:10px;background:#fef2f2;border-radius:6px">';
+      html+='<strong>NC #'+(i+1)+'</strong> ['+esc(nc.gravidade)+'] '+esc(nc.local)+'<br>';
+      html+=esc(nc.desc)+'<br><em>Acao: '+esc(nc.acao)+'</em></div>';
+    });
+  }
+
+  html+='<div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">';
+  html+='<p><strong>Responsavel:</strong> '+esc(d.responsavel)+'</p>';
+  if(d.obs)html+='<p style="margin-top:8px"><strong>Observacoes:</strong> '+esc(d.obs)+'</p>';
+  html+='</div></div>';
+  document.getElementById('resumoContainer').innerHTML=html;
+  document.getElementById('resumoContainer').scrollIntoView({behavior:'smooth'});
+}
+
+function showToast(msg){
+  var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show')},3000);
+}
+function esc(s){return s?String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'):''}
+
+function bkpExportar(){
+  var d={};
+  [STORAGE_KEY,SEQ_KEY].forEach(function(k){var v=localStorage.getItem(k);if(v)try{d[k]=JSON.parse(v)}catch(e){d[k]=v}});
+  d._meta={tool:'checklist-visita',date:new Date().toISOString(),v:'1.0'};
+  var b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(b);
+  a.download='bikows-checklist-visita-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();URL.revokeObjectURL(a.href);
+}
+function bkpImportar(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(!d._meta){alert('Arquivo invalido.');return}
+      if(!confirm('Restaurar dados? Os dados atuais serao substituidos.'))return;
+      Object.keys(d).forEach(function(k){if(k!=='_meta')localStorage.setItem(k,JSON.stringify(d[k]))});
+      location.reload();
+    }catch(err){alert('Erro ao ler arquivo: '+err.message)}
+  };
+  r.readAsText(f);ev.target.value='';
+}
+
+// INIT
+renderChecklist();
+renderFotos();
+renderNCs();
+document.getElementById('f_data').value=new Date().toISOString().split('T')[0];
+document.getElementById('f_numvisita').value=gerarNumVisita();
+</script>
+
+<div class="bkp-bar">
+  <span class="bkp-label">Dados locais</span>
+  <button onclick="bkpExportar()">Exportar dados</button>
+  <button onclick="document.getElementById('bkpFile').click()">Importar dados</button>
+  <input type="file" id="bkpFile" accept=".json" style="display:none" onchange="bkpImportar(event)">
+</div>
+</body>
+</html>

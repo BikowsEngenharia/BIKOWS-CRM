@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Calculadora de Orcamento NR-12 | Bikows Engenharia</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1B33;--blue:#1D4F8C;--blue2:#164070;--red:#C42B2B;--bordo:#8B2222;--green:#8dc53e;--yellow:#f59e0b;--bg:#f0f2f5;--card:#fff;--border:#e2e5ea;--text:#1a1a1a;--text2:#666;--muted:#999}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:50px}
+.top{background:var(--navy);color:#fff;padding:16px 24px;display:flex;align-items:center;gap:16px}
+.top h1{font-family:'Archivo',sans-serif;font-size:20px;font-weight:700}
+.top .logo{font-family:'Archivo',sans-serif;font-size:14px;opacity:.6}
+.container{max-width:1000px;margin:24px auto;padding:0 16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:20px}
+.card h2{font-family:'Archivo',sans-serif;font-size:17px;color:var(--blue);margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--blue)}
+label{font-size:13px;font-weight:600;color:var(--text2);display:block;margin-bottom:4px}
+input[type="text"],input[type="number"],textarea,select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-family:'IBM Plex Sans',sans-serif;font-size:14px;background:#fff}
+input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,79,140,.12)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form-row.c3{grid-template-columns:1fr 1fr 1fr}
+.section-title{font-family:'Archivo',sans-serif;font-size:15px;font-weight:700;color:var(--navy);margin:16px 0 10px;padding:8px 12px;background:rgba(29,79,140,.06);border-radius:6px;border-left:3px solid var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:10px;text-align:left;border-bottom:1px solid var(--border)}
+th{background:var(--navy);color:#fff;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+td{vertical-align:middle}
+.chk-cell{width:40px;text-align:center}
+.chk-cell input{width:18px;height:18px;accent-color:var(--green);cursor:pointer}
+.qty-cell{width:70px}
+.qty-cell input{width:60px;padding:6px 8px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:13px}
+.price-cell{width:120px}
+.price-cell input{width:110px;padding:6px 8px;text-align:right;font-family:'IBM Plex Mono',monospace;font-size:13px}
+.subtotal-cell{width:110px;text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--blue)}
+.total-bar{background:var(--navy);color:#fff;border-radius:12px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:20px}
+.total-bar .tl{font-size:13px;opacity:.7}
+.total-bar .tv{font-family:'IBM Plex Mono',monospace;font-size:28px;font-weight:700}
+.total-bar .ts{font-size:14px;opacity:.85}
+.markup-row{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px;background:rgba(29,79,140,.04);border-radius:8px}
+.markup-row label{margin:0;font-size:13px}
+.markup-row input{width:80px;text-align:center;font-family:'IBM Plex Mono',monospace}
+.btn{padding:10px 20px;border:none;border-radius:8px;font-family:'IBM Plex Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .2s}
+.btn:hover{opacity:.85}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-outline{background:transparent;border:2px solid var(--blue);color:var(--blue)}
+.btn-sm{padding:6px 14px;font-size:13px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.sidebar{position:fixed;right:0;top:0;width:320px;height:100vh;background:var(--navy);color:#fff;overflow-y:auto;transform:translateX(100%);transition:transform .3s;z-index:1000;padding:20px}
+.sidebar.open{transform:translateX(0)}
+.sidebar h3{font-family:'Archivo',sans-serif;font-size:16px;margin-bottom:16px}
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:999;display:none}
+.sidebar-overlay.open{display:block}
+.saved-item{background:rgba(255,255,255,.08);border-radius:8px;padding:12px;margin-bottom:10px;cursor:pointer;transition:background .2s}
+.saved-item:hover{background:rgba(255,255,255,.15)}
+.saved-item .si-title{font-weight:600;font-size:14px}
+.saved-item .si-date{font-size:12px;opacity:.6;margin-top:4px}
+.saved-item .si-del{float:right;background:none;border:none;color:rgba(255,255,255,.4);cursor:pointer;font-size:16px}
+.saved-item .si-del:hover{color:var(--red)}
+.orcamento-print{display:none}
+.toast{position:fixed;bottom:60px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--navy);color:#fff;padding:10px 24px;border-radius:8px;font-size:14px;opacity:0;transition:all .3s;z-index:2000}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.bkp-bar{position:fixed;bottom:0;left:0;right:0;background:var(--navy);padding:8px 16px;display:flex;gap:12px;align-items:center;justify-content:center;z-index:9999;border-top:2px solid var(--blue)}
+.bkp-bar button{background:var(--blue);color:#fff;border:none;padding:6px 16px;border-radius:6px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;cursor:pointer;transition:opacity .2s}
+.bkp-bar button:hover{opacity:.85}
+.bkp-bar .bkp-label{color:#fff;font-size:12px;font-family:'IBM Plex Sans',sans-serif;opacity:.7}
+@media print{
+  .top,.actions,.bkp-bar,.sidebar,.sidebar-overlay,.toast,.markup-row{display:none!important}
+  body{background:#fff;padding:0}
+  .container{max-width:100%;margin:0;padding:10px}
+  .grid2{grid-template-columns:1fr}
+  .card{break-inside:avoid}
+  .orcamento-print{display:block!important}
+  .total-bar{break-inside:avoid}
+}
+@media(max-width:768px){
+  .grid2{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .form-row.c3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a href="../" style="color:#fff;opacity:.6;font-size:12px;text-decoration:none;display:flex;align-items:center;gap:4px;margin-right:8px" title="Voltar ao CRM"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><polyline points="15 18 9 12 15 6"/></svg>CRM</a>
+  <div>
+    <h1>Calculadora de Orcamento NR-12</h1>
+    <div class="logo">Bikows Engenharia Industrial</div>
+  </div>
+  <div style="margin-left:auto;display:flex;gap:8px">
+    <button class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="toggleSidebar()">Orcamentos salvos</button>
+    <button class="btn btn-green btn-sm" onclick="novoOrcamento()">+ Novo</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Dados do Orcamento</h2>
+    <div class="form-row">
+      <div><label>Cliente</label><input type="text" id="f_cliente" oninput="autoSave()"></div>
+      <div><label>CNPJ</label><input type="text" id="f_cnpj" oninput="autoSave()" style="font-family:'IBM Plex Mono',monospace"></div>
+    </div>
+    <div class="form-row c3">
+      <div><label>Data</label><input type="text" id="f_data" oninput="autoSave()" style="font-family:'IBM Plex Mono',monospace"></div>
+      <div><label>Validade (dias)</label><input type="number" id="f_validade" value="15" oninput="autoSave()"></div>
+      <div><label>Responsavel</label><input type="text" id="f_resp" value="Marcos da Silva Israel" oninput="autoSave()"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Selecao de Maquina</h2>
+    <div class="form-row">
+      <div><label>Tipo de maquina</label>
+        <select id="f_maquina" onchange="onMaquinaChange()">
+          <option value="">Selecione...</option>
+          <option value="torno">Torno mecanico / CNC</option>
+          <option value="prensa">Prensa hidraulica / mecanica</option>
+          <option value="serra">Serra (fita, circular, policorte)</option>
+          <option value="injetora">Injetora plastica</option>
+          <option value="dobradeira">Dobradeira / Guilhotina</option>
+          <option value="furadeira">Furadeira de bancada / coluna</option>
+          <option value="fresadora">Fresadora / Centro de usinagem</option>
+          <option value="empilhadeira">Empilhadeira / Ponte rolante</option>
+          <option value="esteira">Esteira transportadora</option>
+          <option value="caldeira">Caldeira / Vaso de pressao (NR-13)</option>
+          <option value="outro">Outro (personalizado)</option>
+        </select>
+      </div>
+      <div><label>Descricao complementar</label><input type="text" id="f_maq_desc" oninput="autoSave()" placeholder="Modelo, fabricante, ano..."></div>
+    </div>
+    <div class="form-row">
+      <div><label>Quantidade de maquinas</label><input type="number" id="f_qtd_maq" value="1" min="1" oninput="recalcular()"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Itens de Adequacao</h2>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:12px">Selecione os itens necessarios e ajuste quantidades e valores unitarios conforme o projeto.</p>
+    <table id="itensTable">
+      <thead>
+        <tr>
+          <th class="chk-cell"></th>
+          <th>Item</th>
+          <th class="qty-cell">Qtd</th>
+          <th class="price-cell">Valor unit. (R$)</th>
+          <th class="subtotal-cell">Subtotal</th>
+        </tr>
+      </thead>
+      <tbody id="itensBody"></tbody>
+    </table>
+    <button class="btn btn-outline btn-sm" onclick="addItemCustom()" style="margin-top:12px">+ Adicionar item personalizado</button>
+  </div>
+
+  <div class="markup-row">
+    <label>Margem / Markup (%):</label>
+    <input type="number" id="f_markup" value="30" min="0" max="200" oninput="recalcular()">
+    <span id="markupInfo" style="font-size:13px;color:var(--text2)"></span>
+  </div>
+
+  <div class="total-bar" id="totalBar">
+    <div>
+      <div class="tl">Total dos itens</div>
+      <div class="tv" id="totalItens">R$ 0,00</div>
+    </div>
+    <div>
+      <div class="tl">Com markup</div>
+      <div class="tv" id="totalMarkup" style="color:var(--green)">R$ 0,00</div>
+    </div>
+    <div>
+      <div class="tl">Por maquina</div>
+      <div class="ts" id="totalPorMaq">R$ 0,00</div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" onclick="salvarOrcamento()">Salvar orcamento</button>
+    <button class="btn btn-green" onclick="imprimirOrcamento()">Imprimir / PDF</button>
+    <button class="btn btn-outline" onclick="copiarResumo()">Copiar resumo</button>
+  </div>
+</div>
+
+<div class="sidebar-overlay" id="sideOverlay" onclick="toggleSidebar()"></div>
+<div class="sidebar" id="sidebar">
+  <h3>Orcamentos salvos</h3>
+  <div id="sidebarList"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var STORAGE_KEY='bikows_calc_nr12';
+var currentId=null;
+
+var ITENS_BASE=[
+  {cat:'Protecoes Fisicas',items:[
+    {nome:'Protecao fixa (chapa/grade)',preco:1200,un:'un'},
+    {nome:'Protecao movel com intertravamento',preco:2800,un:'un'},
+    {nome:'Enclausuramento de zona de risco',preco:4500,un:'un'},
+    {nome:'Tampa de protecao para transmissao',preco:800,un:'un'}
+  ]},
+  {cat:'Dispositivos de Seguranca',items:[
+    {nome:'Cortina de luz (par)',preco:6500,un:'par'},
+    {nome:'Scanner de area',preco:12000,un:'un'},
+    {nome:'Rele de seguranca (categoria 4)',preco:1800,un:'un'},
+    {nome:'CLP de seguranca',preco:8500,un:'un'},
+    {nome:'Chave de intertravamento',preco:950,un:'un'},
+    {nome:'Tapete de seguranca',preco:3200,un:'m2'}
+  ]},
+  {cat:'Comandos e Sinalizacao',items:[
+    {nome:'Botao de emergencia (cogumelo)',preco:280,un:'un'},
+    {nome:'Botao de rearme',preco:180,un:'un'},
+    {nome:'Comando bimanual',preco:1400,un:'un'},
+    {nome:'Sinalizacao luminosa (torre)',preco:650,un:'un'},
+    {nome:'Placa de sinalizacao NR-12',preco:120,un:'un'},
+    {nome:'Adesivos de advertencia (jogo)',preco:85,un:'jg'}
+  ]},
+  {cat:'Eletrica e Instalacao',items:[
+    {nome:'Adequacao do painel eletrico',preco:3500,un:'un'},
+    {nome:'Instalacao de aterramento',preco:1200,un:'un'},
+    {nome:'Cabeamento de seguranca',preco:45,un:'m'},
+    {nome:'Eletroduto e conexoes',preco:35,un:'m'}
+  ]},
+  {cat:'Engenharia e Documentacao',items:[
+    {nome:'Analise de risco (APR/HRN)',preco:2500,un:'un'},
+    {nome:'Projeto de adequacao',preco:3500,un:'un'},
+    {nome:'Laudo tecnico NR-12',preco:2000,un:'un'},
+    {nome:'ART (Anotacao de Responsabilidade Tecnica)',preco:350,un:'un'},
+    {nome:'Manual de operacao e manutencao',preco:1500,un:'un'},
+    {nome:'Treinamento de operadores (turma)',preco:1800,un:'turma'}
+  ]}
+];
+
+var itensAtivos=[];
+
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function getData(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||[]}catch(e){return[]}}
+function setData(d){localStorage.setItem(STORAGE_KEY,JSON.stringify(d))}
+function fmt(v){return'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+
+function carregarItensBase(){
+  itensAtivos=[];
+  ITENS_BASE.forEach(function(cat){
+    cat.items.forEach(function(item){
+      itensAtivos.push({id:uid(),cat:cat.cat,nome:item.nome,preco:item.preco,un:item.un,qty:1,checked:false,custom:false});
+    });
+  });
+}
+
+function renderItens(){
+  var html='';
+  var lastCat='';
+  itensAtivos.forEach(function(item,i){
+    if(item.cat!==lastCat){
+      lastCat=item.cat;
+      html+='<tr><td colspan="5" style="background:rgba(29,79,140,.04);font-weight:700;font-size:13px;color:var(--navy);padding:8px 10px;font-family:Archivo,sans-serif">'+esc(item.cat)+'</td></tr>';
+    }
+    var sub=item.checked?item.qty*item.preco:0;
+    html+='<tr>';
+    html+='<td class="chk-cell"><input type="checkbox" '+(item.checked?'checked':'')+' onchange="toggleItem('+i+')" id="ichk_'+i+'"></td>';
+    html+='<td><label for="ichk_'+i+'" style="cursor:pointer;margin:0;font-size:13px;color:var(--text)">'+esc(item.nome)+'</label>';
+    if(item.custom)html+=' <button onclick="removeCustom('+i+')" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:14px" title="Remover">&times;</button>';
+    html+='<br><span style="font-size:11px;color:var(--muted)">un: '+esc(item.un)+'</span></td>';
+    html+='<td class="qty-cell"><input type="number" value="'+item.qty+'" min="1" onchange="setQty('+i+',this.value)" '+(item.checked?'':'disabled')+' style="'+(item.checked?'':'opacity:.4')+'"></td>';
+    html+='<td class="price-cell"><input type="number" value="'+item.preco.toFixed(2)+'" min="0" step="0.01" onchange="setPreco('+i+',this.value)" style="font-size:12px"></td>';
+    html+='<td class="subtotal-cell">'+(item.checked?fmt(sub):'-')+'</td>';
+    html+='</tr>';
+  });
+  document.getElementById('itensBody').innerHTML=html;
+  recalcular();
+}
+
+function toggleItem(i){itensAtivos[i].checked=!itensAtivos[i].checked;renderItens();autoSave()}
+function setQty(i,v){itensAtivos[i].qty=Math.max(1,parseInt(v)||1);renderItens();autoSave()}
+function setPreco(i,v){itensAtivos[i].preco=Math.max(0,parseFloat(v)||0);renderItens();autoSave()}
+function removeCustom(i){itensAtivos.splice(i,1);renderItens();autoSave()}
+
+function addItemCustom(){
+  var nome=prompt('Nome do item:');
+  if(!nome)return;
+  var preco=parseFloat(prompt('Valor unitario (R$):','0'))||0;
+  itensAtivos.push({id:uid(),cat:'Itens Personalizados',nome:nome,preco:preco,un:'un',qty:1,checked:true,custom:true});
+  renderItens();autoSave();
+}
+
+function recalcular(){
+  var total=0;
+  itensAtivos.forEach(function(item){
+    if(item.checked)total+=item.qty*item.preco;
+  });
+  var markup=parseFloat(document.getElementById('f_markup').value)||0;
+  var totalMk=total*(1+markup/100);
+  var qtdMaq=parseInt(document.getElementById('f_qtd_maq').value)||1;
+  document.getElementById('totalItens').textContent=fmt(total);
+  document.getElementById('totalMarkup').textContent=fmt(totalMk);
+  document.getElementById('totalPorMaq').textContent=qtdMaq>1?fmt(totalMk/qtdMaq)+' cada':'';
+  document.getElementById('markupInfo').textContent=markup?'(+'+fmt(total*markup/100)+')':'';
+}
+
+function onMaquinaChange(){
+  var tipo=document.getElementById('f_maquina').value;
+  if(!tipo)return;
+  var presets={
+    torno:['Protecao fixa (chapa/grade)','Protecao movel com intertravamento','Botao de emergencia (cogumelo)','Rele de seguranca (categoria 4)','Sinalizacao luminosa (torre)','Placa de sinalizacao NR-12','Analise de risco (APR/HRN)','Laudo tecnico NR-12','ART (Anotacao de Responsabilidade Tecnica)'],
+    prensa:['Protecao fixa (chapa/grade)','Cortina de luz (par)','Comando bimanual','Rele de seguranca (categoria 4)','Botao de emergencia (cogumelo)','Sinalizacao luminosa (torre)','Placa de sinalizacao NR-12','CLP de seguranca','Analise de risco (APR/HRN)','Projeto de adequacao','Laudo tecnico NR-12','ART (Anotacao de Responsabilidade Tecnica)'],
+    serra:['Protecao fixa (chapa/grade)','Protecao movel com intertravamento','Botao de emergencia (cogumelo)','Rele de seguranca (categoria 4)','Placa de sinalizacao NR-12','Analise de risco (APR/HRN)','Laudo tecnico NR-12','ART (Anotacao de Responsabilidade Tecnica)'],
+    injetora:['Protecao fixa (chapa/grade)','Protecao movel com intertravamento','Cortina de luz (par)','CLP de seguranca','Botao de emergencia (cogumelo)','Sinalizacao luminosa (torre)','Rele de seguranca (categoria 4)','Analise de risco (APR/HRN)','Projeto de adequacao','Laudo tecnico NR-12','ART (Anotacao de Responsabilidade Tecnica)'],
+    dobradeira:['Cortina de luz (par)','Comando bimanual','Rele de seguranca (categoria 4)','Botao de emergencia (cogumelo)','Placa de sinalizacao NR-12','Analise de risco (APR/HRN)','Laudo tecnico NR-12','ART (Anotacao de Responsabilidade Tecnica)'],
+    furadeira:['Protecao fixa (chapa/grade)','Botao de emergencia (cogumelo)','Placa de sinalizacao NR-12','Analise de risco (APR/HRN)','Laudo tecnico NR-12','ART (Anotacao de Responsabilidade Tecnica)'],
+    fresadora:['Protecao fixa (chapa/grade)','Protecao movel com intertravamento','Botao de emergencia (cogumelo)','Rele de seguranca (categoria 4)','Sinalizacao luminosa (torre)','Placa de sinalizacao NR-12','Analise de risco (APR/HRN)','Laudo tecnico NR-12','ART (Anotacao de Responsabilidade Tecnica)'],
+    empilhadeira:['Sinalizacao luminosa (torre)','Placa de sinalizacao NR-12','Analise de risco (APR/HRN)','Laudo tecnico NR-12','ART (Anotacao de Responsabilidade Tecnica)','Treinamento de operadores (turma)'],
+    esteira:['Protecao fixa (chapa/grade)','Tampa de protecao para transmissao','Chave de intertravamento','Botao de emergencia (cogumelo)','Rele de seguranca (categoria 4)','Placa de sinalizacao NR-12','Analise de risco (APR/HRN)','Laudo tecnico NR-12','ART (Anotacao de Responsabilidade Tecnica)'],
+    caldeira:['Analise de risco (APR/HRN)','Laudo tecnico NR-12','ART (Anotacao de Responsabilidade Tecnica)','Manual de operacao e manutencao','Treinamento de operadores (turma)']
+  };
+  var pre=presets[tipo]||[];
+  if(pre.length){
+    itensAtivos.forEach(function(item){item.checked=false});
+    pre.forEach(function(nome){
+      var item=itensAtivos.find(function(it){return it.nome===nome});
+      if(item)item.checked=true;
+    });
+    renderItens();
+    showToast('Itens pre-selecionados para '+document.getElementById('f_maquina').selectedOptions[0].text);
+  }
+  autoSave();
+}
+
+function coletarDados(){
+  return{
+    id:currentId||uid(),
+    cliente:document.getElementById('f_cliente').value,
+    cnpj:document.getElementById('f_cnpj').value,
+    data:document.getElementById('f_data').value,
+    validade:document.getElementById('f_validade').value,
+    resp:document.getElementById('f_resp').value,
+    maquina:document.getElementById('f_maquina').value,
+    maqDesc:document.getElementById('f_maq_desc').value,
+    qtdMaq:document.getElementById('f_qtd_maq').value,
+    markup:document.getElementById('f_markup').value,
+    itens:itensAtivos.map(function(it){return{id:it.id,cat:it.cat,nome:it.nome,preco:it.preco,un:it.un,qty:it.qty,checked:it.checked,custom:it.custom||false}})
+  };
+}
+
+function carregarDados(d){
+  currentId=d.id;
+  document.getElementById('f_cliente').value=d.cliente||'';
+  document.getElementById('f_cnpj').value=d.cnpj||'';
+  document.getElementById('f_data').value=d.data||'';
+  document.getElementById('f_validade').value=d.validade||'15';
+  document.getElementById('f_resp').value=d.resp||'Marcos da Silva Israel';
+  document.getElementById('f_maquina').value=d.maquina||'';
+  document.getElementById('f_maq_desc').value=d.maqDesc||'';
+  document.getElementById('f_qtd_maq').value=d.qtdMaq||'1';
+  document.getElementById('f_markup').value=d.markup||'30';
+  if(d.itens&&d.itens.length){
+    itensAtivos=d.itens.map(function(it){return{id:it.id||uid(),cat:it.cat,nome:it.nome,preco:it.preco,un:it.un,qty:it.qty,checked:it.checked,custom:it.custom||false}});
+  }
+  renderItens();
+}
+
+var saveTimer;
+function autoSave(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(function(){
+    var d=coletarDados();
+    var arr=getData();
+    var idx=arr.findIndex(function(o){return o.id===d.id});
+    if(idx>=0)arr[idx]=d;else{arr.unshift(d);currentId=d.id}
+    setData(arr);
+  },1500);
+}
+
+function salvarOrcamento(){
+  var d=coletarDados();
+  var arr=getData();
+  var idx=arr.findIndex(function(o){return o.id===d.id});
+  if(idx>=0)arr[idx]=d;else arr.unshift(d);
+  setData(arr);
+  currentId=d.id;
+  renderSidebar();
+  showToast('Orcamento salvo!');
+}
+
+function novoOrcamento(){
+  currentId=null;
+  document.getElementById('f_cliente').value='';
+  document.getElementById('f_cnpj').value='';
+  document.getElementById('f_data').value=new Date().toISOString().split('T')[0];
+  document.getElementById('f_validade').value='15';
+  document.getElementById('f_resp').value='Marcos da Silva Israel';
+  document.getElementById('f_maquina').value='';
+  document.getElementById('f_maq_desc').value='';
+  document.getElementById('f_qtd_maq').value='1';
+  document.getElementById('f_markup').value='30';
+  carregarItensBase();
+  renderItens();
+  toggleSidebar();
+  showToast('Novo orcamento criado');
+}
+
+function renderSidebar(){
+  var arr=getData();
+  var html='';
+  if(!arr.length)html='<p style="opacity:.5;font-size:13px">Nenhum orcamento salvo.</p>';
+  arr.forEach(function(o){
+    var total=0;(o.itens||[]).forEach(function(it){if(it.checked)total+=it.qty*it.preco});
+    var mk=parseFloat(o.markup)||0;
+    html+='<div class="saved-item" onclick="loadOrcamento(\''+o.id+'\')">';
+    html+='<button class="si-del" onclick="event.stopPropagation();delOrcamento(\''+o.id+'\')">&times;</button>';
+    html+='<div class="si-title">'+(o.cliente||'Sem cliente')+'</div>';
+    html+='<div class="si-date">'+(o.maquina||'-')+' | '+fmt(total*(1+mk/100))+'</div>';
+    html+='</div>';
+  });
+  document.getElementById('sidebarList').innerHTML=html;
+}
+
+function loadOrcamento(id){
+  var arr=getData();var o=arr.find(function(x){return x.id===id});
+  if(o)carregarDados(o);
+  toggleSidebar();
+}
+function delOrcamento(id){
+  if(!confirm('Excluir este orcamento?'))return;
+  var arr=getData().filter(function(o){return o.id!==id});
+  setData(arr);
+  if(currentId===id){currentId=null;novoOrcamento()}
+  renderSidebar();
+  showToast('Orcamento excluido');
+}
+
+function toggleSidebar(){
+  renderSidebar();
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sideOverlay').classList.toggle('open');
+}
+
+function imprimirOrcamento(){window.print()}
+
+function copiarResumo(){
+  var d=coletarDados();
+  var total=0;var linhas=[];
+  d.itens.forEach(function(it){
+    if(it.checked){
+      var sub=it.qty*it.preco;total+=sub;
+      linhas.push(it.nome+' ('+it.qty+'x '+fmt(it.preco)+') = '+fmt(sub));
+    }
+  });
+  var mk=parseFloat(d.markup)||0;
+  var txt='ORCAMENTO NR-12 | Bikows Engenharia\n';
+  txt+='Cliente: '+(d.cliente||'-')+'\n';
+  txt+='Maquina: '+(document.getElementById('f_maquina').selectedOptions[0].text||'-')+'\n';
+  txt+='Data: '+(d.data||'-')+'\n\n';
+  txt+=linhas.join('\n')+'\n\n';
+  txt+='Subtotal: '+fmt(total)+'\n';
+  txt+='Markup: '+mk+'%\n';
+  txt+='TOTAL: '+fmt(total*(1+mk/100))+'\n';
+  txt+='\nValidade: '+(d.validade||15)+' dias';
+  navigator.clipboard.writeText(txt).then(function(){showToast('Resumo copiado!')});
+}
+
+function showToast(msg){
+  var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show')},3000);
+}
+function esc(s){return s?String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'):''}
+
+function bkpExportar(){
+  var d={};var v=localStorage.getItem(STORAGE_KEY);if(v)try{d[STORAGE_KEY]=JSON.parse(v)}catch(e){d[STORAGE_KEY]=v}
+  d._meta={tool:'calculadora-nr12',date:new Date().toISOString(),v:'1.0'};
+  var b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(b);
+  a.download='bikows-calc-nr12-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();URL.revokeObjectURL(a.href);
+}
+function bkpImportar(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(!d._meta){alert('Arquivo invalido.');return}
+      if(!confirm('Restaurar dados? Os dados atuais serao substituidos.'))return;
+      Object.keys(d).forEach(function(k){if(k!=='_meta')localStorage.setItem(k,JSON.stringify(d[k]))});
+      location.reload();
+    }catch(err){alert('Erro ao ler arquivo: '+err.message)}
+  };
+  r.readAsText(f);ev.target.value='';
+}
+
+// INIT
+carregarItensBase();
+renderItens();
+document.getElementById('f_data').value=new Date().toISOString().split('T')[0];
+</script>
+
+<div class="bkp-bar">
+  <span class="bkp-label">Dados locais</span>
+  <button onclick="bkpExportar()">Exportar dados</button>
+  <button onclick="document.getElementById('bkpFile').click()">Importar dados</button>
+  <input type="file" id="bkpFile" accept=".json" style="display:none" onchange="bkpImportar(event)">
+</div>
+</body>
+</html>

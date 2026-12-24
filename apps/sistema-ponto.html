@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Ponto | Bikows Engenharia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --marinho:#0B1B33;--azul:#1D4F8C;--vermelho:#C42B2B;--bordo:#8B2222;
+  --bg:#f4f5f7;--surface:#fff;--surface2:#f0f1f3;--border:#e2e4e8;
+  --text:#1a1d23;--text-muted:#6b7280;--text-light:#9ca3af;
+  --radius:10px;--shadow:0 1px 3px rgba(0,0,0,.08);--shadow-lg:0 4px 16px rgba(0,0,0,.12);
+  --primary:var(--azul);--danger:var(--vermelho);
+  --green:#059669;--yellow:#d97706;--red:#dc2626;--blue:#2563eb;
+  --nav-h:60px;
+}
+[data-theme="dark"]{
+  --bg:#0d1117;--surface:#161b22;--surface2:#1c2128;--border:#30363d;
+  --text:#e6edf3;--text-muted:#8b949e;--text-light:#484f58;
+  --shadow:0 1px 3px rgba(0,0,0,.3);--shadow-lg:0 4px 16px rgba(0,0,0,.4);
+}
+html,body{height:100%;font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--text)}
+h1,h2,h3,h4{font-family:'Archivo',sans-serif;font-weight:700}
+.mono{font-family:'IBM Plex Mono',monospace}
+
+/* Login */
+#loginScreen{display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--marinho)}
+.login-box{background:var(--surface);border-radius:12px;padding:36px;width:360px;max-width:92vw;box-shadow:var(--shadow-lg)}
+.login-box .brand{text-align:center;margin-bottom:24px}
+.login-box .brand h1{font-size:26px;color:var(--marinho);letter-spacing:-.5px}
+.login-box .brand small{font-size:11px;color:var(--azul);letter-spacing:2px;text-transform:uppercase}
+.form-group{margin-bottom:14px}
+.form-label{display:block;font-size:11px;font-weight:600;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.3px}
+.form-control{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius);font-family:inherit;font-size:14px;color:var(--text);background:var(--surface)}
+.form-control:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(29,79,140,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 20px;border:none;border-radius:var(--radius);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{filter:brightness(.9)}
+.btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-sm{padding:6px 14px;font-size:12px}
+.btn-block{width:100%}
+.login-error{color:var(--danger);font-size:12px;margin-top:8px;display:none}
+
+/* Layout */
+#appScreen{display:none;height:100vh;flex-direction:column}
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border);min-height:52px}
+.top-bar h2{font-size:16px;color:var(--marinho)}
+[data-theme="dark"] .top-bar h2{color:var(--text)}
+.top-bar-actions{display:flex;align-items:center;gap:8px}
+.top-bar-actions button{background:none;border:none;font-size:18px;cursor:pointer;padding:6px;border-radius:6px;color:var(--text-muted)}
+.top-bar-actions button:hover{background:var(--surface2)}
+.main-content{flex:1;overflow-y:auto;padding:16px;padding-bottom:calc(var(--nav-h) + 24px)}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:var(--nav-h);background:var(--surface);border-top:1px solid var(--border);display:flex;z-index:100}
+.bottom-nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:none;background:none;color:var(--text-muted);font-size:10px;font-family:inherit;font-weight:500;cursor:pointer;transition:color .15s}
+.bottom-nav button.active{color:var(--primary)}
+.bottom-nav button .nav-icon{font-size:22px;line-height:1}
+
+/* Cards */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card-title{font-size:13px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.3px;margin-bottom:10px}
+
+/* Punch button */
+.punch-area{display:flex;flex-direction:column;align-items:center;padding:24px 16px}
+.punch-clock{font-family:'IBM Plex Mono',monospace;font-size:56px;font-weight:600;color:var(--text);letter-spacing:-1px;margin-bottom:4px}
+.punch-date{font-size:14px;color:var(--text-muted);margin-bottom:20px}
+.punch-btn{width:160px;height:160px;border-radius:50%;border:4px solid var(--green);background:rgba(5,150,105,.08);color:var(--green);font-family:'Archivo',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 0 0 0 rgba(5,150,105,.3)}
+.punch-btn:active{transform:scale(.95)}
+.punch-btn.working{border-color:var(--vermelho);background:rgba(196,43,43,.08);color:var(--vermelho);box-shadow:0 0 0 0 rgba(196,43,43,.3)}
+.punch-btn .punch-icon{font-size:36px}
+.punch-btn .punch-label{font-size:13px;font-weight:600}
+.punch-btn.pulse{animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(5,150,105,.3)}50%{box-shadow:0 0 0 12px rgba(5,150,105,0)}}
+.punch-btn.working.pulse{animation:pulse-red 2s infinite}
+@keyframes pulse-red{0%,100%{box-shadow:0 0 0 0 rgba(196,43,43,.3)}50%{box-shadow:0 0 0 12px rgba(196,43,43,0)}}
+.punch-status{margin-top:16px;font-size:14px;font-weight:500;color:var(--text-muted)}
+.punch-elapsed{font-family:'IBM Plex Mono',monospace;font-size:28px;font-weight:600;color:var(--primary);margin-top:4px}
+
+/* Timeline */
+.timeline{position:relative;padding-left:24px;margin-top:12px}
+.timeline::before{content:'';position:absolute;left:8px;top:4px;bottom:4px;width:2px;background:var(--border);border-radius:1px}
+.tl-item{position:relative;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.tl-dot{position:absolute;left:-20px;width:12px;height:12px;border-radius:50%;border:2px solid var(--primary);background:var(--surface)}
+.tl-dot.entrada{border-color:var(--green);background:var(--green)}
+.tl-dot.saida{border-color:var(--vermelho);background:var(--vermelho)}
+.tl-dot.almoco{border-color:var(--yellow);background:var(--yellow)}
+.tl-time{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;min-width:50px}
+.tl-label{font-size:13px;color:var(--text-muted)}
+.tl-gps{font-size:10px;color:var(--text-light);margin-left:auto}
+
+/* Calendar */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-header{font-size:11px;font-weight:600;text-align:center;color:var(--text-muted);padding:6px 0}
+.cal-day{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;font-size:12px;cursor:pointer;transition:all .15s;border:1px solid transparent;gap:1px}
+.cal-day:hover{border-color:var(--primary)}
+.cal-day .day-num{font-weight:600}
+.cal-day .day-hrs{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:500}
+.cal-day.full{background:rgba(5,150,105,.12);color:var(--green)}
+.cal-day.partial{background:rgba(217,119,6,.12);color:var(--yellow)}
+.cal-day.absent{background:rgba(220,38,38,.1);color:var(--red)}
+.cal-day.weekend{background:rgba(37,99,235,.08);color:var(--blue)}
+.cal-day.holiday{background:rgba(37,99,235,.12);color:var(--blue)}
+.cal-day.future{background:var(--surface2);color:var(--text-light)}
+.cal-day.today{border:2px solid var(--primary);font-weight:700}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-nav h3{font-size:16px}
+.cal-nav button{background:none;border:1px solid var(--border);border-radius:6px;padding:6px 12px;cursor:pointer;font-size:14px;color:var(--text)}
+
+/* Bank */
+.bank-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.bank-row:last-child{border-bottom:none}
+.bank-month{font-weight:600;font-size:13px}
+.bank-hours{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600}
+.bank-hours.positive{color:var(--green)}
+.bank-hours.negative{color:var(--red)}
+.bank-total{font-size:20px;font-weight:700;text-align:center;padding:16px}
+
+/* Table */
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{text-align:left;padding:8px 10px;background:var(--surface2);font-weight:600;color:var(--text-muted);font-size:11px;text-transform:uppercase;letter-spacing:.3px;border-bottom:1px solid var(--border)}
+.tbl td{padding:8px 10px;border-bottom:1px solid var(--border)}
+.tbl tr:hover{background:var(--surface2)}
+
+/* Employee selector */
+.emp-select{padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius);font-family:inherit;font-size:13px;background:var(--surface);color:var(--text);cursor:pointer}
+
+/* Badge */
+.badge{display:inline-flex;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
+.badge-green{background:rgba(5,150,105,.12);color:var(--green)}
+.badge-yellow{background:rgba(217,119,6,.12);color:var(--yellow)}
+.badge-red{background:rgba(220,38,38,.1);color:var(--red)}
+
+/* Print */
+@media print{
+  body{background:#fff!important;color:#000!important}
+  .bottom-nav,.top-bar,.no-print{display:none!important}
+  .main-content{padding:0!important;overflow:visible!important}
+  .card{border:1px solid #ccc!important;box-shadow:none!important;break-inside:avoid}
+}
+
+/* Toast */
+.toast{position:fixed;top:16px;right:16px;padding:12px 20px;border-radius:var(--radius);color:#fff;font-size:13px;font-weight:500;z-index:9999;transform:translateY(-20px);opacity:0;transition:all .3s;pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{background:var(--green)}.toast.error{background:var(--danger)}.toast.warning{background:var(--yellow)}
+
+/* Settings */
+.setting-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
+.setting-row:last-child{border-bottom:none}
+.setting-label{font-size:13px;font-weight:500}
+.setting-value{font-family:'IBM Plex Mono',monospace;font-size:13px}
+.setting-input{width:80px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:13px;text-align:right;background:var(--surface);color:var(--text)}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="brand">
+      <h1>BIKOWS</h1>
+      <small>Engenharia e Consultoria</small>
+    </div>
+    <p style="text-align:center;font-size:13px;color:var(--text-muted);margin-bottom:20px">Sistema de Ponto</p>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input type="email" id="loginEmail" class="form-control" placeholder="seu@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Senha</label>
+      <input type="password" id="loginPass" class="form-control" placeholder="Senha">
+    </div>
+    <div class="login-error" id="loginError"></div>
+    <button class="btn btn-primary btn-block" onclick="doLogin()" style="margin-top:12px">Entrar</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="appScreen" style="display:none">
+  <div class="top-bar">
+    <h2 id="pageTitle">Ponto</h2>
+    <div class="top-bar-actions">
+      <select id="empSelector" class="emp-select no-print" style="display:none" onchange="switchEmployee(this.value)"></select>
+      <button onclick="toggleTheme()" title="Tema">&#9681;</button>
+      <button onclick="doLogout()" title="Sair">&#x2192;</button>
+    </div>
+  </div>
+  <div class="main-content" id="mainContent"></div>
+  <nav class="bottom-nav" id="bottomNav">
+    <button onclick="go('ponto')" data-page="ponto"><span class="nav-icon">&#128340;</span>Ponto</button>
+    <button onclick="go('calendario')" data-page="calendario"><span class="nav-icon">&#128197;</span>Calendario</button>
+    <button onclick="go('banco')" data-page="banco"><span class="nav-icon">&#9201;</span>Banco</button>
+    <button onclick="go('relatorios')" data-page="relatorios"><span class="nav-icon">&#128196;</span>Relatorios</button>
+    <button onclick="go('config')" data-page="config"><span class="nav-icon">&#9881;</span>Config</button>
+  </nav>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================================================================
+   SISTEMA DE PONTO | BIKOWS ENGENHARIA
+   ================================================================ */
+
+const SUPABASE_URL = 'https://mxvwccyopzfewhvscrzj.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im14dndjY3lvcHpmZXdodnNjcnpqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg4MDI2OTYsImV4cCI6MjA5NDM3ODY5Nn0.zDPXwxt5UjY2NN1HMc1cVtPlKvAcOOlhh032Ls7MSMg';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+
+let _user = null;
+let _func = null;
+let _allFuncs = [];
+let _registros = [];
+let _page = 'ponto';
+let _calMonth = new Date().getMonth();
+let _calYear = new Date().getFullYear();
+let _clockInterval = null;
+let _elapsedInterval = null;
+let _selectedEmpId = null;
+let _isAdmin = false;
+
+const FERIADOS_NACIONAIS = [
+  '01-01','04-21','05-01','09-07','10-12','11-02','11-15','12-25',
+];
+
+const TIPOS = {
+  entrada: { label: 'Entrada', icon: '&#9654;' },
+  saida_almoco: { label: 'Saida almoco', icon: '&#9207;' },
+  retorno_almoco: { label: 'Retorno almoco', icon: '&#9654;' },
+  saida: { label: 'Saida', icon: '&#9632;' },
+};
+
+const TIPO_ORDER = ['entrada', 'saida_almoco', 'retorno_almoco', 'saida'];
+
+/* ---- Settings ---- */
+function getSettings() {
+  try { return JSON.parse(localStorage.getItem('bk_ponto_cfg') || '{}'); } catch(e) { return {}; }
+}
+function saveCfg(cfg) { localStorage.setItem('bk_ponto_cfg', JSON.stringify(cfg)); }
+function cfg(k, def) { return getSettings()[k] ?? def; }
+
+/* ---- Utils ---- */
+function genId() { return crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2); }
+function pad(n) { return String(n).padStart(2, '0'); }
+function fmtTime(d) { const dt = new Date(d); return pad(dt.getHours()) + ':' + pad(dt.getMinutes()); }
+function fmtDate(d) { const dt = new Date(d); return pad(dt.getDate()) + '/' + pad(dt.getMonth()+1) + '/' + dt.getFullYear(); }
+function dateKey(d) { const dt = new Date(d); return dt.getFullYear() + '-' + pad(dt.getMonth()+1) + '-' + pad(dt.getDate()); }
+function today() { return dateKey(new Date()); }
+function fmtHours(mins) {
+  if (mins == null || isNaN(mins)) return '0:00';
+  const sign = mins < 0 ? '-' : '';
+  const a = Math.abs(Math.round(mins));
+  return sign + Math.floor(a/60) + ':' + pad(a % 60);
+}
+function parseLocalDate(str) {
+  const [y,m,d] = str.split('-').map(Number);
+  return new Date(y, m-1, d);
+}
+
+/* ---- Toast ---- */
+function toast(msg, type) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast ' + (type||'success') + ' show';
+  setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+/* ---- Theme ---- */
+function toggleTheme() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? '' : 'dark');
+  localStorage.setItem('bk_ponto_theme', dark ? '' : 'dark');
+}
+if (localStorage.getItem('bk_ponto_theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+
+/* ---- Auth ---- */
+async function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  if (!email || !pass) return;
+  const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
+  if (error) {
+    const el = document.getElementById('loginError');
+    el.textContent = 'Email ou senha incorretos';
+    el.style.display = 'block';
+    return;
+  }
+  _user = data.user;
+  await boot();
+}
+
+async function doLogout() {
+  await sb.auth.signOut();
+  _user = null; _func = null; _registros = [];
+  document.getElementById('appScreen').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'flex';
+  if (_clockInterval) clearInterval(_clockInterval);
+  if (_elapsedInterval) clearInterval(_elapsedInterval);
+}
+
+async function checkSession() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) {
+    _user = session.user;
+    await boot();
+  }
+}
+
+/* ---- Data ---- */
+async function fetchTable(table) {
+  const { data, error } = await sb.from(table).select('id, data, created_at, updated_at');
+  if (error) { console.warn('Fetch ' + table, error.message); return []; }
+  return (data || []).map(r => ({ id: r.id, ...r.data, created_at: r.created_at, updated_at: r.updated_at }));
+}
+
+async function saveRecord(record) {
+  const { id, created_at, updated_at, ...rest } = record;
+  const { error } = await sb.from('ponto_registros').upsert({ id, data: rest });
+  if (error) {
+    console.warn('Save error:', error.message);
+    toast('Erro ao salvar registro', 'error');
+    return false;
+  }
+  return true;
+}
+
+async function loadData() {
+  _allFuncs = await fetchTable('funcionarios');
+  const email = (_user?.email || '').toLowerCase();
+  _func = _allFuncs.find(f => (f.email || '').toLowerCase() === email);
+  _isAdmin = _func?.cargo?.toLowerCase?.()?.includes('admin') ||
+             _func?.cargo?.toLowerCase?.()?.includes('socio') ||
+             _func?.cargo?.toLowerCase?.()?.includes('diretor') ||
+             _func?.cargo?.toLowerCase?.()?.includes('gerente') ||
+             _allFuncs.length <= 1;
+
+  if (!_func && _allFuncs.length > 0) {
+    _isAdmin = true;
+  }
+
+  _selectedEmpId = _func?.id || _allFuncs[0]?.id || null;
+
+  const all = await fetchTable('ponto_registros');
+  _registros = all;
+
+  if (_isAdmin && _allFuncs.length > 1) {
+    const sel = document.getElementById('empSelector');
+    sel.style.display = '';
+    sel.innerHTML = _allFuncs.map(f =>
+      '<option value="' + f.id + '"' + (f.id === _selectedEmpId ? ' selected' : '') + '>' + (f.nome || f.email || f.id) + '</option>'
+    ).join('');
+  }
+}
+
+function myRegistros() {
+  return _registros.filter(r => r.funcionarioId === _selectedEmpId);
+}
+
+function registrosOfDay(dayStr) {
+  return myRegistros().filter(r => r.dia === dayStr).sort((a,b) => (a.hora||'').localeCompare(b.hora||''));
+}
+
+function switchEmployee(id) {
+  _selectedEmpId = id;
+  go(_page);
+}
+
+/* ---- Holidays ---- */
+function getHolidays(year) {
+  const custom = cfg('holidays', []);
+  const all = [...FERIADOS_NACIONAIS.map(d => year + '-' + d), ...custom.filter(h => h.startsWith(year + ''))];
+  // Easter-based holidays
+  const easter = calcEaster(year);
+  const easterDate = new Date(year, easter.month, easter.day);
+  const addDays = (d, n) => { const r = new Date(d); r.setDate(r.getDate() + n); return r; };
+  const fmt = d => d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+  all.push(fmt(addDays(easterDate, -47))); // Carnaval (terca)
+  all.push(fmt(addDays(easterDate, -2)));  // Sexta-feira Santa
+  all.push(fmt(easterDate));               // Pascoa
+  all.push(fmt(addDays(easterDate, 60)));  // Corpus Christi
+  return [...new Set(all)];
+}
+
+function calcEaster(year) {
+  const a = year % 19, b = Math.floor(year/100), c = year % 100;
+  const d = Math.floor(b/4), e = b % 4, f = Math.floor((b+8)/25);
+  const g = Math.floor((b-f+1)/3), h = (19*a+b-d-g+15) % 30;
+  const i = Math.floor(c/4), k = c % 4;
+  const l = (32+2*e+2*i-h-k) % 7;
+  const m = Math.floor((a+11*h+22*l)/451);
+  const month = Math.floor((h+l-7*m+114)/31) - 1;
+  const day = ((h+l-7*m+114) % 31) + 1;
+  return { month, day };
+}
+
+function isHoliday(dayStr) { return getHolidays(parseInt(dayStr)).includes(dayStr); }
+function isWeekend(dayStr) { const d = parseLocalDate(dayStr); return d.getDay() === 0 || d.getDay() === 6; }
+
+/* ---- Hours calculation ---- */
+function calcDayHours(dayStr) {
+  const regs = registrosOfDay(dayStr);
+  if (regs.length === 0) return { worked: 0, lunch: 0, overtime: 0, entries: [] };
+
+  let totalMins = 0;
+  let lunchMins = 0;
+  const entries = regs.map(r => ({ tipo: r.tipo, hora: r.hora, gps: r.gps }));
+
+  // Calculate worked time from pairs
+  let entradaTime = null;
+  let saidaAlmocoTime = null;
+
+  for (const r of regs) {
+    const [hh, mm] = (r.hora || '00:00').split(':').map(Number);
+    const mins = hh * 60 + mm;
+
+    if (r.tipo === 'entrada') {
+      entradaTime = mins;
+    } else if (r.tipo === 'saida_almoco') {
+      if (entradaTime != null) {
+        totalMins += mins - entradaTime;
+        entradaTime = null;
+      }
+      saidaAlmocoTime = mins;
+    } else if (r.tipo === 'retorno_almoco') {
+      if (saidaAlmocoTime != null) {
+        lunchMins = mins - saidaAlmocoTime;
+        saidaAlmocoTime = null;
+      }
+      entradaTime = mins;
+    } else if (r.tipo === 'saida') {
+      if (entradaTime != null) {
+        totalMins += mins - entradaTime;
+        entradaTime = null;
+      }
+    }
+  }
+
+  // If still clocked in (no final saida), count up to now if same day
+  if (entradaTime != null && dayStr === today()) {
+    const now = new Date();
+    const nowMins = now.getHours() * 60 + now.getMinutes();
+    totalMins += nowMins - entradaTime;
+  }
+
+  const dailyHours = cfg('dailyHours', 8) * 60;
+  const isSat = parseLocalDate(dayStr).getDay() === 6;
+  const isSun = parseLocalDate(dayStr).getDay() === 0;
+  const holiday = isHoliday(dayStr);
+
+  let overtime = 0;
+  if (isSun || holiday) {
+    overtime = totalMins;
+  } else if (isSat) {
+    overtime = totalMins;
+  } else {
+    overtime = totalMins - dailyHours;
+  }
+
+  return { worked: totalMins, lunch: lunchMins, overtime, entries };
+}
+
+function calcMonthBank(year, month) {
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  let totalOvertime = 0;
+  let workedDays = 0;
+  let absentDays = 0;
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dayStr = year + '-' + pad(month + 1) + '-' + pad(d);
+    const dt = parseLocalDate(dayStr);
+    if (dt > new Date()) break;
+
+    const isSun = dt.getDay() === 0;
+    const isSat = dt.getDay() === 6;
+    const holiday = isHoliday(dayStr);
+    const { worked, overtime } = calcDayHours(dayStr);
+
+    if (isSun || holiday) {
+      if (worked > 0) totalOvertime += worked;
+    } else if (isSat) {
+      if (worked > 0) totalOvertime += worked;
+    } else {
+      if (worked > 0) {
+        workedDays++;
+        totalOvertime += overtime;
+      } else {
+        absentDays++;
+        totalOvertime -= cfg('dailyHours', 8) * 60;
+      }
+    }
+  }
+
+  return { overtime: totalOvertime, workedDays, absentDays };
+}
+
+/* ---- GPS ---- */
+function getGPS() {
+  return new Promise(resolve => {
+    if (!navigator.geolocation) return resolve(null);
+    navigator.geolocation.getCurrentPosition(
+      pos => resolve({ lat: pos.coords.latitude.toFixed(6), lng: pos.coords.longitude.toFixed(6) }),
+      () => resolve(null),
+      { timeout: 5000, enableHighAccuracy: true }
+    );
+  });
+}
+
+/* ---- Next punch type ---- */
+function nextPunchType() {
+  const regs = registrosOfDay(today());
+  if (regs.length === 0) return 'entrada';
+  const last = regs[regs.length - 1];
+  const idx = TIPO_ORDER.indexOf(last.tipo);
+  if (idx < 0 || idx >= TIPO_ORDER.length - 1) return 'entrada';
+  return TIPO_ORDER[idx + 1];
+}
+
+function isWorking() {
+  const regs = registrosOfDay(today());
+  if (regs.length === 0) return false;
+  const last = regs[regs.length - 1];
+  return last.tipo === 'entrada' || last.tipo === 'retorno_almoco';
+}
+
+/* ---- Punch ---- */
+async function doPunch() {
+  const tipo = nextPunchType();
+  const now = new Date();
+  const hora = pad(now.getHours()) + ':' + pad(now.getMinutes());
+  const gps = await getGPS();
+
+  const record = {
+    id: genId(),
+    funcionarioId: _selectedEmpId,
+    dia: today(),
+    tipo,
+    hora,
+    gps,
+    timestamp: now.toISOString(),
+  };
+
+  _registros.push(record);
+  const ok = await saveRecord(record);
+  if (ok) toast(TIPOS[tipo].label + ' registrada: ' + hora);
+  go('ponto');
+}
+
+/* ---- Boot ---- */
+async function boot() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('appScreen').style.display = 'flex';
+  await loadData();
+  go('ponto');
+
+  _clockInterval = setInterval(() => {
+    const el = document.getElementById('liveClock');
+    if (el) {
+      const now = new Date();
+      el.textContent = pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+    }
+  }, 1000);
+}
+
+/* ---- Router ---- */
+function go(page) {
+  _page = page;
+  document.querySelectorAll('.bottom-nav button').forEach(b => {
+    b.classList.toggle('active', b.dataset.page === page);
+  });
+
+  const titles = { ponto: 'Ponto', calendario: 'Calendario', banco: 'Banco de Horas', relatorios: 'Relatorios', config: 'Configuracoes' };
+  document.getElementById('pageTitle').textContent = titles[page] || 'Ponto';
+
+  const renders = { ponto: renderPonto, calendario: renderCalendario, banco: renderBanco, relatorios: renderRelatorios, config: renderConfig };
+  const fn = renders[page];
+  if (fn) fn();
+}
+
+/* ================================================================
+   PAGES
+   ================================================================ */
+
+/* ---- PONTO ---- */
+function renderPonto() {
+  const now = new Date();
+  const working = isWorking();
+  const next = nextPunchType();
+  const { worked, entries } = calcDayHours(today());
+  const dailyTarget = cfg('dailyHours', 8) * 60;
+
+  const mc = document.getElementById('mainContent');
+  mc.innerHTML = `
+    <div class="punch-area">
+      <div class="punch-clock mono" id="liveClock">${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}</div>
+      <div class="punch-date">${now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</div>
+      <button class="punch-btn ${working ? 'working pulse' : 'pulse'}" onclick="doPunch()">
+        <span class="punch-icon">${working ? '&#9632;' : '&#9654;'}</span>
+        <span class="punch-label">${TIPOS[next]?.label || 'Registrar'}</span>
+      </button>
+      ${working ? `
+        <div class="punch-status">Trabalhando</div>
+        <div class="punch-elapsed mono" id="elapsedTime">${fmtHours(worked)}</div>
+      ` : `
+        <div class="punch-status">${entries.length > 0 ? 'Encerrado' : 'Aguardando entrada'}</div>
+        ${entries.length > 0 ? `<div class="punch-elapsed mono">${fmtHours(worked)}</div>` : ''}
+      `}
+    </div>
+
+    <div class="card">
+      <div class="card-title">Registros de hoje</div>
+      ${entries.length === 0 ? '<p style="color:var(--text-muted);font-size:13px">Nenhum registro hoje</p>' : `
+        <div class="timeline">
+          ${entries.map(e => {
+            const dotClass = e.tipo === 'entrada' || e.tipo === 'retorno_almoco' ? 'entrada' : e.tipo === 'saida' ? 'saida' : 'almoco';
+            return `<div class="tl-item">
+              <div class="tl-dot ${dotClass}"></div>
+              <span class="tl-time">${e.hora}</span>
+              <span class="tl-label">${TIPOS[e.tipo]?.label || e.tipo}</span>
+              ${e.gps ? '<span class="tl-gps">GPS &#10003;</span>' : ''}
+            </div>`;
+          }).join('')}
+        </div>
+      `}
+    </div>
+
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-size:12px;color:var(--text-muted)">Horas trabalhadas</div>
+        <div class="mono" style="font-size:20px;font-weight:600">${fmtHours(worked)}</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:12px;color:var(--text-muted)">Meta</div>
+        <div class="mono" style="font-size:20px;font-weight:600">${fmtHours(dailyTarget)}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:12px;color:var(--text-muted)">Saldo</div>
+        <div class="mono" style="font-size:20px;font-weight:600;color:${worked - dailyTarget >= 0 ? 'var(--green)' : 'var(--red)'}">${fmtHours(worked - dailyTarget)}</div>
+      </div>
+    </div>
+  `;
+
+  if (working) {
+    if (_elapsedInterval) clearInterval(_elapsedInterval);
+    _elapsedInterval = setInterval(() => {
+      const el = document.getElementById('elapsedTime');
+      if (el) {
+        const { worked: w } = calcDayHours(today());
+        el.textContent = fmtHours(w);
+      }
+    }, 30000);
+  }
+}
+
+/* ---- CALENDARIO ---- */
+function renderCalendario() {
+  const mc = document.getElementById('mainContent');
+  const year = _calYear;
+  const month = _calMonth;
+  const monthName = new Date(year, month).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const todayStr = today();
+  const holidays = getHolidays(year);
+
+  let days = '';
+  for (let i = 0; i < firstDay; i++) days += '<div class="cal-day"></div>';
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dayStr = year + '-' + pad(month + 1) + '-' + pad(d);
+    const dt = parseLocalDate(dayStr);
+    const isFuture = dt > new Date();
+    const isSun = dt.getDay() === 0;
+    const isSat = dt.getDay() === 6;
+    const isHol = holidays.includes(dayStr);
+    const isToday = dayStr === todayStr;
+    const { worked } = calcDayHours(dayStr);
+
+    let cls = '';
+    if (isFuture) cls = 'future';
+    else if (isHol) cls = 'holiday';
+    else if (isSun) cls = 'weekend';
+    else if (isSat) cls = worked > 0 ? 'full' : 'weekend';
+    else if (worked >= cfg('dailyHours', 8) * 60) cls = 'full';
+    else if (worked > 0) cls = 'partial';
+    else cls = 'absent';
+
+    if (isToday) cls += ' today';
+
+    days += `<div class="cal-day ${cls}" onclick="showDayDetail('${dayStr}')">
+      <span class="day-num">${d}</span>
+      ${!isFuture && worked > 0 ? `<span class="day-hrs">${fmtHours(worked)}</span>` : ''}
+    </div>`;
+  }
+
+  // Month summary
+  const { overtime: monthOT, workedDays, absentDays } = calcMonthBank(year, month);
+
+  mc.innerHTML = `
+    <div class="cal-nav">
+      <button onclick="navMonth(-1)">&larr;</button>
+      <h3 style="text-transform:capitalize">${monthName}</h3>
+      <button onclick="navMonth(1)">&rarr;</button>
+    </div>
+    <div class="cal-grid">
+      ${['Dom','Seg','Ter','Qua','Qui','Sex','Sab'].map(d => `<div class="cal-header">${d}</div>`).join('')}
+      ${days}
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px">
+      <div class="card" style="text-align:center;margin:0">
+        <div style="font-size:11px;color:var(--text-muted)">Dias trabalhados</div>
+        <div class="mono" style="font-size:18px;font-weight:600">${workedDays}</div>
+      </div>
+      <div class="card" style="text-align:center;margin:0">
+        <div style="font-size:11px;color:var(--text-muted)">Faltas</div>
+        <div class="mono" style="font-size:18px;font-weight:600;color:${absentDays > 0 ? 'var(--red)' : 'var(--text)'}">${absentDays}</div>
+      </div>
+      <div class="card" style="text-align:center;margin:0">
+        <div style="font-size:11px;color:var(--text-muted)">Saldo mes</div>
+        <div class="mono" style="font-size:18px;font-weight:600;color:${monthOT >= 0 ? 'var(--green)' : 'var(--red)'}">${fmtHours(monthOT)}</div>
+      </div>
+    </div>
+    <div id="dayDetail"></div>
+  `;
+}
+
+function navMonth(dir) {
+  _calMonth += dir;
+  if (_calMonth < 0) { _calMonth = 11; _calYear--; }
+  if (_calMonth > 11) { _calMonth = 0; _calYear++; }
+  renderCalendario();
+}
+
+function showDayDetail(dayStr) {
+  const { worked, lunch, entries } = calcDayHours(dayStr);
+  const el = document.getElementById('dayDetail');
+  if (!el) return;
+
+  el.innerHTML = `
+    <div class="card" style="margin-top:12px">
+      <div class="card-title">${fmtDate(parseLocalDate(dayStr))}${isHoliday(dayStr) ? ' (Feriado)' : isWeekend(dayStr) ? ' (Fim de semana)' : ''}</div>
+      ${entries.length === 0 ? '<p style="color:var(--text-muted);font-size:13px">Sem registros</p>' : `
+        <div class="timeline">
+          ${entries.map(e => {
+            const dotClass = e.tipo === 'entrada' || e.tipo === 'retorno_almoco' ? 'entrada' : e.tipo === 'saida' ? 'saida' : 'almoco';
+            return `<div class="tl-item">
+              <div class="tl-dot ${dotClass}"></div>
+              <span class="tl-time">${e.hora}</span>
+              <span class="tl-label">${TIPOS[e.tipo]?.label || e.tipo}</span>
+              ${e.gps ? '<span class="tl-gps">' + e.gps.lat + ', ' + e.gps.lng + '</span>' : ''}
+            </div>`;
+          }).join('')}
+        </div>
+        <div style="display:flex;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+          <div><span style="font-size:12px;color:var(--text-muted)">Trabalhado:</span> <strong class="mono">${fmtHours(worked)}</strong></div>
+          ${lunch > 0 ? `<div><span style="font-size:12px;color:var(--text-muted)">Almoco:</span> <strong class="mono">${fmtHours(lunch)}</strong></div>` : ''}
+        </div>
+      `}
+    </div>
+  `;
+}
+
+/* ---- BANCO DE HORAS ---- */
+function renderBanco() {
+  const mc = document.getElementById('mainContent');
+  const now = new Date();
+  const months = [];
+  let totalAccum = 0;
+
+  for (let i = 11; i >= 0; i--) {
+    let y = now.getFullYear();
+    let m = now.getMonth() - i;
+    if (m < 0) { m += 12; y--; }
+    const { overtime } = calcMonthBank(y, m);
+    totalAccum += overtime;
+    const label = new Date(y, m).toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' });
+    months.push({ label, overtime, accum: totalAccum, y, m });
+  }
+
+  months.reverse();
+
+  mc.innerHTML = `
+    <div class="card">
+      <div class="card-title">Saldo acumulado</div>
+      <div class="bank-total mono ${totalAccum >= 0 ? 'positive' : 'negative'}" style="color:${totalAccum >= 0 ? 'var(--green)' : 'var(--red)'}">
+        ${fmtHours(totalAccum)}
+      </div>
+      <div style="text-align:center;font-size:12px;color:var(--text-muted)">
+        ${totalAccum >= 0 ? 'horas a compensar' : 'horas em debito'}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Historico mensal</div>
+      ${months.map(m => `
+        <div class="bank-row">
+          <span class="bank-month" style="text-transform:capitalize">${m.label}</span>
+          <span class="bank-hours ${m.overtime >= 0 ? 'positive' : 'negative'}">${fmtHours(m.overtime)}</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+/* ---- RELATORIOS ---- */
+function renderRelatorios() {
+  const mc = document.getElementById('mainContent');
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const monthName = now.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+
+  let rows = '';
+  let totalWorked = 0;
+  let totalOvertime = 0;
+  let absences = 0;
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dayStr = year + '-' + pad(month + 1) + '-' + pad(d);
+    const dt = parseLocalDate(dayStr);
+    if (dt > new Date()) break;
+
+    const isSun = dt.getDay() === 0;
+    const isSat = dt.getDay() === 6;
+    const isHol = isHoliday(dayStr);
+    const { worked, entries, overtime } = calcDayHours(dayStr);
+    totalWorked += worked;
+
+    const times = entries.map(e => e.hora).join(' | ');
+    let status = '';
+    let statusClass = '';
+
+    if (isSun || isHol) {
+      status = worked > 0 ? 'Extra' : (isSun ? 'Domingo' : 'Feriado');
+      statusClass = worked > 0 ? 'badge-yellow' : '';
+      if (worked > 0) totalOvertime += worked;
+    } else if (isSat) {
+      status = worked > 0 ? 'Extra' : 'Sabado';
+      statusClass = worked > 0 ? 'badge-yellow' : '';
+      if (worked > 0) totalOvertime += worked;
+    } else if (worked >= cfg('dailyHours', 8) * 60) {
+      status = 'Completo';
+      statusClass = 'badge-green';
+      if (overtime > 0) totalOvertime += overtime;
+    } else if (worked > 0) {
+      status = 'Parcial';
+      statusClass = 'badge-yellow';
+    } else {
+      status = 'Falta';
+      statusClass = 'badge-red';
+      absences++;
+    }
+
+    const dayLabel = dt.toLocaleDateString('pt-BR', { weekday: 'short' });
+
+    rows += `<tr>
+      <td>${pad(d)}/${pad(month+1)} <span style="color:var(--text-muted)">${dayLabel}</span></td>
+      <td class="mono">${times || '-'}</td>
+      <td class="mono">${worked > 0 ? fmtHours(worked) : '-'}</td>
+      <td>${status ? `<span class="badge ${statusClass}">${status}</span>` : ''}</td>
+    </tr>`;
+  }
+
+  const empName = _allFuncs.find(f => f.id === _selectedEmpId)?.nome || 'Colaborador';
+
+  mc.innerHTML = `
+    <div class="card no-print" style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-primary btn-sm" onclick="window.print()">Imprimir</button>
+      <button class="btn btn-secondary btn-sm" onclick="exportCSV()">Exportar CSV</button>
+    </div>
+
+    <div class="card">
+      <div style="text-align:center;margin-bottom:16px">
+        <h3 style="font-size:16px;text-transform:capitalize">Folha de Ponto: ${monthName}</h3>
+        <p style="font-size:13px;color:var(--text-muted)">${empName}</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px">
+        <div style="text-align:center;padding:8px;background:var(--surface2);border-radius:var(--radius)">
+          <div style="font-size:11px;color:var(--text-muted)">Total trabalhado</div>
+          <div class="mono" style="font-size:16px;font-weight:600">${fmtHours(totalWorked)}</div>
+        </div>
+        <div style="text-align:center;padding:8px;background:var(--surface2);border-radius:var(--radius)">
+          <div style="font-size:11px;color:var(--text-muted)">Horas extras</div>
+          <div class="mono" style="font-size:16px;font-weight:600;color:var(--green)">${fmtHours(totalOvertime)}</div>
+        </div>
+        <div style="text-align:center;padding:8px;background:var(--surface2);border-radius:var(--radius)">
+          <div style="font-size:11px;color:var(--text-muted)">Faltas</div>
+          <div class="mono" style="font-size:16px;font-weight:600;color:${absences > 0 ? 'var(--red)' : 'var(--text)'}">${absences}</div>
+        </div>
+      </div>
+
+      <table class="tbl">
+        <thead><tr><th>Data</th><th>Registros</th><th>Horas</th><th>Status</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div style="display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--border)">
+        <span>Assinatura do colaborador</span>
+        <span style="border-bottom:1px solid var(--text);min-width:200px"></span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:16px 0">
+        <span>Assinatura do responsavel</span>
+        <span style="border-bottom:1px solid var(--text);min-width:200px"></span>
+      </div>
+    </div>
+  `;
+}
+
+function exportCSV() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const empName = _allFuncs.find(f => f.id === _selectedEmpId)?.nome || 'Colaborador';
+
+  let csv = 'Data;Dia;Entrada;Saida Almoco;Retorno Almoco;Saida;Horas;Status\n';
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dayStr = year + '-' + pad(month + 1) + '-' + pad(d);
+    const dt = parseLocalDate(dayStr);
+    if (dt > new Date()) break;
+
+    const { worked, entries } = calcDayHours(dayStr);
+    const dayLabel = dt.toLocaleDateString('pt-BR', { weekday: 'short' });
+    const byType = {};
+    entries.forEach(e => byType[e.tipo] = e.hora);
+
+    let status = '';
+    if (isWeekend(dayStr)) status = worked > 0 ? 'Extra' : 'Fim de semana';
+    else if (isHoliday(dayStr)) status = worked > 0 ? 'Extra' : 'Feriado';
+    else if (worked >= cfg('dailyHours', 8) * 60) status = 'Completo';
+    else if (worked > 0) status = 'Parcial';
+    else status = 'Falta';
+
+    csv += `${pad(d)}/${pad(month+1)}/${year};${dayLabel};${byType.entrada||''};${byType.saida_almoco||''};${byType.retorno_almoco||''};${byType.saida||''};${fmtHours(worked)};${status}\n`;
+  }
+
+  const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `ponto_${empName.replace(/\s+/g,'_')}_${pad(now.getMonth()+1)}_${year}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('CSV exportado');
+}
+
+/* ---- CONFIG ---- */
+function renderConfig() {
+  const mc = document.getElementById('mainContent');
+  const s = getSettings();
+
+  mc.innerHTML = `
+    <div class="card">
+      <div class="card-title">Jornada de trabalho</div>
+      <div class="setting-row">
+        <span class="setting-label">Horas por dia</span>
+        <input type="number" class="setting-input" id="cfgDaily" value="${s.dailyHours ?? 8}" min="1" max="12" step="0.5" onchange="saveSetting('dailyHours', parseFloat(this.value))">
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">Horas semanais</span>
+        <input type="number" class="setting-input" id="cfgWeekly" value="${s.weeklyHours ?? 44}" min="1" max="60" step="1" onchange="saveSetting('weeklyHours', parseFloat(this.value))">
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">Intervalo almoco (min)</span>
+        <input type="number" class="setting-input" id="cfgLunch" value="${s.lunchMinutes ?? 60}" min="15" max="120" step="15" onchange="saveSetting('lunchMinutes', parseFloat(this.value))">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Horas extras</div>
+      <div class="setting-row">
+        <span class="setting-label">Multiplicador dia util</span>
+        <input type="number" class="setting-input" id="cfgOTWeek" value="${s.otWeekday ?? 1.5}" min="1" max="3" step="0.1" onchange="saveSetting('otWeekday', parseFloat(this.value))">
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">Multiplicador fim de semana</span>
+        <input type="number" class="setting-input" id="cfgOTWeekend" value="${s.otWeekend ?? 2.0}" min="1" max="3" step="0.1" onchange="saveSetting('otWeekend', parseFloat(this.value))">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Feriados personalizados</div>
+      <div id="customHolidays">
+        ${(s.holidays || []).map((h, i) => `
+          <div class="setting-row">
+            <span class="setting-label">${fmtDate(parseLocalDate(h))}</span>
+            <button class="btn btn-danger btn-sm" onclick="removeHoliday(${i})">Remover</button>
+          </div>
+        `).join('')}
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <input type="date" id="newHoliday" class="form-control" style="flex:1">
+        <button class="btn btn-secondary btn-sm" onclick="addHoliday()">Adicionar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Feriados nacionais (automaticos)</div>
+      <p style="font-size:12px;color:var(--text-muted)">Ano Novo, Tiradentes, Dia do Trabalho, Independencia, N.S. Aparecida, Finados, Proclamacao da Republica, Natal, Carnaval, Sexta-feira Santa, Pascoa, Corpus Christi</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Conta</div>
+      <div class="setting-row">
+        <span class="setting-label">Email</span>
+        <span class="setting-value">${_user?.email || ''}</span>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">Colaborador</span>
+        <span class="setting-value">${_func?.nome || 'Nao vinculado'}</span>
+      </div>
+    </div>
+  `;
+}
+
+function saveSetting(key, value) {
+  const s = getSettings();
+  s[key] = value;
+  saveCfg(s);
+  toast('Configuracao salva');
+}
+
+function addHoliday() {
+  const input = document.getElementById('newHoliday');
+  if (!input?.value) return;
+  const s = getSettings();
+  if (!s.holidays) s.holidays = [];
+  s.holidays.push(input.value);
+  s.holidays.sort();
+  saveCfg(s);
+  renderConfig();
+  toast('Feriado adicionado');
+}
+
+function removeHoliday(idx) {
+  const s = getSettings();
+  if (!s.holidays) return;
+  s.holidays.splice(idx, 1);
+  saveCfg(s);
+  renderConfig();
+  toast('Feriado removido');
+}
+
+/* ---- Init ---- */
+checkSession();
+</script>
+</body>
+</html>

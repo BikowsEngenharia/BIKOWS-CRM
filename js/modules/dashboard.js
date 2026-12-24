@@ -335,7 +335,7 @@ const Dashboard = (() => {
           <div class="card-title">Ferramentas Externas</div>
         </div>
         <div class="card-body" style="padding:12px 16px">
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px">
             <a href="apps/gerador-orcamentos.html" target="_blank" style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:var(--radius);background:var(--surface-2);border:1px solid var(--border);text-decoration:none;color:var(--text);transition:var(--t)" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
               <div style="width:36px;height:36px;border-radius:8px;background:#1D4F8C20;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">📋</div>
               <div><div style="font-size:13px;font-weight:600">Gerador de Orçamentos</div><div style="font-size:11px;color:var(--text-muted)">Criar propostas e orçamentos</div></div>
@@ -351,6 +351,10 @@ const Dashboard = (() => {
             <a href="apps/portal-cliente.html" target="_blank" style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:var(--radius);background:var(--surface-2);border:1px solid var(--border);text-decoration:none;color:var(--text);transition:var(--t)" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
               <div style="width:36px;height:36px;border-radius:8px;background:#0B1B3320;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">👤</div>
               <div><div style="font-size:13px;font-weight:600">Portal do Cliente</div><div style="font-size:11px;color:var(--text-muted)">Acesso dos clientes</div></div>
+            </a>
+            <a href="apps/sistema-ponto.html" target="_blank" style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:var(--radius);background:var(--surface-2);border:1px solid var(--border);text-decoration:none;color:var(--text);transition:var(--t)" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
+              <div style="width:36px;height:36px;border-radius:8px;background:#05966920;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">⏱️</div>
+              <div><div style="font-size:13px;font-weight:600">Sistema de Ponto</div><div style="font-size:11px;color:var(--text-muted)">Registro de horas</div></div>
             </a>
           </div>
         </div>

@@ -17,6 +17,9 @@ const DB = (() => {
     'visitas','equipamentos','catalogo_servicos',
     'func_lancamentos','fechamentos',
     'anexos','retiradas','distribuicoes_lucro',
+    'marketing_tarefas',
+    'campo_visitas','campo_checklists','campo_fotos','campo_formularios',
+    'portal_satisfacao',
   ];
 
   // Cache em memória — populado por loadAll()

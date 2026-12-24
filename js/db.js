@@ -19,7 +19,7 @@ const DB = (() => {
     'anexos','retiradas','distribuicoes_lucro',
     'marketing_tarefas',
     'campo_visitas','campo_checklists','campo_fotos','campo_formularios',
-    'portal_satisfacao',
+    'portal_satisfacao','portal_mensagens',
   ];
 
   // Cache em memória — populado por loadAll()

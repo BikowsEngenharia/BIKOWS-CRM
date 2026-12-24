@@ -170,9 +170,9 @@ textarea.form-input { resize:vertical; min-height:60px; }
 .drop-indicator { height:3px; background:var(--azul-eng); border-radius:2px; margin:4px 0; }
 
 /* Modal */
-.modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:1000; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .2s; }
+.modal-overlay { position:fixed; inset:0; background:rgba(11,27,51,.45); backdrop-filter:blur(4px); z-index:1000; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .2s; }
 .modal-overlay.active { opacity:1; pointer-events:all; }
-.modal { background:var(--surface); border-radius:12px; width:560px; max-width:92vw; max-height:90vh; overflow-y:auto; box-shadow:var(--shadow-lg); }
+.modal { background:var(--surface); border-radius:14px; width:560px; max-width:92vw; max-height:90vh; overflow-y:auto; box-shadow:0 16px 48px rgba(11,27,51,.2),0 4px 16px rgba(11,27,51,.1); }
 .modal-lg { width:720px; }
 .modal-header { display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid var(--border); }
 .modal-header h3 { font-size:16px; }
@@ -181,10 +181,10 @@ textarea.form-input { resize:vertical; min-height:60px; }
 
 /* Toast */
 .toast-container { position:fixed; top:16px; right:16px; z-index:9999; display:flex; flex-direction:column; gap:8px; }
-.toast { padding:10px 16px; border-radius:8px; font-size:13px; font-weight:500; color:#fff; box-shadow:var(--shadow-lg); animation:slideIn .3s ease; }
-.toast-success { background:#059669; }
-.toast-error { background:var(--vermelho); }
-.toast-warning { background:#d97706; }
+.toast { padding:12px 20px; border-radius:12px; font-size:13px; font-weight:600; color:#fff; box-shadow:var(--shadow-lg); animation:slideIn .3s cubic-bezier(.22,1,.36,1); }
+.toast-success { background:linear-gradient(135deg,#059669,#10b981); }
+.toast-error { background:linear-gradient(135deg,#B52525,#D94444); }
+.toast-warning { background:linear-gradient(135deg,#d97706,#f59e0b); }
 @keyframes slideIn { from { transform:translateX(100%); opacity:0; } to { transform:translateX(0); opacity:1; } }
 
 /* Progress */
@@ -200,9 +200,9 @@ textarea.form-input { resize:vertical; min-height:60px; }
 
 /* Table */
 .tbl { width:100%; border-collapse:collapse; }
-.tbl th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.5px; color:var(--text-muted); font-weight:600; padding:8px 12px; border-bottom:2px solid var(--border); }
-.tbl td { padding:8px 12px; border-bottom:1px solid var(--border); font-size:13px; }
-.tbl tr:hover td { background:var(--surface-2); }
+.tbl th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.5px; color:var(--text-muted); font-weight:700; padding:10px 14px; border-bottom:2px solid var(--border); }
+.tbl td { padding:10px 14px; border-bottom:1px solid var(--border); font-size:13px; }
+.tbl tr:hover td { background:rgba(29,79,140,.03); }
 
 /* Search */
 .search-box { position:relative; }

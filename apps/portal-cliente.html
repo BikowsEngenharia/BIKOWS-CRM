@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bikows Engenharia | Portal do Cliente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<style>
+/* ═══════════════════════════════════════════════════════
+   PORTAL DO CLIENTE | BIKOWS ENGENHARIA
+   ═══════════════════════════════════════════════════════ */
+:root {
+  --marinho: #0B1B33;
+  --azul-eng: #1D4F8C;
+  --vermelho: #C42B2B;
+  --bordo: #8B2222;
+  --bg: #F7F8FA;
+  --surface: #FFFFFF;
+  --surface-2: #F0F2F5;
+  --border: #E2E5EA;
+  --border-light: #ECEEF2;
+  --text: #1A1D23;
+  --text-secondary: #5A6070;
+  --text-muted: #8B92A0;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 3px rgba(11,27,51,.06);
+  --shadow: 0 2px 8px rgba(11,27,51,.08);
+  --shadow-lg: 0 8px 24px rgba(11,27,51,.12);
+  --t: .2s ease;
+  --sidebar-w: 260px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:15px;-webkit-font-smoothing:antialiased}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+h1,h2,h3,h4{font-family:'Archivo',sans-serif;font-weight:700;line-height:1.25}
+.mono{font-family:'IBM Plex Mono',monospace}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--text-muted)}
+
+/* ── Login ── */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--marinho) 0%,#132B4E 100%);padding:20px}
+.login-card{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);width:100%;max-width:420px;padding:48px 40px}
+.login-logo{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:32px}
+.login-logo svg{width:44px;height:44px}
+.login-logo span{font-family:'Archivo';font-weight:700;font-size:22px;color:var(--marinho)}
+.login-subtitle{text-align:center;color:var(--text-secondary);font-size:14px;margin-bottom:28px}
+.form-group{margin-bottom:18px}
+.form-label{display:block;font-size:13px;font-weight:600;color:var(--text-secondary);margin-bottom:6px}
+.form-input{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;color:var(--text);background:#fff;transition:var(--t);outline:none}
+.form-input:focus{border-color:var(--azul-eng);box-shadow:0 0 0 3px rgba(29,79,140,.12)}
+.form-input::placeholder{color:var(--text-muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 24px;border:none;border-radius:8px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:var(--t);text-decoration:none}
+.btn-primary{background:var(--azul-eng);color:#fff}
+.btn-primary:hover{background:#164175;transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn-secondary{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{background:var(--border-light);border-color:var(--text-muted)}
+.btn-sm{padding:7px 16px;font-size:13px;border-radius:6px}
+.btn-block{width:100%}
+.btn-danger{background:var(--vermelho);color:#fff}
+.btn-danger:hover{background:#a82424}
+.btn-ghost{background:transparent;color:var(--azul-eng);padding:6px 12px}
+.btn-ghost:hover{background:rgba(29,79,140,.06)}
+.login-forgot{display:block;text-align:center;margin-top:14px;font-size:13px;color:var(--azul-eng);cursor:pointer;text-decoration:none}
+.login-forgot:hover{text-decoration:underline}
+.alert{padding:12px 16px;border-radius:8px;font-size:13px;margin-bottom:16px;display:none}
+.alert-error{background:#FEF2F2;color:var(--vermelho);border:1px solid #FECACA;display:block}
+.alert-success{background:#F0FDF4;color:#166534;border:1px solid #BBF7D0;display:block}
+
+/* ── Shell ── */
+.shell{display:flex;min-height:100vh}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:var(--marinho);display:flex;flex-direction:column;z-index:100;transition:transform .3s ease}
+.sidebar-header{padding:24px 20px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sidebar-brand{display:flex;align-items:center;gap:10px}
+.sidebar-brand svg{width:34px;height:34px;flex-shrink:0}
+.sidebar-brand span{font-family:'Archivo';font-weight:700;font-size:17px;color:#fff}
+.sidebar-client{margin-top:12px;padding:10px 12px;background:rgba(255,255,255,.06);border-radius:8px}
+.sidebar-client-name{font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar-client-email{font-size:11px;color:rgba(255,255,255,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar-nav{flex:1;overflow-y:auto;padding:12px 10px}
+.nav-item{display:flex;align-items:center;gap:11px;padding:10px 14px;border-radius:8px;font-size:14px;font-weight:500;color:rgba(255,255,255,.6);cursor:pointer;transition:var(--t);position:relative;margin-bottom:2px}
+.nav-item:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.85)}
+.nav-item.active{background:rgba(29,79,140,.5);color:#fff;font-weight:600}
+.nav-item svg{width:20px;height:20px;flex-shrink:0;stroke-width:1.8}
+.nav-badge{position:absolute;right:12px;min-width:20px;height:20px;display:flex;align-items:center;justify-content:center;background:var(--vermelho);color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:0 6px}
+.nav-section{padding:20px 14px 6px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:rgba(255,255,255,.3)}
+.sidebar-footer{padding:16px 20px;border-top:1px solid rgba(255,255,255,.08)}
+.sidebar-footer a{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.5);text-decoration:none;transition:var(--t)}
+.sidebar-footer a:hover{color:#fff}
+.main{margin-left:var(--sidebar-w);flex:1;min-height:100vh;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(247,248,250,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-light);padding:0 32px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.topbar-title{font-family:'Archivo';font-size:18px;font-weight:700;color:var(--text)}
+.topbar-actions{display:flex;align-items:center;gap:12px}
+.content{flex:1;padding:28px 32px 48px}
+.mobile-toggle{display:none;position:fixed;top:14px;left:14px;z-index:200;width:40px;height:40px;border-radius:10px;background:var(--marinho);border:none;color:#fff;cursor:pointer;align-items:center;justify-content:center}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:90}
+
+/* ── Cards ── */
+.card{background:var(--surface);border:1px solid var(--border-light);border-radius:var(--radius-lg);overflow:hidden;transition:var(--t)}
+.card:hover{box-shadow:var(--shadow-sm)}
+.card-header{padding:20px 24px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card-title{font-size:15px;font-weight:700;color:var(--text)}
+.card-body{padding:20px 24px}
+
+/* ── KPI Summary ── */
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.kpi-card{background:var(--surface);border:1px solid var(--border-light);border-radius:var(--radius);padding:20px 22px;cursor:pointer;transition:var(--t)}
+.kpi-card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.kpi-label{font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.kpi-value{font-family:'Archivo';font-size:28px;font-weight:700;color:var(--text);line-height:1.1}
+.kpi-sub{font-size:12px;color:var(--text-secondary);margin-top:4px}
+
+/* ── Status Badge ── */
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600;letter-spacing:.2px}
+.badge-blue{background:#EFF6FF;color:#1D4F8C}
+.badge-green{background:#F0FDF4;color:#166534}
+.badge-yellow{background:#FFFBEB;color:#92400E}
+.badge-red{background:#FEF2F2;color:#991B1B}
+.badge-gray{background:#F3F4F6;color:#6B7280}
+.badge-teal{background:#F0FDFA;color:#0F766E}
+
+/* ── Table ── */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:10px 16px;font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid var(--border-light)}
+td{padding:12px 16px;border-bottom:1px solid var(--border-light);font-size:14px;color:var(--text)}
+tr:hover td{background:var(--surface-2)}
+
+/* ── Timeline ── */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:8px;top:4px;bottom:4px;width:2px;background:var(--border)}
+.timeline-item{position:relative;padding-bottom:20px}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-dot{position:absolute;left:-24px;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid var(--azul-eng);background:#fff}
+.timeline-dot.active{background:var(--azul-eng)}
+.timeline-content{font-size:14px;color:var(--text)}
+.timeline-date{font-size:12px;color:var(--text-muted);margin-top:2px}
+
+/* ── Chat / Messages ── */
+.msg-list{display:flex;flex-direction:column;gap:12px;max-height:460px;overflow-y:auto;padding:4px}
+.msg-bubble{max-width:80%;padding:12px 16px;border-radius:12px;font-size:14px;line-height:1.5}
+.msg-bubble.sent{align-self:flex-end;background:var(--azul-eng);color:#fff;border-bottom-right-radius:4px}
+.msg-bubble.received{align-self:flex-start;background:var(--surface-2);color:var(--text);border-bottom-left-radius:4px}
+.msg-time{font-size:11px;opacity:.6;margin-top:4px}
+.msg-compose{display:flex;gap:10px;padding:16px 0 0}
+.msg-compose .form-input{flex:1}
+
+/* ── Empty State ── */
+.empty{text-align:center;padding:48px 20px}
+.empty-icon{font-size:48px;margin-bottom:16px;opacity:.3}
+.empty-text{font-size:15px;color:var(--text-secondary);margin-bottom:8px}
+.empty-sub{font-size:13px;color:var(--text-muted)}
+
+/* ── Progress bar ── */
+.progress{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.progress-bar{height:100%;border-radius:99px;transition:width .4s ease}
+
+/* ── Tabs ── */
+.tabs{display:flex;gap:2px;background:var(--surface-2);border-radius:8px;padding:3px;margin-bottom:20px;overflow-x:auto}
+.tab{padding:8px 18px;border-radius:6px;font-size:13px;font-weight:600;color:var(--text-muted);cursor:pointer;transition:var(--t);white-space:nowrap}
+.tab.active{background:#fff;color:var(--text);box-shadow:var(--shadow-sm)}
+.tab:hover:not(.active){color:var(--text-secondary)}
+
+/* ── Grid ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mb-4{margin-bottom:20px}
+.mb-6{margin-bottom:28px}
+.flex{display:flex}.gap-2{gap:8px}.gap-3{gap:12px}.items-center{align-items:center}.justify-between{justify-content:space-between}
+.text-sm{font-size:13px}.text-xs{font-size:12px}.text-muted{color:var(--text-muted)}.font-bold{font-weight:700}
+.truncate{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── Loading ── */
+.spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--azul-eng);border-radius:50%;animation:spin .7s linear infinite;margin:40px auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-overlay{position:fixed;inset:0;background:rgba(247,248,250,.9);display:flex;align-items:center;justify-content:center;z-index:999;flex-direction:column;gap:16px}
+.loading-overlay .spinner{margin:0}
+
+/* ── NPS ── */
+.nps-row{display:flex;gap:6px;margin:12px 0}
+.nps-btn{width:40px;height:40px;border-radius:8px;border:2px solid var(--border);font-weight:700;font-size:14px;cursor:pointer;transition:var(--t);background:#fff;color:var(--text)}
+.nps-btn:hover{border-color:var(--azul-eng);transform:scale(1.08)}
+.nps-btn.selected{background:var(--azul-eng);color:#fff;border-color:var(--azul-eng)}
+.nps-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-top:4px}
+
+/* ── Footer ── */
+.portal-footer{padding:24px 32px;background:var(--surface);border-top:1px solid var(--border-light);font-size:12px;color:var(--text-muted);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.portal-footer a{color:var(--azul-eng);text-decoration:none}
+.portal-footer a:hover{text-decoration:underline}
+
+/* ── Responsive ── */
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .overlay.open{display:block}
+  .mobile-toggle{display:flex}
+  .main{margin-left:0}
+  .topbar{padding:0 16px 0 60px}
+  .content{padding:20px 16px 36px}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .kpi-row{grid-template-columns:repeat(2,1fr)}
+  .login-card{padding:36px 24px}
+  .portal-footer{padding:16px;flex-direction:column;text-align:center}
+}
+@media(max-width:480px){
+  .kpi-row{grid-template-columns:1fr}
+  .msg-bubble{max-width:92%}
+}
+
+/* ── Print ── */
+@media print{.sidebar,.topbar,.mobile-toggle,.portal-footer{display:none}.main{margin-left:0}.content{padding:0}}
+</style>
+</head>
+<body>
+<!-- ═══════ LOGIN SCREEN ═══════ -->
+<div id="loginScreen" class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">
+      <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="44" height="44" rx="10" fill="#0B1B33"/>
+        <path d="M12 14h8v8h-8z" fill="#1D4F8C" opacity=".9"/>
+        <path d="M22 14h10v8H22z" fill="#1D4F8C" opacity=".7"/>
+        <path d="M12 24h8v8h-8z" fill="#1D4F8C" opacity=".5"/>
+        <path d="M22 24h10v8H22z" fill="#C42B2B" opacity=".85"/>
+      </svg>
+      <span>Bikows Engenharia</span>
+    </div>
+    <p class="login-subtitle">Portal do Cliente. Acesse seus projetos, documentos e acompanhe tudo em um so lugar.</p>
+    <div id="loginAlert"></div>
+    <form id="loginForm" onsubmit="Portal.login(event)">
+      <div class="form-group">
+        <label class="form-label">E-mail</label>
+        <input class="form-input" type="email" id="loginEmail" placeholder="seu@email.com" required autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Senha</label>
+        <input class="form-input" type="password" id="loginPassword" placeholder="Sua senha" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Entrar</button>
+    </form>
+    <a class="login-forgot" onclick="Portal.showForgot()">Esqueci minha senha</a>
+    <div id="forgotSection" style="display:none;margin-top:20px;padding-top:20px;border-top:1px solid var(--border)">
+      <p class="text-sm text-muted" style="margin-bottom:12px">Informe o e-mail cadastrado para receber o link de recuperacao.</p>
+      <div class="form-group">
+        <input class="form-input" type="email" id="forgotEmail" placeholder="seu@email.com">
+      </div>
+      <button class="btn btn-secondary btn-block btn-sm" onclick="Portal.resetPassword()">Enviar link de recuperacao</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ APP SHELL ═══════ -->
+<div id="appShell" style="display:none">
+  <button class="mobile-toggle" onclick="Portal.toggleSidebar()">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <div class="overlay" id="overlay" onclick="Portal.toggleSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <svg viewBox="0 0 44 44" fill="none"><rect width="44" height="44" rx="10" fill="#1D4F8C"/><path d="M12 14h8v8h-8z" fill="#fff" opacity=".9"/><path d="M22 14h10v8H22z" fill="#fff" opacity=".7"/><path d="M12 24h8v8h-8z" fill="#fff" opacity=".5"/><path d="M22 24h10v8H22z" fill="#C42B2B" opacity=".85"/></svg>
+        <span>Bikows</span>
+      </div>
+      <div class="sidebar-client" id="sidebarClient"></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-item active" data-page="home" onclick="Portal.go('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Painel
+      </div>
+      <div class="nav-item" data-page="projetos" onclick="Portal.go('projetos')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+        Meus Projetos
+      </div>
+      <div class="nav-item" data-page="documentos" onclick="Portal.go('documentos')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Documentos
+      </div>
+      <div class="nav-item" data-page="historico" onclick="Portal.go('historico')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Historico
+      </div>
+      <div class="nav-item" data-page="visitas" onclick="Portal.go('visitas')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Visitas
+      </div>
+      <div class="nav-section">Comunicacao</div>
+      <div class="nav-item" data-page="mensagens" onclick="Portal.go('mensagens')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Mensagens
+        <span class="nav-badge" id="msgBadge" style="display:none">0</span>
+      </div>
+      <div class="nav-section">Conta</div>
+      <div class="nav-item" data-page="perfil" onclick="Portal.go('perfil')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Meu Perfil
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="https://wa.me/5543984262950" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.96 9.96 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a8 8 0 01-4.264-1.227l-.306-.182-2.878.855.855-2.878-.182-.306A8 8 0 1112 20z"/></svg>
+        WhatsApp Bikows
+      </a>
+      <a href="#" onclick="Portal.logout()" style="margin-top:8px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sair
+      </a>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <h1 class="topbar-title" id="pageTitle">Painel</h1>
+      <div class="topbar-actions">
+        <span class="text-sm text-muted" id="todayDate"></span>
+      </div>
+    </div>
+    <div class="content" id="pageContent">
+      <div class="spinner"></div>
+    </div>
+    <div class="portal-footer">
+      <span>Bikows Engenharia Industrial | CREA PR-206397/D</span>
+      <span>
+        <a href="https://wa.me/5543984262950" target="_blank" rel="noopener">WhatsApp</a> |
+        <a href="https://bikows.com.br" target="_blank" rel="noopener">bikows.com.br</a>
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ LOADING OVERLAY ═══════ -->
+<div class="loading-overlay" id="loadingOverlay" style="display:none">
+  <div class="spinner"></div>
+  <span class="text-sm text-muted">Carregando...</span>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   PORTAL DO CLIENTE | BIKOWS ENGENHARIA
+   ═══════════════════════════════════════════════════════ */
+const SUPABASE_URL = 'https://mxvwccyopzfewhvscrzj.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im14dndjY3lvcHpmZXdodnNjcnpqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg4MDI2OTYsImV4cCI6MjA5NDM3ODY5Nn0.zDPXwxt5UjY2NN1HMc1cVtPlKvAcOOlhh032Ls7MSMg';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+
+const Portal = (() => {
+  let _user = null;
+  let _clienteId = null;
+  let _cliente = null;
+  let _page = 'home';
+  let _cache = {};
+  let _msgSub = null;
+
+  /* ── Helpers ── */
+  const esc = s => { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; };
+  const fmt = d => { if (!d) return '-'; const p = d.split('-'); return p.length >= 3 ? `${p[2]}/${p[1]}/${p[0]}` : d; };
+  const fmtDt = iso => { if (!iso) return '-'; try { return new Date(iso).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}); } catch(e) { return iso; } };
+  const ago = iso => {
+    if (!iso) return '';
+    const ms = Date.now() - new Date(iso).getTime();
+    const m = Math.floor(ms/60000), h = Math.floor(ms/3600000), d = Math.floor(ms/86400000);
+    if (d > 30) return fmt(iso.slice(0,10));
+    if (d > 0) return d + 'd atras';
+    if (h > 0) return h + 'h atras';
+    if (m > 0) return m + 'min atras';
+    return 'agora';
+  };
+  const statusLabel = s => ({
+    planejado:'Planejado', em_andamento:'Em andamento', concluido:'Concluido', cancelado:'Cancelado',
+    entregue:'Entregue', pausado:'Pausado', aguardando:'Aguardando'
+  }[s] || s || '-');
+  const statusBadge = s => {
+    const m = { planejado:'badge-blue', em_andamento:'badge-teal', concluido:'badge-green', cancelado:'badge-red',
+      entregue:'badge-green', pausado:'badge-yellow', aguardando:'badge-yellow' };
+    return `<span class="badge ${m[s]||'badge-gray'}">${esc(statusLabel(s))}</span>`;
+  };
+  const visitaTipo = t => ({
+    visita:'Visita tecnica', levantamento:'Levantamento de campo', inspecao:'Inspecao / Vistoria',
+    treinamento:'Treinamento', comissionamento:'Instalacao / Comissionamento',
+    reuniao:'Reuniao presencial', entrega:'Entrega de documentacao'
+  }[t] || t || '-');
+
+  /* ── Data layer ── */
+  async function _fetchTable(table) {
+    const { data, error } = await sb.from(table).select('id, data, created_at, updated_at');
+    if (error) { console.error('Fetch '+table, error); return []; }
+    return (data || []).map(r => ({ id: r.id, ...r.data, createdAt: r.created_at, updatedAt: r.updated_at }));
+  }
+
+  async function _loadClientData() {
+    const all = await _fetchTable('clientes');
+    const email = _user?.email?.toLowerCase();
+    _cliente = all.find(c =>
+      (c.email||'').toLowerCase() === email ||
+      (c.portalEmail||'').toLowerCase() === email ||
+      (c.contatos||[]).some(ct => (ct.email||'').toLowerCase() === email)
+    );
+    if (!_cliente) {
+      _clienteId = null;
+      return;
+    }
+    _clienteId = _cliente.id;
+    const [projetos, visitas, documentos, mensagens] = await Promise.all([
+      _fetchTable('projetos'),
+      _fetchTable('visitas'),
+      _fetchTable('documentos'),
+      _fetchTable('portal_mensagens'),
+    ]);
+    _cache.projetos = projetos.filter(p => p.clienteId === _clienteId);
+    _cache.visitas = visitas.filter(v => v.clienteId === _clienteId);
+    _cache.documentos = documentos.filter(d => d.clienteId === _clienteId);
+    _cache.mensagens = mensagens.filter(m => m.clienteId === _clienteId);
+    _cache.mensagens.sort((a,b) => (a.createdAt||'').localeCompare(b.createdAt||''));
+  }
+
+  function _unreadCount() {
+    return (_cache.mensagens || []).filter(m => m.remetente === 'bikows' && !m.lido).length;
+  }
+
+  function _updateMsgBadge() {
+    const c = _unreadCount();
+    const el = document.getElementById('msgBadge');
+    if (el) { el.style.display = c ? 'flex' : 'none'; el.textContent = c; }
+  }
+
+  /* ── Auth ── */
+  async function login(e) {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value.trim();
+    const pwd = document.getElementById('loginPassword').value;
+    const btn = document.getElementById('loginBtn');
+    const alertEl = document.getElementById('loginAlert');
+    btn.disabled = true; btn.textContent = 'Entrando...';
+    alertEl.innerHTML = '';
+    const { error } = await sb.auth.signInWithPassword({ email, password: pwd });
+    if (error) {
+      alertEl.innerHTML = `<div class="alert alert-error">${esc(error.message === 'Invalid login credentials' ? 'E-mail ou senha incorretos.' : error.message)}</div>`;
+      btn.disabled = false; btn.textContent = 'Entrar';
+      return;
+    }
+    _boot();
+  }
+
+  function showForgot() {
+    document.getElementById('forgotSection').style.display = document.getElementById('forgotSection').style.display === 'none' ? 'block' : 'none';
+  }
+
+  async function resetPassword() {
+    const email = document.getElementById('forgotEmail').value.trim();
+    if (!email) return;
+    const alertEl = document.getElementById('loginAlert');
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.href });
+    if (error) alertEl.innerHTML = `<div class="alert alert-error">${esc(error.message)}</div>`;
+    else alertEl.innerHTML = `<div class="alert alert-success">Link de recuperacao enviado para ${esc(email)}.</div>`;
+  }
+
+  async function logout() {
+    await sb.auth.signOut();
+    _user = null; _clienteId = null; _cliente = null; _cache = {};
+    if (_msgSub) { sb.removeChannel(_msgSub); _msgSub = null; }
+    document.getElementById('appShell').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
+  }
+
+  /* ── Boot ── */
+  async function _boot() {
+    const { data } = await sb.auth.getUser();
+    _user = data?.user;
+    if (!_user) {
+      document.getElementById('loginScreen').style.display = 'flex';
+      document.getElementById('appShell').style.display = 'none';
+      document.getElementById('loadingOverlay').style.display = 'none';
+      return;
+    }
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('loadingOverlay').style.display = 'flex';
+    await _loadClientData();
+    document.getElementById('loadingOverlay').style.display = 'none';
+    document.getElementById('appShell').style.display = 'flex';
+    document.getElementById('todayDate').textContent = new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+    const sc = document.getElementById('sidebarClient');
+    if (sc) {
+      sc.innerHTML = `<div class="sidebar-client-name">${esc(_cliente?.nome || _user.email)}</div>
+        <div class="sidebar-client-email">${esc(_user.email)}</div>`;
+    }
+    if (!_cliente) {
+      document.getElementById('pageContent').innerHTML = `
+        <div class="empty" style="padding:80px 20px">
+          <div class="empty-icon">&#128274;</div>
+          <div class="empty-text">Conta nao vinculada</div>
+          <div class="empty-sub">Seu e-mail ainda nao esta vinculado a nenhum cliente. Entre em contato com a Bikows para solicitar o acesso.</div>
+          <a href="https://wa.me/5543984262950" target="_blank" class="btn btn-primary" style="margin-top:20px">Falar com a Bikows</a>
+        </div>`;
+      return;
+    }
+    _subscribeMessages();
+    go('home');
+  }
+
+  function _subscribeMessages() {
+    if (_msgSub) return;
+    try {
+      _msgSub = sb.channel('portal-msgs-' + _clienteId)
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'portal_mensagens' }, payload => {
+          const row = payload.new;
+          if (!row) return;
+          const rec = { id: row.id, ...row.data, createdAt: row.created_at };
+          if (rec.clienteId !== _clienteId) return;
+          _cache.mensagens = _cache.mensagens || [];
+          if (!_cache.mensagens.find(m => m.id === rec.id)) _cache.mensagens.push(rec);
+          _updateMsgBadge();
+          if (_page === 'mensagens') _renderMessages();
+        })
+        .subscribe();
+    } catch(e) { console.warn('Realtime sub failed', e); }
+  }
+
+  /* ── Navigation ── */
+  function go(page) {
+    _page = page;
+    document.querySelectorAll('.nav-item[data-page]').forEach(el => {
+      el.classList.toggle('active', el.dataset.page === page);
+    });
+    const titles = { home:'Painel', projetos:'Meus Projetos', documentos:'Documentos', historico:'Historico de Servicos', visitas:'Visitas Tecnicas', mensagens:'Mensagens', perfil:'Meu Perfil' };
+    document.getElementById('pageTitle').textContent = titles[page] || 'Painel';
+    _closeSidebar();
+    const r = { home: _renderHome, projetos: _renderProjetos, documentos: _renderDocumentos,
+      historico: _renderHistorico, visitas: _renderVisitas, mensagens: _renderMessages, perfil: _renderPerfil };
+    (r[page] || _renderHome)();
+    _updateMsgBadge();
+    window.scrollTo(0,0);
+  }
+
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('overlay').classList.toggle('open');
+  }
+  function _closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('overlay').classList.remove('open');
+  }
+
+  /* ══════════════════════════════════════════
+     RENDER: HOME
+     ══════════════════════════════════════════ */
+  function _renderHome() {
+    const projAtivos = (_cache.projetos||[]).filter(p => p.status === 'em_andamento');
+    const projPlan = (_cache.projetos||[]).filter(p => p.status === 'planejado');
+    const docs = (_cache.documentos||[]).length;
+    const visitasFuturas = (_cache.visitas||[]).filter(v => v.status === 'agendada' && v.data >= new Date().toISOString().slice(0,10));
+    const msgUnread = _unreadCount();
+    const nome = (_cliente?.nome || '').split(' ')[0] || 'Cliente';
+
+    let recentActivity = [];
+    (_cache.projetos||[]).forEach(p => recentActivity.push({ tipo:'projeto', titulo: p.titulo, status: p.status, data: p.updatedAt || p.createdAt }));
+    (_cache.visitas||[]).filter(v => v.status === 'realizada').forEach(v => recentActivity.push({ tipo:'visita', titulo: visitaTipo(v.tipo) + (v.local ? ' em ' + v.local : ''), data: v.data }));
+    (_cache.documentos||[]).forEach(d => recentActivity.push({ tipo:'documento', titulo: d.nome || d.titulo || 'Documento', data: d.createdAt }));
+    recentActivity.sort((a,b) => (b.data||'').localeCompare(a.data||''));
+    recentActivity = recentActivity.slice(0, 8);
+
+    document.getElementById('pageContent').innerHTML = `
+      <div style="margin-bottom:28px">
+        <h2 style="font-size:24px;margin-bottom:4px">Ola, ${esc(nome)}</h2>
+        <p class="text-muted">Acompanhe seus projetos, documentos e comunicacoes com a Bikows.</p>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-card" onclick="Portal.go('projetos')">
+          <div class="kpi-label">Projetos Ativos</div>
+          <div class="kpi-value">${projAtivos.length}</div>
+          <div class="kpi-sub">${projPlan.length} em planejamento</div>
+        </div>
+        <div class="kpi-card" onclick="Portal.go('documentos')">
+          <div class="kpi-label">Documentos</div>
+          <div class="kpi-value">${docs}</div>
+          <div class="kpi-sub">disponiveis para download</div>
+        </div>
+        <div class="kpi-card" onclick="Portal.go('visitas')">
+          <div class="kpi-label">Visitas Agendadas</div>
+          <div class="kpi-value">${visitasFuturas.length}</div>
+          <div class="kpi-sub">proximas visitas tecnicas</div>
+        </div>
+        <div class="kpi-card" onclick="Portal.go('mensagens')">
+          <div class="kpi-label">Mensagens</div>
+          <div class="kpi-value">${msgUnread || 0}</div>
+          <div class="kpi-sub">${msgUnread ? 'nao lidas' : 'nenhuma nova'}</div>
+        </div>
+      </div>
+
+      <div class="grid-2 mb-6">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Projetos em Andamento</div>
+            <button class="btn btn-ghost btn-sm" onclick="Portal.go('projetos')">Ver todos</button>
+          </div>
+          <div class="card-body" style="padding:0">
+            ${projAtivos.length === 0 ? '<div class="empty" style="padding:30px"><div class="empty-sub">Nenhum projeto em andamento</div></div>' :
+              projAtivos.slice(0,4).map(p => {
+                const etapas = p.etapas || [];
+                const done = etapas.filter(e => e.concluida).length;
+                const pct = etapas.length ? Math.round(done/etapas.length*100) : 0;
+                return `<div style="padding:14px 24px;border-bottom:1px solid var(--border-light);cursor:pointer" onclick="Portal.viewProject('${p.id}')">
+                  <div class="flex items-center justify-between mb-1">
+                    <div class="font-bold text-sm truncate" style="flex:1">${esc(p.titulo)}</div>
+                    ${statusBadge(p.status)}
+                  </div>
+                  <div class="flex items-center gap-2" style="margin-top:6px">
+                    <div class="progress" style="flex:1"><div class="progress-bar" style="width:${pct}%;background:var(--azul-eng)"></div></div>
+                    <span class="text-xs text-muted mono">${pct}%</span>
+                  </div>
+                </div>`;
+              }).join('')}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Atividade Recente</div>
+          </div>
+          <div class="card-body" style="padding:12px 24px">
+            ${recentActivity.length === 0 ? '<div class="empty" style="padding:20px"><div class="empty-sub">Nenhuma atividade registrada</div></div>' :
+              `<div class="timeline">
+                ${recentActivity.map(a => {
+                  const icons = { projeto:'&#128203;', visita:'&#128205;', documento:'&#128196;' };
+                  return `<div class="timeline-item">
+                    <div class="timeline-dot ${a.tipo==='projeto'?'active':''}"></div>
+                    <div class="timeline-content">${icons[a.tipo]||''} ${esc(a.titulo)}</div>
+                    <div class="timeline-date">${ago(a.data)}</div>
+                  </div>`;
+                }).join('')}
+              </div>`}
+          </div>
+        </div>
+      </div>
+
+      ${visitasFuturas.length ? `
+      <div class="card mb-4">
+        <div class="card-header">
+          <div class="card-title">Proximas Visitas</div>
+          <button class="btn btn-ghost btn-sm" onclick="Portal.go('visitas')">Ver todas</button>
+        </div>
+        <div class="card-body" style="padding:0">
+          ${visitasFuturas.slice(0,3).map(v => `
+            <div style="padding:14px 24px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+              <div>
+                <div class="font-bold text-sm">${esc(visitaTipo(v.tipo))}</div>
+                <div class="text-xs text-muted">${fmt(v.data)}${v.hora ? ' as ' + esc(v.hora) : ''} | ${esc(v.responsavel || '-')}</div>
+              </div>
+              <span class="badge badge-blue">Agendada</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>` : ''}
+    `;
+  }
+
+  /* ══════════════════════════════════════════
+     RENDER: PROJETOS
+     ══════════════════════════════════════════ */
+  function _renderProjetos() {
+    const projetos = _cache.projetos || [];
+    if (!projetos.length) {
+      document.getElementById('pageContent').innerHTML = `<div class="empty"><div class="empty-icon">&#128203;</div><div class="empty-text">Nenhum projeto encontrado</div><div class="empty-sub">Quando houver projetos vinculados a sua empresa, eles aparecerão aqui.</div></div>`;
+      return;
+    }
+    const ativos = projetos.filter(p => !['concluido','cancelado','entregue'].includes(p.status));
+    const conc = projetos.filter(p => ['concluido','entregue'].includes(p.status));
+    document.getElementById('pageContent').innerHTML = `
+      ${ativos.length ? `
+      <div class="mb-6">
+        <h3 style="font-size:16px;margin-bottom:14px">Em Andamento (${ativos.length})</h3>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          ${ativos.map(p => _projectCard(p)).join('')}
+        </div>
+      </div>` : ''}
+      ${conc.length ? `
+      <h3 style="font-size:16px;margin-bottom:14px">Concluidos (${conc.length})</h3>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        ${conc.map(p => _projectCard(p)).join('')}
+      </div>` : ''}
+    `;
+  }
+
+  function _projectCard(p) {
+    const etapas = p.etapas || [];
+    const done = etapas.filter(e => e.concluida).length;
+    const pct = etapas.length ? Math.round(done/etapas.length*100) : (p.status === 'concluido' || p.status === 'entregue' ? 100 : 0);
+    return `<div class="card" style="cursor:pointer" onclick="Portal.viewProject('${p.id}')">
+      <div class="card-body">
+        <div class="flex items-center justify-between gap-2" style="flex-wrap:wrap">
+          <div style="flex:1;min-width:200px">
+            <div class="flex items-center gap-2">
+              <span class="font-bold">${esc(p.titulo)}</span>
+              ${statusBadge(p.status)}
+            </div>
+            <div class="text-sm text-muted" style="margin-top:4px">
+              ${p.codigo ? '<span class="mono">'+esc(p.codigo)+'</span> | ' : ''}
+              Responsavel: ${esc(p.responsavel || '-')}
+              ${p.prazo ? ' | Prazo: ' + fmt(p.prazo) : ''}
+            </div>
+          </div>
+          <div style="text-align:right;min-width:80px">
+            <div class="font-bold mono" style="font-size:18px;color:var(--azul-eng)">${pct}%</div>
+            <div class="text-xs text-muted">concluido</div>
+          </div>
+        </div>
+        ${etapas.length ? `<div class="progress" style="margin-top:12px"><div class="progress-bar" style="width:${pct}%;background:var(--azul-eng)"></div></div>` : ''}
+      </div>
+    </div>`;
+  }
+
+  function viewProject(id) {
+    const p = (_cache.projetos||[]).find(x => x.id === id);
+    if (!p) return;
+    const etapas = p.etapas || [];
+    const done = etapas.filter(e => e.concluida).length;
+    const pct = etapas.length ? Math.round(done/etapas.length*100) : (p.status === 'concluido' || p.status === 'entregue' ? 100 : 0);
+    const docs = (_cache.documentos||[]).filter(d => d.projetoId === id);
+
+    document.getElementById('pageContent').innerHTML = `
+      <button class="btn btn-ghost btn-sm" onclick="Portal.go('projetos')" style="margin-bottom:16px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg> Voltar
+      </button>
+      <div class="card mb-4">
+        <div class="card-header">
+          <div>
+            <div class="flex items-center gap-2 mb-1"><h2 style="font-size:20px">${esc(p.titulo)}</h2>${statusBadge(p.status)}</div>
+            <div class="text-sm text-muted">
+              ${p.codigo ? '<span class="mono">'+esc(p.codigo)+'</span> | ' : ''}
+              ${p.ordemServico ? 'OS: <span class="mono">'+esc(p.ordemServico)+'</span> | ' : ''}
+              Responsavel: ${esc(p.responsavel || '-')}
+            </div>
+          </div>
+          <div style="text-align:right">
+            <div class="font-bold mono" style="font-size:28px;color:var(--azul-eng)">${pct}%</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="progress mb-4"><div class="progress-bar" style="width:${pct}%;background:var(--azul-eng)"></div></div>
+          <div class="grid-3 mb-4" style="gap:16px">
+            <div>
+              <div class="text-xs text-muted">Inicio</div>
+              <div class="font-bold text-sm">${fmt(p.dataInicio)}</div>
+            </div>
+            <div>
+              <div class="text-xs text-muted">Prazo</div>
+              <div class="font-bold text-sm">${fmt(p.prazo)}</div>
+            </div>
+            <div>
+              <div class="text-xs text-muted">Status</div>
+              <div class="font-bold text-sm">${statusLabel(p.status)}</div>
+            </div>
+          </div>
+          ${p.observacoes ? `<div style="margin-top:12px"><div class="text-xs text-muted" style="margin-bottom:4px">Observacoes</div><div class="text-sm">${esc(p.observacoes)}</div></div>` : ''}
+        </div>
+      </div>
+
+      ${etapas.length ? `
+      <div class="card mb-4">
+        <div class="card-header"><div class="card-title">Etapas do Projeto (${done}/${etapas.length})</div></div>
+        <div class="card-body" style="padding:12px 24px">
+          ${etapas.map((e,i) => `
+            <div style="display:flex;align-items:center;gap:12px;padding:10px 0;${i<etapas.length-1?'border-bottom:1px solid var(--border-light)':''}">
+              <div style="width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;
+                ${e.concluida ? 'background:#F0FDF4;color:#166534;border:2px solid #BBF7D0' : 'background:var(--surface-2);color:var(--text-muted);border:2px solid var(--border)'}">
+                ${e.concluida ? '&#10003;' : (i+1)}
+              </div>
+              <div style="flex:1">
+                <div class="text-sm ${e.concluida ? '' : 'font-bold'}" style="${e.concluida?'text-decoration:line-through;opacity:.6':''}">${esc(e.nome || e.titulo || 'Etapa '+(i+1))}</div>
+                ${e.descricao ? `<div class="text-xs text-muted">${esc(e.descricao)}</div>` : ''}
+              </div>
+              ${e.prazo ? `<span class="text-xs text-muted mono">${fmt(e.prazo)}</span>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      </div>` : ''}
+
+      ${docs.length ? `
+      <div class="card mb-4">
+        <div class="card-header"><div class="card-title">Documentos do Projeto (${docs.length})</div></div>
+        <div class="card-body" style="padding:0">
+          ${docs.map(d => `
+            <div style="padding:12px 24px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <div>
+                <div class="font-bold text-sm">${esc(d.nome || d.titulo || 'Documento')}</div>
+                <div class="text-xs text-muted">${esc(d.tipo || d.categoria || '-')} | ${fmt((d.createdAt||'').slice(0,10))}</div>
+              </div>
+              ${d.url || d.driveUrl ? `<a href="${esc(d.url || d.driveUrl)}" target="_blank" class="btn btn-secondary btn-sm">Baixar</a>` : '<span class="text-xs text-muted">Sem link</span>'}
+            </div>
+          `).join('')}
+        </div>
+      </div>` : ''}
+    `;
+  }
+
+  /* ══════════════════════════════════════════
+     RENDER: DOCUMENTOS
+     ══════════════════════════════════════════ */
+  function _renderDocumentos() {
+    const docs = _cache.documentos || [];
+    const cats = {};
+    docs.forEach(d => { const c = d.tipo || d.categoria || 'Outros'; if (!cats[c]) cats[c] = []; cats[c].push(d); });
+    const catOrder = ['Proposta','Contrato','Laudo','ART','Relatorio','Foto','Outros'];
+    const sorted = Object.entries(cats).sort((a,b) => {
+      const ia = catOrder.findIndex(c => a[0].toLowerCase().includes(c.toLowerCase()));
+      const ib = catOrder.findIndex(c => b[0].toLowerCase().includes(c.toLowerCase()));
+      return (ia===-1?99:ia) - (ib===-1?99:ib);
+    });
+
+    document.getElementById('pageContent').innerHTML = `
+      ${!docs.length ? `<div class="empty"><div class="empty-icon">&#128196;</div><div class="empty-text">Nenhum documento disponivel</div><div class="empty-sub">Documentos compartilhados pela Bikows aparecerao aqui.</div></div>` :
+        sorted.map(([cat, items]) => `
+          <div class="mb-6">
+            <h3 style="font-size:16px;margin-bottom:12px">${esc(cat)} (${items.length})</h3>
+            <div class="card">
+              <div class="card-body" style="padding:0">
+                ${items.map((d,i) => `
+                  <div style="padding:14px 24px;${i<items.length-1?'border-bottom:1px solid var(--border-light)':''}display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                    <div style="flex:1;min-width:200px">
+                      <div class="font-bold text-sm">${esc(d.nome || d.titulo || 'Documento')}</div>
+                      <div class="text-xs text-muted">${fmt((d.createdAt||'').slice(0,10))}${d.projetoId ? ' | Vinculado a projeto' : ''}</div>
+                    </div>
+                    ${d.url || d.driveUrl ? `<a href="${esc(d.url || d.driveUrl)}" target="_blank" class="btn btn-secondary btn-sm">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                      Baixar</a>` : '<span class="badge badge-gray">Em preparacao</span>'}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `).join('')}
+    `;
+  }
+
+  /* ══════════════════════════════════════════
+     RENDER: HISTORICO
+     ══════════════════════════════════════════ */
+  function _renderHistorico() {
+    const projetos = (_cache.projetos || []).slice().sort((a,b) => (b.createdAt||'').localeCompare(a.createdAt||''));
+    const concluidos = projetos.filter(p => ['concluido','entregue'].includes(p.status));
+    const todos = projetos;
+
+    document.getElementById('pageContent').innerHTML = `
+      <div class="tabs">
+        <div class="tab active" onclick="Portal._histTab(this,'all')">Todos (${todos.length})</div>
+        <div class="tab" onclick="Portal._histTab(this,'done')">Concluidos (${concluidos.length})</div>
+      </div>
+      <div id="histContent">
+        ${_histList(todos)}
+      </div>
+    `;
+  }
+
+  function _histTab(el, tab) {
+    el.parentElement.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    const projetos = (_cache.projetos || []).slice().sort((a,b) => (b.createdAt||'').localeCompare(a.createdAt||''));
+    const list = tab === 'done' ? projetos.filter(p => ['concluido','entregue'].includes(p.status)) : projetos;
+    document.getElementById('histContent').innerHTML = _histList(list);
+  }
+
+  function _histList(list) {
+    if (!list.length) return '<div class="empty"><div class="empty-sub">Nenhum registro encontrado</div></div>';
+    return `<div class="table-wrap"><table>
+      <thead><tr><th>Projeto</th><th>Codigo</th><th>Status</th><th>Inicio</th><th>Responsavel</th><th></th></tr></thead>
+      <tbody>
+        ${list.map(p => `<tr>
+          <td class="font-bold">${esc(p.titulo)}</td>
+          <td class="mono text-sm">${esc(p.codigo || '-')}</td>
+          <td>${statusBadge(p.status)}</td>
+          <td class="text-sm">${fmt(p.dataInicio)}</td>
+          <td class="text-sm">${esc(p.responsavel || '-')}</td>
+          <td><button class="btn btn-ghost btn-sm" onclick="Portal.viewProject('${p.id}')">Detalhes</button></td>
+        </tr>`).join('')}
+      </tbody>
+    </table></div>`;
+  }
+
+  /* ══════════════════════════════════════════
+     RENDER: VISITAS
+     ══════════════════════════════════════════ */
+  function _renderVisitas() {
+    const visitas = (_cache.visitas || []).slice().sort((a,b) => (b.data||'').localeCompare(a.data||''));
+    const hoje = new Date().toISOString().slice(0,10);
+    const futuras = visitas.filter(v => v.data >= hoje && v.status === 'agendada');
+    const passadas = visitas.filter(v => v.data < hoje || v.status === 'realizada');
+
+    document.getElementById('pageContent').innerHTML = `
+      ${futuras.length ? `
+      <div class="mb-6">
+        <h3 style="font-size:16px;margin-bottom:14px">Agendadas (${futuras.length})</h3>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          ${futuras.map(v => `
+            <div class="card">
+              <div class="card-body">
+                <div class="flex items-center justify-between gap-2" style="flex-wrap:wrap">
+                  <div>
+                    <div class="font-bold">${esc(visitaTipo(v.tipo))}</div>
+                    <div class="text-sm text-muted" style="margin-top:4px">${fmt(v.data)}${v.hora ? ' as ' + esc(v.hora) : ''}</div>
+                    <div class="text-sm text-muted">Responsavel: ${esc(v.responsavel || '-')}${v.local ? ' | Local: ' + esc(v.local) : ''}</div>
+                  </div>
+                  <div class="flex gap-2">
+                    <span class="badge badge-blue">Agendada</span>
+                    <button class="btn btn-secondary btn-sm" onclick="Portal.pedirReagendamento('${v.id}')">Solicitar reagendamento</button>
+                  </div>
+                </div>
+                ${v.observacoes ? `<div class="text-sm" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border-light)">${esc(v.observacoes)}</div>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>` : ''}
+
+      ${passadas.length ? `
+      <h3 style="font-size:16px;margin-bottom:14px">Realizadas (${passadas.length})</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Tipo</th><th>Data</th><th>Responsavel</th><th>Status</th></tr></thead>
+        <tbody>
+          ${passadas.map(v => `<tr>
+            <td class="font-bold text-sm">${esc(visitaTipo(v.tipo))}</td>
+            <td class="text-sm">${fmt(v.data)}</td>
+            <td class="text-sm">${esc(v.responsavel || '-')}</td>
+            <td>${v.status === 'realizada' ? '<span class="badge badge-green">Realizada</span>' : '<span class="badge badge-gray">'+ esc(v.status||'-') +'</span>'}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table></div>` : ''}
+
+      ${!futuras.length && !passadas.length ? '<div class="empty"><div class="empty-icon">&#128197;</div><div class="empty-text">Nenhuma visita registrada</div><div class="empty-sub">Visitas tecnicas agendadas aparecerao aqui.</div></div>' : ''}
+    `;
+  }
+
+  async function pedirReagendamento(visitaId) {
+    const motivo = prompt('Motivo da solicitacao de reagendamento:');
+    if (!motivo) return;
+    const v = (_cache.visitas||[]).find(x => x.id === visitaId);
+    await _sendMessage(`Solicitacao de reagendamento: ${visitaTipo(v?.tipo)} de ${fmt(v?.data)}. Motivo: ${motivo}`);
+    alert('Solicitacao enviada. A equipe da Bikows entrara em contato para agendar uma nova data.');
+  }
+
+  /* ══════════════════════════════════════════
+     RENDER: MENSAGENS
+     ══════════════════════════════════════════ */
+  function _renderMessages() {
+    const msgs = _cache.mensagens || [];
+    // Mark received as read
+    msgs.filter(m => m.remetente === 'bikows' && !m.lido).forEach(m => {
+      m.lido = true;
+      sb.from('portal_mensagens').update({ data: m }).eq('id', m.id).then(() => {});
+    });
+    _updateMsgBadge();
+
+    document.getElementById('pageContent').innerHTML = `
+      <div class="card" style="height:calc(100vh - 220px);display:flex;flex-direction:column">
+        <div class="card-header">
+          <div class="card-title">Conversas com a Bikows</div>
+          <span class="text-xs text-muted">${msgs.length} mensagem(ns)</span>
+        </div>
+        <div class="card-body" style="flex:1;overflow-y:auto;display:flex;flex-direction:column" id="msgListWrap">
+          <div class="msg-list" id="msgList">
+            ${msgs.length === 0 ? '<div class="empty" style="margin:auto"><div class="empty-sub">Nenhuma mensagem ainda. Envie a primeira!</div></div>' :
+              msgs.map(m => `
+                <div class="msg-bubble ${m.remetente === 'cliente' ? 'sent' : 'received'}">
+                  <div>${esc(m.texto || m.mensagem || '')}</div>
+                  <div class="msg-time">${fmtDt(m.createdAt)}</div>
+                </div>
+              `).join('')}
+          </div>
+        </div>
+        <div style="padding:16px 24px;border-top:1px solid var(--border-light)">
+          <div class="msg-compose">
+            <input class="form-input" id="msgInput" placeholder="Digite sua mensagem..." onkeydown="if(event.key==='Enter')Portal.sendMsg()">
+            <button class="btn btn-primary" onclick="Portal.sendMsg()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+    const list = document.getElementById('msgList');
+    if (list) list.scrollTop = list.scrollHeight;
+  }
+
+  async function _sendMessage(texto) {
+    if (!texto || !_clienteId) return;
+    const id = crypto.randomUUID ? crypto.randomUUID() : 'pm_' + Date.now() + '_' + Math.random().toString(36).slice(2,8);
+    const rec = { clienteId: _clienteId, remetente: 'cliente', texto, lido: false };
+    await sb.from('portal_mensagens').upsert({ id, data: rec });
+    _cache.mensagens = _cache.mensagens || [];
+    _cache.mensagens.push({ id, ...rec, createdAt: new Date().toISOString() });
+  }
+
+  async function sendMsg() {
+    const inp = document.getElementById('msgInput');
+    const txt = (inp?.value || '').trim();
+    if (!txt) return;
+    inp.value = '';
+    await _sendMessage(txt);
+    _renderMessages();
+  }
+
+  /* ══════════════════════════════════════════
+     RENDER: PERFIL
+     ══════════════════════════════════════════ */
+  function _renderPerfil() {
+    const c = _cliente || {};
+    document.getElementById('pageContent').innerHTML = `
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Dados da Empresa</div></div>
+          <div class="card-body">
+            <div class="mb-4">
+              <div class="text-xs text-muted">Razao Social / Nome</div>
+              <div class="font-bold">${esc(c.nome || '-')}</div>
+            </div>
+            ${c.cnpj ? `<div class="mb-4"><div class="text-xs text-muted">CNPJ</div><div class="mono">${esc(c.cnpj)}</div></div>` : ''}
+            ${c.endereco ? `<div class="mb-4"><div class="text-xs text-muted">Endereco</div><div class="text-sm">${esc(c.endereco)}${c.cidade ? ', ' + esc(c.cidade) : ''}${c.estado ? ' - ' + esc(c.estado) : ''}</div></div>` : ''}
+            ${c.segmento ? `<div class="mb-4"><div class="text-xs text-muted">Segmento</div><div class="text-sm">${esc(c.segmento)}</div></div>` : ''}
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Contato</div></div>
+          <div class="card-body">
+            <div class="mb-4">
+              <div class="text-xs text-muted">E-mail</div>
+              <div class="text-sm">${esc(c.email || _user?.email || '-')}</div>
+            </div>
+            ${c.telefone ? `<div class="mb-4"><div class="text-xs text-muted">Telefone</div><div class="text-sm">${esc(c.telefone)}</div></div>` : ''}
+            ${(c.contatos || []).length ? `
+              <div class="text-xs text-muted" style="margin-bottom:8px">Contatos cadastrados</div>
+              ${c.contatos.map(ct => `
+                <div style="padding:8px 0;border-bottom:1px solid var(--border-light)">
+                  <div class="text-sm font-bold">${esc(ct.nome || '-')}</div>
+                  <div class="text-xs text-muted">${esc(ct.cargo || '')}${ct.email ? ' | '+esc(ct.email) : ''}${ct.telefone ? ' | '+esc(ct.telefone) : ''}</div>
+                </div>
+              `).join('')}
+            ` : ''}
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px">
+        <div class="card-header"><div class="card-title">Satisfacao dos Servicos</div></div>
+        <div class="card-body">
+          ${_renderNPSSection()}
+        </div>
+      </div>
+    `;
+  }
+
+  function _renderNPSSection() {
+    const concluidos = (_cache.projetos || []).filter(p => ['concluido','entregue'].includes(p.status));
+    if (!concluidos.length) return '<div class="text-sm text-muted">Nenhum projeto concluido para avaliar.</div>';
+    const naoAvaliados = concluidos.filter(p => !p.npsCliente && !p._npsEnviado);
+    if (!naoAvaliados.length) return '<div class="text-sm" style="color:#166534">Obrigado! Voce ja avaliou todos os projetos concluidos.</div>';
+    const p = naoAvaliados[0];
+    return `
+      <div class="mb-4">
+        <div class="text-sm text-muted">Avalie o projeto: <strong>${esc(p.titulo)}</strong></div>
+        <p class="text-sm" style="margin-top:8px">De 0 a 10, qual a probabilidade de voce recomendar a Bikows para um colega?</p>
+        <div class="nps-row" id="npsRow">
+          ${[0,1,2,3,4,5,6,7,8,9,10].map(n => `<button class="nps-btn" onclick="Portal.selectNps(${n})">${n}</button>`).join('')}
+        </div>
+        <div class="nps-labels"><span>Nada provavel</span><span>Muito provavel</span></div>
+        <div class="form-group" style="margin-top:12px">
+          <input class="form-input" id="npsComment" placeholder="Comentario (opcional)">
+        </div>
+        <button class="btn btn-primary btn-sm" id="npsSubmitBtn" onclick="Portal.submitNps('${p.id}')" disabled>Enviar avaliacao</button>
+      </div>
+    `;
+  }
+
+  let _selectedNps = null;
+  function selectNps(n) {
+    _selectedNps = n;
+    document.querySelectorAll('.nps-btn').forEach((btn,i) => btn.classList.toggle('selected', i === n));
+    const sb = document.getElementById('npsSubmitBtn');
+    if (sb) sb.disabled = false;
+  }
+
+  async function submitNps(projetoId) {
+    if (_selectedNps === null) return;
+    const comment = (document.getElementById('npsComment')?.value || '').trim();
+    const id = 'nps_' + Date.now() + '_' + Math.random().toString(36).slice(2,6);
+    await sb.from('portal_satisfacao').upsert({ id, data: {
+      clienteId: _clienteId, projetoId, nota: _selectedNps, comentario: comment, dataAvaliacao: new Date().toISOString()
+    }});
+    const p = (_cache.projetos||[]).find(x => x.id === projetoId);
+    if (p) p._npsEnviado = true;
+    _selectedNps = null;
+    alert('Obrigado pela sua avaliacao!');
+    _renderPerfil();
+  }
+
+  /* ── Init ── */
+  async function init() {
+    const { data } = await sb.auth.getSession();
+    if (data?.session) _boot();
+    else {
+      document.getElementById('loginScreen').style.display = 'flex';
+      document.getElementById('appShell').style.display = 'none';
+    }
+    sb.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_IN' && session) _boot();
+      else if (event === 'SIGNED_OUT') logout();
+    });
+  }
+
+  return { login, logout, showForgot, resetPassword, go, toggleSidebar, viewProject,
+    pedirReagendamento, sendMsg, selectNps, submitNps, _histTab, init };
+})();
+
+document.addEventListener('DOMContentLoaded', Portal.init);
+</script>
+</body>
+</html>

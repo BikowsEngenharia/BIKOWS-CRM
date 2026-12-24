@@ -180,6 +180,37 @@ const Dashboard = (() => {
     const npsDisplay = npsMedia ? '⭐ ' + npsMedia : '—';
     const npsCount = projsComNps.length;
 
+    // KPIs executivos extras
+    const ticketMedio = ganhos.length > 0 ? receitaFechada / ganhos.length : 0;
+    const ticketMedioAnt = ganhosAnt.length > 0 ? receitaFechadaAnt / ganhosAnt.length : 0;
+
+    const propostasEnviadas = _filtrarPorPeriodo(DB.getAll('propostas'), 'dataEnvio');
+    const propostasEnviadasAnt = _filtrarPeriodoAnterior(DB.getAll('propostas'), 'dataEnvio');
+
+    const visitasRealizadas = _filtrarPorPeriodo(DB.getAll('visitas').filter(v => v.status === 'realizada'), 'data');
+    const visitasRealizadasAnt = _filtrarPeriodoAnterior(DB.getAll('visitas').filter(v => v.status === 'realizada'), 'data');
+
+    const cicloVendas = (() => {
+      const ganhosComDatas = ganhos.filter(l => l.dataEntrada && l.dataMudancaStatus);
+      if (!ganhosComDatas.length) return null;
+      const soma = ganhosComDatas.reduce((s, l) => {
+        const ini = new Date(l.dataEntrada);
+        const fim = new Date(l.dataMudancaStatus);
+        return s + Math.max(1, Math.round((fim - ini) / 86400000));
+      }, 0);
+      return Math.round(soma / ganhosComDatas.length);
+    })();
+    const cicloVendasAnt = (() => {
+      const g = ganhosAnt.filter(l => l.dataEntrada && l.dataMudancaStatus);
+      if (!g.length) return null;
+      const soma = g.reduce((s, l) => {
+        const ini = new Date(l.dataEntrada);
+        const fim = new Date(l.dataMudancaStatus);
+        return s + Math.max(1, Math.round((fim - ini) / 86400000));
+      }, 0);
+      return Math.round(soma / g.length);
+    })();
+
     document.getElementById('pageContent').innerHTML = `
       <div class="sec-header">
         <h2 class="sec-title">Dashboard</h2>
@@ -263,6 +294,65 @@ const Dashboard = (() => {
           <div class="kpi-value">${npsDisplay}</div>
           <div class="kpi-sub">${npsCount} avaliações recebidas</div>
           <div class="kpi-icon">⭐</div>
+        </div>
+      </div>
+
+      <!-- KPIs OPERACIONAIS -->
+      <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:16px">
+        <div class="kpi-card" style="--kpi-color:#059669;cursor:pointer" onclick="Dashboard.drillDown('leads_ganhos')">
+          <div class="kpi-label">Ticket Médio <span style="font-size:10px;font-weight:400;opacity:.7">(${periodoLabel})</span></div>
+          <div class="kpi-value">${ganhos.length > 0 ? Utils.formatCurrency(ticketMedio) : '—'}</div>
+          <div class="kpi-sub">${ganhos.length} negócios ganhos</div>
+          ${_trendHtml(ticketMedio, ticketMedioAnt)}
+          <div class="kpi-icon"></div>
+        </div>
+        <div class="kpi-card" style="--kpi-color:#2563eb">
+          <div class="kpi-label">Ciclo de Vendas</div>
+          <div class="kpi-value">${cicloVendas != null ? cicloVendas + ' dias' : '—'}</div>
+          <div class="kpi-sub">${cicloVendas != null ? 'Média de dias do lead ao fechamento' : 'Sem dados de fechamento'}</div>
+          ${cicloVendas != null && cicloVendasAnt != null ? _trendHtml(cicloVendasAnt, cicloVendas) : ''}
+          <div class="kpi-icon"></div>
+        </div>
+        <div class="kpi-card" style="--kpi-color:#7c3aed;cursor:pointer" onclick="App.navigate('propostas')">
+          <div class="kpi-label">Propostas Enviadas <span style="font-size:10px;font-weight:400;opacity:.7">(${periodoLabel})</span></div>
+          <div class="kpi-value">${propostasEnviadas.length}</div>
+          <div class="kpi-sub">${propostasEnviadas.filter(p=>p.status==='aprovada').length} aprovadas · ${propostasEnviadas.filter(p=>p.status==='recusada').length} recusadas</div>
+          ${_trendHtml(propostasEnviadas.length, propostasEnviadasAnt.length)}
+          <div class="kpi-icon"></div>
+        </div>
+        <div class="kpi-card" style="--kpi-color:#0891b2;cursor:pointer" onclick="App.navigate('visitas')">
+          <div class="kpi-label">Visitas Realizadas <span style="font-size:10px;font-weight:400;opacity:.7">(${periodoLabel})</span></div>
+          <div class="kpi-value">${visitasRealizadas.length}</div>
+          <div class="kpi-sub">${visitasRealizadas.filter(v=>v.tipo==='inspecao').length} inspeções · ${visitasRealizadas.filter(v=>v.tipo==='levantamento').length} levantamentos</div>
+          ${_trendHtml(visitasRealizadas.length, visitasRealizadasAnt.length)}
+          <div class="kpi-icon"></div>
+        </div>
+      </div>
+
+      <!-- ACESSO RÁPIDO ÀS FERRAMENTAS -->
+      <div class="card mb-4" style="border:1px solid var(--border)">
+        <div class="card-header">
+          <div class="card-title">Ferramentas Externas</div>
+        </div>
+        <div class="card-body" style="padding:12px 16px">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+            <a href="apps/gerador-orcamentos.html" target="_blank" style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:var(--radius);background:var(--surface-2);border:1px solid var(--border);text-decoration:none;color:var(--text);transition:var(--t)" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
+              <div style="width:36px;height:36px;border-radius:8px;background:#1D4F8C20;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">📋</div>
+              <div><div style="font-size:13px;font-weight:600">Gerador de Orçamentos</div><div style="font-size:11px;color:var(--text-muted)">Criar propostas e orçamentos</div></div>
+            </a>
+            <a href="apps/sistema-campo.html" target="_blank" style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:var(--radius);background:var(--surface-2);border:1px solid var(--border);text-decoration:none;color:var(--text);transition:var(--t)" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
+              <div style="width:36px;height:36px;border-radius:8px;background:#C42B2B20;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🔧</div>
+              <div><div style="font-size:13px;font-weight:600">Sistema de Campo</div><div style="font-size:11px;color:var(--text-muted)">Inspeções, checklists, fotos</div></div>
+            </a>
+            <a href="apps/gerenciador-conteudo.html" target="_blank" style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:var(--radius);background:var(--surface-2);border:1px solid var(--border);text-decoration:none;color:var(--text);transition:var(--t)" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
+              <div style="width:36px;height:36px;border-radius:8px;background:#8B222220;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">📝</div>
+              <div><div style="font-size:13px;font-weight:600">Gerenciador de Conteúdo</div><div style="font-size:11px;color:var(--text-muted)">Marketing e editorial</div></div>
+            </a>
+            <a href="apps/portal-cliente.html" target="_blank" style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:var(--radius);background:var(--surface-2);border:1px solid var(--border);text-decoration:none;color:var(--text);transition:var(--t)" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
+              <div style="width:36px;height:36px;border-radius:8px;background:#0B1B3320;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">👤</div>
+              <div><div style="font-size:13px;font-weight:600">Portal do Cliente</div><div style="font-size:11px;color:var(--text-muted)">Acesso dos clientes</div></div>
+            </a>
+          </div>
         </div>
       </div>
 

@@ -1839,9 +1839,11 @@ const Pipeline = (() => {
         const titulo = document.getElementById('cpTitulo').value.trim();
         const valor = Utils.parseMoney(document.getElementById('cpValor').value);
         if (!titulo) { Toast.error('Título obrigatório'); return; }
+        const os = Utils.proximoNumero(`OS-${new Date().getFullYear()}-`, [['projetos', 'ordemServico']], 5);
         const novo = DB.create('projetos', {
           titulo, valor,
           codigo: document.getElementById('cpCodigo').value,
+          ordemServico: os,
           clienteId: lead.clienteId,
           responsavel: document.getElementById('cpResp').value,
           dataInicio: document.getElementById('cpInicio').value,
@@ -1852,11 +1854,8 @@ const Pipeline = (() => {
           observacoes: document.getElementById('cpObs').value,
           leadOrigemId: leadId,
         });
-        /* Grava o vinculo TAMBEM no lead. Antes so o servico sabia de onde
-           tinha vindo, entao o funil nunca conseguia seguir a ligacao e
-           nenhum negocio ganho aparecia ligado ao dinheiro. */
         DB.update('leads', leadId, { projetoId: novo.id });
-        Toast.success('Projeto criado e vinculado ao negócio!');
+        Toast.success(`Projeto criado! OS: ${os}`);
         Modal.close();
         App.navigate('projetos');
       },

@@ -5,7 +5,7 @@ const App = (() => {
 
   const PAGES = {
     hoje:       { title: 'Hoje',            module: Hoje,        addLabel: null },
-    dashboard:  { title: 'Resumo',          module: Dashboard,   addLabel: null },
+    dashboard:  { title: 'Dashboard Executivo', module: Dashboard,   addLabel: null },
     pipeline:   { title: 'Pipeline CRM',    module: Pipeline,    addLabel: '+ Novo Lead' },
     clientes:   { title: 'Clientes',        module: Clientes,    addLabel: '+ Novo Cliente' },
     contatos:   { title: 'Contatos',        module: Contatos,    addLabel: '+ Novo Contato' },

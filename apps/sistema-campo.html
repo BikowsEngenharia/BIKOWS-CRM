@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Bikows Campo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --marinho:#0B1B33;--azul:#1D4F8C;--vermelho:#C42B2B;--bordo:#8B2222;
+  --bg:#f4f5f7;--surface:#fff;--surface2:#f0f1f3;--border:#e2e4e8;
+  --text:#1a1d23;--text-muted:#6b7280;--text-light:#9ca3af;
+  --radius:10px;--shadow:0 1px 3px rgba(0,0,0,.08);
+  --primary:var(--azul);--danger:var(--vermelho);
+  --touch-min:48px;--nav-h:64px;--status-h:36px;
+}
+[data-theme="dark"]{
+  --bg:#0d1117;--surface:#161b22;--surface2:#1c2128;--border:#30363d;
+  --text:#e6edf3;--text-muted:#8b949e;--text-light:#484f58;
+  --shadow:0 1px 3px rgba(0,0,0,.3);
+}
+html,body{height:100%;overflow:hidden;font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--text)}
+h1,h2,h3,h4{font-family:'Archivo',sans-serif;font-weight:700}
+.mono{font-family:'IBM Plex Mono',monospace}
+
+/* STATUS BAR */
+.status-bar{height:var(--status-h);background:var(--marinho);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:12px;font-weight:500;z-index:100}
+.status-bar .dot{width:8px;height:8px;border-radius:50%;margin-right:6px;display:inline-block}
+.dot-green{background:#10b981}.dot-red{background:#ef4444}.dot-yellow{background:#f59e0b}
+
+/* APP SHELL */
+.app-shell{display:flex;flex-direction:column;height:100vh}
+.app-header{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;min-height:56px}
+.app-header h1{font-size:18px;color:var(--marinho)}
+.app-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px;-webkit-overflow-scrolling:touch}
+.app-nav{height:var(--nav-h);background:var(--surface);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-around;padding:0 8px;gap:4px;flex-shrink:0}
+.nav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:none;background:transparent;color:var(--text-muted);font-size:10px;font-weight:600;padding:6px 12px;border-radius:var(--radius);cursor:pointer;min-width:64px;min-height:var(--touch-min);transition:all .15s}
+.nav-btn svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-btn.active{color:var(--primary);background:rgba(29,79,140,.08)}
+.nav-btn:active{transform:scale(.95)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:var(--radius);font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:15px;cursor:pointer;min-height:var(--touch-min);padding:12px 24px;transition:all .15s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn-success{background:#059669;color:#fff}
+.btn-sm{min-height:38px;padding:8px 16px;font-size:13px}
+.btn-lg{min-height:56px;padding:16px 32px;font-size:17px}
+.btn-block{width:100%}
+.btn-icon{width:var(--touch-min);height:var(--touch-min);padding:0;border-radius:50%}
+.btn-fab{position:fixed;bottom:calc(var(--nav-h) + 20px);right:20px;width:60px;height:60px;border-radius:50%;background:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(29,79,140,.35);z-index:50;font-size:28px;display:flex;align-items:center;justify-content:center}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card-title{font-size:14px;font-weight:600;margin-bottom:8px;color:var(--text)}
+.card-sub{font-size:12px;color:var(--text-muted)}
+
+/* FORMS */
+.form-group{margin-bottom:14px}
+.form-label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--text)}
+.form-control{width:100%;min-height:var(--touch-min);padding:10px 14px;font-size:15px;font-family:'IBM Plex Sans',sans-serif;background:var(--surface);color:var(--text);border:1.5px solid var(--border);border-radius:var(--radius);outline:none;transition:border-color .15s}
+.form-control:focus{border-color:var(--primary)}
+select.form-control{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236b7280' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+textarea.form-control{min-height:80px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-hint{font-size:11px;color:var(--text-muted);margin-top:4px}
+
+/* CHECKLIST */
+.check-item{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;min-height:56px}
+.check-item.conforme{border-left:4px solid #10b981}
+.check-item.nao-conforme{border-left:4px solid var(--danger)}
+.check-item.na{border-left:4px solid var(--text-light);opacity:.7}
+.check-text{flex:1;font-size:14px;font-weight:500}
+.check-btns{display:flex;gap:6px;flex-shrink:0}
+.check-btn{width:40px;height:40px;border-radius:8px;border:1.5px solid var(--border);background:var(--surface2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;font-weight:700;transition:all .15s}
+.check-btn:active{transform:scale(.92)}
+.check-btn.sel-c{background:#10b981;color:#fff;border-color:#10b981}
+.check-btn.sel-nc{background:var(--danger);color:#fff;border-color:var(--danger)}
+.check-btn.sel-na{background:var(--text-light);color:#fff;border-color:var(--text-light)}
+
+/* BADGE */
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700}
+.badge-blue{background:rgba(29,79,140,.1);color:var(--azul)}
+.badge-green{background:rgba(16,185,129,.1);color:#059669}
+.badge-red{background:rgba(196,43,43,.1);color:var(--vermelho)}
+.badge-yellow{background:rgba(245,158,11,.1);color:#b45309}
+.badge-gray{background:var(--surface2);color:var(--text-muted)}
+
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.gallery-item{position:relative;aspect-ratio:1;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);cursor:pointer}
+.gallery-item img{width:100%;height:100%;object-fit:cover}
+.gallery-tag{position:absolute;bottom:4px;left:4px;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;background:rgba(0,0,0,.65);color:#fff}
+
+/* TABS */
+.tabs{display:flex;gap:4px;padding:4px;background:var(--surface2);border-radius:var(--radius);margin-bottom:16px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tab-btn{flex-shrink:0;padding:10px 20px;border:none;background:transparent;color:var(--text-muted);font-size:13px;font-weight:600;border-radius:8px;cursor:pointer;white-space:nowrap;min-height:40px}
+.tab-btn.active{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:48px 24px;color:var(--text-muted)}
+.empty svg{width:48px;height:48px;stroke:var(--text-light);margin-bottom:16px}
+.empty h3{font-size:16px;margin-bottom:6px;color:var(--text)}
+.empty p{font-size:13px}
+
+/* LIST */
+.list-item{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;cursor:pointer;transition:all .15s;min-height:var(--touch-min)}
+.list-item:active{background:var(--surface2)}
+.list-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.list-body{flex:1;min-width:0}
+.list-title{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list-sub{font-size:12px;color:var(--text-muted);margin-top:2px}
+.list-arrow{color:var(--text-light);flex-shrink:0}
+
+/* TOAST */
+.toast{position:fixed;top:calc(var(--status-h) + 8px);left:50%;transform:translateX(-50%);padding:12px 24px;border-radius:var(--radius);font-size:14px;font-weight:600;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90%}
+.toast.show{opacity:1}
+.toast-success{background:#059669;color:#fff}
+.toast-error{background:var(--danger);color:#fff}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:flex;align-items:flex-end;justify-content:center}
+.modal-content{background:var(--surface);border-radius:16px 16px 0 0;width:100%;max-width:600px;max-height:85vh;overflow-y:auto;padding:24px 20px 32px;animation:slideUp .25s ease}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.modal-header h2{font-size:18px}
+.modal-close{width:36px;height:36px;border-radius:50%;border:none;background:var(--surface2);cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;color:var(--text-muted)}
+
+/* PRINT */
+@media print{
+  .status-bar,.app-nav,.btn-fab,.no-print{display:none!important}
+  .app-body{overflow:visible;padding:0}
+  .app-shell{height:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* LOGIN */
+.login-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;background:var(--marinho);padding:32px}
+.login-logo{font-family:'Archivo',sans-serif;font-size:28px;font-weight:700;color:#fff;margin-bottom:8px}
+.login-sub{font-size:13px;color:rgba(255,255,255,.6);margin-bottom:40px}
+.login-box{background:var(--surface);border-radius:16px;padding:32px 24px;width:100%;max-width:400px}
+.login-box h2{font-size:20px;margin-bottom:24px;text-align:center}
+.login-error{background:rgba(196,43,43,.1);color:var(--danger);padding:10px 14px;border-radius:var(--radius);font-size:13px;margin-bottom:14px;display:none}
+
+/* NC SEVERITY */
+.nc-alta{border-left:4px solid var(--danger)}
+.nc-media{border-left:4px solid #f59e0b}
+.nc-baixa{border-left:4px solid #3b82f6}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+<div id="toast" class="toast"></div>
+
+<script>
+const SUPABASE_URL='https://mxvwccyopzfewhvscrzj.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im14dndjY3lvcHpmZXdodnNjcnpqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg4MDI2OTYsImV4cCI6MjA5NDM3ODY5Nn0.zDPXwxt5UjY2NN1HMc1cVtPlKvAcOOlhh032Ls7MSMg';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+/* ========== UTILS ========== */
+const U={
+  id:()=>crypto.randomUUID(),
+  today:()=>new Date().toISOString().slice(0,10),
+  now:()=>new Date().toISOString().slice(0,16),
+  fmt:(d)=>d?new Date(d+'T00:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'}):'',
+  fmtTime:(d)=>d?new Date(d).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'',
+  esc:(s)=>s?String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'):'',
+  trunc:(s,n=40)=>s&&s.length>n?s.slice(0,n)+'...':s||'',
+};
+
+/* ========== LOCAL DB (offline-first) ========== */
+const Store={
+  _cache:{},_queue:[],_online:navigator.onLine,
+  init(){
+    try{this._cache=JSON.parse(localStorage.getItem('bk_campo_cache')||'{}');}catch(e){this._cache={};}
+    try{this._queue=JSON.parse(localStorage.getItem('bk_campo_queue')||'[]');}catch(e){this._queue=[];}
+    window.addEventListener('online',()=>{this._online=true;this.flush();StatusBar.update();});
+    window.addEventListener('offline',()=>{this._online=false;StatusBar.update();});
+  },
+  _persist(){localStorage.setItem('bk_campo_cache',JSON.stringify(this._cache));},
+  _persistQueue(){localStorage.setItem('bk_campo_queue',JSON.stringify(this._queue));},
+
+  getAll(table){return Object.values(this._cache[table]||{});},
+  get(table,id){return(this._cache[table]||{})[id]||null;},
+
+  save(table,record){
+    if(!record.id)record.id=U.id();
+    if(!this._cache[table])this._cache[table]={};
+    record.updated_at=new Date().toISOString();
+    if(!record.created_at)record.created_at=record.updated_at;
+    this._cache[table][record.id]=record;
+    this._persist();
+    this._enqueue('upsert',table,record);
+    return record;
+  },
+
+  remove(table,id){
+    if(this._cache[table])delete this._cache[table][id];
+    this._persist();
+    this._enqueue('delete',table,id);
+  },
+
+  _enqueue(op,table,payload){
+    this._queue.push({op,table,payload,ts:Date.now()});
+    this._persistQueue();
+    if(this._online)this.flush();
+  },
+
+  async flush(){
+    if(!this._queue.length||!this._online)return;
+    const batch=[...this._queue];
+    this._queue=[];
+    this._persistQueue();
+    for(const item of batch){
+      try{
+        if(item.op==='upsert'){
+          const{id,...rest}=item.payload;
+          await sb.from(item.table).upsert({id,data:rest});
+        }else if(item.op==='delete'){
+          await sb.from(item.table).delete().eq('id',item.payload);
+        }
+      }catch(e){
+        this._queue.push(item);
+      }
+    }
+    this._persistQueue();
+    StatusBar.update();
+  },
+
+  async pullRemote(table){
+    if(!this._online)return;
+    try{
+      const{data}=await sb.from(table).select('id,data,created_at,updated_at');
+      if(!data)return;
+      if(!this._cache[table])this._cache[table]={};
+      data.forEach(row=>{
+        const rec={id:row.id,...(row.data||{}),created_at:row.created_at,updated_at:row.updated_at};
+        this._cache[table][row.id]=rec;
+      });
+      this._persist();
+    }catch(e){}
+  },
+
+  pendingCount(){return this._queue.length;},
+  isOnline(){return this._online;}
+};
+
+/* ========== TOAST ========== */
+function toast(msg,type='success'){
+  const el=document.getElementById('toast');
+  el.textContent=msg;
+  el.className='toast toast-'+type+' show';
+  setTimeout(()=>el.classList.remove('show'),2500);
+}
+
+/* ========== STATUS BAR ========== */
+const StatusBar={
+  update(){
+    const el=document.getElementById('statusBar');
+    if(!el)return;
+    const on=Store.isOnline();
+    const pend=Store.pendingCount();
+    el.innerHTML=`
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="dot ${on?'dot-green':'dot-red'}"></span>
+        <span>${on?'Online':'Offline'}</span>
+        ${pend?`<span class="badge badge-yellow">${pend} pendente(s)</span>`:''}
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="mono" style="font-size:11px">${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</span>
+        <button onclick="toggleTheme()" style="background:none;border:none;color:#fff;cursor:pointer;font-size:14px;padding:4px" title="Alternar tema">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+      </div>`;
+  }
+};
+setInterval(()=>StatusBar.update(),30000);
+
+function toggleTheme(){
+  const d=document.documentElement;
+  const dark=d.getAttribute('data-theme')==='dark';
+  d.setAttribute('data-theme',dark?'':'dark');
+  localStorage.setItem('bk_campo_theme',dark?'':'dark');
+}
+
+/* ========== AUTH ========== */
+let currentUser=null;
+
+async function checkAuth(){
+  const{data:{session}}=await sb.auth.getSession();
+  if(session){currentUser=session.user;return true;}
+  return false;
+}
+
+async function doLogin(){
+  const email=document.getElementById('loginEmail').value.trim();
+  const pass=document.getElementById('loginPass').value;
+  const errEl=document.getElementById('loginError');
+  if(!email||!pass){errEl.textContent='Preencha e-mail e senha';errEl.style.display='block';return;}
+  errEl.style.display='none';
+  const{data,error}=await sb.auth.signInWithPassword({email,password:pass});
+  if(error){errEl.textContent=error.message;errEl.style.display='block';return;}
+  currentUser=data.user;
+  bootApp();
+}
+
+function renderLogin(){
+  document.getElementById('app').innerHTML=`
+    <div class="login-screen">
+      <div class="login-logo">BIKOWS</div>
+      <div class="login-sub">Sistema de Campo</div>
+      <div class="login-box">
+        <h2>Entrar</h2>
+        <div id="loginError" class="login-error"></div>
+        <div class="form-group">
+          <label class="form-label">E-mail</label>
+          <input class="form-control" id="loginEmail" type="email" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Senha</label>
+          <input class="form-control" id="loginPass" type="password" autocomplete="current-password">
+        </div>
+        <button class="btn btn-primary btn-block btn-lg" onclick="doLogin()">Entrar</button>
+      </div>
+    </div>`;
+  document.getElementById('loginPass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+}
+
+/* ========== ROUTER ========== */
+let currentPage='visitas';
+
+function navigate(page){
+  currentPage=page;
+  renderPage();
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+}
+
+function renderPage(){
+  const body=document.getElementById('appBody');
+  if(!body)return;
+  if(currentPage==='visitas')Visitas.render(body);
+  else if(currentPage==='checklists')Checklists.render(body);
+  else if(currentPage==='fotos')Fotos.render(body);
+  else if(currentPage==='formularios')Formularios.render(body);
+  else if(currentPage==='relatorios')Relatorios.render(body);
+}
+
+/* ========== CHECKLIST TEMPLATES ========== */
+const CHECKLIST_MODELOS={
+  'NR-12':{
+    nome:'Checklist NR-12',
+    itens:[
+      'Dispositivo de parada de emergencia acessivel e funcional',
+      'Protecoes fixas instaladas e sem danos',
+      'Protecoes moveis com intertravamento operante',
+      'Sinalizacao de seguranca visivel e legivel',
+      'Aterramento eletrico verificado',
+      'Circuito de seguranca (categoria conforme NBR 14153)',
+      'Manual de instrucoes disponivel no local',
+      'Treinamento dos operadores registrado',
+      'Dispositivos de seguranca sem bypass ou ponte',
+      'Iluminacao adequada na zona de trabalho',
+      'Distancias de seguranca conforme ABNT',
+      'Sistema de freio/frenagem funcional',
+      'Calcos e travas de seguranca presentes',
+      'Chave geral de energia sinalizada',
+      'Programa de manutencao preventiva atualizado',
+    ]
+  },
+  'NR-13':{
+    nome:'Checklist NR-13',
+    itens:[
+      'Placa de identificacao do equipamento legivel',
+      'Prontuario atualizado e disponivel',
+      'Valvula de seguranca calibrada e lacrada',
+      'Manometro calibrado e funcional',
+      'Registro de ultima inspecao interna',
+      'Registro de ultima inspecao externa',
+      'Pressao de operacao dentro do PMTA',
+      'Dispositivos de controle de temperatura operantes',
+      'Indicador de nivel funcional (caldeiras)',
+      'Sistema de drenagem operante',
+      'Tubulacoes e conexoes sem vazamentos',
+      'Isolamento termico integro',
+      'Operador habilitado e treinado',
+      'ART de operacao e manutencao vigente',
+    ]
+  },
+  'NR-35':{
+    nome:'Checklist NR-35',
+    itens:[
+      'Permissao de Trabalho (PT) emitida e assinada',
+      'Analise de risco realizada para a atividade',
+      'EPIs especificos para altura inspecionados',
+      'Cinto de seguranca tipo paraquedista em bom estado',
+      'Talabarte com absorvedor de energia verificado',
+      'Ponto de ancoragem adequado e resistente',
+      'Linha de vida instalada (se aplicavel)',
+      'Plataforma/andaime inspecionado e nivelado',
+      'Escada em bom estado e posicionada corretamente',
+      'Isolamento da area abaixo do trabalho',
+      'Condicoes climaticas adequadas (vento, chuva)',
+      'Trabalhador com atestado de saude (ASO) valido',
+      'Treinamento NR-35 vigente (carga horaria minima)',
+      'Sistema de comunicacao funcional',
+      'Resgate de emergencia planejado',
+    ]
+  },
+  'Inspecao Geral':{
+    nome:'Checklist de Inspecao Geral',
+    itens:[
+      'Organizacao e limpeza do ambiente (5S)',
+      'Sinalizacao de seguranca adequada',
+      'Extintores de incendio dentro da validade',
+      'Saidas de emergencia desimpedidas',
+      'Iluminacao de emergencia funcional',
+      'Quadros eletricos fechados e sinalizados',
+      'Pisos sem buracos ou obstaculos',
+      'EPIs em uso pelos colaboradores',
+      'Mapa de risco atualizado e visivel',
+      'Ordem de servico (OS) disponivel',
+      'FISPQ de produtos quimicos acessivel',
+      'Kit de primeiros socorros completo',
+    ]
+  },
+  'Comissionamento':{
+    nome:'Checklist de Comissionamento',
+    itens:[
+      'Instalacao conforme projeto aprovado',
+      'Alimentacao eletrica verificada (tensao e fases)',
+      'Sentido de rotacao dos motores conferido',
+      'Alinhamento mecanico verificado',
+      'Torque dos fixadores conforme especificacao',
+      'Conexoes pneumaticas/hidraulicas sem vazamento',
+      'Sensores e fins de curso calibrados',
+      'Parametros do inversor/CLP configurados',
+      'Teste de emergencia (parada e reset)',
+      'Teste de ciclo em vazio',
+      'Teste de ciclo com carga',
+      'Medicoes de vibração e temperatura registradas',
+      'Registro fotografico do antes e depois',
+      'Documentacao tecnica entregue ao cliente',
+      'Treinamento operacional realizado',
+    ]
+  }
+};
+
+/* ========== VISITAS MODULE ========== */
+const Visitas={
+  _filter:'todas',
+
+  render(el){
+    const all=Store.getAll('campo_visitas').sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));
+    const filtered=this._filter==='todas'?all:all.filter(v=>v.tipo===this._filter);
+    const tipos=['todas','inspecao','levantamento','treinamento','comissionamento','reuniao','entrega'];
+    const tipoLabel={todas:'Todas',inspecao:'Inspecao',levantamento:'Levantamento',treinamento:'Treinamento',comissionamento:'Comissionamento',reuniao:'Reuniao',entrega:'Entrega'};
+
+    el.innerHTML=`
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <h2 style="font-size:20px">Visitas Tecnicas</h2>
+        <span class="badge badge-blue">${all.length} registro(s)</span>
+      </div>
+      <div class="tabs">
+        ${tipos.map(t=>`<button class="tab-btn ${this._filter===t?'active':''}" onclick="Visitas._filter='${t}';Visitas.render(document.getElementById('appBody'))">${tipoLabel[t]}</button>`).join('')}
+      </div>
+      ${filtered.length===0?`
+        <div class="empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+          <h3>Nenhuma visita registrada</h3>
+          <p>Toque no botao + para registrar uma visita tecnica</p>
+        </div>
+      `:filtered.map(v=>`
+        <div class="list-item" onclick="Visitas.detail('${v.id}')">
+          <div class="list-icon" style="background:${v.status==='concluida'?'rgba(16,185,129,.1)':'rgba(29,79,140,.1)'}; color:${v.status==='concluida'?'#059669':'var(--azul)'}">
+            ${v.tipo==='inspecao'?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>'}
+          </div>
+          <div class="list-body">
+            <div class="list-title">${U.esc(v.titulo||v.tipo)}</div>
+            <div class="list-sub">${U.esc(v.clienteNome||'Sem cliente')} | ${U.fmt(v.data)} ${v.horaInicio||''}</div>
+          </div>
+          <span class="badge ${v.status==='concluida'?'badge-green':v.status==='em_andamento'?'badge-blue':'badge-gray'}">${v.status==='concluida'?'Concluida':v.status==='em_andamento'?'Em campo':'Agendada'}</span>
+          <div class="list-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+        </div>
+      `).join('')}
+      <button class="btn-fab no-print" onclick="Visitas.novo()">+</button>`;
+  },
+
+  novo(){
+    const clientes=Store.getAll('clientes');
+    const projetos=Store.getAll('projetos');
+    openModal('Nova Visita Tecnica',`
+      <div class="form-group">
+        <label class="form-label">Titulo *</label>
+        <input class="form-control" id="vTitulo" placeholder="Ex: Inspecao NR-12 Planta A">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Tipo</label>
+          <select class="form-control" id="vTipo">
+            <option value="inspecao">Inspecao / Vistoria</option>
+            <option value="levantamento">Levantamento de campo</option>
+            <option value="treinamento">Treinamento</option>
+            <option value="comissionamento">Comissionamento</option>
+            <option value="reuniao">Reuniao presencial</option>
+            <option value="entrega">Entrega de documentacao</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select class="form-control" id="vStatus">
+            <option value="agendada">Agendada</option>
+            <option value="em_andamento">Em campo</option>
+            <option value="concluida">Concluida</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Cliente</label>
+        <select class="form-control" id="vCliente">
+          <option value="">Selecionar...</option>
+          ${clientes.map(c=>`<option value="${c.id}" data-nome="${U.esc(c.nome)}">${U.esc(c.nome)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Projeto vinculado</label>
+        <select class="form-control" id="vProjeto">
+          <option value="">Nenhum</option>
+          ${projetos.map(p=>`<option value="${p.id}">${U.esc(p.titulo||p.codigo||p.id)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Local / Endereco</label>
+        <input class="form-control" id="vLocal" placeholder="Endereco ou descricao do local">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Data</label>
+          <input class="form-control" id="vData" type="date" value="${U.today()}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Hora inicio</label>
+          <input class="form-control" id="vHoraIni" type="time">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Responsavel Bikows</label>
+          <input class="form-control" id="vResp" value="Marcos Israel">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Acompanhante (cliente)</label>
+          <input class="form-control" id="vAcomp" placeholder="Nome do contato">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Observacoes</label>
+        <textarea class="form-control" id="vObs" rows="3" placeholder="Notas previas..."></textarea>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="Visitas._captureGPS()" style="margin-bottom:14px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 10-16 0c0 3 2.7 7 8 11.7z"/></svg>
+        Capturar GPS
+      </button>
+      <div id="vGpsInfo" class="form-hint"></div>
+      <input type="hidden" id="vLat"><input type="hidden" id="vLng">
+    `,()=>{
+      const titulo=document.getElementById('vTitulo').value.trim();
+      if(!titulo){toast('Titulo obrigatorio','error');return;}
+      const selCli=document.getElementById('vCliente');
+      const clienteNome=selCli.selectedOptions[0]?.dataset?.nome||'';
+      Store.save('campo_visitas',{
+        id:U.id(),titulo,
+        tipo:document.getElementById('vTipo').value,
+        status:document.getElementById('vStatus').value,
+        clienteId:selCli.value,clienteNome,
+        projetoId:document.getElementById('vProjeto').value,
+        local:document.getElementById('vLocal').value,
+        data:document.getElementById('vData').value,
+        horaInicio:document.getElementById('vHoraIni').value,
+        horaFim:'',
+        responsavel:document.getElementById('vResp').value,
+        acompanhante:document.getElementById('vAcomp').value,
+        observacoes:document.getElementById('vObs').value,
+        lat:document.getElementById('vLat').value,
+        lng:document.getElementById('vLng').value,
+        checklists:[],fotos:[],ncs:[],
+      });
+      closeModal();
+      toast('Visita registrada');
+      this.render(document.getElementById('appBody'));
+    });
+  },
+
+  _captureGPS(){
+    const info=document.getElementById('vGpsInfo');
+    if(!navigator.geolocation){info.textContent='GPS nao disponivel neste dispositivo';return;}
+    info.textContent='Obtendo localizacao...';
+    navigator.geolocation.getCurrentPosition(
+      pos=>{
+        document.getElementById('vLat').value=pos.coords.latitude;
+        document.getElementById('vLng').value=pos.coords.longitude;
+        info.textContent=`Lat: ${pos.coords.latitude.toFixed(6)}, Lng: ${pos.coords.longitude.toFixed(6)}`;
+      },
+      err=>{info.textContent='Erro ao obter GPS: '+err.message;},
+      {enableHighAccuracy:true,timeout:10000}
+    );
+  },
+
+  detail(id){
+    const v=Store.get('campo_visitas',id);
+    if(!v)return;
+    const fotos=Store.getAll('campo_fotos').filter(f=>f.visitaId===id);
+    const checks=Store.getAll('campo_checklists').filter(c=>c.visitaId===id);
+    const ncs=Store.getAll('campo_formularios').filter(f=>f.visitaId===id&&f.tipo==='nc');
+
+    const body=document.getElementById('appBody');
+    body.innerHTML=`
+      <button class="btn btn-secondary btn-sm" onclick="navigate('visitas')" style="margin-bottom:16px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Voltar
+      </button>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:12px">
+          <div>
+            <h3 style="font-size:18px;margin-bottom:4px">${U.esc(v.titulo)}</h3>
+            <div class="card-sub">${U.esc(v.clienteNome||'Sem cliente')} | ${U.fmt(v.data)} ${v.horaInicio||''}</div>
+          </div>
+          <span class="badge ${v.status==='concluida'?'badge-green':v.status==='em_andamento'?'badge-blue':'badge-gray'}">${v.status==='concluida'?'Concluida':v.status==='em_andamento'?'Em campo':'Agendada'}</span>
+        </div>
+        ${v.local?`<div class="card-sub" style="margin-bottom:8px">Local: ${U.esc(v.local)}</div>`:''}
+        ${v.responsavel?`<div class="card-sub">Responsavel: ${U.esc(v.responsavel)} ${v.acompanhante?'| Acomp.: '+U.esc(v.acompanhante):''}</div>`:''}
+        ${v.observacoes?`<div style="margin-top:10px;padding:10px 14px;background:var(--surface2);border-radius:8px;font-size:13px">${U.esc(v.observacoes)}</div>`:''}
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+          ${v.status!=='concluida'?`<button class="btn btn-success btn-sm" onclick="Visitas._finish('${id}')">Concluir visita</button>`:''}
+          ${v.status==='agendada'?`<button class="btn btn-primary btn-sm" onclick="Visitas._start('${id}')">Iniciar (em campo)</button>`:''}
+          <button class="btn btn-secondary btn-sm" onclick="Visitas._addChecklist('${id}')">+ Checklist</button>
+          <button class="btn btn-secondary btn-sm" onclick="Fotos.capture('${id}')">+ Foto</button>
+          <button class="btn btn-secondary btn-sm" onclick="Formularios.novaNC('${id}')">+ Nao Conformidade</button>
+          <button class="btn btn-danger btn-sm" onclick="if(confirm('Excluir esta visita?')){Store.remove('campo_visitas','${id}');navigate('visitas');}">Excluir</button>
+        </div>
+      </div>
+
+      ${checks.length?`
+        <h3 style="font-size:16px;margin:16px 0 10px">Checklists (${checks.length})</h3>
+        ${checks.map(c=>{
+          const total=(c.itens||[]).length;
+          const done=(c.itens||[]).filter(i=>i.status!=='pendente').length;
+          return`<div class="list-item" onclick="Checklists.detail('${c.id}')">
+            <div class="list-body">
+              <div class="list-title">${U.esc(c.modelo||'Checklist')}</div>
+              <div class="list-sub">${done}/${total} itens verificados</div>
+            </div>
+            <div class="list-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+          </div>`;
+        }).join('')}
+      `:''}
+
+      ${fotos.length?`
+        <h3 style="font-size:16px;margin:16px 0 10px">Fotos (${fotos.length})</h3>
+        <div class="gallery">${fotos.map(f=>`
+          <div class="gallery-item" onclick="Fotos.preview('${f.id}')">
+            <img src="${f.dataUrl||''}" alt="" loading="lazy">
+            <div class="gallery-tag">${U.esc(f.tag||'Geral')}</div>
+          </div>
+        `).join('')}</div>
+      `:''}
+
+      ${ncs.length?`
+        <h3 style="font-size:16px;margin:16px 0 10px">Nao Conformidades (${ncs.length})</h3>
+        ${ncs.map(nc=>`
+          <div class="card nc-${nc.severidade||'media'}">
+            <div class="card-title">${U.esc(nc.titulo)}</div>
+            <div class="card-sub">${U.esc(nc.descricao||'')}</div>
+            <span class="badge ${nc.severidade==='alta'?'badge-red':nc.severidade==='baixa'?'badge-blue':'badge-yellow'}" style="margin-top:6px">${(nc.severidade||'media').toUpperCase()}</span>
+          </div>
+        `).join('')}
+      `:''}
+
+      <div style="margin-top:24px">
+        <button class="btn btn-secondary btn-block" onclick="Relatorios.gerarRVT('${id}')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+          Gerar Relatorio de Visita (RVT)
+        </button>
+      </div>`;
+  },
+
+  _start(id){
+    const v=Store.get('campo_visitas',id);
+    if(!v)return;
+    v.status='em_andamento';
+    v.horaInicio=v.horaInicio||new Date().toTimeString().slice(0,5);
+    Store.save('campo_visitas',v);
+    toast('Visita iniciada');
+    this.detail(id);
+  },
+
+  _finish(id){
+    const v=Store.get('campo_visitas',id);
+    if(!v)return;
+    v.status='concluida';
+    v.horaFim=new Date().toTimeString().slice(0,5);
+    Store.save('campo_visitas',v);
+    toast('Visita concluida');
+    this.detail(id);
+  },
+
+  _addChecklist(visitaId){
+    const modelos=Object.keys(CHECKLIST_MODELOS);
+    openModal('Selecionar modelo de checklist',`
+      ${modelos.map(m=>`
+        <div class="list-item" onclick="Checklists.criarDeModelo('${m}','${visitaId}');closeModal();">
+          <div class="list-body"><div class="list-title">${CHECKLIST_MODELOS[m].nome}</div><div class="list-sub">${CHECKLIST_MODELOS[m].itens.length} itens</div></div>
+          <div class="list-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+        </div>
+      `).join('')}
+      <div class="list-item" onclick="Checklists.criarVazio('${visitaId}');closeModal();">
+        <div class="list-body"><div class="list-title">Checklist em branco</div><div class="list-sub">Criar itens manualmente</div></div>
+        <div class="list-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+      </div>
+    `);
+  },
+};
+
+/* ========== CHECKLISTS MODULE ========== */
+const Checklists={
+  render(el){
+    const all=Store.getAll('campo_checklists').sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));
+    el.innerHTML=`
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <h2 style="font-size:20px">Checklists</h2>
+        <span class="badge badge-blue">${all.length} checklist(s)</span>
+      </div>
+      ${all.length===0?`
+        <div class="empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          <h3>Nenhum checklist</h3>
+          <p>Crie checklists a partir de uma visita tecnica</p>
+        </div>
+      `:all.map(c=>{
+        const total=(c.itens||[]).length;
+        const conformes=(c.itens||[]).filter(i=>i.status==='conforme').length;
+        const naoConformes=(c.itens||[]).filter(i=>i.status==='nao_conforme').length;
+        const pct=total?Math.round(((conformes+naoConformes+(c.itens||[]).filter(i=>i.status==='na').length)/total)*100):0;
+        const v=c.visitaId?Store.get('campo_visitas',c.visitaId):null;
+        return`<div class="list-item" onclick="Checklists.detail('${c.id}')">
+          <div class="list-body">
+            <div class="list-title">${U.esc(c.modelo||'Checklist personalizado')}</div>
+            <div class="list-sub">${v?U.esc(v.titulo)+' | ':''}${conformes} C / ${naoConformes} NC / ${total} total (${pct}%)</div>
+          </div>
+          <div style="width:50px;text-align:right">
+            <div class="mono" style="font-size:16px;font-weight:700;color:${pct===100?'#059669':'var(--text)'}">${pct}%</div>
+          </div>
+          <div class="list-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+        </div>`;
+      }).join('')}`;
+  },
+
+  criarDeModelo(modelo,visitaId){
+    const m=CHECKLIST_MODELOS[modelo];
+    if(!m)return;
+    const id=U.id();
+    Store.save('campo_checklists',{
+      id,visitaId,modelo:m.nome,
+      itens:m.itens.map((txt,i)=>({idx:i,texto:txt,status:'pendente',obs:'',fotoId:''})),
+    });
+    toast('Checklist criado: '+m.nome);
+    this.detail(id);
+  },
+
+  criarVazio(visitaId){
+    const id=U.id();
+    Store.save('campo_checklists',{id,visitaId,modelo:'Checklist personalizado',itens:[]});
+    toast('Checklist em branco criado');
+    this.detail(id);
+  },
+
+  detail(id){
+    const c=Store.get('campo_checklists',id);
+    if(!c)return;
+    const body=document.getElementById('appBody');
+    const total=(c.itens||[]).length;
+    const done=(c.itens||[]).filter(i=>i.status!=='pendente').length;
+    const conformes=(c.itens||[]).filter(i=>i.status==='conforme').length;
+    const naoConformes=(c.itens||[]).filter(i=>i.status==='nao_conforme').length;
+
+    body.innerHTML=`
+      <button class="btn btn-secondary btn-sm" onclick="${c.visitaId?`Visitas.detail('${c.visitaId}')`:`navigate('checklists')`}" style="margin-bottom:16px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Voltar
+      </button>
+      <div class="card">
+        <h3 style="font-size:18px;margin-bottom:4px">${U.esc(c.modelo)}</h3>
+        <div style="display:flex;gap:12px;align-items:center;margin-top:8px">
+          <div style="flex:1;height:8px;background:var(--surface2);border-radius:99px;overflow:hidden">
+            <div style="height:100%;width:${total?Math.round(done/total*100):0}%;background:${done===total&&total>0?'#059669':'var(--primary)'};border-radius:99px;transition:width .3s"></div>
+          </div>
+          <span class="mono" style="font-size:13px;font-weight:600">${done}/${total}</span>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:10px">
+          <span class="badge badge-green">${conformes} Conforme</span>
+          <span class="badge badge-red">${naoConformes} Nao conforme</span>
+          <span class="badge badge-gray">${(c.itens||[]).filter(i=>i.status==='na').length} N/A</span>
+        </div>
+      </div>
+
+      <div id="checkItems">
+        ${(c.itens||[]).map((item,i)=>`
+          <div class="check-item ${item.status==='conforme'?'conforme':item.status==='nao_conforme'?'nao-conforme':item.status==='na'?'na':''}" id="ci_${i}">
+            <div style="flex:1">
+              <div class="check-text">${i+1}. ${U.esc(item.texto)}</div>
+              ${item.obs?`<div style="font-size:11px;color:var(--text-muted);margin-top:4px">Obs: ${U.esc(item.obs)}</div>`:''}
+            </div>
+            <div class="check-btns">
+              <button class="check-btn ${item.status==='conforme'?'sel-c':''}" onclick="Checklists._setStatus('${id}',${i},'conforme')" title="Conforme">C</button>
+              <button class="check-btn ${item.status==='nao_conforme'?'sel-nc':''}" onclick="Checklists._setStatus('${id}',${i},'nao_conforme')" title="Nao conforme">NC</button>
+              <button class="check-btn ${item.status==='na'?'sel-na':''}" onclick="Checklists._setStatus('${id}',${i},'na')" title="Nao aplicavel">NA</button>
+            </div>
+            <button class="btn-icon btn-secondary" style="width:36px;height:36px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);cursor:pointer;font-size:12px" onclick="Checklists._obsItem('${id}',${i})" title="Observacao">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+          </div>
+        `).join('')}
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+        <button class="btn btn-secondary btn-sm" onclick="Checklists._addItem('${id}')">+ Adicionar item</button>
+        <button class="btn btn-danger btn-sm" onclick="if(confirm('Excluir este checklist?')){Store.remove('campo_checklists','${id}');${c.visitaId?`Visitas.detail('${c.visitaId}')`:`navigate('checklists')`};}">Excluir checklist</button>
+      </div>`;
+  },
+
+  _setStatus(checkId,idx,status){
+    const c=Store.get('campo_checklists',checkId);
+    if(!c||!c.itens[idx])return;
+    c.itens[idx].status=c.itens[idx].status===status?'pendente':status;
+    Store.save('campo_checklists',c);
+    this.detail(checkId);
+  },
+
+  _obsItem(checkId,idx){
+    const c=Store.get('campo_checklists',checkId);
+    if(!c||!c.itens[idx])return;
+    const obs=prompt('Observacao para este item:',c.itens[idx].obs||'');
+    if(obs===null)return;
+    c.itens[idx].obs=obs;
+    Store.save('campo_checklists',c);
+    this.detail(checkId);
+  },
+
+  _addItem(checkId){
+    const texto=prompt('Texto do novo item:');
+    if(!texto)return;
+    const c=Store.get('campo_checklists',checkId);
+    if(!c)return;
+    c.itens.push({idx:c.itens.length,texto,status:'pendente',obs:'',fotoId:''});
+    Store.save('campo_checklists',c);
+    toast('Item adicionado');
+    this.detail(checkId);
+  },
+};
+
+/* ========== FOTOS MODULE ========== */
+const Fotos={
+  _filter:'todas',
+
+  render(el){
+    const all=Store.getAll('campo_fotos').sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));
+    const tags=['todas','geral','antes','depois','nao_conformidade'];
+    const tagLabel={todas:'Todas',geral:'Geral',antes:'Antes',depois:'Depois',nao_conformidade:'NC'};
+    const filtered=this._filter==='todas'?all:all.filter(f=>f.tag===this._filter);
+
+    el.innerHTML=`
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <h2 style="font-size:20px">Registro Fotografico</h2>
+        <span class="badge badge-blue">${all.length} foto(s)</span>
+      </div>
+      <div class="tabs">
+        ${tags.map(t=>`<button class="tab-btn ${this._filter===t?'active':''}" onclick="Fotos._filter='${t}';Fotos.render(document.getElementById('appBody'))">${tagLabel[t]}</button>`).join('')}
+      </div>
+      ${filtered.length===0?`
+        <div class="empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <h3>Nenhuma foto registrada</h3>
+          <p>Capture fotos durante suas visitas tecnicas</p>
+        </div>
+      `:``}
+      ${filtered.length?`<div class="gallery">${filtered.map(f=>`
+        <div class="gallery-item" onclick="Fotos.preview('${f.id}')">
+          <img src="${f.dataUrl||''}" alt="" loading="lazy">
+          <div class="gallery-tag">${U.esc(tagLabel[f.tag]||f.tag||'Geral')}</div>
+        </div>
+      `).join('')}</div>`:''}
+      <button class="btn-fab no-print" onclick="Fotos.capture()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </button>`;
+  },
+
+  capture(visitaId){
+    openModal('Registrar foto',`
+      <div class="form-group" style="text-align:center">
+        <label class="btn btn-primary btn-lg btn-block" style="cursor:pointer">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Tirar foto / Galeria
+          <input type="file" accept="image/*" capture="environment" id="fotoInput" style="display:none" onchange="Fotos._onFile(event)">
+        </label>
+        <div id="fotoPreview" style="margin-top:16px"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Descricao</label>
+        <input class="form-control" id="fDesc" placeholder="O que mostra esta foto?">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Classificacao</label>
+        <select class="form-control" id="fTag">
+          <option value="geral">Geral</option>
+          <option value="antes">Antes</option>
+          <option value="depois">Depois</option>
+          <option value="nao_conformidade">Nao conformidade</option>
+        </select>
+      </div>
+      <input type="hidden" id="fVisitaId" value="${visitaId||''}">
+      <input type="hidden" id="fDataUrl" value="">
+    `,()=>{
+      const dataUrl=document.getElementById('fDataUrl').value;
+      if(!dataUrl){toast('Selecione uma foto','error');return;}
+      Store.save('campo_fotos',{
+        id:U.id(),
+        visitaId:document.getElementById('fVisitaId').value,
+        descricao:document.getElementById('fDesc').value,
+        tag:document.getElementById('fTag').value,
+        dataUrl,
+      });
+      closeModal();
+      toast('Foto salva');
+      if(visitaId)Visitas.detail(visitaId);
+      else this.render(document.getElementById('appBody'));
+    });
+  },
+
+  _onFile(e){
+    const file=e.target.files[0];
+    if(!file)return;
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      const canvas=document.createElement('canvas');
+      const img=new Image();
+      img.onload=()=>{
+        const maxW=1200;
+        const scale=img.width>maxW?maxW/img.width:1;
+        canvas.width=img.width*scale;
+        canvas.height=img.height*scale;
+        canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+        const compressed=canvas.toDataURL('image/jpeg',0.7);
+        document.getElementById('fDataUrl').value=compressed;
+        document.getElementById('fotoPreview').innerHTML=`<img src="${compressed}" style="max-width:100%;border-radius:8px;max-height:300px">`;
+      };
+      img.src=ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  },
+
+  preview(id){
+    const f=Store.get('campo_fotos',id);
+    if(!f)return;
+    openModal('Foto',`
+      <img src="${f.dataUrl||''}" style="width:100%;border-radius:8px;margin-bottom:12px">
+      <div class="card-title">${U.esc(f.descricao||'Sem descricao')}</div>
+      <div class="card-sub">${U.esc(f.tag||'Geral')} | ${U.fmt(f.created_at?.slice(0,10))}</div>
+      <button class="btn btn-danger btn-sm" style="margin-top:12px" onclick="if(confirm('Excluir esta foto?')){Store.remove('campo_fotos','${id}');closeModal();${f.visitaId?`Visitas.detail('${f.visitaId}')`:`Fotos.render(document.getElementById('appBody'))`};}">Excluir foto</button>
+    `);
+  },
+};
+
+/* ========== FORMULARIOS MODULE ========== */
+const Formularios={
+  _tab:'ncs',
+
+  render(el){
+    const ncs=Store.getAll('campo_formularios').filter(f=>f.tipo==='nc').sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));
+    const dims=Store.getAll('campo_formularios').filter(f=>f.tipo==='dimensional').sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));
+    const mats=Store.getAll('campo_formularios').filter(f=>f.tipo==='material').sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));
+
+    el.innerHTML=`
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <h2 style="font-size:20px">Formularios de Campo</h2>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn ${this._tab==='ncs'?'active':''}" onclick="Formularios._tab='ncs';Formularios.render(document.getElementById('appBody'))">Nao Conformidades (${ncs.length})</button>
+        <button class="tab-btn ${this._tab==='dims'?'active':''}" onclick="Formularios._tab='dims';Formularios.render(document.getElementById('appBody'))">Dimensional (${dims.length})</button>
+        <button class="tab-btn ${this._tab==='mats'?'active':''}" onclick="Formularios._tab='mats';Formularios.render(document.getElementById('appBody'))">Materiais (${mats.length})</button>
+      </div>
+
+      ${this._tab==='ncs'?this._renderNCs(ncs):''}
+      ${this._tab==='dims'?this._renderDims(dims):''}
+      ${this._tab==='mats'?this._renderMats(mats):''}
+
+      <button class="btn-fab no-print" onclick="${this._tab==='ncs'?'Formularios.novaNC()':this._tab==='dims'?'Formularios.novoDim()':'Formularios.novoMat()'}">+</button>`;
+  },
+
+  _renderNCs(ncs){
+    if(!ncs.length)return`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><h3>Nenhuma NC registrada</h3><p>Registre nao conformidades encontradas em campo</p></div>`;
+    return ncs.map(nc=>`
+      <div class="card nc-${nc.severidade||'media'}">
+        <div style="display:flex;justify-content:space-between;align-items:start">
+          <div>
+            <div class="card-title">${U.esc(nc.titulo)}</div>
+            <div class="card-sub">${U.esc(nc.descricao||'')}</div>
+          </div>
+          <span class="badge ${nc.severidade==='alta'?'badge-red':nc.severidade==='baixa'?'badge-blue':'badge-yellow'}">${(nc.severidade||'media').toUpperCase()}</span>
+        </div>
+        ${nc.acaoCorretiva?`<div style="margin-top:8px;font-size:12px"><strong>Acao corretiva:</strong> ${U.esc(nc.acaoCorretiva)}</div>`:''}
+        <div class="card-sub" style="margin-top:6px">${U.fmt(nc.created_at?.slice(0,10))}</div>
+      </div>
+    `).join('');
+  },
+
+  _renderDims(dims){
+    if(!dims.length)return`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2h20v20H2z"/><path d="M6 6h4v4H6zM14 6h4v4h-4zM6 14h4v4H6z"/></svg><h3>Nenhum levantamento dimensional</h3><p>Registre medidas e cotas em campo</p></div>`;
+    return dims.map(d=>`
+      <div class="card">
+        <div class="card-title">${U.esc(d.titulo)}</div>
+        <div class="card-sub">${U.esc(d.local||'')} | ${U.fmt(d.created_at?.slice(0,10))}</div>
+        ${(d.medidas||[]).length?`<div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:12px">
+          ${(d.medidas||[]).map(m=>`<div class="mono" style="padding:4px 8px;background:var(--surface2);border-radius:4px">${U.esc(m.descricao)}: <strong>${U.esc(m.valor)} ${U.esc(m.unidade||'mm')}</strong></div>`).join('')}
+        </div>`:''}
+      </div>
+    `).join('');
+  },
+
+  _renderMats(mats){
+    if(!mats.length)return`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg><h3>Nenhuma lista de materiais</h3><p>Registre materiais necessarios durante a visita</p></div>`;
+    return mats.map(m=>`
+      <div class="card">
+        <div class="card-title">${U.esc(m.titulo)}</div>
+        <div class="card-sub">${U.fmt(m.created_at?.slice(0,10))}</div>
+        ${(m.itens||[]).length?`<table style="width:100%;margin-top:8px;font-size:12px;border-collapse:collapse">
+          <tr style="text-align:left;border-bottom:1px solid var(--border)"><th style="padding:4px 8px">Item</th><th style="padding:4px 8px">Qtd</th><th style="padding:4px 8px">Unid</th></tr>
+          ${(m.itens||[]).map(it=>`<tr style="border-bottom:1px solid var(--border)"><td style="padding:4px 8px">${U.esc(it.descricao)}</td><td style="padding:4px 8px" class="mono">${it.qtd}</td><td style="padding:4px 8px">${U.esc(it.unidade||'pç')}</td></tr>`).join('')}
+        </table>`:''}
+      </div>
+    `).join('');
+  },
+
+  novaNC(visitaId){
+    openModal('Nova Nao Conformidade',`
+      <div class="form-group">
+        <label class="form-label">Titulo / Identificacao *</label>
+        <input class="form-control" id="ncTitulo" placeholder="Ex: Protecao movel sem intertravamento">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Descricao detalhada</label>
+        <textarea class="form-control" id="ncDesc" rows="3" placeholder="Descreva a nao conformidade encontrada..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Severidade</label>
+          <select class="form-control" id="ncSev">
+            <option value="alta">Alta (risco imediato)</option>
+            <option value="media" selected>Media</option>
+            <option value="baixa">Baixa (observacao)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Norma relacionada</label>
+          <select class="form-control" id="ncNorma">
+            <option value="">Selecionar...</option>
+            <option value="NR-12">NR-12</option>
+            <option value="NR-13">NR-13</option>
+            <option value="NR-35">NR-35</option>
+            <option value="NR-33">NR-33</option>
+            <option value="NR-10">NR-10</option>
+            <option value="Outra">Outra</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Acao corretiva recomendada</label>
+        <textarea class="form-control" id="ncAcao" rows="2"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Prazo sugerido</label>
+        <input class="form-control" id="ncPrazo" type="date">
+      </div>
+      <input type="hidden" id="ncVisitaId" value="${visitaId||''}">
+    `,()=>{
+      const titulo=document.getElementById('ncTitulo').value.trim();
+      if(!titulo){toast('Titulo obrigatorio','error');return;}
+      Store.save('campo_formularios',{
+        id:U.id(),tipo:'nc',
+        visitaId:document.getElementById('ncVisitaId').value,
+        titulo,
+        descricao:document.getElementById('ncDesc').value,
+        severidade:document.getElementById('ncSev').value,
+        norma:document.getElementById('ncNorma').value,
+        acaoCorretiva:document.getElementById('ncAcao').value,
+        prazo:document.getElementById('ncPrazo').value,
+        statusNC:'aberta',
+      });
+      closeModal();
+      toast('NC registrada');
+      if(visitaId)Visitas.detail(visitaId);
+      else this.render(document.getElementById('appBody'));
+    });
+  },
+
+  novoDim(){
+    openModal('Levantamento Dimensional',`
+      <div class="form-group">
+        <label class="form-label">Titulo *</label>
+        <input class="form-control" id="dimTitulo" placeholder="Ex: Medidas da protecao lateral">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Local / Equipamento</label>
+        <input class="form-control" id="dimLocal" placeholder="Identificacao do local ou maquina">
+      </div>
+      <div id="dimMedidas">
+        <div class="form-label">Medidas</div>
+        <div class="form-row" style="margin-bottom:8px">
+          <input class="form-control" placeholder="Descricao (ex: Largura)" data-dim-desc>
+          <div style="display:flex;gap:6px">
+            <input class="form-control" type="number" step="0.1" placeholder="Valor" data-dim-val style="flex:2">
+            <select class="form-control" data-dim-unit style="flex:1"><option>mm</option><option>cm</option><option>m</option><option>pol</option></select>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="Formularios._addDimRow()" style="margin-bottom:14px">+ Adicionar medida</button>
+    `,()=>{
+      const titulo=document.getElementById('dimTitulo').value.trim();
+      if(!titulo){toast('Titulo obrigatorio','error');return;}
+      const rows=document.querySelectorAll('#dimMedidas .form-row');
+      const medidas=[];
+      rows.forEach(r=>{
+        const desc=r.querySelector('[data-dim-desc]')?.value?.trim();
+        const val=r.querySelector('[data-dim-val]')?.value;
+        const unit=r.querySelector('[data-dim-unit]')?.value;
+        if(desc&&val)medidas.push({descricao:desc,valor:val,unidade:unit||'mm'});
+      });
+      Store.save('campo_formularios',{
+        id:U.id(),tipo:'dimensional',
+        titulo,local:document.getElementById('dimLocal').value,
+        medidas,
+      });
+      closeModal();
+      toast('Levantamento salvo');
+      this.render(document.getElementById('appBody'));
+    });
+  },
+
+  _addDimRow(){
+    const container=document.getElementById('dimMedidas');
+    const row=document.createElement('div');
+    row.className='form-row';
+    row.style.marginBottom='8px';
+    row.innerHTML=`
+      <input class="form-control" placeholder="Descricao" data-dim-desc>
+      <div style="display:flex;gap:6px">
+        <input class="form-control" type="number" step="0.1" placeholder="Valor" data-dim-val style="flex:2">
+        <select class="form-control" data-dim-unit style="flex:1"><option>mm</option><option>cm</option><option>m</option><option>pol</option></select>
+      </div>`;
+    container.appendChild(row);
+  },
+
+  novoMat(){
+    openModal('Lista de Materiais',`
+      <div class="form-group">
+        <label class="form-label">Titulo *</label>
+        <input class="form-control" id="matTitulo" placeholder="Ex: Materiais para protecao NR-12">
+      </div>
+      <div id="matItens">
+        <div class="form-label">Itens</div>
+        <div class="form-row" style="grid-template-columns:2fr 1fr 1fr;margin-bottom:8px">
+          <input class="form-control" placeholder="Descricao do item" data-mat-desc>
+          <input class="form-control" type="number" placeholder="Qtd" data-mat-qtd>
+          <select class="form-control" data-mat-unit><option value="pç">pc</option><option value="m">m</option><option value="m²">m2</option><option value="kg">kg</option><option value="un">un</option><option value="cx">cx</option></select>
+        </div>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="Formularios._addMatRow()" style="margin-bottom:14px">+ Adicionar item</button>
+    `,()=>{
+      const titulo=document.getElementById('matTitulo').value.trim();
+      if(!titulo){toast('Titulo obrigatorio','error');return;}
+      const rows=document.querySelectorAll('#matItens .form-row');
+      const itens=[];
+      rows.forEach(r=>{
+        const desc=r.querySelector('[data-mat-desc]')?.value?.trim();
+        const qtd=r.querySelector('[data-mat-qtd]')?.value;
+        const unit=r.querySelector('[data-mat-unit]')?.value;
+        if(desc)itens.push({descricao:desc,qtd:qtd||1,unidade:unit||'pç'});
+      });
+      Store.save('campo_formularios',{
+        id:U.id(),tipo:'material',titulo,itens,
+      });
+      closeModal();
+      toast('Lista de materiais salva');
+      this.render(document.getElementById('appBody'));
+    });
+  },
+
+  _addMatRow(){
+    const container=document.getElementById('matItens');
+    const row=document.createElement('div');
+    row.className='form-row';
+    row.style.cssText='grid-template-columns:2fr 1fr 1fr;margin-bottom:8px';
+    row.innerHTML=`
+      <input class="form-control" placeholder="Descricao do item" data-mat-desc>
+      <input class="form-control" type="number" placeholder="Qtd" data-mat-qtd>
+      <select class="form-control" data-mat-unit><option value="pç">pc</option><option value="m">m</option><option value="m²">m2</option><option value="kg">kg</option><option value="un">un</option><option value="cx">cx</option></select>`;
+    container.appendChild(row);
+  },
+};
+
+/* ========== RELATORIOS MODULE ========== */
+const Relatorios={
+  render(el){
+    const visitas=Store.getAll('campo_visitas').filter(v=>v.status==='concluida').sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+    el.innerHTML=`
+      <h2 style="font-size:20px;margin-bottom:16px">Relatorios</h2>
+      ${visitas.length===0?`
+        <div class="empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+          <h3>Nenhuma visita concluida</h3>
+          <p>Conclua uma visita para gerar o RVT</p>
+        </div>
+      `:visitas.map(v=>{
+        const checks=Store.getAll('campo_checklists').filter(c=>c.visitaId===v.id);
+        const fotos=Store.getAll('campo_fotos').filter(f=>f.visitaId===v.id);
+        const ncs=Store.getAll('campo_formularios').filter(f=>f.visitaId===v.id&&f.tipo==='nc');
+        return`<div class="list-item" onclick="Relatorios.gerarRVT('${v.id}')">
+          <div class="list-icon" style="background:rgba(29,79,140,.1);color:var(--azul)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+          </div>
+          <div class="list-body">
+            <div class="list-title">RVT: ${U.esc(v.titulo)}</div>
+            <div class="list-sub">${U.fmt(v.data)} | ${checks.length} checklist(s) | ${fotos.length} foto(s) | ${ncs.length} NC(s)</div>
+          </div>
+          <div class="list-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+        </div>`;
+      }).join('')}`;
+  },
+
+  gerarRVT(visitaId){
+    const v=Store.get('campo_visitas',visitaId);
+    if(!v)return;
+    const checks=Store.getAll('campo_checklists').filter(c=>c.visitaId===visitaId);
+    const fotos=Store.getAll('campo_fotos').filter(f=>f.visitaId===visitaId);
+    const ncs=Store.getAll('campo_formularios').filter(f=>f.visitaId===visitaId&&f.tipo==='nc');
+
+    const body=document.getElementById('appBody');
+    body.innerHTML=`
+      <div class="no-print" style="display:flex;gap:8px;margin-bottom:16px">
+        <button class="btn btn-secondary btn-sm" onclick="Visitas.detail('${visitaId}')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Voltar
+        </button>
+        <button class="btn btn-primary btn-sm" onclick="window.print()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Imprimir RVT
+        </button>
+      </div>
+
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;max-width:800px;margin:0 auto">
+        <div style="text-align:center;margin-bottom:24px;border-bottom:2px solid var(--marinho);padding-bottom:16px">
+          <h2 style="font-size:20px;color:var(--marinho);margin-bottom:4px">BIKOWS ENGENHARIA</h2>
+          <div style="font-size:14px;font-weight:600;color:var(--azul)">RELATORIO DE VISITA TECNICA (RVT)</div>
+        </div>
+
+        <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:20px">
+          <tr><td style="padding:6px 10px;border:1px solid var(--border);font-weight:600;width:30%;background:var(--surface2)">Visita</td><td style="padding:6px 10px;border:1px solid var(--border)">${U.esc(v.titulo)}</td></tr>
+          <tr><td style="padding:6px 10px;border:1px solid var(--border);font-weight:600;background:var(--surface2)">Tipo</td><td style="padding:6px 10px;border:1px solid var(--border)">${U.esc(v.tipo)}</td></tr>
+          <tr><td style="padding:6px 10px;border:1px solid var(--border);font-weight:600;background:var(--surface2)">Cliente</td><td style="padding:6px 10px;border:1px solid var(--border)">${U.esc(v.clienteNome||'N/I')}</td></tr>
+          <tr><td style="padding:6px 10px;border:1px solid var(--border);font-weight:600;background:var(--surface2)">Local</td><td style="padding:6px 10px;border:1px solid var(--border)">${U.esc(v.local||'N/I')}</td></tr>
+          <tr><td style="padding:6px 10px;border:1px solid var(--border);font-weight:600;background:var(--surface2)">Data</td><td style="padding:6px 10px;border:1px solid var(--border)">${U.fmt(v.data)}</td></tr>
+          <tr><td style="padding:6px 10px;border:1px solid var(--border);font-weight:600;background:var(--surface2)">Horario</td><td style="padding:6px 10px;border:1px solid var(--border)">${v.horaInicio||''} ${v.horaFim?'a '+v.horaFim:''}</td></tr>
+          <tr><td style="padding:6px 10px;border:1px solid var(--border);font-weight:600;background:var(--surface2)">Responsavel</td><td style="padding:6px 10px;border:1px solid var(--border)">${U.esc(v.responsavel||'')}</td></tr>
+          <tr><td style="padding:6px 10px;border:1px solid var(--border);font-weight:600;background:var(--surface2)">Acompanhante</td><td style="padding:6px 10px;border:1px solid var(--border)">${U.esc(v.acompanhante||'N/I')}</td></tr>
+          ${v.lat?`<tr><td style="padding:6px 10px;border:1px solid var(--border);font-weight:600;background:var(--surface2)">GPS</td><td style="padding:6px 10px;border:1px solid var(--border)" class="mono">${v.lat}, ${v.lng}</td></tr>`:''}
+        </table>
+
+        ${v.observacoes?`
+          <h3 style="font-size:14px;margin-bottom:8px;color:var(--marinho)">OBSERVACOES</h3>
+          <div style="padding:10px 14px;background:var(--surface2);border-radius:8px;font-size:13px;margin-bottom:20px">${U.esc(v.observacoes)}</div>
+        `:''}
+
+        ${checks.map(c=>{
+          const conformes=(c.itens||[]).filter(i=>i.status==='conforme').length;
+          const naoConformes=(c.itens||[]).filter(i=>i.status==='nao_conforme').length;
+          const nas=(c.itens||[]).filter(i=>i.status==='na').length;
+          return`
+          <h3 style="font-size:14px;margin-bottom:8px;color:var(--marinho)">${U.esc(c.modelo||'CHECKLIST')}</h3>
+          <div style="margin-bottom:8px;font-size:12px">
+            <span class="badge badge-green">${conformes} C</span>
+            <span class="badge badge-red">${naoConformes} NC</span>
+            <span class="badge badge-gray">${nas} N/A</span>
+          </div>
+          <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:20px">
+            <tr style="background:var(--surface2)"><th style="padding:6px 10px;border:1px solid var(--border);text-align:left">#</th><th style="padding:6px 10px;border:1px solid var(--border);text-align:left">Item</th><th style="padding:6px 10px;border:1px solid var(--border);text-align:center;width:60px">Status</th><th style="padding:6px 10px;border:1px solid var(--border);text-align:left">Obs</th></tr>
+            ${(c.itens||[]).map((it,i)=>{
+              const cor=it.status==='conforme'?'#059669':it.status==='nao_conforme'?'var(--danger)':it.status==='na'?'var(--text-light)':'var(--text-muted)';
+              const label=it.status==='conforme'?'C':it.status==='nao_conforme'?'NC':it.status==='na'?'NA':'--';
+              return`<tr><td style="padding:6px 10px;border:1px solid var(--border)">${i+1}</td><td style="padding:6px 10px;border:1px solid var(--border)">${U.esc(it.texto)}</td><td style="padding:6px 10px;border:1px solid var(--border);text-align:center;font-weight:700;color:${cor}">${label}</td><td style="padding:6px 10px;border:1px solid var(--border)">${U.esc(it.obs||'')}</td></tr>`;
+            }).join('')}
+          </table>`;
+        }).join('')}
+
+        ${ncs.length?`
+          <h3 style="font-size:14px;margin-bottom:8px;color:var(--danger)">NAO CONFORMIDADES</h3>
+          <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:20px">
+            <tr style="background:var(--surface2)"><th style="padding:6px 10px;border:1px solid var(--border);text-align:left">NC</th><th style="padding:6px 10px;border:1px solid var(--border);text-align:left">Descricao</th><th style="padding:6px 10px;border:1px solid var(--border);text-align:center;width:60px">Sev.</th><th style="padding:6px 10px;border:1px solid var(--border);text-align:left">Acao Corretiva</th></tr>
+            ${ncs.map((nc,i)=>`<tr><td style="padding:6px 10px;border:1px solid var(--border)">${U.esc(nc.titulo)}</td><td style="padding:6px 10px;border:1px solid var(--border)">${U.esc(nc.descricao||'')}</td><td style="padding:6px 10px;border:1px solid var(--border);text-align:center;font-weight:700;color:${nc.severidade==='alta'?'var(--danger)':nc.severidade==='baixa'?'#3b82f6':'#f59e0b'}">${(nc.severidade||'').toUpperCase()}</td><td style="padding:6px 10px;border:1px solid var(--border)">${U.esc(nc.acaoCorretiva||'')}</td></tr>`).join('')}
+          </table>
+        `:''}
+
+        ${fotos.length?`
+          <h3 style="font-size:14px;margin-bottom:8px;color:var(--marinho)">REGISTRO FOTOGRAFICO</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:20px">
+            ${fotos.map((f,i)=>`
+              <div style="text-align:center">
+                <img src="${f.dataUrl||''}" style="width:100%;border-radius:6px;border:1px solid var(--border);max-height:200px;object-fit:cover">
+                <div style="font-size:11px;margin-top:4px"><strong>Foto ${i+1}</strong>: ${U.esc(f.descricao||f.tag||'')}</div>
+              </div>
+            `).join('')}
+          </div>
+        `:''}
+
+        <div style="margin-top:32px;border-top:1px solid var(--border);padding-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:12px">
+          <div>
+            <div style="margin-bottom:32px;border-bottom:1px solid var(--text)"></div>
+            <div style="text-align:center">${U.esc(v.responsavel||'Responsavel Bikows')}</div>
+            <div style="text-align:center;color:var(--text-muted)">Bikows Engenharia</div>
+          </div>
+          <div>
+            <div style="margin-bottom:32px;border-bottom:1px solid var(--text)"></div>
+            <div style="text-align:center">${U.esc(v.acompanhante||'Responsavel Cliente')}</div>
+            <div style="text-align:center;color:var(--text-muted)">${U.esc(v.clienteNome||'Cliente')}</div>
+          </div>
+        </div>
+      </div>`;
+  },
+};
+
+/* ========== MODAL ========== */
+let _modalSaveCb=null;
+function openModal(title,bodyHtml,saveCb){
+  _modalSaveCb=saveCb||null;
+  const overlay=document.createElement('div');
+  overlay.className='modal-overlay';
+  overlay.id='modalOverlay';
+  overlay.onclick=e=>{if(e.target===overlay)closeModal();};
+  overlay.innerHTML=`<div class="modal-content">
+    <div class="modal-header">
+      <h2>${title}</h2>
+      <button class="modal-close" onclick="closeModal()">x</button>
+    </div>
+    <div id="modalBody">${bodyHtml}</div>
+    ${saveCb?`<button class="btn btn-primary btn-block btn-lg" style="margin-top:20px" onclick="if(_modalSaveCb)_modalSaveCb()">Salvar</button>`:''}
+  </div>`;
+  document.body.appendChild(overlay);
+}
+function closeModal(){
+  const o=document.getElementById('modalOverlay');
+  if(o)o.remove();
+  _modalSaveCb=null;
+}
+
+/* ========== APP SHELL ========== */
+function renderShell(){
+  document.getElementById('app').innerHTML=`
+    <div class="app-shell">
+      <div class="status-bar" id="statusBar"></div>
+      <div class="app-header">
+        <h1>Bikows Campo</h1>
+        <button class="btn btn-secondary btn-sm" onclick="doLogout()" style="font-size:12px;min-height:36px;padding:6px 14px">Sair</button>
+      </div>
+      <div class="app-body" id="appBody"></div>
+      <nav class="app-nav">
+        <button class="nav-btn active" data-page="visitas" onclick="navigate('visitas')">
+          <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+          Visitas
+        </button>
+        <button class="nav-btn" data-page="checklists" onclick="navigate('checklists')">
+          <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          Checklists
+        </button>
+        <button class="nav-btn" data-page="fotos" onclick="navigate('fotos')">
+          <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Fotos
+        </button>
+        <button class="nav-btn" data-page="formularios" onclick="navigate('formularios')">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+          Formularios
+        </button>
+        <button class="nav-btn" data-page="relatorios" onclick="navigate('relatorios')">
+          <svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+          Relatorios
+        </button>
+      </nav>
+    </div>`;
+  StatusBar.update();
+  navigate('visitas');
+}
+
+async function doLogout(){
+  await sb.auth.signOut();
+  currentUser=null;
+  renderLogin();
+}
+
+/* ========== BOOT ========== */
+async function bootApp(){
+  Store.init();
+  const theme=localStorage.getItem('bk_campo_theme');
+  if(theme)document.documentElement.setAttribute('data-theme',theme);
+  renderShell();
+  await Promise.all([
+    Store.pullRemote('campo_visitas'),
+    Store.pullRemote('campo_checklists'),
+    Store.pullRemote('campo_fotos'),
+    Store.pullRemote('campo_formularios'),
+    Store.pullRemote('clientes'),
+    Store.pullRemote('projetos'),
+  ]);
+  renderPage();
+  Store.flush();
+}
+
+(async()=>{
+  const theme=localStorage.getItem('bk_campo_theme');
+  if(theme)document.documentElement.setAttribute('data-theme',theme);
+  if(await checkAuth())bootApp();
+  else renderLogin();
+})();
+</script>
+</body>
+</html>

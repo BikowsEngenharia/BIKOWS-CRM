@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerenciador de Conteudo | Bikows Engenharia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<style>
+:root {
+  --marinho: #0B1B33;
+  --azul-eng: #1D4F8C;
+  --vermelho: #C42B2B;
+  --bordo: #8B2222;
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --surface-2: #f1f3f5;
+  --border: #e2e5ea;
+  --text: #1a1d23;
+  --text-muted: #6b7280;
+  --text-faint: #9ca3af;
+  --radius: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --shadow-lg: 0 4px 16px rgba(0,0,0,.12);
+  --t: all .15s ease;
+  --sidebar-w: 240px;
+  --linkedin: #0077B5;
+  --instagram: #E1306C;
+  --youtube: #FF0000;
+  --gmn: #4285F4;
+  --blog: #059669;
+}
+[data-theme="dark"] {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-2: #21262d;
+  --border: #30363d;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --text-faint: #6e7681;
+  --shadow: 0 1px 3px rgba(0,0,0,.3);
+  --shadow-lg: 0 4px 16px rgba(0,0,0,.4);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'IBM Plex Sans',sans-serif; background:var(--bg); color:var(--text); font-size:14px; line-height:1.5; }
+h1,h2,h3,h4 { font-family:'Archivo',sans-serif; font-weight:700; }
+.mono { font-family:'IBM Plex Mono',monospace; }
+
+/* Login */
+.login-wrap { display:flex; align-items:center; justify-content:center; min-height:100vh; background:var(--marinho); }
+.login-box { background:var(--surface); border-radius:12px; padding:40px; width:380px; max-width:90vw; box-shadow:var(--shadow-lg); }
+.login-box h1 { font-size:20px; margin-bottom:4px; color:var(--marinho); }
+.login-box .sub { font-size:13px; color:var(--text-muted); margin-bottom:24px; }
+.login-box .logo-text { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--azul-eng); font-weight:700; margin-bottom:16px; }
+
+/* Layout */
+.app-wrap { display:flex; min-height:100vh; }
+.sidebar { width:var(--sidebar-w); background:var(--marinho); color:#c9d1d9; display:flex; flex-direction:column; position:fixed; top:0; left:0; height:100vh; z-index:100; transition:transform .2s; }
+.sidebar-brand { padding:20px 16px 12px; border-bottom:1px solid rgba(255,255,255,.1); }
+.sidebar-brand h2 { font-size:15px; color:#fff; margin-bottom:2px; }
+.sidebar-brand .sub { font-size:11px; color:rgba(255,255,255,.5); }
+.sidebar-nav { flex:1; padding:12px 8px; overflow-y:auto; }
+.nav-item { display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:6px; cursor:pointer; font-size:13px; font-weight:500; color:rgba(255,255,255,.65); transition:var(--t); margin-bottom:2px; border:none; background:none; width:100%; text-align:left; }
+.nav-item:hover { background:rgba(255,255,255,.08); color:#fff; }
+.nav-item.active { background:var(--azul-eng); color:#fff; }
+.nav-item svg { width:18px; height:18px; flex-shrink:0; }
+.sidebar-bottom { padding:12px 16px; border-top:1px solid rgba(255,255,255,.1); }
+
+.main { margin-left:var(--sidebar-w); flex:1; min-height:100vh; }
+.topbar { display:flex; align-items:center; justify-content:space-between; padding:12px 24px; border-bottom:1px solid var(--border); background:var(--surface); position:sticky; top:0; z-index:50; }
+.topbar h2 { font-size:18px; }
+.topbar-actions { display:flex; align-items:center; gap:8px; }
+.content { padding:24px; max-width:1400px; }
+
+/* Buttons */
+.btn { display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border-radius:6px; font-size:13px; font-weight:600; cursor:pointer; border:1px solid var(--border); background:var(--surface); color:var(--text); transition:var(--t); font-family:inherit; }
+.btn:hover { background:var(--surface-2); }
+.btn-primary { background:var(--azul-eng); color:#fff; border-color:var(--azul-eng); }
+.btn-primary:hover { background:#174a7a; }
+.btn-danger { background:var(--vermelho); color:#fff; border-color:var(--vermelho); }
+.btn-sm { padding:4px 10px; font-size:12px; }
+.btn-xs { padding:2px 8px; font-size:11px; }
+.btn-icon { padding:6px; border:none; background:none; cursor:pointer; color:var(--text-muted); border-radius:4px; }
+.btn-icon:hover { background:var(--surface-2); color:var(--text); }
+
+/* Cards */
+.card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); }
+.card-header { display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border-bottom:1px solid var(--border); }
+.card-title { font-size:14px; font-weight:700; }
+.card-body { padding:16px; }
+
+/* Forms */
+.form-group { margin-bottom:14px; }
+.form-label { display:block; font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:4px; text-transform:uppercase; letter-spacing:.5px; }
+.form-input { width:100%; padding:8px 12px; border:1px solid var(--border); border-radius:6px; font-size:14px; background:var(--surface); color:var(--text); font-family:inherit; transition:var(--t); }
+.form-input:focus { outline:none; border-color:var(--azul-eng); box-shadow:0 0 0 3px rgba(29,79,140,.15); }
+select.form-input { cursor:pointer; }
+textarea.form-input { resize:vertical; min-height:60px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.form-hint { font-size:11px; color:var(--text-faint); margin-top:2px; }
+
+/* KPI Grid */
+.kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-bottom:24px; }
+.kpi-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow); }
+.kpi-label { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.5px; color:var(--text-muted); margin-bottom:4px; }
+.kpi-value { font-family:'Archivo',sans-serif; font-size:28px; font-weight:700; line-height:1.1; }
+.kpi-sub { font-size:12px; color:var(--text-muted); margin-top:4px; }
+
+/* Badge */
+.badge { display:inline-flex; align-items:center; padding:2px 8px; border-radius:99px; font-size:11px; font-weight:600; }
+.badge-blue { background:rgba(29,79,140,.12); color:var(--azul-eng); }
+.badge-green { background:rgba(16,185,129,.12); color:#059669; }
+.badge-red { background:rgba(196,43,43,.12); color:var(--vermelho); }
+.badge-yellow { background:rgba(245,158,11,.12); color:#d97706; }
+.badge-gray { background:var(--surface-2); color:var(--text-muted); }
+.badge-purple { background:rgba(139,92,246,.12); color:#7c3aed; }
+
+/* Channel badges */
+.ch-linkedin { background:rgba(0,119,181,.12); color:#0077B5; }
+.ch-instagram { background:rgba(225,48,108,.12); color:#E1306C; }
+.ch-youtube { background:rgba(255,0,0,.12); color:#cc0000; }
+.ch-gmn { background:rgba(66,133,244,.12); color:#4285F4; }
+.ch-blog { background:rgba(5,150,105,.12); color:#059669; }
+
+/* Status badges */
+.st-ideia { background:rgba(148,163,184,.12); color:#64748b; }
+.st-rascunho { background:rgba(217,119,6,.12); color:#d97706; }
+.st-em_revisao { background:rgba(139,92,246,.12); color:#7c3aed; }
+.st-agendado { background:rgba(37,99,235,.12); color:#2563eb; }
+.st-publicado { background:rgba(5,150,105,.12); color:#059669; }
+.st-pausado { background:rgba(220,38,38,.12); color:#dc2626; }
+
+/* Calendar */
+.cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+.cal-header { background:var(--marinho); color:#fff; padding:8px; text-align:center; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; }
+.cal-day { background:var(--surface); min-height:100px; padding:4px; cursor:pointer; transition:var(--t); position:relative; }
+.cal-day:hover { background:var(--surface-2); }
+.cal-day.today { background:rgba(29,79,140,.06); }
+.cal-day.other-month { opacity:.4; }
+.cal-day-num { font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:4px; padding:2px 4px; }
+.cal-day.today .cal-day-num { background:var(--azul-eng); color:#fff; border-radius:99px; width:22px; height:22px; display:flex; align-items:center; justify-content:center; }
+.cal-post { font-size:10px; padding:2px 4px; border-radius:3px; margin-bottom:2px; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:500; transition:var(--t); }
+.cal-post:hover { opacity:.8; transform:scale(1.02); }
+.cal-add { position:absolute; top:4px; right:4px; width:18px; height:18px; border-radius:99px; background:var(--azul-eng); color:#fff; font-size:12px; display:none; align-items:center; justify-content:center; cursor:pointer; border:none; line-height:1; }
+.cal-day:hover .cal-add { display:flex; }
+
+/* Kanban */
+.kanban-wrap { display:flex; gap:12px; overflow-x:auto; padding-bottom:16px; min-height:calc(100vh - 200px); }
+.kanban-col { min-width:260px; max-width:300px; flex:1; background:var(--surface-2); border-radius:var(--radius); display:flex; flex-direction:column; }
+.kanban-col-header { padding:12px; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); }
+.kanban-col-count { font-size:11px; font-weight:600; background:var(--border); padding:1px 7px; border-radius:99px; }
+.kanban-col-body { flex:1; padding:8px; overflow-y:auto; min-height:100px; }
+.kanban-card { background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:10px; margin-bottom:8px; cursor:grab; transition:var(--t); box-shadow:var(--shadow); }
+.kanban-card:hover { box-shadow:var(--shadow-lg); transform:translateY(-1px); }
+.kanban-card.dragging { opacity:.5; }
+.kanban-card-title { font-size:13px; font-weight:600; margin-bottom:6px; }
+.kanban-card-meta { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.drop-indicator { height:3px; background:var(--azul-eng); border-radius:2px; margin:4px 0; }
+
+/* Modal */
+.modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:1000; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .2s; }
+.modal-overlay.active { opacity:1; pointer-events:all; }
+.modal { background:var(--surface); border-radius:12px; width:560px; max-width:92vw; max-height:90vh; overflow-y:auto; box-shadow:var(--shadow-lg); }
+.modal-lg { width:720px; }
+.modal-header { display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid var(--border); }
+.modal-header h3 { font-size:16px; }
+.modal-body { padding:20px; }
+.modal-footer { display:flex; justify-content:flex-end; gap:8px; padding:12px 20px; border-top:1px solid var(--border); }
+
+/* Toast */
+.toast-container { position:fixed; top:16px; right:16px; z-index:9999; display:flex; flex-direction:column; gap:8px; }
+.toast { padding:10px 16px; border-radius:8px; font-size:13px; font-weight:500; color:#fff; box-shadow:var(--shadow-lg); animation:slideIn .3s ease; }
+.toast-success { background:#059669; }
+.toast-error { background:var(--vermelho); }
+.toast-warning { background:#d97706; }
+@keyframes slideIn { from { transform:translateX(100%); opacity:0; } to { transform:translateX(0); opacity:1; } }
+
+/* Progress */
+.progress-bar { height:8px; background:var(--surface-2); border-radius:99px; overflow:hidden; }
+.progress-fill { height:100%; border-radius:99px; transition:width .4s ease; }
+
+/* Chart bars */
+.chart-bar-wrap { display:flex; align-items:flex-end; gap:6px; height:140px; }
+.chart-bar { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; }
+.chart-bar-val { font-size:10px; font-weight:600; color:var(--text-muted); }
+.chart-bar-fill { width:100%; border-radius:3px 3px 0 0; transition:height .4s ease; }
+.chart-bar-label { font-size:10px; color:var(--text-faint); text-align:center; }
+
+/* Table */
+.tbl { width:100%; border-collapse:collapse; }
+.tbl th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.5px; color:var(--text-muted); font-weight:600; padding:8px 12px; border-bottom:2px solid var(--border); }
+.tbl td { padding:8px 12px; border-bottom:1px solid var(--border); font-size:13px; }
+.tbl tr:hover td { background:var(--surface-2); }
+
+/* Search */
+.search-box { position:relative; }
+.search-box input { padding-left:32px; }
+.search-box svg { position:absolute; left:10px; top:50%; transform:translateY(-50%); width:16px; height:16px; color:var(--text-faint); }
+
+/* Empty state */
+.empty { text-align:center; padding:48px 24px; color:var(--text-muted); }
+.empty-title { font-size:16px; font-weight:600; margin-bottom:4px; }
+.empty-sub { font-size:13px; }
+
+/* Tabs */
+.tabs { display:flex; gap:0; border-bottom:2px solid var(--border); margin-bottom:20px; }
+.tab { padding:8px 16px; font-size:13px; font-weight:600; color:var(--text-muted); cursor:pointer; border:none; background:none; border-bottom:2px solid transparent; margin-bottom:-2px; transition:var(--t); font-family:inherit; }
+.tab:hover { color:var(--text); }
+.tab.active { color:var(--azul-eng); border-bottom-color:var(--azul-eng); }
+
+/* Filters */
+.filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; align-items:center; }
+.filter-chip { padding:4px 12px; border-radius:99px; font-size:12px; font-weight:500; cursor:pointer; border:1px solid var(--border); background:var(--surface); color:var(--text-muted); transition:var(--t); }
+.filter-chip:hover { background:var(--surface-2); }
+.filter-chip.active { background:var(--azul-eng); color:#fff; border-color:var(--azul-eng); }
+
+/* Print */
+@media print {
+  .sidebar, .topbar, .btn, .modal-overlay { display:none !important; }
+  .main { margin-left:0 !important; }
+  .content { padding:0; }
+}
+
+/* Responsive */
+@media(max-width:768px) {
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); }
+  .main { margin-left:0; }
+  .form-row { grid-template-columns:1fr; }
+  .kanban-wrap { flex-direction:column; }
+  .kanban-col { max-width:100%; min-width:100%; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast-container" id="toasts"></div>
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)Modal.close()">
+  <div class="modal" id="modalBox"></div>
+</div>
+
+<script>
+/* ============================================================
+   Gerenciador de Conteudo Bikows
+   Standalone app - syncs with CRM via Supabase
+   ============================================================ */
+
+const SUPABASE_URL = 'https://mxvwccyopzfewhvscrzj.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im14dndjY3lvcHpmZXdodnNjcnpqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg4MDI2OTYsImV4cCI6MjA5NDM3ODY5Nn0.zDPXwxt5UjY2NN1HMc1cVtPlKvAcOOlhh032Ls7MSMg';
+
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+
+/* ---- Constants ---- */
+const CANAIS = ['LinkedIn','Instagram','YouTube','Google Meu Negocio','Site/Blog'];
+const CANAL_ICONS = { 'LinkedIn':'\u{1F310}','Instagram':'\u{1F4F7}','YouTube':'\u{1F3AC}','Google Meu Negocio':'\u{1F4CD}','Site/Blog':'\u{1F4DD}' };
+const CANAL_COLORS = { 'LinkedIn':'#0077B5','Instagram':'#E1306C','YouTube':'#FF0000','Google Meu Negocio':'#4285F4','Site/Blog':'#059669' };
+const CANAL_CSS = { 'LinkedIn':'ch-linkedin','Instagram':'ch-instagram','YouTube':'ch-youtube','Google Meu Negocio':'ch-gmn','Site/Blog':'ch-blog' };
+const FORMATOS = ['Post Imagem','Carrossel','Reels/Shorts','Video Longo','Artigo/Blog','Story','Noticia (GMN)','Outro'];
+const PILARES = ['Seguranca do Trabalho','Engenharia e Projetos','Cases e Resultados','Equipe e Cultura','Dicas Tecnicas','Licitacoes','Outro'];
+const STATUS_POST = ['ideia','rascunho','em_revisao','agendado','publicado','pausado'];
+const STATUS_LABELS = { ideia:'Ideia', rascunho:'Rascunho', em_revisao:'Em Revisao', agendado:'Agendado', publicado:'Publicado', pausado:'Pausado' };
+const STATUS_CSS = { ideia:'st-ideia', rascunho:'st-rascunho', em_revisao:'st-em_revisao', agendado:'st-agendado', publicado:'st-publicado', pausado:'st-pausado' };
+const PRIORIDADES = ['alta','media','baixa'];
+const TASK_CATS = ['criacao','revisao','design','agendamento','analise'];
+const TASK_CAT_LABELS = { criacao:'Criacao', revisao:'Revisao', design:'Design', agendamento:'Agendamento', analise:'Analise' };
+
+/* ---- State ---- */
+let currentUser = null;
+let currentPage = 'calendario';
+let posts = [];
+let tarefas = [];
+let kpis = [];
+let calMonth = new Date().getMonth();
+let calYear = new Date().getFullYear();
+let calView = 'month';
+let kanbanFilterCanal = '';
+let kanbanFilterPilar = '';
+let searchQuery = '';
+let darkMode = localStorage.getItem('gc_dark') === '1';
+
+/* ---- Helpers ---- */
+function esc(s) { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+function genId() { return Date.now().toString(36) + Math.random().toString(36).substr(2, 5); }
+function todayStr() { return new Date().toISOString().slice(0, 10); }
+function fmtDate(d) { if (!d) return ''; const p = d.split('-'); return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : d; }
+function fmtCurrency(v) { return 'R$ ' + (Number(v)||0).toLocaleString('pt-BR',{minimumFractionDigits:2}); }
+function daysUntil(d) { if (!d) return null; const t = new Date(d+'T12:00:00'); const n = new Date(); n.setHours(12,0,0,0); return Math.round((t-n)/86400000); }
+
+/* ---- Toast ---- */
+const Toast = {
+  _show(msg, type) {
+    const el = document.createElement('div');
+    el.className = 'toast toast-' + type;
+    el.textContent = msg;
+    document.getElementById('toasts').appendChild(el);
+    setTimeout(() => el.remove(), 3500);
+  },
+  success(m) { this._show(m, 'success'); },
+  error(m) { this._show(m, 'error'); },
+  warning(m) { this._show(m, 'warning'); },
+};
+
+/* ---- Modal ---- */
+const Modal = {
+  open({ title, body, size, saveCb, saveLabel, cancelLabel, deleteCb }) {
+    const box = document.getElementById('modalBox');
+    box.className = 'modal' + (size ? ' ' + size : '');
+    box.innerHTML = `
+      <div class="modal-header">
+        <h3>${title}</h3>
+        <button class="btn-icon" onclick="Modal.close()" title="Fechar">&#x2715;</button>
+      </div>
+      <div class="modal-body">${body}</div>
+      <div class="modal-footer">
+        ${deleteCb ? '<button class="btn btn-danger btn-sm" id="modalDeleteBtn">Excluir</button>' : ''}
+        <div style="flex:1"></div>
+        <button class="btn btn-sm" onclick="Modal.close()">${cancelLabel || 'Cancelar'}</button>
+        ${saveCb ? `<button class="btn btn-primary btn-sm" id="modalSaveBtn">${saveLabel || 'Salvar'}</button>` : ''}
+      </div>`;
+    if (saveCb) document.getElementById('modalSaveBtn').onclick = saveCb;
+    if (deleteCb) document.getElementById('modalDeleteBtn').onclick = deleteCb;
+    document.getElementById('modalOverlay').classList.add('active');
+  },
+  close() { document.getElementById('modalOverlay').classList.remove('active'); },
+};
+
+/* ============================================================
+   DATA LAYER
+   Mirrors the CRM's DB pattern: { id: text, data: jsonb }
+   ============================================================ */
+async function loadData() {
+  const tables = ['marketing_posts', 'marketing_kpis'];
+  for (const t of tables) {
+    const { data, error } = await sb.from(t).select('id, data');
+    if (error) { console.warn('Load ' + t + ':', error.message); continue; }
+    const rows = (data || []).map(r => ({ id: r.id, ...r.data }));
+    if (t === 'marketing_posts') posts = rows;
+    else if (t === 'marketing_kpis') kpis = rows;
+  }
+  // Load tarefas from marketing_tarefas table
+  const { data: td, error: te } = await sb.from('marketing_tarefas').select('id, data');
+  if (!te && td) tarefas = td.map(r => ({ id: r.id, ...r.data }));
+  else tarefas = JSON.parse(localStorage.getItem('gc_tarefas') || '[]');
+}
+
+async function saveRecord(table, record) {
+  const { id, ...rest } = record;
+  const { error } = await sb.from(table).upsert({ id, data: rest });
+  if (error) {
+    console.warn('Save ' + table + ':', error.message);
+    // fallback: save locally
+    localStorage.setItem('gc_pending_' + id, JSON.stringify({ table, record }));
+    Toast.warning('Salvo localmente. Sincronizacao pendente.');
+  }
+}
+
+async function deleteRecord(table, id) {
+  const { error } = await sb.from(table).delete().eq('id', id);
+  if (error) console.warn('Delete ' + table + ':', error.message);
+}
+
+function createPost(data) {
+  const record = { id: genId(), createdAt: new Date().toISOString(), ...data };
+  posts.push(record);
+  saveRecord('marketing_posts', record);
+  return record;
+}
+
+function updatePost(id, changes) {
+  const idx = posts.findIndex(p => p.id === id);
+  if (idx === -1) return;
+  Object.assign(posts[idx], changes);
+  saveRecord('marketing_posts', posts[idx]);
+}
+
+function deletePost(id) {
+  posts = posts.filter(p => p.id !== id);
+  deleteRecord('marketing_posts', id);
+}
+
+function createTarefa(data) {
+  const record = { id: genId(), createdAt: new Date().toISOString(), ...data };
+  tarefas.push(record);
+  saveRecord('marketing_tarefas', record);
+  return record;
+}
+
+function updateTarefa(id, changes) {
+  const idx = tarefas.findIndex(t => t.id === id);
+  if (idx === -1) return;
+  Object.assign(tarefas[idx], changes);
+  saveRecord('marketing_tarefas', tarefas[idx]);
+}
+
+function deleteTarefa(id) {
+  tarefas = tarefas.filter(t => t.id !== id);
+  deleteRecord('marketing_tarefas', id);
+}
+
+/* ---- Realtime ---- */
+function setupRealtime() {
+  sb.channel('marketing-sync')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'marketing_posts' }, (payload) => {
+      if (payload.eventType === 'DELETE') {
+        posts = posts.filter(p => p.id !== payload.old.id);
+      } else {
+        const row = payload.new;
+        const record = { id: row.id, ...row.data };
+        const idx = posts.findIndex(p => p.id === row.id);
+        if (idx >= 0) posts[idx] = record;
+        else posts.push(record);
+      }
+      renderCurrentPage();
+    })
+    .subscribe();
+}
+
+/* ============================================================
+   AUTH
+   ============================================================ */
+function renderLogin() {
+  document.getElementById('app').innerHTML = `
+    <div class="login-wrap">
+      <div class="login-box">
+        <div class="logo-text">Bikows Engenharia</div>
+        <h1>Gerenciador de Conteudo</h1>
+        <p class="sub">Acesse para gerenciar o calendario editorial e producao de conteudo.</p>
+        <form onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label class="form-label">E-mail</label>
+            <input class="form-input" type="email" id="loginEmail" required autofocus>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Senha</label>
+            <input class="form-input" type="password" id="loginPass" required>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center;padding:10px">Entrar</button>
+          <p id="loginError" style="color:var(--vermelho);font-size:12px;margin-top:8px;display:none"></p>
+        </form>
+      </div>
+    </div>`;
+}
+
+async function handleLogin(e) {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value;
+  const pass = document.getElementById('loginPass').value;
+  const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
+  if (error) {
+    const el = document.getElementById('loginError');
+    el.textContent = 'Credenciais invalidas. Verifique e tente novamente.';
+    el.style.display = 'block';
+    return;
+  }
+  currentUser = data.user;
+  await initApp();
+}
+
+async function checkSession() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) {
+    currentUser = session.user;
+    await initApp();
+  } else {
+    renderLogin();
+  }
+}
+
+async function logout() {
+  await sb.auth.signOut();
+  currentUser = null;
+  renderLogin();
+}
+
+/* ============================================================
+   APP INIT
+   ============================================================ */
+async function initApp() {
+  if (darkMode) document.documentElement.setAttribute('data-theme', 'dark');
+  await loadData();
+  setupRealtime();
+  renderApp();
+}
+
+function renderApp() {
+  document.getElementById('app').innerHTML = `
+    <div class="app-wrap">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <h2>Conteudo</h2>
+          <div class="sub">Bikows Engenharia</div>
+        </div>
+        <nav class="sidebar-nav">
+          ${navItem('calendario', 'Calendario', '<path d="M3 4h18v18H3zM16 2v4M8 2v4M3 10h18"/>')}
+          ${navItem('kanban', 'Producao', '<rect x="3" y="3" width="6" height="8" rx="1"/><rect x="12" y="3" width="6" height="12" rx="1"/><rect x="3" y="14" width="6" height="6" rx="1"/>')}
+          ${navItem('metas', 'Metas', '<path d="M18 20V10M12 20V4M6 20v-6"/>')}
+          ${navItem('tarefas', 'Tarefas', '<path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>')}
+          ${navItem('biblioteca', 'Biblioteca', '<path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5A2.5 2.5 0 004 17V5a2 2 0 012-2h14v14H6.5"/>')}
+          ${navItem('relatorios', 'Relatorios', '<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>')}
+        </nav>
+        <div class="sidebar-bottom">
+          <button class="nav-item" onclick="toggleDark()" style="margin-bottom:4px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+            <span>${darkMode ? 'Modo Claro' : 'Modo Escuro'}</span>
+          </button>
+          <button class="nav-item" onclick="logout()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+            <span>Sair</span>
+          </button>
+        </div>
+      </aside>
+      <main class="main">
+        <div class="topbar">
+          <div style="display:flex;align-items:center;gap:12px">
+            <button class="btn-icon" onclick="document.getElementById('sidebar').classList.toggle('open')" style="display:none" id="menuBtn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            </button>
+            <h2 id="pageTitle">Calendario Editorial</h2>
+          </div>
+          <div class="topbar-actions">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input class="form-input" placeholder="Buscar conteudo..." style="width:200px;padding-left:32px;font-size:12px" id="searchInput" oninput="searchQuery=this.value;renderCurrentPage()">
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openPostForm()">+ Novo Post</button>
+          </div>
+        </div>
+        <div class="content" id="pageContent"></div>
+      </main>
+    </div>`;
+  renderCurrentPage();
+}
+
+function navItem(page, label, iconPath) {
+  return `<button class="nav-item ${currentPage===page?'active':''}" onclick="navigateTo('${page}')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${iconPath}</svg>
+    <span>${label}</span>
+  </button>`;
+}
+
+function navigateTo(page) {
+  currentPage = page;
+  renderApp();
+}
+
+function renderCurrentPage() {
+  const titles = { calendario:'Calendario Editorial', kanban:'Producao de Conteudo', metas:'Metas e Indicadores', tarefas:'Tarefas do Marketing', biblioteca:'Biblioteca de Conteudo', relatorios:'Relatorios' };
+  const titleEl = document.getElementById('pageTitle');
+  if (titleEl) titleEl.textContent = titles[currentPage] || '';
+  const el = document.getElementById('pageContent');
+  if (!el) return;
+  switch (currentPage) {
+    case 'calendario': renderCalendario(el); break;
+    case 'kanban': renderKanban(el); break;
+    case 'metas': renderMetas(el); break;
+    case 'tarefas': renderTarefas(el); break;
+    case 'biblioteca': renderBiblioteca(el); break;
+    case 'relatorios': renderRelatorios(el); break;
+  }
+}
+
+function toggleDark() {
+  darkMode = !darkMode;
+  localStorage.setItem('gc_dark', darkMode ? '1' : '0');
+  if (darkMode) document.documentElement.setAttribute('data-theme', 'dark');
+  else document.documentElement.removeAttribute('data-theme');
+  renderApp();
+}
+
+/* ============================================================
+   CALENDARIO EDITORIAL
+   ============================================================ */
+function renderCalendario(el) {
+  const monthNames = ['Janeiro','Fevereiro','Marco','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  const dayNames = ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'];
+
+  const firstDay = new Date(calYear, calMonth, 1);
+  const lastDay = new Date(calYear, calMonth + 1, 0);
+  const startDow = firstDay.getDay();
+  const totalDays = lastDay.getDate();
+  const today = todayStr();
+  const mesStr = `${calYear}-${String(calMonth+1).padStart(2,'0')}`;
+
+  const filteredPosts = posts.filter(p => {
+    if (searchQuery && !p.titulo?.toLowerCase().includes(searchQuery.toLowerCase())) return false;
+    return true;
+  });
+
+  const postsByDate = {};
+  filteredPosts.forEach(p => {
+    if (p.data) {
+      if (!postsByDate[p.data]) postsByDate[p.data] = [];
+      postsByDate[p.data].push(p);
+    }
+  });
+
+  // Stats
+  const mesAtual = filteredPosts.filter(p => p.data?.startsWith(mesStr));
+  const pubCount = mesAtual.filter(p => p.status === 'publicado').length;
+  const schedCount = mesAtual.filter(p => p.status === 'agendado').length;
+  const draftCount = mesAtual.filter(p => ['ideia','rascunho','em_revisao'].includes(p.status)).length;
+
+  let html = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="btn btn-sm" onclick="calMonth--;if(calMonth<0){calMonth=11;calYear--;}renderCurrentPage()">&lt;</button>
+        <h3 style="font-size:16px;min-width:160px;text-align:center">${monthNames[calMonth]} ${calYear}</h3>
+        <button class="btn btn-sm" onclick="calMonth++;if(calMonth>11){calMonth=0;calYear++;}renderCurrentPage()">&gt;</button>
+        <button class="btn btn-sm" onclick="calMonth=new Date().getMonth();calYear=new Date().getFullYear();renderCurrentPage()">Hoje</button>
+      </div>
+      <div style="display:flex;gap:12px">
+        <span class="badge badge-green">${pubCount} publicados</span>
+        <span class="badge badge-blue">${schedCount} agendados</span>
+        <span class="badge badge-gray">${draftCount} em producao</span>
+      </div>
+    </div>
+
+    <div class="cal-grid">
+      ${dayNames.map(d => `<div class="cal-header">${d}</div>`).join('')}`;
+
+  // Fill empty days before month
+  for (let i = 0; i < startDow; i++) {
+    const prevDay = new Date(calYear, calMonth, -(startDow - i - 1));
+    html += `<div class="cal-day other-month"><div class="cal-day-num">${prevDay.getDate()}</div></div>`;
+  }
+
+  // Month days
+  for (let d = 1; d <= totalDays; d++) {
+    const dateStr = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isToday = dateStr === today;
+    const dayPosts = postsByDate[dateStr] || [];
+    html += `<div class="cal-day ${isToday ? 'today' : ''}" ondblclick="openPostForm(null,'${dateStr}')">
+      <div class="cal-day-num">${d}</div>
+      <button class="cal-add" onclick="event.stopPropagation();openPostForm(null,'${dateStr}')" title="Adicionar post">+</button>
+      ${dayPosts.slice(0, 3).map(p => {
+        const color = CANAL_COLORS[p.canal] || '#94a3b8';
+        return `<div class="cal-post" style="background:${color}20;color:${color};border-left:3px solid ${color}" onclick="event.stopPropagation();openPostForm('${p.id}')" title="${esc(p.titulo)}">${esc(p.titulo)}</div>`;
+      }).join('')}
+      ${dayPosts.length > 3 ? `<div style="font-size:10px;color:var(--text-faint);padding:0 4px">+${dayPosts.length-3} mais</div>` : ''}
+    </div>`;
+  }
+
+  // Fill remaining days
+  const totalCells = startDow + totalDays;
+  const remaining = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
+  for (let i = 1; i <= remaining; i++) {
+    html += `<div class="cal-day other-month"><div class="cal-day-num">${i}</div></div>`;
+  }
+
+  html += '</div>';
+
+  // Upcoming posts list
+  const upcoming = filteredPosts.filter(p => p.data >= today && p.status !== 'publicado').sort((a,b) => (a.data||'').localeCompare(b.data||'')).slice(0, 8);
+  if (upcoming.length) {
+    html += `<div class="card" style="margin-top:20px">
+      <div class="card-header"><div class="card-title">Proximos posts</div></div>
+      <div class="card-body" style="padding:0">
+        <table class="tbl"><thead><tr><th>Data</th><th>Titulo</th><th>Canal</th><th>Status</th><th>Formato</th></tr></thead><tbody>
+        ${upcoming.map(p => `<tr style="cursor:pointer" onclick="openPostForm('${p.id}')">
+          <td class="mono" style="font-size:12px">${fmtDate(p.data)}</td>
+          <td style="font-weight:500">${esc(p.titulo)}</td>
+          <td><span class="badge ${CANAL_CSS[p.canal]||'badge-gray'}">${esc(p.canal)}</span></td>
+          <td><span class="badge ${STATUS_CSS[p.status]||'badge-gray'}">${STATUS_LABELS[p.status]||p.status}</span></td>
+          <td style="font-size:12px;color:var(--text-muted)">${esc(p.formato||'')}</td>
+        </tr>`).join('')}
+        </tbody></table>
+      </div>
+    </div>`;
+  }
+
+  el.innerHTML = html;
+}
+
+/* ============================================================
+   KANBAN
+   ============================================================ */
+function renderKanban(el) {
+  const columns = [
+    { key: 'ideia', label: 'Ideia', color: '#94a3b8' },
+    { key: 'rascunho', label: 'Rascunho', color: '#d97706' },
+    { key: 'em_revisao', label: 'Em Revisao', color: '#7c3aed' },
+    { key: 'agendado', label: 'Agendado', color: '#2563eb' },
+    { key: 'publicado', label: 'Publicado', color: '#059669' },
+  ];
+
+  const filtered = posts.filter(p => {
+    if (p.status === 'pausado') return false;
+    if (kanbanFilterCanal && p.canal !== kanbanFilterCanal) return false;
+    if (kanbanFilterPilar && p.pilar !== kanbanFilterPilar) return false;
+    if (searchQuery && !p.titulo?.toLowerCase().includes(searchQuery.toLowerCase())) return false;
+    return true;
+  });
+
+  el.innerHTML = `
+    <div class="filters">
+      <span style="font-size:12px;font-weight:600;color:var(--text-muted)">Filtros:</span>
+      <select class="form-input" style="width:auto;padding:4px 8px;font-size:12px" onchange="kanbanFilterCanal=this.value;renderCurrentPage()">
+        <option value="">Todos os canais</option>
+        ${CANAIS.map(c => `<option value="${c}" ${kanbanFilterCanal===c?'selected':''}>${c}</option>`).join('')}
+      </select>
+      <select class="form-input" style="width:auto;padding:4px 8px;font-size:12px" onchange="kanbanFilterPilar=this.value;renderCurrentPage()">
+        <option value="">Todos os pilares</option>
+        ${PILARES.map(p => `<option value="${p}" ${kanbanFilterPilar===p?'selected':''}>${p}</option>`).join('')}
+      </select>
+    </div>
+    <div class="kanban-wrap">
+      ${columns.map(col => {
+        const colPosts = filtered.filter(p => p.status === col.key);
+        return `<div class="kanban-col" data-status="${col.key}"
+            ondragover="event.preventDefault();this.style.background='rgba(29,79,140,.06)'"
+            ondragleave="this.style.background=''"
+            ondrop="handleKanbanDrop(event,'${col.key}');this.style.background=''">
+          <div class="kanban-col-header">
+            <span style="display:flex;align-items:center;gap:6px">
+              <span style="width:8px;height:8px;border-radius:99px;background:${col.color}"></span>
+              ${col.label}
+            </span>
+            <span class="kanban-col-count">${colPosts.length}</span>
+          </div>
+          <div class="kanban-col-body">
+            ${colPosts.map(p => renderKanbanCard(p)).join('')}
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`;
+}
+
+function renderKanbanCard(p) {
+  const color = CANAL_COLORS[p.canal] || '#94a3b8';
+  const dl = p.data ? daysUntil(p.data) : null;
+  let deadlineBadge = '';
+  if (dl !== null && p.status !== 'publicado') {
+    if (dl < 0) deadlineBadge = `<span class="badge badge-red">Atrasado ${Math.abs(dl)}d</span>`;
+    else if (dl === 0) deadlineBadge = '<span class="badge badge-yellow">Hoje</span>';
+    else if (dl <= 3) deadlineBadge = `<span class="badge badge-yellow">em ${dl}d</span>`;
+  }
+  return `<div class="kanban-card" draggable="true" ondragstart="event.dataTransfer.setData('text/plain','${p.id}');this.classList.add('dragging')" ondragend="this.classList.remove('dragging')" onclick="openPostForm('${p.id}')">
+    <div class="kanban-card-title">${esc(p.titulo)}</div>
+    <div class="kanban-card-meta">
+      <span class="badge ${CANAL_CSS[p.canal]||'badge-gray'}" style="font-size:10px">${esc(p.canal)}</span>
+      ${p.formato ? `<span style="font-size:10px;color:var(--text-faint)">${esc(p.formato)}</span>` : ''}
+      ${deadlineBadge}
+    </div>
+    ${p.data ? `<div style="font-size:10px;color:var(--text-faint);margin-top:4px">${fmtDate(p.data)}</div>` : ''}
+  </div>`;
+}
+
+function handleKanbanDrop(event, newStatus) {
+  event.preventDefault();
+  const id = event.dataTransfer.getData('text/plain');
+  if (!id) return;
+  updatePost(id, { status: newStatus });
+  renderCurrentPage();
+  Toast.success('Post movido para ' + (STATUS_LABELS[newStatus] || newStatus));
+}
+
+/* ============================================================
+   METAS E INDICADORES
+   ============================================================ */
+function renderMetas(el) {
+  const mesStr = todayStr().slice(0, 7);
+  const mesAtual = posts.filter(p => p.data?.startsWith(mesStr));
+  const pub = mesAtual.filter(p => p.status === 'publicado');
+  const sched = mesAtual.filter(p => p.status === 'agendado');
+  const total = mesAtual.length;
+
+  // Per channel stats
+  const perCanal = {};
+  CANAIS.forEach(c => { perCanal[c] = { total: 0, pub: 0, sched: 0 }; });
+  mesAtual.forEach(p => {
+    if (perCanal[p.canal]) {
+      perCanal[p.canal].total++;
+      if (p.status === 'publicado') perCanal[p.canal].pub++;
+      if (p.status === 'agendado') perCanal[p.canal].sched++;
+    }
+  });
+
+  // Per pilar stats
+  const perPilar = {};
+  PILARES.forEach(p => { perPilar[p] = 0; });
+  mesAtual.forEach(p => { if (perPilar[p.pilar] !== undefined) perPilar[p.pilar]++; });
+
+  // Monthly evolution (last 6 months)
+  const monthData = [];
+  for (let i = 5; i >= 0; i--) {
+    const d = new Date(); d.setMonth(d.getMonth() - i);
+    const ms = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+    const mp = posts.filter(p => p.data?.startsWith(ms) && p.status === 'publicado').length;
+    const ml = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][d.getMonth()];
+    monthData.push({ label: ml, value: mp });
+  }
+  const maxMonth = Math.max(...monthData.map(m => m.value), 1);
+
+  el.innerHTML = `
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total de Posts (Mes)</div>
+        <div class="kpi-value">${total}</div>
+        <div class="kpi-sub">${pub.length} publicados, ${sched.length} agendados</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Taxa de Publicacao</div>
+        <div class="kpi-value">${total > 0 ? Math.round(pub.length / total * 100) : 0}%</div>
+        <div class="kpi-sub">${pub.length} de ${total} posts do mes</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Em Producao</div>
+        <div class="kpi-value">${mesAtual.filter(p => ['ideia','rascunho','em_revisao'].includes(p.status)).length}</div>
+        <div class="kpi-sub">Posts em desenvolvimento</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Atrasados</div>
+        <div class="kpi-value" style="color:${mesAtual.filter(p => p.data < todayStr() && !['publicado','pausado'].includes(p.status)).length > 0 ? 'var(--vermelho)' : 'var(--text)'}">${mesAtual.filter(p => p.data < todayStr() && !['publicado','pausado'].includes(p.status)).length}</div>
+        <div class="kpi-sub">Posts com data vencida</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Posts por Canal</div></div>
+        <div class="card-body">
+          ${CANAIS.map(c => {
+            const d = perCanal[c];
+            const color = CANAL_COLORS[c];
+            const pct = total > 0 ? Math.round(d.total / total * 100) : 0;
+            return `<div style="margin-bottom:12px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:3px">
+                <span style="font-size:13px;font-weight:500">${esc(c)}</span>
+                <span class="mono" style="font-size:12px;font-weight:600">${d.total} <span style="color:var(--text-faint);font-weight:400">(${d.pub} pub)</span></span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width:${pct}%;background:${color}"></div>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">Posts por Pilar</div></div>
+        <div class="card-body">
+          ${PILARES.filter(p => perPilar[p] > 0).map(p => {
+            const pct = total > 0 ? Math.round(perPilar[p] / total * 100) : 0;
+            return `<div style="margin-bottom:12px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:3px">
+                <span style="font-size:13px;font-weight:500">${esc(p)}</span>
+                <span class="mono" style="font-size:12px;font-weight:600">${perPilar[p]} (${pct}%)</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width:${pct}%;background:var(--azul-eng)"></div>
+              </div>
+            </div>`;
+          }).join('')}
+          ${PILARES.every(p => perPilar[p] === 0) ? '<div class="empty"><div class="empty-sub">Nenhum post com pilar definido neste mes</div></div>' : ''}
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-title">Evolucao Mensal (Publicados)</div></div>
+      <div class="card-body">
+        <div class="chart-bar-wrap">
+          ${monthData.map(m => `<div class="chart-bar">
+            <div class="chart-bar-val">${m.value}</div>
+            <div class="chart-bar-fill" style="height:${Math.max(Math.round(m.value/maxMonth*120),4)}px;background:var(--azul-eng)"></div>
+            <div class="chart-bar-label">${m.label}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ============================================================
+   TAREFAS
+   ============================================================ */
+function renderTarefas(el) {
+  const pendentes = tarefas.filter(t => t.status !== 'concluida').sort((a,b) => {
+    const pa = { alta:0, media:1, baixa:2 }; return (pa[a.prioridade]||1) - (pa[b.prioridade]||1);
+  });
+  const concluidas = tarefas.filter(t => t.status === 'concluida');
+  const atrasadas = pendentes.filter(t => t.prazo && t.prazo < todayStr());
+
+  el.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <div style="display:flex;gap:8px">
+        <span class="badge badge-blue">${pendentes.length} pendentes</span>
+        ${atrasadas.length ? `<span class="badge badge-red">${atrasadas.length} atrasadas</span>` : ''}
+        <span class="badge badge-green">${concluidas.length} concluidas</span>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openTarefaForm()">+ Nova Tarefa</button>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-body" style="padding:0">
+        ${pendentes.length === 0 ? '<div class="empty"><div class="empty-title">Nenhuma tarefa pendente</div><div class="empty-sub">Crie tarefas para organizar a producao</div></div>' : ''}
+        <table class="tbl" ${pendentes.length===0?'style="display:none"':''}>
+          <thead><tr><th style="width:30px"></th><th>Tarefa</th><th>Categoria</th><th>Prioridade</th><th>Prazo</th><th>Acoes</th></tr></thead>
+          <tbody>
+          ${pendentes.map(t => {
+            const overdue = t.prazo && t.prazo < todayStr();
+            const priorColor = { alta:'var(--vermelho)', media:'#d97706', baixa:'var(--text-faint)' };
+            return `<tr>
+              <td><input type="checkbox" onchange="completeTarefa('${t.id}')" style="cursor:pointer"></td>
+              <td style="font-weight:500">${esc(t.titulo)}</td>
+              <td><span class="badge badge-gray">${TASK_CAT_LABELS[t.categoria]||t.categoria||''}</span></td>
+              <td><span style="color:${priorColor[t.prioridade]||'inherit'};font-weight:600;font-size:12px">${t.prioridade||''}</span></td>
+              <td class="mono" style="font-size:12px;${overdue?'color:var(--vermelho);font-weight:700':''}">${fmtDate(t.prazo)}${overdue?' (atrasada)':''}</td>
+              <td>
+                <button class="btn-icon" onclick="openTarefaForm('${t.id}')" title="Editar"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+              </td>
+            </tr>`;
+          }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    ${concluidas.length ? `<details style="margin-top:8px">
+      <summary style="cursor:pointer;font-size:13px;color:var(--text-muted);font-weight:600">${concluidas.length} tarefa(s) concluida(s)</summary>
+      <div class="card" style="margin-top:8px"><div class="card-body" style="padding:0">
+        <table class="tbl"><thead><tr><th>Tarefa</th><th>Categoria</th><th>Concluida em</th></tr></thead><tbody>
+        ${concluidas.slice(0,10).map(t => `<tr style="opacity:.6">
+          <td style="text-decoration:line-through">${esc(t.titulo)}</td>
+          <td><span class="badge badge-gray">${TASK_CAT_LABELS[t.categoria]||''}</span></td>
+          <td class="mono" style="font-size:12px">${fmtDate(t.concluidaEm||'')}</td>
+        </tr>`).join('')}
+        </tbody></table>
+      </div></div>
+    </details>` : ''}`;
+}
+
+function completeTarefa(id) {
+  updateTarefa(id, { status: 'concluida', concluidaEm: todayStr() });
+  Toast.success('Tarefa concluida!');
+  renderCurrentPage();
+}
+
+/* ============================================================
+   BIBLIOTECA
+   ============================================================ */
+function renderBiblioteca(el) {
+  const hashtagSets = {
+    'Seguranca do Trabalho': '#SegurancaDoTrabalho #NR12 #NR13 #NR35 #NR33 #EngenhariaDeSerguranca #CIPA #EPI #PrevencaoDeAcidentes #SST',
+    'Engenharia e Projetos': '#Engenharia #ProjetoMecanico #AutomacaoIndustrial #EngenhariaIndustrial #Projetos #CREA',
+    'Cases e Resultados': '#BikOwsEngenharia #CaseDeSucesso #Resultados #ClienteSatisfeito #EngenhariaQueEntrega',
+    'Equipe e Cultura': '#EquipeBikows #Cultura #TimeTecnico #PorDentro #EngenhariaDePessoas',
+    'Dicas Tecnicas': '#DicaTecnica #EngenhariaSimplificada #FicaADica #ConhecimentoTecnico',
+    'Licitacoes': '#LicitacaoPublica #PregaoEletronico #PNCP #ObraPublica #ComprasGovernamentais',
+  };
+
+  const templates = [
+    { nome: 'Post Tecnico (LinkedIn)', desc: 'Titulo chamativo com pergunta\n\nContexto do problema (2-3 linhas)\n\nSolucao tecnica explicada de forma simples\n\nResultado pratico\n\nCTA: Precisa resolver isso na sua empresa?' },
+    { nome: 'Carrossel Educativo (Instagram)', desc: 'Slide 1: Titulo com gancho visual\nSlide 2: O problema\nSlide 3-5: Passo a passo da solucao\nSlide 6: Resultado esperado\nSlide 7: CTA + contato' },
+    { nome: 'Artigo Blog (SEO)', desc: 'H1: Palavra-chave principal\nIntroducao: Problema + promessa\nH2: O que e [tema]\nH2: Por que [tema] e importante\nH2: Como resolver [tema] na pratica\nH2: Passo a passo\nConclusao + CTA' },
+    { nome: 'Video Curto (Reels)', desc: 'Hook (3s): Pergunta ou dado impactante\nDesenvolvimento (10-20s): Explicacao visual\nFechamento (3s): CTA direto' },
+  ];
+
+  el.innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Hashtags por Pilar</div></div>
+        <div class="card-body">
+          ${Object.entries(hashtagSets).map(([pilar, tags]) => `
+            <div style="margin-bottom:16px">
+              <div style="font-size:13px;font-weight:600;margin-bottom:4px">${esc(pilar)}</div>
+              <div style="font-size:12px;color:var(--azul-eng);background:var(--surface-2);padding:8px;border-radius:6px;cursor:pointer;word-break:break-all" onclick="navigator.clipboard.writeText(this.textContent);Toast.success('Hashtags copiadas!')" title="Clique para copiar">${esc(tags)}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">Templates de Copy</div></div>
+        <div class="card-body">
+          ${templates.map(t => `
+            <div style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border)">
+              <div style="font-size:13px;font-weight:600;margin-bottom:4px">${esc(t.nome)}</div>
+              <pre style="font-size:12px;color:var(--text-muted);white-space:pre-wrap;font-family:'IBM Plex Mono',monospace;background:var(--surface-2);padding:8px;border-radius:6px;cursor:pointer" onclick="navigator.clipboard.writeText(this.textContent);Toast.success('Template copiado!')" title="Clique para copiar">${esc(t.desc)}</pre>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-title">Guia de Voz da Marca</div></div>
+      <div class="card-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div>
+            <h4 style="font-size:13px;color:var(--azul-eng);margin-bottom:8px">Tom de Voz</h4>
+            <ul style="font-size:13px;color:var(--text-muted);padding-left:16px;line-height:1.8">
+              <li>Tecnico, mas acessivel</li>
+              <li>Autoridade sem arrogancia</li>
+              <li>Direto ao ponto, sem rodeios</li>
+              <li>Profissional e confiavel</li>
+              <li>Linguagem simples para temas complexos</li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="font-size:13px;color:var(--vermelho);margin-bottom:8px">Evitar</h4>
+            <ul style="font-size:13px;color:var(--text-muted);padding-left:16px;line-height:1.8">
+              <li>Travessoes (tique de IA)</li>
+              <li>Linguagem informal demais</li>
+              <li>Promessas genericas</li>
+              <li>Termos em ingles sem necessidade</li>
+              <li>Emojis em excesso</li>
+              <li>Textos longos sem paragrafos</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ============================================================
+   RELATORIOS
+   ============================================================ */
+function renderRelatorios(el) {
+  const mesStr = todayStr().slice(0, 7);
+  const mesAtual = posts.filter(p => p.data?.startsWith(mesStr));
+
+  // Last 3 months
+  const months = [];
+  for (let i = 0; i < 3; i++) {
+    const d = new Date(); d.setMonth(d.getMonth() - i);
+    const ms = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+    const mp = posts.filter(p => p.data?.startsWith(ms));
+    const mNames = ['Janeiro','Fevereiro','Marco','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+    months.push({
+      label: mNames[d.getMonth()] + ' ' + d.getFullYear(),
+      mes: ms,
+      total: mp.length,
+      publicados: mp.filter(p => p.status === 'publicado').length,
+      agendados: mp.filter(p => p.status === 'agendado').length,
+      producao: mp.filter(p => ['ideia','rascunho','em_revisao'].includes(p.status)).length,
+      byCanal: CANAIS.map(c => ({ canal: c, count: mp.filter(p => p.canal === c).length, pub: mp.filter(p => p.canal === c && p.status === 'publicado').length })),
+    });
+  }
+
+  el.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h3 style="font-size:16px">Relatorio de Producao de Conteudo</h3>
+      <button class="btn btn-sm" onclick="window.print()">Imprimir</button>
+    </div>
+
+    ${months.map(m => `
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-header">
+          <div class="card-title">${m.label}</div>
+          <div style="display:flex;gap:8px">
+            <span class="badge badge-green">${m.publicados} publicados</span>
+            <span class="badge badge-blue">${m.agendados} agendados</span>
+            <span class="badge badge-gray">${m.producao} em producao</span>
+          </div>
+        </div>
+        <div class="card-body" style="padding:0">
+          <table class="tbl">
+            <thead><tr><th>Canal</th><th>Total</th><th>Publicados</th><th>Taxa</th></tr></thead>
+            <tbody>
+              ${m.byCanal.filter(c => c.count > 0).map(c => `<tr>
+                <td><span class="badge ${CANAL_CSS[c.canal]||'badge-gray'}">${esc(c.canal)}</span></td>
+                <td class="mono">${c.count}</td>
+                <td class="mono">${c.pub}</td>
+                <td class="mono">${c.count > 0 ? Math.round(c.pub/c.count*100) : 0}%</td>
+              </tr>`).join('')}
+              ${m.byCanal.every(c => c.count === 0) ? '<tr><td colspan="4" style="text-align:center;color:var(--text-muted)">Nenhum post neste mes</td></tr>' : ''}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `).join('')}
+
+    <div class="card">
+      <div class="card-header"><div class="card-title">Resumo Geral</div></div>
+      <div class="card-body">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+          <div style="text-align:center">
+            <div class="mono" style="font-size:28px;font-weight:700">${posts.length}</div>
+            <div style="font-size:12px;color:var(--text-muted)">Total de Posts</div>
+          </div>
+          <div style="text-align:center">
+            <div class="mono" style="font-size:28px;font-weight:700;color:#059669">${posts.filter(p=>p.status==='publicado').length}</div>
+            <div style="font-size:12px;color:var(--text-muted)">Publicados</div>
+          </div>
+          <div style="text-align:center">
+            <div class="mono" style="font-size:28px;font-weight:700">${posts.length > 0 ? Math.round(posts.filter(p=>p.status==='publicado').length/posts.length*100) : 0}%</div>
+            <div style="font-size:12px;color:var(--text-muted)">Taxa de Publicacao</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ============================================================
+   POST FORM (shared modal)
+   ============================================================ */
+function openPostForm(id, prefillDate) {
+  const post = id ? posts.find(p => p.id === id) : null;
+  const HORARIOS = { 'LinkedIn':'08:00','Instagram':'19:00','YouTube':'12:00','Google Meu Negocio':'09:00','Site/Blog':'10:00' };
+
+  Modal.open({
+    title: post ? 'Editar Post' : 'Novo Post',
+    size: 'modal-lg',
+    body: `
+      <div class="form-row">
+        <div class="form-group" style="grid-column:1/-1">
+          <label class="form-label">Titulo *</label>
+          <input class="form-input" id="pTitulo" value="${esc(post?.titulo||'')}" placeholder="Ex: Como a NR-12 protege sua empresa">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Canal</label>
+          <select class="form-input" id="pCanal">
+            ${CANAIS.map(c => `<option value="${c}" ${(post?.canal||'LinkedIn')===c?'selected':''}>${c}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Formato</label>
+          <select class="form-input" id="pFormato">
+            ${FORMATOS.map(f => `<option value="${f}" ${post?.formato===f?'selected':''}>${f}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Pilar</label>
+          <select class="form-input" id="pPilar">
+            ${PILARES.map(p2 => `<option value="${p2}" ${post?.pilar===p2?'selected':''}>${p2}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select class="form-input" id="pStatus">
+            ${STATUS_POST.map(s => `<option value="${s}" ${(post?.status||'ideia')===s?'selected':''}>${STATUS_LABELS[s]}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Data de Publicacao</label>
+          <input class="form-input" type="date" id="pData" value="${post?.data||prefillDate||''}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Horario</label>
+          <input class="form-input" type="time" id="pHorario" value="${post?.horario||HORARIOS[post?.canal||'LinkedIn']||'08:00'}">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Legenda / Copy</label>
+        <textarea class="form-input" id="pDescricao" rows="4" placeholder="Texto do post...">${esc(post?.descricao||'')}</textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Hashtags</label>
+          <input class="form-input" id="pHashtags" value="${esc(post?.hashtags||'')}" placeholder="#NR12 #SegurancaDoTrabalho">
+        </div>
+        <div class="form-group">
+          <label class="form-label">CTA</label>
+          <input class="form-input" id="pCta" value="${esc(post?.cta||'')}" placeholder="Ex: Fale com um engenheiro">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Link da Midia / Referencia</label>
+        <input class="form-input" type="url" id="pLink" value="${esc(post?.link||'')}" placeholder="https://...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Observacoes internas</label>
+        <textarea class="form-input" id="pObs" rows="2">${esc(post?.observacoes||'')}</textarea>
+      </div>`,
+    saveCb: () => {
+      const titulo = document.getElementById('pTitulo').value.trim();
+      if (!titulo) { Toast.error('Titulo obrigatorio'); return; }
+      const data = {
+        titulo,
+        canal: document.getElementById('pCanal').value,
+        formato: document.getElementById('pFormato').value,
+        pilar: document.getElementById('pPilar').value,
+        status: document.getElementById('pStatus').value,
+        data: document.getElementById('pData').value,
+        horario: document.getElementById('pHorario').value,
+        descricao: document.getElementById('pDescricao').value,
+        hashtags: document.getElementById('pHashtags').value,
+        cta: document.getElementById('pCta').value,
+        link: document.getElementById('pLink').value,
+        observacoes: document.getElementById('pObs').value,
+      };
+      if (post) {
+        updatePost(post.id, data);
+        Toast.success('Post atualizado!');
+      } else {
+        createPost(data);
+        Toast.success('Post criado!');
+      }
+      Modal.close();
+      renderCurrentPage();
+    },
+    deleteCb: post ? () => {
+      if (confirm('Excluir este post?')) {
+        deletePost(post.id);
+        Toast.success('Post excluido.');
+        Modal.close();
+        renderCurrentPage();
+      }
+    } : undefined,
+  });
+}
+
+/* ============================================================
+   TAREFA FORM
+   ============================================================ */
+function openTarefaForm(id) {
+  const t = id ? tarefas.find(x => x.id === id) : null;
+
+  Modal.open({
+    title: t ? 'Editar Tarefa' : 'Nova Tarefa',
+    body: `
+      <div class="form-group">
+        <label class="form-label">Tarefa *</label>
+        <input class="form-input" id="tTitulo" value="${esc(t?.titulo||'')}" placeholder="Descricao da tarefa">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Categoria</label>
+          <select class="form-input" id="tCat">
+            ${TASK_CATS.map(c => `<option value="${c}" ${t?.categoria===c?'selected':''}>${TASK_CAT_LABELS[c]}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Prioridade</label>
+          <select class="form-input" id="tPrior">
+            ${PRIORIDADES.map(p => `<option value="${p}" ${(t?.prioridade||'media')===p?'selected':''}>${p}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Prazo</label>
+          <input class="form-input" type="date" id="tPrazo" value="${t?.prazo||''}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Responsavel</label>
+          <input class="form-input" id="tResp" value="${esc(t?.responsavel||'')}" placeholder="Nome">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notas</label>
+        <textarea class="form-input" id="tNotas" rows="2">${esc(t?.notas||'')}</textarea>
+      </div>`,
+    saveCb: () => {
+      const titulo = document.getElementById('tTitulo').value.trim();
+      if (!titulo) { Toast.error('Titulo obrigatorio'); return; }
+      const data = {
+        titulo,
+        categoria: document.getElementById('tCat').value,
+        prioridade: document.getElementById('tPrior').value,
+        prazo: document.getElementById('tPrazo').value,
+        responsavel: document.getElementById('tResp').value,
+        notas: document.getElementById('tNotas').value,
+        status: t?.status || 'pendente',
+      };
+      if (t) {
+        updateTarefa(t.id, data);
+        Toast.success('Tarefa atualizada!');
+      } else {
+        createTarefa(data);
+        Toast.success('Tarefa criada!');
+      }
+      Modal.close();
+      renderCurrentPage();
+    },
+    deleteCb: t ? () => {
+      if (confirm('Excluir esta tarefa?')) {
+        deleteTarefa(t.id);
+        Toast.success('Tarefa excluida.');
+        Modal.close();
+        renderCurrentPage();
+      }
+    } : undefined,
+  });
+}
+
+/* ============================================================
+   KEYBOARD SHORTCUTS
+   ============================================================ */
+document.addEventListener('keydown', (e) => {
+  if (!currentUser) return;
+  if (e.ctrlKey && e.key === 'n') { e.preventDefault(); openPostForm(); }
+  if (e.ctrlKey && e.key === 'k') { e.preventDefault(); document.getElementById('searchInput')?.focus(); }
+});
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+checkSession();
+</script>
+</body>
+</html>

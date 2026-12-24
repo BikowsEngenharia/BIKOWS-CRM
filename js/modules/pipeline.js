@@ -17,6 +17,7 @@ const Pipeline = (() => {
 
   // Dias sem atualização para considerar lead frio
   const DIAS_FRIO = 7;
+  const DIAS_SEM_RETORNO = 60;
 
   /* ---- SLA por etapa (dias) ---- */
   const _SLA = {
@@ -188,8 +189,9 @@ const Pipeline = (() => {
   }
 
   let _periodo = 'mes'; // 'mes' | 'trimestre' | 'semestre' | 'ano' | 'tudo'
-  let _pipelineTab = 'ativo'; // 'ativo' | 'historico'
+  let _pipelineTab = 'ativo'; // 'ativo' | 'historico' | 'sem_retorno'
   let _vista = null;          // null = decide pela largura da tela · 'kanban' | 'foco'
+  let _anoHistorico = '';      // '' = todos, '2026', '2027' etc
 
   /* ================================================================
      AGRUPAR, ORDENAR, COLAPSAR
@@ -374,6 +376,13 @@ const Pipeline = (() => {
     return false;
   }
 
+  function _isLeadSemRetorno(lead) {
+    if (TERMINAIS.includes(lead.status)) return false;
+    if (lead.status === 'arquivado') return false;
+    const dias = _diasSemAtualizacao(lead);
+    return dias !== null && dias >= DIAS_SEM_RETORNO;
+  }
+
   /* ---- Receita ponderada (valor × probabilidade por etapa) ---- */
   /* Mesmo critério do Dashboard: negócio ganho sem "valor fechado" preenchido
      cai no valor estimado, senão a receita aparece zerada. */
@@ -433,9 +442,8 @@ const Pipeline = (() => {
 
     const leadsFiltrados = _filtrarPorPeriodo(leads, 'dataEntrada');
     const FECHADOS = ['fechado_ganho','executado','fechado_perdido'];
-    // Pipeline em aberto = foto do agora (não filtra por data de entrada:
-    // oportunidade de maio ainda está aberta hoje).
-    const ativos = leads.filter(l => !FECHADOS.includes(l.status));
+    const semRetorno = leads.filter(l => _isLeadSemRetorno(l));
+    const ativos = leads.filter(l => !FECHADOS.includes(l.status) && !_isLeadSemRetorno(l));
     // Ganhos/perdidos pela data da DECISÃO, não da entrada.
     const ganhos = _filtrarPorPeriodo(leads.filter(l => ['fechado_ganho','executado'].includes(l.status)), 'dataMudancaStatus');
     const perdidosPeriodo = _filtrarPorPeriodo(leads.filter(l => l.status === 'fechado_perdido'), 'dataMudancaStatus');
@@ -452,6 +460,7 @@ const Pipeline = (() => {
         <div class="sec-actions" data-keep="0">
           <button class="btn btn-secondary" onclick="Pipeline.filtrarLicitacoes()" title="Mostrar somente leads vindos de licitação pública">Licitações</button>
           <button class="btn btn-secondary" onclick="Pipeline.reativarLeadsPerdidos()" title="Reabrir leads perdidos há mais de 90 dias">Reativar perdidos</button>
+          <button class="btn btn-secondary" onclick="Pipeline.viradaDeAno()" title="Preparar o pipeline para o proximo ano sem perder historico">Virada de Ano</button>
           <button class="btn btn-secondary" onclick="Pipeline.relatorioOrigem()" title="Desempenho por canal de origem">Relatório por canal</button>
           <button class="btn btn-secondary" onclick="Pipeline.downloadCSVTemplate()" title="Baixar o modelo de planilha para importar leads">Modelo CSV</button>
           <label class="btn btn-secondary" title="Importar leads de uma planilha CSV">
@@ -503,6 +512,7 @@ const Pipeline = (() => {
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px">
       <div style="display:flex;gap:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;width:fit-content">
         <button onclick="Pipeline.setPipelineTab('ativo')" style="padding:8px 20px;border:none;font-size:13px;font-weight:600;cursor:pointer;transition:var(--t);${_pipelineTab==='ativo'?'background:var(--primary);color:#fff;':'background:var(--surface-2);color:var(--text-muted);'}">Pipeline Ativo</button>
+        <button onclick="Pipeline.setPipelineTab('sem_retorno')" style="padding:8px 20px;border:none;border-left:1px solid var(--border);font-size:13px;font-weight:600;cursor:pointer;transition:var(--t);${_pipelineTab==='sem_retorno'?'background:#d97706;color:#fff;':'background:var(--surface-2);color:var(--text-muted);'}">Sem Retorno ${semRetorno.length ? `<span style="font-size:11px;opacity:.85;${_pipelineTab==='sem_retorno'?'':'color:#d97706;font-weight:700'}">(${semRetorno.length})</span>` : ''}</button>
         <button onclick="Pipeline.setPipelineTab('historico')" style="padding:8px 20px;border:none;border-left:1px solid var(--border);font-size:13px;font-weight:600;cursor:pointer;transition:var(--t);${_pipelineTab==='historico'?'background:var(--primary);color:#fff;':'background:var(--surface-2);color:var(--text-muted);'}">Histórico <span style="font-size:11px;opacity:.85">(${leads.filter(l=>['fechado_ganho','executado','fechado_perdido'].includes(l.status)).length})</span></button>
       </div>
         <div style="display:flex;gap:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;width:fit-content">
@@ -510,6 +520,17 @@ const Pipeline = (() => {
           <button onclick="Pipeline.setVista('foco')" title="Lista vertical com ação direta (indicado para celular)" style="padding:8px 14px;border:none;border-left:1px solid var(--border);font-size:12.5px;font-weight:600;cursor:pointer;transition:var(--t);${_vistaAtual()==='foco'?'background:var(--primary);color:#fff;':'background:var(--surface-2);color:var(--text-muted);'}">Foco</button>
           <button onclick="Pipeline.setVista('conversao')" title="O que o funil diz que fechou contra o que entrou em caixa" style="padding:8px 14px;border:none;border-left:1px solid var(--border);font-size:12.5px;font-weight:600;cursor:pointer;transition:var(--t);${_vistaAtual()==='conversao'?'background:var(--primary);color:#fff;':'background:var(--surface-2);color:var(--text-muted);'}">Conversão</button>
         </div>
+        ${_pipelineTab === 'historico' ? `<select class="filter-select" onchange="Pipeline.setAnoHistorico(this.value)" style="margin-left:8px">
+          <option value="" ${!_anoHistorico?'selected':''}>Todos os anos</option>
+          ${(() => {
+            const anos = new Set();
+            leads.filter(l => TERMINAIS.includes(l.status)).forEach(l => {
+              const a = l.anoFechamento || (l.dataMudancaStatus ? new Date(l.dataMudancaStatus).getFullYear() : new Date().getFullYear());
+              anos.add(a);
+            });
+            return [...anos].sort((a,b)=>b-a).map(a => `<option value="${a}" ${_anoHistorico===String(a)?'selected':''}>${a}</option>`).join('');
+          })()}
+        </select>` : ''}
       </div>
 
       <!-- BARRA DE CONTROLE DO QUADRO -->
@@ -607,7 +628,8 @@ const Pipeline = (() => {
 
       ${_pipelineTab === 'ativo' && _vistaAtual() === 'kanban' && _agrupamento === 'etapa' ? _renderProbabilidadeLegend() : ''}
 
-      ${_vistaAtual() === 'conversao' ? renderConversao(leads)
+      ${_pipelineTab === 'sem_retorno' ? _renderSemRetorno(semRetorno)
+        : _vistaAtual() === 'conversao' ? renderConversao(leads)
         : _vistaAtual() === 'foco' ? renderFoco(leads) : (() => {
         const grupos = _montarGrupos(_aplicarFiltros(leads));
         const quadro = corpo => `<div class="kanban-wrap"><div class="kanban-board" id="kanbanBoard">${corpo}</div></div>`;
@@ -637,6 +659,191 @@ const Pipeline = (() => {
     if (_vistaAtual() === 'kanban') initDragDrop();
     // Auto-check desabilitado: use o botão Frios para verificar manualmente
     // setTimeout(() => _checkLeadsFrios(), 300);
+  }
+
+  function _renderSemRetorno(lista) {
+    if (!lista.length) {
+      return `<div class="card"><div class="card-body">
+        <div class="empty-state">
+          <div class="empty-title">Nenhum lead sem retorno</div>
+          <div class="empty-sub">Leads que ficarem mais de ${DIAS_SEM_RETORNO} dias sem nenhuma atualizacao aparecem aqui automaticamente, saindo do pipeline ativo.</div>
+        </div>
+      </div></div>`;
+    }
+    const sorted = [...lista].sort((a, b) => (_diasSemAtualizacao(b) || 0) - (_diasSemAtualizacao(a) || 0));
+    const totalValor = Utils.sum(sorted, 'valorEstimado');
+    return `
+      <div style="margin-bottom:16px;padding:14px 18px;background:#fef3c7;border-radius:var(--radius);border-left:4px solid #d97706">
+        <div class="text-sm"><strong>${lista.length} lead(s)</strong> sem nenhuma atualizacao ha <strong>${DIAS_SEM_RETORNO}+ dias</strong>.
+          Total parado: <strong>${Utils.formatCurrency(totalValor)}</strong>.</div>
+        <div class="text-xs text-muted" style="margin-top:4px">Esses leads foram removidos do pipeline ativo para nao poluir a visao. Voce pode <strong>reativar</strong> (volta ao pipeline) ou <strong>arquivar</strong> (marca como perdido por sem resposta).</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:12px">
+        <button class="btn btn-sm btn-primary" onclick="Pipeline.reativarTodosSemRetorno()">Reativar todos</button>
+        <button class="btn btn-sm btn-danger" onclick="Pipeline.arquivarTodosSemRetorno()">Arquivar todos como perdidos</button>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr>
+              <th>Lead</th><th>Cliente</th><th>Etapa</th><th>Valor</th><th>Dias parado</th><th>Ultima atualizacao</th><th>Acoes</th>
+            </tr></thead>
+            <tbody>
+              ${sorted.map(l => {
+                const stage = STAGES.find(s => s.key === l.status);
+                const dias = _diasSemAtualizacao(l);
+                const cli = Utils.getClientName(l.clienteId);
+                return `<tr>
+                  <td><div class="font-semibold text-sm">${Utils.escHtml(l.titulo || l.empresa || '(sem titulo)')}</div></td>
+                  <td class="text-sm">${cli && cli !== '—' ? Utils.escHtml(cli) : '<span class="text-muted">—</span>'}</td>
+                  <td><span style="font-size:11px;color:${stage?.color};font-weight:600">${stage?.label || l.status}</span></td>
+                  <td class="text-sm font-bold">${Utils.formatCurrency(l.valorEstimado)}</td>
+                  <td><span class="badge badge-yellow" style="font-weight:700">${dias}d</span></td>
+                  <td class="text-xs text-muted">${Utils.formatDate(l.updatedAt || l.createdAt)}</td>
+                  <td>
+                    <div style="display:flex;gap:4px">
+                      <button class="btn btn-xs btn-primary" onclick="Pipeline.reativarSemRetorno('${l.id}')" title="Reativa o lead atualizando a data, volta para o pipeline ativo">Reativar</button>
+                      <button class="btn btn-xs btn-danger" onclick="Pipeline.arquivarSemRetorno('${l.id}')" title="Fecha como perdido com motivo Sem resposta">Arquivar</button>
+                      <button class="btn btn-xs btn-secondary" onclick="Pipeline.viewLead('${l.id}')">Ver</button>
+                      ${l.contato ? `<button class="btn btn-xs" style="background:#25D366;border-color:#25D366;color:#fff" onclick="Utils.openWhatsApp('${Utils.escJs(l.contato)}')">WhatsApp</button>` : ''}
+                    </div>
+                  </td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  function reativarSemRetorno(leadId) {
+    DB.update('leads', leadId, { updatedAt: new Date().toISOString() });
+    Toast.success('Lead reativado e movido de volta ao pipeline ativo.');
+    render();
+  }
+
+  function arquivarSemRetorno(leadId) {
+    const lead = DB.get('leads', leadId);
+    if (!lead) return;
+    DB.update('leads', leadId, {
+      status: 'fechado_perdido',
+      motivoPerda: 'Sem resposta',
+      detalhePerda: `Arquivado automaticamente: ${_diasSemAtualizacao(lead)}d sem retorno`,
+      dataMudancaStatus: Utils.todayStr(),
+    });
+    _recusarPropostasDoLead(leadId, 'Sem resposta');
+    Toast.success('Lead arquivado como perdido (sem resposta).');
+    render();
+    App.updateNotifBadge();
+  }
+
+  function reativarTodosSemRetorno() {
+    const lista = DB.getAll('leads').filter(l => _isLeadSemRetorno(l));
+    if (!lista.length) { Toast.info('Nenhum lead sem retorno.'); return; }
+    if (!confirm(`Reativar ${lista.length} lead(s)? Todos voltam ao pipeline ativo com data de hoje.`)) return;
+    lista.forEach(l => DB.update('leads', l.id, { updatedAt: new Date().toISOString() }));
+    Toast.success(`${lista.length} lead(s) reativados.`);
+    _pipelineTab = 'ativo';
+    render();
+  }
+
+  function arquivarTodosSemRetorno() {
+    const lista = DB.getAll('leads').filter(l => _isLeadSemRetorno(l));
+    if (!lista.length) { Toast.info('Nenhum lead sem retorno.'); return; }
+    if (!confirm(`Arquivar ${lista.length} lead(s) como perdidos (motivo: sem resposta)? Essa acao move todos para o historico.`)) return;
+    lista.forEach(l => {
+      DB.update('leads', l.id, {
+        status: 'fechado_perdido',
+        motivoPerda: 'Sem resposta',
+        detalhePerda: `Arquivado: ${_diasSemAtualizacao(l)}d sem retorno`,
+        dataMudancaStatus: Utils.todayStr(),
+      });
+      _recusarPropostasDoLead(l.id, 'Sem resposta');
+    });
+    Toast.success(`${lista.length} lead(s) arquivados como perdidos.`);
+    _pipelineTab = 'historico';
+    render();
+    App.updateNotifBadge();
+  }
+
+  function viradaDeAno() {
+    const anoAtual = new Date().getFullYear();
+    const leads = DB.getAll('leads');
+    const semRetorno = leads.filter(l => _isLeadSemRetorno(l));
+    const fechados = leads.filter(l => TERMINAIS.includes(l.status));
+    const ativos = leads.filter(l => !TERMINAIS.includes(l.status) && !_isLeadSemRetorno(l));
+
+    Modal.open({
+      title: `Virada de Ano ${anoAtual} → ${anoAtual + 1}`,
+      size: 'modal-md',
+      saveLabel: 'Executar virada',
+      body: `
+        <div class="text-sm mb-3">
+          Prepare o pipeline para ${anoAtual + 1} sem perder o historico de ${anoAtual}.
+        </div>
+        <div style="background:var(--surface-2);border-radius:var(--radius);padding:14px;margin-bottom:14px">
+          <div class="text-sm font-bold mb-2">Resumo do pipeline atual:</div>
+          <div class="detail-grid">
+            <div class="detail-field"><div class="detail-label">Ativos (continuam)</div><div class="detail-value font-bold" style="color:var(--primary)">${ativos.length}</div></div>
+            <div class="detail-field"><div class="detail-label">Sem retorno (60d+)</div><div class="detail-value font-bold" style="color:#d97706">${semRetorno.length}</div></div>
+            <div class="detail-field"><div class="detail-label">Historico (fechados)</div><div class="detail-value font-bold">${fechados.length}</div></div>
+            <div class="detail-field"><div class="detail-label">Total geral</div><div class="detail-value font-bold">${leads.length}</div></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label style="display:flex;gap:9px;align-items:flex-start;padding:10px;background:var(--surface-2);border-radius:6px;cursor:pointer;margin-bottom:8px">
+            <input type="checkbox" id="vaArquivarSR" checked style="margin-top:3px;width:16px;height:16px">
+            <span class="text-sm"><strong>Arquivar os ${semRetorno.length} leads sem retorno</strong> como perdidos (motivo: Sem resposta)
+              <div class="text-xs text-muted mt-1">Limpa o pipeline. Ficam no historico de ${anoAtual}.</div></span>
+          </label>
+          <label style="display:flex;gap:9px;align-items:flex-start;padding:10px;background:var(--surface-2);border-radius:6px;cursor:pointer">
+            <input type="checkbox" id="vaMarcarAno" checked style="margin-top:3px;width:16px;height:16px">
+            <span class="text-sm"><strong>Marcar todos os fechados com ano ${anoAtual}</strong>
+              <div class="text-xs text-muted mt-1">Permite filtrar o historico por ano. Leads ja marcados nao sao alterados.</div></span>
+          </label>
+        </div>
+        <div style="background:#fef3c7;border-radius:6px;padding:10px;border-left:3px solid #d97706;margin-top:12px">
+          <div class="text-sm"><strong>Os ${ativos.length} leads ativos continuam no pipeline.</strong> So saem os sem retorno (se marcado acima).</div>
+        </div>
+      `,
+      saveCb: () => {
+        const arquivarSR = document.getElementById('vaArquivarSR')?.checked;
+        const marcarAno = document.getElementById('vaMarcarAno')?.checked;
+        let ops = 0;
+        if (arquivarSR && semRetorno.length) {
+          semRetorno.forEach(l => {
+            DB.update('leads', l.id, {
+              status: 'fechado_perdido',
+              motivoPerda: 'Sem resposta',
+              detalhePerda: `Virada ${anoAtual}: ${_diasSemAtualizacao(l)}d sem retorno`,
+              dataMudancaStatus: Utils.todayStr(),
+              anoFechamento: anoAtual,
+            });
+            _recusarPropostasDoLead(l.id, 'Sem resposta');
+          });
+          ops += semRetorno.length;
+        }
+        if (marcarAno) {
+          fechados.forEach(l => {
+            if (!l.anoFechamento) {
+              const ano = l.dataMudancaStatus ? new Date(l.dataMudancaStatus).getFullYear() : anoAtual;
+              DB.update('leads', l.id, { anoFechamento: ano });
+              ops++;
+            }
+          });
+        }
+        Modal.close();
+        Toast.success(`Virada de ano concluida. ${ops} registro(s) atualizados.`);
+        _pipelineTab = 'ativo';
+        render();
+        App.updateNotifBadge();
+      },
+    });
+  }
+
+  function setAnoHistorico(ano) {
+    _anoHistorico = ano;
+    render();
   }
 
   function _renderProbabilidadeLegend() {
@@ -939,6 +1146,15 @@ const Pipeline = (() => {
      continua igual, porque o formato devolvido é sempre o mesmo:
      { key, label, cor, prob?, leads }. */
   function _montarGrupos(leads) {
+    if (_pipelineTab === 'ativo') {
+      leads = leads.filter(l => !_isLeadSemRetorno(l));
+    }
+    if (_pipelineTab === 'historico' && _anoHistorico) {
+      leads = leads.filter(l => {
+        const ano = l.anoFechamento || (l.dataMudancaStatus ? new Date(l.dataMudancaStatus).getFullYear() : null);
+        return String(ano) === _anoHistorico;
+      });
+    }
     if (_agrupamento === 'etapa') {
       const stages = _pipelineTab === 'ativo'
         ? STAGES.filter(s => !TERMINAIS.includes(s.key))
@@ -949,7 +1165,6 @@ const Pipeline = (() => {
       }));
     }
 
-    // Nos outros critérios o recorte Ativo/Histórico continua valendo.
     const base = _pipelineTab === 'ativo'
       ? leads.filter(l => !TERMINAIS.includes(l.status))
       : leads.filter(l => TERMINAIS.includes(l.status));
@@ -2659,7 +2874,9 @@ const Pipeline = (() => {
     relatorioOrigem, filtrarLicitacoes,
     setFilter, clearFilters, setPeriodo, setPipelineTab, setVista, _vistaAtual,
     setAgrupamento, setOrdenacao, setDensidade, toggleFiltros, toggleColuna, expandirTodas,
-    drillDown,
+    drillDown, setAnoHistorico,
+    reativarSemRetorno, arquivarSemRetorno, reativarTodosSemRetorno, arquivarTodosSemRetorno,
+    viradaDeAno,
     _previewOrigem, _toggleLicitacaoSection, _toggleCampanhaSection,
     importCSV, downloadCSVTemplate,
     reativarLeadsPerdidos, _reativarLead, _arquivarLead,

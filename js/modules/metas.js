@@ -2,7 +2,13 @@
    Metas & KPIs — Dashboard de Resultados
    ========================================== */
 const Metas = (() => {
-  let _ano  = new Date().getFullYear();
+  let _ano  = (() => {
+    const atual = new Date().getFullYear();
+    const prox = atual + 1;
+    const temProx = DB.getAll('metas').some(m => m.ano === prox);
+    const temAtual = DB.getAll('metas').some(m => m.ano === atual);
+    return (temProx && !temAtual) ? prox : atual;
+  })();
   let _tab  = 'painel'; // painel | trimestres | servicos | anual
   let _qDash = Math.floor(new Date().getMonth() / 3); // trimestre exibido no painel
 

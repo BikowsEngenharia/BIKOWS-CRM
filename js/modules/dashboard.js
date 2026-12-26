@@ -1148,10 +1148,12 @@ const Dashboard = (() => {
        Metas. A trava antiga exigia o módulo carregado e escondia o painel
        à toa agora que a tela de Metas só entra quando é aberta. */
 
-    const ano = new Date().getFullYear();
+    const anoAtual = new Date().getFullYear();
     const qi = Math.floor(new Date().getMonth() / 3);
     const TRIMESTRES = ['Q1 (Jan–Mar)', 'Q2 (Abr–Jun)', 'Q3 (Jul–Set)', 'Q4 (Out–Dez)'];
-    const meta = DB.getAll('metas').find(m => m.ano === ano && m.trimestre === qi);
+    let meta = DB.getAll('metas').find(m => m.ano === anoAtual && m.trimestre === qi);
+    const ano = meta ? anoAtual : anoAtual + 1;
+    if (!meta) meta = DB.getAll('metas').find(m => m.ano === ano && m.trimestre === 0);
     if (!meta || !meta.receita) { el.innerHTML = ''; return; }
 
     const meses = [[0,1,2],[3,4,5],[6,7,8],[9,10,11]][qi];

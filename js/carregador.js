@@ -25,16 +25,16 @@ const Carregador = (() => {
   /* nome do módulo → arquivo. Mexeu no arquivo, suba a versão aqui
      também, senão o navegador serve a cópia velha do cache. */
   const SOB_DEMANDA = {
-    Agenda:     'js/modules/agenda.js?v=20261221',
-    Capacidade: 'js/modules/capacidade.js?v=20261221',
-    Marketing:  'js/modules/marketing.js?v=20261226',
-    Metas:      'js/modules/metas.js?v=20261226',
-    Orcamento:  'js/modules/orcamento.js?v=20261221',
-    Plano:      'js/modules/plano.js?v=20261226',
-    Prospeccao: 'js/modules/prospeccao.js?v=20261222b',
-    Relatorios: 'js/modules/relatorios.js?v=20261221',
-    Trafego:    'js/modules/trafego.js?v=20261226',
-    Timesheet:  'js/modules/timesheet.js?v=20261221',
+    Agenda:     'js/modules/agenda.js?v=20261226b',
+    Capacidade: 'js/modules/capacidade.js?v=20261226b',
+    Marketing:  'js/modules/marketing.js?v=20261226b',
+    Metas:      'js/modules/metas.js?v=20261226b',
+    Orcamento:  'js/modules/orcamento.js?v=20261226b',
+    Plano:      'js/modules/plano.js?v=20261226b',
+    Prospeccao: 'js/modules/prospeccao.js?v=20261226b',
+    Relatorios: 'js/modules/relatorios.js?v=20261226b',
+    Trafego:    'js/modules/trafego.js?v=20261226b',
+    Timesheet:  'js/modules/timesheet.js?v=20261226b',
   };
 
   const _emVoo = {};        // nome → Promise, para dois cliques não baixarem duas vezes

@@ -2284,7 +2284,7 @@ const Pipeline = (() => {
             <div class="form-row">
               <div class="form-group" style="flex:2">
                 <label class="form-label">Nº do Edital / Processo *</label>
-                <input class="form-control" id="fLicEdital" value="${Utils.escHtml(lead?.licitacao?.edital||'')}" placeholder="Ex: Pregão Eletrônico 003/2026">
+                <input class="form-control" id="fLicEdital" value="${Utils.escHtml(lead?.licitacao?.edital||'')}" placeholder="Ex: Pregão Eletrônico 003/${new Date().getFullYear()}">
               </div>
               <div class="form-group">
                 <label class="form-label">Modalidade</label>

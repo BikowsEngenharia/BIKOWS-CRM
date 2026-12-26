@@ -637,7 +637,7 @@ const Marketing = (() => {
       <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:14px">
         <div class="form-group" style="grid-column:1/-1">
           <label class="form-label">Nome da Campanha *</label>
-          <input class="form-input" id="campNome" value="${Utils.escHtml(c?.nome||'')}" placeholder="Ex: Campanha NR-12 Maio 2026">
+          <input class="form-input" id="campNome" value="${Utils.escHtml(c?.nome||'')}" placeholder="Ex: Campanha NR-12 Maio ${new Date().getFullYear()}">
         </div>
         <div class="form-group" style="grid-column:1/-1">
           <label class="form-label">Objetivo</label>

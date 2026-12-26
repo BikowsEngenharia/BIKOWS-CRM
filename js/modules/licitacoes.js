@@ -1124,7 +1124,7 @@ const Licitacoes = (() => {
           <div class="form-row">
             <div class="form-group" style="flex:2">
               <label class="form-label">Número do Processo *</label>
-              <input class="form-control" id="flNum" value="${Utils.escHtml(l?.numero||'')}" placeholder="Ex: Pregão 001/2026 — UASG 123456">
+              <input class="form-control" id="flNum" value="${Utils.escHtml(l?.numero||'')}" placeholder="Ex: Pregão 001/${new Date().getFullYear()} — UASG 123456">
             </div>
             <div class="form-group">
               <label class="form-label">Status</label>

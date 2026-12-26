@@ -991,7 +991,7 @@ const Financeiro = (() => {
         <div class="form-group" style="flex:2"><label class="form-label">Fornecedor *</label><input class="form-control" id="fpForn" value="${Utils.escHtml(p?.fornecedor||'')}" placeholder="Nome do fornecedor"></div>
         <div class="form-group"><label class="form-label">Categoria</label><select class="form-control" id="fpCat">${CATS_D.map(c=>`<option value="${c}" ${p?.categoria===c?'selected':''}>${c}</option>`).join('')}</select></div>
       </div>
-      <div class="form-group"><label class="form-label">Descrição</label><input class="form-control" id="fpDesc" value="${Utils.escHtml(p?.descricao||'')}" placeholder="Ex: Honorários maio/2026"></div>
+      <div class="form-group"><label class="form-label">Descrição</label><input class="form-control" id="fpDesc" value="${Utils.escHtml(p?.descricao||'')}" placeholder="Ex: Honorários maio/${new Date().getFullYear()}"></div>
       <div class="form-row">
         <div class="form-group"><label class="form-label">Valor (R$) *</label><input class="form-control" id="fpValor" type="text" inputmode="decimal" value="${Utils.moneyToInput(p?.valor)}" placeholder="0,00"></div>
         <div class="form-group"><label class="form-label">Vencimento</label><input class="form-control" id="fpVenc" type="date" value="${p?.vencimento||''}"></div>
@@ -1906,7 +1906,7 @@ const Financeiro = (() => {
           <div class="card-header" style="background:var(--warning-bg,#fffbeb)"><div class="card-title" style="color:var(--warning-txt,#d97706)">Conta a Pagar</div></div>
           <div class="card-body">
             <div class="form-group"><label class="form-label">Fornecedor *</label><input class="form-control" id="erCPForn" placeholder="Ex: Contabilidade XYZ"></div>
-            <div class="form-group"><label class="form-label">Descrição</label><input class="form-control" id="erCPDesc" placeholder="Ex: Honorários dez/2026"></div>
+            <div class="form-group"><label class="form-label">Descrição</label><input class="form-control" id="erCPDesc" placeholder="Ex: Honorários dez/${new Date().getFullYear()}"></div>
             <div class="form-row">
               <div class="form-group"><label class="form-label">Valor (R$) *</label><input class="form-control" id="erCPValor" type="text" inputmode="decimal" placeholder="0,00"></div>
               <div class="form-group"><label class="form-label">Vencimento</label><input class="form-control" id="erCPVenc" type="date" value=""></div>

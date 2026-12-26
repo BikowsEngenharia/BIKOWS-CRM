@@ -30,10 +30,10 @@ const Carregador = (() => {
     Marketing:  'js/modules/marketing.js?v=20261226',
     Metas:      'js/modules/metas.js?v=20261226',
     Orcamento:  'js/modules/orcamento.js?v=20261221',
-    Plano:      'js/modules/plano.js?v=20261221',
+    Plano:      'js/modules/plano.js?v=20261226',
     Prospeccao: 'js/modules/prospeccao.js?v=20261222b',
     Relatorios: 'js/modules/relatorios.js?v=20261221',
-    Trafego:    'js/modules/trafego.js?v=20261221',
+    Trafego:    'js/modules/trafego.js?v=20261226',
     Timesheet:  'js/modules/timesheet.js?v=20261221',
   };
 

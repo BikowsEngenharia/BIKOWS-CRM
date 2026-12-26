@@ -1157,7 +1157,7 @@ const Financeiro = (() => {
     const clientes=DB.getAll('clientes');
     Modal.open({title:id?'Editar Recebível':'+ Novo Recebível',size:'modal-lg',body:`
       <div class="form-row">
-        <div class="form-group" style="flex:2"><label class="form-label">Descrição / Contrato *</label><input class="form-control" id="frDesc" value="${Utils.escHtml(r?.descricao||'')}" placeholder="Ex: NR-12 — Bela Vista — BIK-2026-PRJ-001"></div>
+        <div class="form-group" style="flex:2"><label class="form-label">Descrição / Contrato *</label><input class="form-control" id="frDesc" value="${Utils.escHtml(r?.descricao||'')}" placeholder="Ex: NR-12 — Bela Vista — BIK-${new Date().getFullYear()}-PRJ-001"></div>
         <div class="form-group"><label class="form-label">Valor Total (R$)</label><input class="form-control" id="frTotal" type="text" inputmode="decimal" value="${Utils.moneyToInput(r?.valorTotal)}" placeholder="0,00"></div>
       </div>
       <div class="form-group"><label class="form-label">Cliente</label><select class="form-control" id="frCliente"><option value="">— Selecione —</option>${clientes.map(c=>`<option value="${c.id}" ${r?.clienteId===c.id?'selected':''}>${Utils.escHtml(c.nome)}</option>`).join('')}</select></div>

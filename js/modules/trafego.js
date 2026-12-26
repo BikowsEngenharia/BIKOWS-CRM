@@ -47,7 +47,13 @@ const Trafego = (() => {
 
   /* ---- Estado ---- */
   let _tab = 'dashboard';
-  let _periodoFiltro = Utils.todayStr().slice(0, 7);
+  let _periodoFiltro = (() => {
+    const atual = Utils.todayStr().slice(0, 7);
+    const metas = DB.getAll('trafego_metas');
+    if (metas.some(m => m.mes === atual)) return atual;
+    const futuros = metas.map(m => m.mes).filter(Boolean).sort();
+    return futuros[0] || atual;
+  })();
   let _periodo = 'mes'; // padrão global: 'mes' | 'trimestre' | 'semestre' | 'ano' | 'tudo'
 
   function _filtrarPorPeriodo(lista, campo) {
@@ -122,16 +128,30 @@ const Trafego = (() => {
   function _optsSelectPeriodo(atual) {
     const meses = _mesesRecentes(6);
     const agora = new Date();
-    /* toISOString() devolve UTC: no ultimo dia do mes, depois das 21h, o
-       painel abria no mes SEGUINTE, que esta vazio, e parecia que os dados
-       do mes tinham sumido. */
     const mesAtual = Utils.localMonthStr(agora);
     const mesAnterior = Utils.localMonthStr(new Date(agora.getFullYear(), agora.getMonth() - 1, 1));
 
-    let opts = `<option value="${mesAtual}"${atual === mesAtual ? ' selected' : ''}>Este Mês (${_formatMesLabel(mesAtual)})</option>`;
-    opts += `<option value="${mesAnterior}"${atual === mesAnterior ? ' selected' : ''}>Mês anterior (${_formatMesLabel(mesAnterior)})</option>`;
+    const vistos = new Set();
+    let opts = '';
 
-    const vistos = new Set([mesAtual, mesAnterior]);
+    const mesesMetas = DB.getAll('trafego_metas').map(m => m.mes).filter(Boolean).sort();
+    const mesesFuturos = mesesMetas.filter(m => m > mesAtual);
+    if (mesesFuturos.length) {
+      mesesFuturos.forEach(m => {
+        opts += `<option value="${m}"${atual === m ? ' selected' : ''}>${_formatMesLabel(m)}</option>`;
+        vistos.add(m);
+      });
+    }
+
+    if (!vistos.has(mesAtual)) {
+      opts = `<option value="${mesAtual}"${atual === mesAtual ? ' selected' : ''}>Este Mês (${_formatMesLabel(mesAtual)})</option>` + opts;
+      vistos.add(mesAtual);
+    }
+    if (!vistos.has(mesAnterior)) {
+      opts += `<option value="${mesAnterior}"${atual === mesAnterior ? ' selected' : ''}>Mês anterior (${_formatMesLabel(mesAnterior)})</option>`;
+      vistos.add(mesAnterior);
+    }
+
     meses.forEach(m => {
       if (!vistos.has(m)) {
         opts += `<option value="${m}"${atual === m ? ' selected' : ''}>${_formatMesLabel(m)}</option>`;

@@ -394,7 +394,7 @@ const Propostas = (() => {
             <div style="font-size:11px;opacity:.75;text-transform:uppercase;letter-spacing:.05em">Número da Proposta</div>
             <input id="fpNum" value="${Utils.escHtml(nextNum)}"
               style="background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.4);color:#fff;font-size:20px;font-weight:700;width:100%;outline:none;padding:2px 0"
-              placeholder="PROP-2026-00001"
+              placeholder="PROP-${new Date().getFullYear()}-00001"
               title="Editável se necessário">
           </div>
           <div style="text-align:right">
@@ -719,7 +719,7 @@ const Propostas = (() => {
         <div class="form-row">
           <div class="form-group">
             <label class="form-label">Ordem de Serviço (OS)</label>
-            <input class="form-control" id="cProjOS" value="${typeof Projetos!=='undefined'?Projetos._nextOS():''}" placeholder="OS-2026-00001">
+            <input class="form-control" id="cProjOS" value="${typeof Projetos!=='undefined'?Projetos._nextOS():''}" placeholder="OS-${new Date().getFullYear()}-00001">
             <div class="text-xs text-muted mt-1">Gerado automaticamente</div>
           </div>
           <div class="form-group">

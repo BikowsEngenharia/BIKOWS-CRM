@@ -1185,12 +1185,12 @@ const Projetos = (() => {
           </div>
           <div class="form-group">
             <label class="form-label">Ordem de Serviço (OS)</label>
-            <input class="form-control" id="fpOrdemServico" value="${Utils.escHtml(p?.ordemServico||'')}" placeholder="OS-2026-00001">
+            <input class="form-control" id="fpOrdemServico" value="${Utils.escHtml(p?.ordemServico||'')}" placeholder="OS-${new Date().getFullYear()}-00001">
             <div class="text-xs text-muted mt-1">Número único de OS</div>
           </div>
           <div class="form-group">
             <label class="form-label">Código Interno</label>
-            <input class="form-control" id="fpCodigo" value="${Utils.escHtml(p?.codigo||'')}" placeholder="BIK-2026-PRJ-001">
+            <input class="form-control" id="fpCodigo" value="${Utils.escHtml(p?.codigo||'')}" placeholder="BIK-${new Date().getFullYear()}-PRJ-001">
           </div>
         </div>
         <div class="form-row">

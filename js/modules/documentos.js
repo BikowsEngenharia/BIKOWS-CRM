@@ -106,7 +106,7 @@ const Documentos = (() => {
       body: `
         <div class="form-group">
           <label class="form-label">Nome / Título do Documento *</label>
-          <input class="form-control" id="docNome" value="${Utils.escHtml(doc?.nome || '')}" placeholder="Ex: Contrato BIK-2026-CTR-001, Laudo NR-12 Prensas..." autofocus>
+          <input class="form-control" id="docNome" value="${Utils.escHtml(doc?.nome || '')}" placeholder="Ex: Contrato BIK-${new Date().getFullYear()}-CTR-001, Laudo NR-12 Prensas..." autofocus>
         </div>
         <div class="form-row">
           <div class="form-group">

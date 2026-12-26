@@ -352,10 +352,12 @@ const Pessoal = (() => {
 
         const mes = Utils.todayStr().substring(0, 7);
         const meuFuncId = DB.getConfig().pessoalFuncId || '';
+        const func = meuFuncId ? DB.get('funcionarios', meuFuncId) : null;
+        const ehSocio = func && (typeof Folha !== 'undefined' && Folha.ehCLT ? !Folha.ehCLT(func) : false);
         const minhaFolha = meuFuncId
           ? DB.getAll('folha').find(r => r.funcionarioId === meuFuncId && r.mes === mes && r.pago)
           : null;
-        if (minhaFolha && puxarSalario(mes, true)) partes.push('salário/retirada do mês');
+        if ((minhaFolha || ehSocio) && puxarSalario(mes, true)) partes.push('salário/retirada do mês');
 
         if (partes.length) {
           Toast.show(`Meu espaço atualizado: ${partes.join(' e ')}.`, 6000);

@@ -27,8 +27,8 @@ const Carregador = (() => {
   const SOB_DEMANDA = {
     Agenda:     'js/modules/agenda.js?v=20261221',
     Capacidade: 'js/modules/capacidade.js?v=20261221',
-    Marketing:  'js/modules/marketing.js?v=20261221',
-    Metas:      'js/modules/metas.js?v=20261221',
+    Marketing:  'js/modules/marketing.js?v=20261226',
+    Metas:      'js/modules/metas.js?v=20261226',
     Orcamento:  'js/modules/orcamento.js?v=20261221',
     Plano:      'js/modules/plano.js?v=20261221',
     Prospeccao: 'js/modules/prospeccao.js?v=20261222b',

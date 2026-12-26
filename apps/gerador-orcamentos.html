@@ -368,6 +368,20 @@ const SERVICO_PRESETS = {
   'Consultoria em Seguranca': { equipe: ['eng_sr','tst'],                       horasPadrao: { eng_sr:8, tst:4 } },
   'Comissionamento':          { equipe: ['eng_sr','tec_mec','eletmec'],         horasPadrao: { eng_sr:16, tec_mec:24, eletmec:24 } },
   'Levantamento de Campo':    { equipe: ['eng_pl','tec_mec','aux'],             horasPadrao: { eng_pl:8, tec_mec:16, aux:16 } },
+  'Apreciacao de Risco':      { equipe: ['eng_sr','tec_mec'],                  horasPadrao: { eng_sr:8, tec_mec:8 } },
+  'AVCB':                     { equipe: ['eng_sr','cadista'],                  horasPadrao: { eng_sr:12, cadista:16 } },
+  'Climatizacao Industrial':  { equipe: ['eng_pl','tec_mec','eletric'],        horasPadrao: { eng_pl:16, tec_mec:24, eletric:16 } },
+  'Desenv. de Maquina':       { equipe: ['eng_sr','cadista','tec_mec','eletmec'], horasPadrao: { eng_sr:40, cadista:60, tec_mec:40, eletmec:24 } },
+  'Estrutura Metalica':       { equipe: ['eng_sr','cadista','tec_mec'],        horasPadrao: { eng_sr:24, cadista:40, tec_mec:40 } },
+  'Manut. de Conformidade':   { equipe: ['eng_sr','tec_mec'],                  horasPadrao: { eng_sr:4, tec_mec:8 } },
+  'NR-10':                    { equipe: ['eng_sr','eletric'],                  horasPadrao: { eng_sr:8, eletric:8 } },
+  'NR-11':                    { equipe: ['eng_sr','tec_mec'],                  horasPadrao: { eng_sr:6, tec_mec:8 } },
+  'NR-17 Ergonomia':          { equipe: ['eng_sr','tst'],                      horasPadrao: { eng_sr:8, tst:8 } },
+  'NR-33 Espaco Confinado':   { equipe: ['eng_sr','tst'],                      horasPadrao: { eng_sr:6, tst:8 } },
+  'NR-35 Linha de Vida':      { equipe: ['eng_sr','tec_mec','cadista'],        horasPadrao: { eng_sr:12, tec_mec:24, cadista:16 } },
+  'PGR/LTCAT':                { equipe: ['eng_sr','tst'],                      horasPadrao: { eng_sr:12, tst:16 } },
+  'Projeto Eletrico':         { equipe: ['eng_pl','cadista','eletric'],        horasPadrao: { eng_pl:24, cadista:40, eletric:16 } },
+  'Projeto Estrutural':       { equipe: ['eng_pl','cadista'],                  horasPadrao: { eng_pl:32, cadista:48 } },
 };
 
 const SERVICOS = Object.keys(SERVICO_PRESETS);

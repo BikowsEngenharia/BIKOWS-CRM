@@ -40,11 +40,11 @@ const Marketing = (() => {
       origens: ['Prospecção Ativa', 'Evento / Feira'], apelidos: ['prospeccao','prospecção','outbound','cold call','feira','evento','visita fria'] },
     { id: 4, nome: 'Licitações',          icon: '', cor: '#0f766e',
       papel: 'Ticket alto e previsível',
-      meta: '1ª proposta nov/26 · 1º contrato mar/27',
+      meta: '1a proposta Q1/27 · 1o contrato Q2/27',
       origens: ['Licitação Pública'], apelidos: ['licitacao','licitação','pregao','pregão','pncp','edital','orgao publico','órgão público'] },
     { id: 5, nome: 'Recorrência e indicação', icon: '', cor: '#8b5cf6',
       papel: 'Receita previsível, maior margem',
-      meta: '3 contratos até dez/26 · 10 até dez/27',
+      meta: '5 contratos ate dez/27 · 10 ate dez/28',
       origens: ['Recorrência', 'Indicação'], apelidos: ['recorrencia','recorrência','indicacao','indicação','cliente antigo','retorno','pos-venda','pós-venda','renovacao','renovação'] },
     { id: 6, nome: 'Produtos fabricados', icon: '', cor: '#f59e0b',
       papel: 'Diversificação e uso de ociosidade',
@@ -53,7 +53,7 @@ const Marketing = (() => {
   ];
 
   // Meta de dependência do canal 1, definida no plano
-  const META_DEPENDENCIA = { pct: 60, prazo: 'dez/26' };
+  const META_DEPENDENCIA = { pct: 50, prazo: 'dez/27' };
   let _filtroCanal = '';
   let _filtroStatus = '';
   let _filtroMes = Utils.todayStr().slice(0,7);

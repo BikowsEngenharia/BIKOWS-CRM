@@ -84,7 +84,7 @@ const Plano = (() => {
           <div>
             <div style="color:#8FA0B5;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px">Plano Operacional 2027</div>
             <div style="color:#fff;font-size:26px;font-weight:800;line-height:1.1;margin-top:4px">${feitas} de ${total} ações concluídas</div>
-            <div style="color:#8FA0B5;font-size:12.5px;margin-top:4px">Plano de Negócios Bikows 2026–2029 v4.0</div>
+            <div style="color:#8FA0B5;font-size:12.5px;margin-top:4px">Plano de Negocios Bikows 2027–2030</div>
           </div>
           <div style="text-align:right">
             <div style="color:#fff;font-size:32px;font-weight:800">${pct}%</div>
@@ -246,7 +246,7 @@ const Plano = (() => {
                       <td class="font-bold">${Utils.escHtml(meta)}</td>
                       <td class="text-sm">${Utils.escHtml(marco)}</td></tr>`).join('')}
                 <tr><td class="text-sm font-semibold">Recorrência hoje</td><td class="font-bold ${recorrentes>0?'text-success':'text-danger'}">${recorrentes}</td>
-                    <td class="text-sm">Meta: 3 contratos até dez/26. Maior ponto cego da empresa.</td></tr>
+                    <td class="text-sm">Meta: 5 contratos ate dez/27. Maior alavanca de previsibilidade.</td></tr>
               </tbody>
             </table>
           </div>

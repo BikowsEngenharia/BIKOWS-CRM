@@ -652,7 +652,7 @@ const DB = (() => {
     return {
       empresa: 'Bikows Soluções em Engenharia',
       cnpj: '', cidade: '', estado: '',
-      responsaveis: ['Marcos', 'Ana', 'Carlos', 'Julia'],
+      responsaveis: ['Marcos', 'Alex', 'Rhuan', 'Erick'],
       segmentos: ['Alimentos', 'Metal-Mecânica', 'Agro', 'Energia', 'Construção', 'Papel e Celulose', 'Químico', 'Outro'],
       servicos: ['NR-12', 'NR-35', 'NR-33', 'NR-10', 'NR-13', 'Linha de Vida', 'Estrutura Metálica', 'Laudo Técnico', 'AVCB', 'Projeto Elétrico', 'Treinamento', 'Consultoria', 'Outro'],
       usuario: { nome: 'Marcos', cargo: 'Eng. Responsável' },
